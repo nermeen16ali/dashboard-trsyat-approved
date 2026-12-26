@@ -1,0 +1,689 @@
+/* =====================================================================
+   Trsyat pop-ups
+   One design for every Bootstrap modal. Load last, after main.css and buttons.css.
+
+   <div class="modal-content [w-620]">
+     <div class="modal-header brd-btm"> title + .btn-close </div>
+     <div class="modal-body"> … </div>
+     <div class="modal-footer"> primary button, then secondary </div>
+   </div>
+
+   - The title and the buttons stay in place; only the content scrolls.
+   - Fields sit directly on the pop-up. A grey block is kept for information
+     to read (a tender, a price), never as a frame around fields.
+   - Asking or confirming: start .modal-body with
+     <span class="mdl-icon mdl-icon--success|--danger">…</span>
+   - On phones every pop-up rises from the bottom of the screen.
+   ===================================================================== */
+
+.modal {
+  --mdl-x: 24px;
+  --mdl-line: #e9edef;
+  --mdl-field: #d8dfe2;
+}
+
+.modal-backdrop {
+  --bs-backdrop-bg: #0c2030;
+}
+
+.modal-backdrop.show {
+  opacity: 0.48;
+}
+
+/* ---------- Frame ---------- */
+.modal .modal-content,
+#notificationModal .modal-content,
+#spgCollectionDetailModal .modal-content {
+  gap: 0;
+  padding: 0;
+  max-height: calc(100vh - 56px);
+  max-height: calc(100dvh - 56px);
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgba(12, 32, 48, 0.18);
+}
+
+.modal .modal-content > form,
+.modal .modal-content > form:not(.overflow-hidden) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+}
+
+/* ---------- Title ---------- */
+.modal .modal-header,
+.modal .modal-header.brd-btm,
+#notificationModal .modal-header,
+#spgCollectionDetailModal .modal-header.brd-btm {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 !important;
+  padding: 16px var(--mdl-x) !important;
+  border: 0;
+  border-bottom: 1px solid var(--mdl-line);
+}
+
+.modal .modal-content .modal-header:has(p) {
+  align-items: flex-start;
+}
+
+.modal .modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #0c2030;
+}
+
+.modal .modal-header p {
+  margin: 2px 0 0 !important;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.modal .modal-header .d-flex.flex-column {
+  gap: 0 !important;
+}
+
+.modal .modal-header .btn-close {
+  position: static;
+  flex: none;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  margin-inline: auto -8px;
+  padding: 0;
+  border-radius: 10px;
+  background-size: 12px;
+  opacity: 0.65;
+  transition: background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.modal .modal-header .btn-close:hover {
+  background-color: #eef3f4;
+  opacity: 1;
+}
+
+.modal .modal-header .btn-close:focus-visible {
+  outline: 2px solid #0c2030;
+  outline-offset: 1px;
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* no title: only the close button, above the content */
+.modal .modal-header:not(:has(.modal-title)) {
+  padding: 12px var(--mdl-x) 0 !important;
+  border-bottom: 0;
+}
+
+/* ---------- Content ---------- */
+.modal .modal-body,
+.modal .modal-content > form:not(.overflow-hidden) > .modal-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 20px var(--mdl-x) 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 0;
+}
+
+.modal .modal-body > * {
+  flex-shrink: 0;
+}
+
+/* fields are not framed */
+.modal .modal-body .tender-card:has(.form-control, .form-select, .form-check-input),
+.modal .modal-body .tender-card:has(.form-control, .form-select, .form-check-input) > .tender-sections,
+.modal .modal-body .tender-sections:has(.form-control, .form-select) {
+  margin: 0;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none;
+}
+
+.modal .form-label {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0c2030;
+}
+
+.modal .modal-body .form-control,
+.modal .modal-body .form-select,
+.modal .modal-body .choices__inner {
+  height: 44px;
+  border: 1px solid var(--mdl-field);
+  border-radius: 10px;
+  background-color: #fff;
+  font-size: 14px;
+}
+
+.modal .modal-body textarea.form-control {
+  height: 104px;
+  padding-bottom: 32px;
+  line-height: 1.7;
+}
+
+.modal .modal-body .form-control::placeholder {
+  font-size: 14px;
+}
+
+.modal .modal-body .form-control:hover,
+.modal .modal-body .form-select:hover,
+.modal .modal-body .choices__inner:hover {
+  border-color: #b9c6ca;
+}
+
+.modal .modal-body .form-control:focus,
+.modal .modal-body .form-select:focus,
+.modal .modal-body .choices.is-focused .choices__inner {
+  border-color: #6bafb8;
+  box-shadow: 0 0 0 3px rgba(107, 175, 184, 0.2);
+}
+
+.modal .modal-body .form-control.is-invalid,
+.modal .modal-body .form-select.is-invalid {
+  border-color: #da1e1e;
+}
+
+.modal .modal-body .bg-white:has(> .form-check) {
+  padding: 4px 0 !important;
+}
+
+.modal .modal-body .form-check-input:not(:checked) {
+  border-color: #b9c6ca;
+}
+
+/* information to read: one grey block, nothing framed inside it.
+   A full tender card (with .tender-section) keeps the design it has in the tender lists. */
+.modal .modal-body .tender-card:not(:has(.form-control, .form-select, .form-check-input, .tender-section)) {
+  padding: 16px !important;
+  border: 0;
+  border-radius: 12px;
+  background: #f5f7f8 !important;
+  box-shadow: none;
+}
+
+.modal .modal-body .tender-card:not(:has(.form-control, .form-select, .form-check-input, .tender-section)) > .tender-sections {
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0 !important;
+  background: none !important;
+}
+
+/* ---------- Buttons ---------- */
+.modal .modal-footer:not(.tkn-done-foot) {
+  flex: none;
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px !important;
+  margin: 0;
+  padding: 16px var(--mdl-x) !important;
+  border-top: 1px solid var(--mdl-line);
+}
+
+/* the buttons share the full width equally */
+.modal .modal-footer:not(.tkn-done-foot) > .t-btn {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+.modal .modal-body .t-btn--upgrade {
+  flex: none;
+}
+
+/* the same order everywhere: the action, then the way out */
+.modal .modal-footer > .t-btn--secondary {
+  order: 1;
+}
+
+.modal .modal-content > .t-btn {
+  flex: none;
+  margin: 0 var(--mdl-x) 24px;
+}
+
+.modal .t-btn--danger {
+  --bg: #c62828;
+  --fg: #fff;
+  --line: #c62828;
+  --bg-hover: #ad1f1f;
+  --line-hover: #ad1f1f;
+  --bg-press: #961a1a;
+}
+
+/* ---------- Question or result ---------- */
+.mdl-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-inline: auto;
+  border-radius: 50%;
+}
+
+.mdl-icon--success {
+  background: #e8f4ed;
+  color: #1d7a4a;
+}
+
+.mdl-icon--danger {
+  background: #fbebeb;
+  color: #c62828;
+}
+
+.modal .modal-body.text-center {
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.modal .modal-body.text-center h4 {
+  margin-bottom: 4px !important;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.modal .modal-body.text-center p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.modal .modal-body.text-center + .modal-footer {
+  padding-top: 0 !important;
+  border-top: 0;
+}
+
+.modal .modal-body.text-center + .modal-footer > .t-btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* ---------- Particular pop-ups ---------- */
+/* choose one of two: a grey track, the chosen side filled */
+.modal .modal-nav-tabs {
+  gap: 4px;
+  padding: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: #f1f4f5;
+}
+
+.modal .modal-nav-tabs .form-check {
+  flex-basis: 0;
+  margin: 0;
+  border-color: transparent;
+}
+
+/* these two set their own spacing between blocks */
+.modal.tkn-ex .modal-body,
+.modal .modal-body.tkn-done {
+  gap: 0;
+}
+
+/* SweetAlert questions follow the same look */
+.swal2-container.swal2-backdrop-show {
+  background: rgba(12, 32, 48, 0.48) !important;
+}
+
+.swal2-popup.swal2-spg-confirm {
+  max-width: 440px;
+  padding: 24px !important;
+  border-radius: 16px !important;
+}
+
+.swal2-spg-confirm .spg-swal-trash-icon {
+  border: 0;
+  border-radius: 50%;
+  background: #fbebeb;
+}
+
+.swal2-spg-confirm .spg-swal-trash-icon img {
+  width: 26px;
+  height: 26px;
+}
+
+.swal2-spg-confirm .swal2-spg-confirm-title {
+  padding: 0;
+  font-size: 18px !important;
+  font-weight: 500 !important;
+}
+
+.swal2-spg-confirm .t-btn--danger {
+  --bg: #c62828;
+  --fg: #fff;
+  --line: #c62828;
+  --bg-hover: #ad1f1f;
+  --line-hover: #ad1f1f;
+  --bg-press: #961a1a;
+}
+
+.modal .move-column-item {
+  padding: 0;
+  border: 0;
+}
+
+.modal .move-column-item > label {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.modal .move-column-item > label:hover {
+  background: #f5f7f8;
+}
+
+.modal .move-column-item > label:has(input:checked) {
+  background: #e9f3f4;
+}
+
+.modal .modal-body .tender-card.payment-btns:not(:has(.form-control, .form-select, .form-check-input)) {
+  gap: 8px;
+  padding: 0 !important;
+  background: none !important;
+}
+
+.modal .payment-btns > button {
+  min-height: 48px;
+  margin: 0 !important;
+}
+
+.modal .payment-btns > .bg-white {
+  border: 1px solid var(--mdl-field);
+}
+
+#notificationModal .modal-body {
+  gap: 0;
+  padding: 0 0 20px;
+}
+
+#notificationModal .notification-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-inline: var(--mdl-x);
+  border: 0;
+  border-bottom: 1px solid var(--mdl-line);
+  background: #fff;
+}
+
+#notificationModal .notification-list {
+  padding: 8px var(--mdl-x) 0;
+}
+
+#notificationModal .notification-item {
+  margin-bottom: 4px;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+#notificationModal .notification-item.unread::before {
+  top: 8px;
+  inset-inline: 8px auto;
+  width: 8px;
+  height: 8px;
+}
+
+.cn-modal .cn-block {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* a section can receive focus from "set it now" links; its field shows the focus, not the whole section */
+.cn-modal .cn-block:focus {
+  border-color: transparent;
+  outline: 0;
+  box-shadow: none;
+}
+
+.cn-modal .cn-block + .cn-block:focus {
+  border-top-color: var(--mdl-line);
+}
+
+.cn-modal .cn-block-hint {
+  margin-bottom: 16px;
+}
+
+/* one main activity after another */
+.cn-modal #cnActivityGroups > .tender-card + .tender-card {
+  padding-top: 16px !important;
+  border-top: 1px solid var(--mdl-line);
+}
+
+.cn-modal .cn-block + .cn-block {
+  scroll-margin-top: -2px; /* its line slides under the title when opened here */
+  padding-top: 20px;
+  border-top: 1px solid var(--mdl-line);
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 577px) {
+  .modal.fade .modal-dialog {
+    transform: translateY(8px);
+    opacity: 0;
+    transition: transform 0.2s ease-out, opacity 0.16s ease-out;
+  }
+
+  .modal.show .modal-dialog {
+    transform: none;
+    opacity: 1;
+  }
+
+  /* as wide as the content needs */
+  .modal .modal-dialog:has(> .w-620) {
+    max-width: 580px;
+  }
+
+  .modal .modal-dialog:has(> .w-620 > .modal-body.text-center) {
+    max-width: 440px;
+  }
+
+  .modal .modal-content.w-620 {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 576px) {
+  .modal {
+    --mdl-x: 16px;
+  }
+
+  .modal .modal-content,
+  #notificationModal .modal-content,
+  #spgCollectionDetailModal .modal-content {
+    max-height: 90vh;
+    max-height: 90dvh;
+    border-radius: 16px 16px 0 0;
+  }
+
+  /* 16px keeps iPhones from zooming into the field */
+  .modal .modal-body .form-control,
+  .modal .modal-body .form-select {
+    font-size: 16px;
+  }
+
+  .modal .modal-footer:not(.tkn-done-foot) {
+    padding-bottom: max(16px, env(safe-area-inset-bottom)) !important;
+  }
+
+  .modal .modal-footer:not(.tkn-done-foot) > .t-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  /* long labels go one under the other */
+  #tenderSummaryModal .modal-footer,
+  #paymentSuccessModal .modal-footer {
+    flex-direction: column !important;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal.fade .modal-dialog {
+    transform: none;
+    transition: none;
+  }
+}
+
+#spgCollectionDetailModal .modal-body {
+  padding-block: 20px 24px !important;
+}
+
+@media (max-width: 576px) {
+  #editContract .modal-body .row > [class*="col-"],
+  #editContract .modal-body .tender-sections > .d-flex:not(.flex-column) {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  #editContract .modal-body .tender-sections > .d-flex:not(.flex-column) > div {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- Recommendation preferences: js/preferences.js ---------- */
+.cn-modal [hidden] {
+  display: none !important;
+}
+
+.cn-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 8px;
+  margin-inline-end: -8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #c62828;
+  font-size: 13px;
+}
+
+.cn-remove:hover {
+  background: #fbebeb;
+}
+
+.cn-subs {
+  margin-top: 16px;
+}
+
+.cn-subs-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0c2030;
+}
+
+.cn-subs .info-note {
+  margin-top: 4px;
+}
+
+.cn-used {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-gray-color);
+}
+
+.cn-chip {
+  position: relative;
+}
+
+.cn-keyword {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  padding-inline-end: 4px;
+  border-radius: 30px;
+  background: #e9f3f4;
+  color: #0c2030;
+  font-size: 13px;
+}
+
+.cn-keyword button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+}
+
+.cn-keyword button:hover {
+  background: #cfe3e6;
+}
+
+.cn-keyword-note:empty {
+  display: none !important;
+}
+
+@media (max-width: 576px) {
+  .cn-modal .cn-chip span {
+    padding-block: 9px;
+  }
+
+  .cn-remove {
+    min-height: 40px;
+  }
+}
+
+/* A long list of sub-activities scrolls inside itself */
+.cn-chips--long {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.cn-chips--long .cn-chip {
+  max-width: 100%;
+}
+
+/* Request type as buttons: same look as the radio version */
+.modal .modal-nav-tabs > button {
+  flex: 1 1 0;
+  min-height: 40px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #0c2030;
+  font-size: 14px;
+}
+
+.modal .modal-nav-tabs > button.active {
+  background: var(--primary-base-color);
+  color: var(--white-color);
+  font-weight: 500;
+}
