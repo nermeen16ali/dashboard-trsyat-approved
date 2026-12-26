@@ -7,11 +7,9 @@
  *   spg:chat-rename    { title }
  *   spg:chat-open      { id }             a project was chosen in the list (start page or chat); answer with
  *                                         TrsyatSPG.chat.openProject(project), or openFailed() when it cannot load
- *   spg:chat-new       { id, kind: "consultation", title }   the first question of a new consultation was sent
- *                                         (its spg:chat-send follows)
  *
  * CONSULTATIONS are answered as text in the chat. A file card is added only when the customer asks for a file.
- *   Links: ?project=<id> opens a project or consultation, ?new=consultation starts one.
+ *   Links: ?project=<id> opens a project or consultation.
  *
  * ANSWERING
  *   const reply = TrsyatSPG.chat.startReply();       // shows the working line
@@ -83,9 +81,8 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Scrolling: follow the answer unless the user scrolled up ---------- */
   let follow = true;
   function toEnd() {
-    const start = log.querySelector(".spc-start"); // a new consultation is read from its top
-    follow = !start;
-    scroll.scrollTop = start ? 0 : scroll.scrollHeight;
+    follow = true;
+    scroll.scrollTop = scroll.scrollHeight;
   }
   scroll.addEventListener("scroll", () => {
     const left = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight;
@@ -120,9 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
       on ? item.setAttribute("aria-current", "true") : item.removeAttribute("aria-current");
     });
   }
-  const placeholder = input.placeholder;
   function fresh(title, reference, nodes) {
-    input.placeholder = nodes[0]?.dataset?.placeholder || placeholder;
     $("spcTitle").textContent = title;
     $("spcReference").textContent = reference || "";
     $("spcReference").parentElement.hidden = !reference;
@@ -153,50 +148,9 @@ document.addEventListener("DOMContentLoaded", () => {
   /** Chat at its last message, with the project's attachments and files beside it (on phones, behind the button). */
   function shown() {
     toEnd();
-    if (log.querySelector(".spc-start")) {
-      closeFile();
-      if (!small.matches) input.focus({ preventScroll: true }); // phones: the keyboard would cover the questions
-    } else if (!small.matches) openFile("library");
+    if (!small.matches) openFile("library");
   }
 
-  /* ---------- New consultation: an empty chat with a few questions to start from ---------- */
-  let made = 0;
-  function newConsultation() {
-    const old = conversations().find((item) => item.dataset.fresh);
-    if (old) return chooseProject(old);
-    const start = $("spcNewTpl").content.firstElementChild.cloneNode(true), id = `new-${++made}`;
-    document.querySelectorAll("#spcConvs, #spgProjectList").forEach((list) => {
-      const item = list.querySelector("[data-project]").cloneNode(true);
-      item.dataset.project = id;
-      item.dataset.fresh = "1";
-      item.classList.remove("active", "spc-hide");
-      item.removeAttribute("aria-current");
-      item.querySelector(".ticket-id").textContent = start.dataset.title;
-      item.querySelector(".chat-preview").textContent = start.dataset.kind;
-      list.prepend(item);
-    });
-    kept.set(id, [start.dataset.title, "", [start]]);
-    chooseProject(conversations()[0]);
-  }
-  /** The first question names the conversation. */
-  function begin(message) {
-    const start = log.querySelector(".spc-start");
-    if (!start) return;
-    start.remove();
-    const title = message.length > 48 ? message.slice(0, 47).trimEnd() + "…" : message || start.dataset.title;
-    $("spcTitle").textContent = title;
-    document.querySelectorAll(`[data-project="${current}"]`).forEach((item) => {
-      delete item.dataset.fresh;
-      item.querySelector(".ticket-id").textContent = title;
-    });
-    input.placeholder = placeholder;
-    emit("new", { id: current, kind: "consultation", title });
-  }
-  document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-spc-new]")) newConsultation();
-    const ask = e.target.closest("[data-spc-ask]");
-    if (ask && !blocked) sendMessage(ask.textContent, []);
-  });
   function openProject({ id, title, reference, messages }) {
     if (id !== current) return; // the user already moved to another project
     fresh(title, reference, messages.map((m) => {
@@ -483,7 +437,6 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 
   function sendMessage(message, attached, replacesFrom = null) {
-    begin(message);
     const node = $("spcUserTpl").content.firstElementChild.cloneNode(true);
     node.querySelector(".spc-attached").replaceChildren(...attached.map((f) => chip(f)));
     node.querySelector(".spc-bubble").textContent = message;
@@ -715,6 +668,5 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(() => {
     const query = new URLSearchParams(location.search), item = conversations().find((c) => c.dataset.project === query.get("project"));
     if (item) chooseProject(item);
-    else if (query.get("new") === "consultation") newConsultation();
   });
 });

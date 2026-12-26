@@ -134,7 +134,7 @@
       if (/ملف|تقرير|pdf|\bfile|report/i.test(message)) return null;
       var hit = asks.filter(function (a) { return a[1].test(message); })[0];
       if (hit) return hit[0];
-      return /^(new-|consult)/.test((document.querySelector("#spcConvs .active") || { dataset: { project: "" } }).dataset.project) && !/أعد|أعدّ|حدّ?ث|عدّ?ل|prepare|update/i.test(message) ? "more" : null;
+      return /^consult/.test((document.querySelector("#spcConvs .active") || { dataset: { project: "" } }).dataset.project) && !/أعد|أعدّ|حدّ?ث|عدّ?ل|prepare|update/i.test(message) ? "more" : null;
     }
     function write(reply, html, end) {
       var parts = html.split(/(<[^>]+>|\s+)/).filter(Boolean), n = 0;

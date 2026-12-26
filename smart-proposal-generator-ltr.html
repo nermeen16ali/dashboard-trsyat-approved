@@ -609,18 +609,6 @@
                   </button>
                 </div>
                 <div class="col-12">
-                  <button type="button" data-spc-new
-                    class="service-choice-card stat-card spg-path-card w-100 border-0 text-start d-flex align-items-center gap-3">
-                    <div class="service-choice-icon bell">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M9 5.6C10 3.5 12.1 2 14.6 2 18.1 2 21 4.7 21 8c0 1.4-.5 2.7-1.4 3.7l.9 2.8-2.8-1" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M16.5 11.5c0 3.3-2.9 6-6.5 6-1 0-1.9-.2-2.8-.5L3.5 18.5l1-3.3c-.6-1.1-1-2.4-1-3.7 0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6Z" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.2 11.5h.01M10 11.5h.01M12.8 11.5h.01" stroke="#0C2030" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                    </div>
-                    <div class="service-choice-info flex-grow-1">
-                      <h4 class="black-text">Ask about a tender</h4>
-                      <p>Ask the Trsyat smart assistant about terms, risks and pricing, and get its advice in the chat.</p>
-                    </div>
-                  </button>
-                </div>
-                <div class="col-12">
                   <div
                     class="service-choice-card stat-card spg-path-card spg-path-card--disabled w-100 text-start d-flex align-items-center gap-3"
                     aria-disabled="true">
@@ -1840,13 +1828,6 @@
                       <div class="spc-acts"><button type="button" class="spc-act" data-spc-act="edit" aria-label="Edit" title="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16v4Z"/></svg></button><button type="button" class="spc-act" data-spc-act="copy" aria-label="Copy" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8.500" y="8.500" width="12" height="12" rx="3"/><path d="M15.500 8.500v-2a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2"/></svg></button></div>
                     </article>
               </template>
-              <!-- A new consultation, before its first message -->
-              <template id="spcNewTpl"><div class="spc-start" data-title="New consultation" data-kind="Consultation" data-placeholder="Type your question…">
-                <span class="spc-start-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M9 5.6C10 3.5 12.1 2 14.6 2 18.1 2 21 4.7 21 8c0 1.4-.5 2.7-1.4 3.7l.9 2.8-2.8-1" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M16.5 11.5c0 3.3-2.9 6-6.5 6-1 0-1.9-.2-2.8-.5L3.5 18.5l1-3.3c-.6-1.1-1-2.4-1-3.7 0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.2 11.5h.01M10 11.5h.01M12.8 11.5h.01" stroke="#397D86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
-                <h3>How can I help with your tender?</h3>
-                <p>Attach the tender document or type the reference number, then ask.</p>
-                <div class="spc-start-asks"><button type="button" data-spc-ask>Do you advise me to apply for this tender?</button><button type="button" data-spc-ask>What are the main risks and terms in the document?</button><button type="button" data-spc-ask>How can I raise my technical score?</button><button type="button" data-spc-ask>How do I set a competitive price?</button></div>
-              </div></template>
               <template id="spcReplyTpl">
                 <article class="spc-msg is-assistant is-working">
                   <p class="spc-status"><span class="spc-spark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8.33333 3.33333L9.42083 6.27167C9.65 6.89 9.765 7.19917 9.98333 7.4175C10.2017 7.63583 10.5108 7.75083 11.1292 7.98L14.1667 9.16667L11.1292 10.2875C10.5108 10.5167 10.2017 10.6317 9.98333 10.85C9.765 11.0683 9.65 11.3775 9.42083 11.9958L8.33333 15L7.24583 11.9958C7.01667 11.3775 6.90167 11.0683 6.68333 10.85C6.465 10.6317 6.15583 10.5167 5.5375 10.2875L2.5 9.16667L5.5375 7.98C6.15583 7.75083 6.465 7.63583 6.68333 7.4175C6.90167 7.19917 7.01667 6.89 7.24583 6.27167L8.33333 3.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M15 1.66667V5M16.6667 3.33333H13.3333M15.8333 13.3333V16.6667M17.5 15H14.1667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-spc-status></span></p>
