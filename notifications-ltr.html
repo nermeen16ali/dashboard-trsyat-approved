@@ -5,12 +5,12 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="images/trsyat-logo.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notifications - Trsyat Growth</title>
+  <title>Notifications</title>
 
   <!-- Inter Font -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5 LTR CSS -->
+  <!-- Bootstrap 5 RTL CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
 
   <!-- Custom CSS -->
@@ -20,6 +20,7 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!--Notification Modal-->
   <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="centeredModalLabel8" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -37,7 +38,7 @@
           <div class="notification-tabs fw-medium">
             <button class="notification-tab active">All</button>
             <button class="notification-tab">Unread (12)</button>
-            <a href="notifications-ltr.html" class="ms-auto colored">Mark all read</a>
+            <a href="notifications-ltr.html" class="ms-auto colored">Mark all as read</a>
           </div>
           <div class="notification-list">
             <!-- Today -->
@@ -46,8 +47,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.8 12l2.8 2.8 5.7-5.6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <h6 class="fz-14 fw-medium mb-10 black-text">Submission received</h6>
-                <p class="fz-12 text-gray">Your tender submission was received successfully and is under review.</p>
+                <h6 class="fz-14 fw-medium mb-10 black-text">Your request has been received</h6>
+                <p class="fz-12 text-gray">Your tender request was received and is under review.</p>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -63,8 +64,8 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Your request is under review</div>
-                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any
-                  action.</div>
+                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any action.
+                </div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -80,8 +81,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Request rejected</div>
-                <div class="fz-12 text-gray">We regret to inform you that your tender request was rejected. Please
-                  review the details for the reason.</div>
+                <div class="fz-12 text-gray">We are sorry to tell you that your tender request was rejected. You can review the details to see why.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -96,9 +96,9 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M13.3 3.6L5 12.4c-.3.3-.6 1-.7 1.4l-.4 3.2c-.1 1.2.7 2 1.9 1.8l3.2-.5c.4-.1 1.1-.4 1.4-.8l8.3-8.8c1.4-1.5 2.1-3.2-.1-5.3-2.2-2.1-3.9-1.3-5.3.2Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M11.9 5.1c.4 2.8 2.7 4.9 5.5 5.2M3 22h18" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Edits required</div>
-                <div class="fz-12 text-gray">Please make the required edits on your tender request to continue the
-                  review.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">The request needs changes</div>
+                <div class="fz-12 text-gray">Please make the required edits on your tender request to continue the review.
+                </div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -117,7 +117,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Tender closing soon</div>
-                <div class="fz-12 text-gray">There is little time left to submit for this tender.</div>
+                <div class="fz-12 text-gray">There is little time left until the submission deadline for this tender.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -132,9 +132,9 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 15a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.4 13.9L7.5 22l4.5-2.5 4.5 2.5-.9-8.1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10 8.5l1.5 1.5 2.5-2.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Tender announced</div>
-                <div class="fz-12 text-gray">The Tender result for this tender has been announced. You can view the
-                  details.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Award announced</div>
+                <div class="fz-12 text-gray">The award result for this tender has been announced. You can view the details.
+                </div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -145,15 +145,15 @@
             </div>
 
             <!-- Older -->
-            <div class="black-text fw-medium mb-3">5 Nov 2025</div>
+            <div class="black-text fw-medium mb-3">5 November 2025</div>
 
             <div class="notification-item">
               <div class="notification-icon success">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 10.5V8.5L14.5 3H8C5 3 4 4 4 7v10c0 3 1 4 4 4h4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M14.5 3v3c0 2 1 3 3 3H20" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 18.5l2-2 2 2M17.5 16.5V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Price proposal sent</div>
-                <div class="fz-12 text-gray">Your price proposal was sent successfully.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Financial proposal sent</div>
+                <div class="fz-12 text-gray">Your financial proposal was sent successfully.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -168,8 +168,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8.5 19H8c-4 0-6-1-6-6V8c0-4 2-6 6-6h8c4 0 6 2 6 6v5c0 4-2 6-6 6h-.5c-.3 0-.6.2-.8.4l-1.5 2c-.7.9-1.7.9-2.4 0l-1.5-2c-.2-.2-.5-.4-.8-.4Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M7 8h10M7 13h6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Response from admin</div>
-                <div class="fz-12 text-gray">Administration added a note to your request. Please review it.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Response from administration</div>
+                <div class="fz-12 text-gray">The administration added a note to your request. Please review it.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -207,11 +207,11 @@
         <div class="nav-header d-lg-none d-flex justify-content-between align-items-center mb-4 w-100">
           <a class="navbar-brand m-0" href="index-ltr.html"><img src="images/trsyat-white-logo.svg" alt="Trsyat" /></a>
           <button type="button" class="btn-close btn-close-white" data-bs-toggle="collapse"
-            data-bs-target="#navbarContent" aria-label="Close"></button>
+            data-bs-target="#navbarContent" aria-label="Close the menu"></button>
         </div>
         <div class="navbar-nav gap-4 gap-lg-3 d-flex flex-lg-row flex-column w-100">
-          <div class="search-box position-relative flex-grow-1">
-            <input type="text" class="form-control" placeholder="Search dashboard" name="Search" />
+          <form method="get" class="search-box position-relative flex-grow-1 customer-header-search" action="tenders-management-ltr.html">
+            <input type="text" class="form-control" placeholder="Search tenders" name="search" aria-label="Search tenders" maxlength="200" />
             <span class="search-icon position-absolute">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path
@@ -221,7 +221,7 @@
                   stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-          </div>
+          </form>
           <a href="notifications.html" class="nav-link">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g opacity="0.4">
@@ -242,7 +242,7 @@
             <span>العربية</span>
           </a>
 
-          <a href="#" type="button" class="nav-link active" data-bs-toggle="modal" data-bs-target="#notificationModal">
+          <button type="button" class="nav-link customer-notification-trigger active" aria-current="page" data-bs-toggle="modal" data-bs-target="#notificationModal" aria-label="Notifications">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M10.0167 2.42505C7.25841 2.42505 5.01674 4.66672 5.01674 7.42505V9.83338C5.01674 10.3417 4.80007 11.1167 4.54174 11.55L3.58341 13.1417C2.99174 14.125 3.40007 15.2167 4.48341 15.5834C8.07507 16.7834 11.9501 16.7834 15.5417 15.5834C16.5501 15.25 16.9917 14.0584 16.4417 13.1417L15.4834 11.55C15.2334 11.1167 15.0167 10.3417 15.0167 9.83338V7.42505C15.0167 4.67505 12.7667 2.42505 10.0167 2.42505Z"
@@ -257,7 +257,8 @@
                 stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" />
             </svg>
             <span>Notifications</span>
-          </a>
+            <span class="customer-unread-badge" data-inbox-count aria-label="2 unread notifications">2</span>
+          </button>
 
           <a href="user-guide-ltr.html" class="nav-link">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500V20" opacity=".5"/></svg>
@@ -266,7 +267,7 @@
           <div class="dropdown">
             <button class="dropdown-toggle nav-link" type="button" id="dropdownMenuButtonheader"
               data-bs-toggle="dropdown" aria-expanded="false">
-              <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="Header Avatar" />
+              <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="Profile picture" />
               <span class="text-white">Rafat salah</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
                 <path d="M14.6 1.45825L9.16669 6.89159C8.52502 7.53325 7.47503 7.53325 6.83336 6.89159L1.40002 1.45825"
@@ -292,7 +293,7 @@
                 </a>
               </li>
               <li>
-                <a class="dropdown-item" href="profile.html">
+                <a class="dropdown-item" href="profile-ltr.html#security">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path opacity="0.34"
                       d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
@@ -308,7 +309,7 @@
               </li>
               <hr class="m-0">
               <li>
-                <a class="dropdown-item" href="login.html">
+                <a class="dropdown-item" href="create-account-ltr.html">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M15.0996 7.56023C14.7896 3.96023 12.9396 2.49023 8.88961 2.49023H8.75961C4.28961 2.49023 2.49961 4.28023 2.49961 8.75023V15.2702C2.49961 19.7402 4.28961 21.5302 8.75961 21.5302H8.88961C12.9096 21.5302 14.7596 20.0802 15.0896 16.5402"
@@ -323,7 +324,7 @@
                         stroke-linecap="round" stroke-linejoin="round" />
                     </g>
                   </svg>
-                  Logout
+                  Log out
                 </a>
               </li>
             </ul>
@@ -333,14 +334,15 @@
 
             <span>Support</span>
           </a>
-          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade Account</a>
+          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade account</a>
         </div>
       </div>
+    </div>
   </nav>
 
   <!-- Main Content -->
-  <div class="container-fluid main-content">
-    <nav class="nav-tabs">
+  <div class="container-fluid main-content" id="main-content" tabindex="-1">
+    <nav class="nav-tabs" aria-label="Account sections">
       <div class="nav page-tabs" id="tabsContainer">
         <a href="index-ltr.html" class="nav-link">
           <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
@@ -394,55 +396,10 @@
           <span>Smart Proposal Generator</span>
         </a>
         <a href="proposals-consultations-ltr.html" class="nav-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-            <path opacity="0.4"
-              d="M12.6312 6.50663V8.59995C12.6312 8.73329 12.6245 8.86662 12.6112 8.99329C12.4912 10.4066 11.6578 11.1133 10.1245 11.1133H9.91783C9.78449 11.1133 9.65783 11.1733 9.58449 11.28L8.95782 12.12C8.67782 12.4933 8.23117 12.4933 7.95117 12.12L7.3245 11.28C7.25784 11.1933 7.1045 11.1133 6.99117 11.1133H6.78451C5.11117 11.1133 4.27783 10.7 4.27783 8.60663V6.51328C4.27783 4.97995 4.98449 4.14663 6.39783 4.02663C6.52449 4.0133 6.65782 4.00663 6.79116 4.00663H10.1445C11.7912 3.99996 12.6312 4.83996 12.6312 6.50663Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <path
-              d="M6.4445 14.6666H10.4445C13.7778 14.6666 15.1112 13.3333 15.1112 9.99992V5.99992C15.1112 2.66659 13.7778 1.33325 10.4445 1.33325H6.4445C3.11117 1.33325 1.77783 2.66659 1.77783 5.99992V9.99992C1.77783 13.3333 3.11117 14.6666 6.4445 14.6666Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>Proposals &amp; Consultations</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12.500 8a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0ZM2.500 19.500c.6-3.500 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c1.900.8 3.100 2.500 3.500 5" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Proposals by the Trsyat Team</span>
         </a>
-        <div class="dropdown">
-          <button class="dropdown-toggle nav-link w-100" type="button" id="allTenders" data-bs-toggle="dropdown"
-            aria-expanded="false">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-              <path
-                d="M11.92 6.92008V9.07341C11.92 10.8667 11.2 11.5868 9.40666 11.5868H7.25332C5.45999 11.5868 4.73999 10.8667 4.73999 9.07341V6.92008C4.73999 5.12675 5.45999 4.40674 7.25332 4.40674H9.40666C11.2067 4.4134 11.92 5.12675 11.92 6.92008Z"
-                stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4"
-                d="M14.9998 3.84658V5.99992C14.9998 7.79325 14.2798 8.51324 12.4865 8.51324H11.9198V6.92659C11.9198 5.13326 11.1998 4.41325 9.40649 4.41325H7.81982V3.84658C7.81982 2.05324 8.53982 1.33325 10.3332 1.33325H12.4865C14.2798 1.33325 14.9998 2.05324 14.9998 3.84658Z"
-                stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4"
-                d="M1.6665 12.1532V9.9999C1.6665 8.20656 2.3865 7.48657 4.17984 7.48657H4.7465V9.07322C4.7465 10.8666 5.4665 11.5866 7.25984 11.5866H8.8465V12.1532C8.8465 13.9466 8.1265 14.6666 6.33317 14.6666H4.17984C2.3865 14.6666 1.6665 13.9466 1.6665 12.1532Z"
-                stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span class="d-flex align-items-center gap-2">
-              <span>All Tenders</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M16.6004 7.45898L11.1671 12.8923C10.5254 13.534 9.47539 13.534 8.83372 12.8923L3.40039 7.45898"
-                  stroke="black" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </span>
-          </button>
-          <ul class="dropdown-menu main-menu" aria-labelledby="allTenders">
-            <li>
-              <a class="dropdown-item" href="etimated-tenders-ltr.html">
-                <img src="images/Etimated-Logo.svg" alt="Etimated">
-                Etimad Tenders
-              </a>
-            </li>
-            <li>
-              <a class="dropdown-item" href="forsa-tenders-ltr.html">
-                <img src="images/Forsa-Logo.svg" alt="Forsa">
-                Forsa Tenders
-              </a>
-            </li>
-          </ul>
-        </div>
+
         <!-- More Button (Ellipsis) -->
         <div class="dropdown">
           <button id="moreMenuBtn" class="nav-link more-btn dropdown-toggle" style="display: none">
@@ -457,166 +414,98 @@
       </div>
     </nav>
     <!-- Page Header -->
-    <div class="page-header d-flex align-items-center justify-content-between">
+    <div class="page-header d-flex flex-column flex-md-row gap-4 align-items-md-center justify-content-md-between">
       <div class="d-flex align-items-center gap-3">
         <div class="page-breadcrumb">
-          <span class="active fw-medium black-text">Notifications</span>
+          <h2 class="active">Notifications</h2>
         </div>
         <button type="button" data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
-          <span>Video Guide</span>
+          <span>How-to video</span>
           <img src="images/play-cricle.svg" alt="">
         </button>
       </div>
     </div>
-
-    <div class="dash-widget sm-0 p-lg-4">
-      <div class="notification-tabs fw-medium mb-3 rounded-12">
-        <button class="notification-tab active">All</button>
-        <button class="notification-tab">Unread (12)</button>
-        <a href="#" class="ms-auto colored">Mark all read</a>
+    <section class="dash-widget customer-inbox mb-4" aria-label="Notification inbox">
+      <form class="customer-inbox-token d-none" method="get" action=""></form>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div class="sub-nav-tabs mb-0" role="tablist" aria-label="Filter notifications">
+          <button type="button" class="nav-link active" role="tab" aria-selected="true">All</button>
+          <button type="button" class="nav-link" role="tab" aria-selected="false">Unread <span class="outlined-base-prim fz-10 ff-onest">2</span></button>
+        </div>
+        <button type="button" class="colored fz-14 fw-medium customer-inbox-read-all">Mark all as read</button>
       </div>
-
-      <div class="notification-list">
-        <!-- Today -->
-        <div class="notification-item unread">
-          <div class="notification-icon success">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.8 12l2.8 2.8 5.7-5.6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </div>
-          <div class="notification-content">
-            <h6 class="fz-14 fw-medium mb-10 black-text">Submission received</h6>
-            <p class="fz-12 text-gray">Your tender submission was received successfully and is under review.</p>
-          </div>
-          <div class="d-flex align-items-center gap-4">
-            <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
-            <a href="#" class="icon-container gray-outline-btn">
-              <img src="images/arrow-next.svg" alt="Next">
-            </a>
-          </div>
-        </div>
-
-        <div class="notification-item">
-          <div class="notification-icon pending">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 2h10M7 22h10" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M8 2v3.5c0 1.7 1 3.2 2.5 4l1.5.9 1.5-.9C15 8.7 16 7.2 16 5.5V2M8 22v-3.5c0-1.7 1-3.2 2.5-4l1.5-.9 1.5.9c1.5.8 2.5 2.3 2.5 4V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10 19h4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </div>
-          <div class="notification-content">
-            <div class="fz-14 fw-medium mb-10 black-text">Your request is under review</div>
-            <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any
-              action.</div>
-          </div>
-          <div class="d-flex align-items-center gap-4">
-            <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
-            <a href="#" class="icon-container gray-outline-btn">
-              <img src="images/arrow-next.svg" alt="Next">
-            </a>
-          </div>
-        </div>
-
-        <div class="notification-item">
-          <div class="notification-icon rejected">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M9.2 14.8l5.6-5.6M14.8 14.8L9.2 9.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </div>
-          <div class="notification-content">
-            <div class="fz-14 fw-medium mb-10 black-text">Request rejected</div>
-            <div class="fz-12 text-gray">We regret to inform you that your tender request was rejected. Please review
-              the details for the reason.</div>
-          </div>
-          <div class="d-flex align-items-center gap-4">
-            <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
-            <a href="#" class="icon-container gray-outline-btn">
-              <img src="images/arrow-next.svg" alt="Next">
-            </a>
-          </div>
-        </div>
-
-        <div class="notification-item">
-          <div class="notification-icon pending">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M13.3 3.6L5 12.4c-.3.3-.6 1-.7 1.4l-.4 3.2c-.1 1.2.7 2 1.9 1.8l3.2-.5c.4-.1 1.1-.4 1.4-.8l8.3-8.8c1.4-1.5 2.1-3.2-.1-5.3-2.2-2.1-3.9-1.3-5.3.2Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M11.9 5.1c.4 2.8 2.7 4.9 5.5 5.2M3 22h18" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </div>
-          <div class="notification-content">
-            <div class="fz-14 fw-medium mb-10 black-text">Edits required</div>
-            <div class="fz-12 text-gray">Please make the required edits on your tender request to continue the review.
+      <p class="customer-inbox-status d-none" role="status">Loading notifications…</p>
+      <button type="button" class="t-btn t-btn--secondary customer-inbox-retry d-none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.500 12a8.500 8.500 0 1 1-2.500-6l2.500 2.500"/><path d="M20.500 3.500v5h-5"/></svg>Retry</button>
+      <div class="notification-list customer-inbox-list">
+      <!-- Sample items (rendered by the backend inbox) -->
+            <div class="notification-item unread">
+              <div class="notification-icon success">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.8 12l2.8 2.8 5.7-5.6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="notification-content">
+                <h6 class="fz-14 fw-medium mb-10 black-text">Your request has been received</h6>
+                <p class="fz-12 text-gray">Your tender request was received and is under review.</p>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <a href="#" class="icon-container gray-outline-btn">
+                  <img src="images/arrow-next.svg" alt="Next">
+                </a>
+              </div>
             </div>
-          </div>
-          <div class="d-flex align-items-center gap-4">
-            <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
-            <a href="#" class="icon-container gray-outline-btn">
-              <img src="images/arrow-next.svg" alt="Next">
-            </a>
-          </div>
-        </div>
-
-        <!-- Yesterday -->
-        <div class="black-text fw-medium mb-3">Yesterday</div>
-
-        <div class="notification-item">
-          <div class="notification-icon pending">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 21.5a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 9.5v4l2.5 1.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M3 5.5L6 3M21 5.5L18 3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </div>
-          <div class="notification-content">
-            <div class="fz-14 fw-medium mb-10 black-text">Tender closing soon</div>
-            <div class="fz-12 text-gray">There is little time left to submit for this tender.</div>
-          </div>
-          <div class="d-flex align-items-center gap-4">
-            <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
-            <a href="#" class="icon-container gray-outline-btn">
-              <img src="images/arrow-next.svg" alt="Next">
-            </a>
-          </div>
-        </div>
-
-        <div class="notification-item">
-          <div class="notification-icon success">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 15a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.4 13.9L7.5 22l4.5-2.5 4.5 2.5-.9-8.1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10 8.5l1.5 1.5 2.5-2.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </div>
-          <div class="notification-content">
-            <div class="fz-14 fw-medium mb-10 black-text">Tender announced</div>
-            <div class="fz-12 text-gray">The Tender result for this tender has been announced. You can view the details.
+<div class="notification-item">
+              <div class="notification-icon pending">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 2h10M7 22h10" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M8 2v3.5c0 1.7 1 3.2 2.5 4l1.5.9 1.5-.9C15 8.7 16 7.2 16 5.5V2M8 22v-3.5c0-1.7 1-3.2 2.5-4l1.5-.9 1.5.9c1.5.8 2.5 2.3 2.5 4V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10 19h4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="notification-content">
+                <div class="fz-14 fw-medium mb-10 black-text">Your request is under review</div>
+                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any action.
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <a href="#" class="icon-container gray-outline-btn">
+                  <img src="images/arrow-next.svg" alt="Next">
+                </a>
+              </div>
             </div>
-          </div>
-          <div class="d-flex align-items-center gap-4">
-            <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
-            <a href="#" class="icon-container gray-outline-btn">
-              <img src="images/arrow-next.svg" alt="Next">
-            </a>
-          </div>
-        </div>
-
-        <!-- Older -->
-        <div class="black-text fw-medium mb-3">5 Nov 2025</div>
-
-        <div class="notification-item">
-          <div class="notification-icon success">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 10.5V8.5L14.5 3H8C5 3 4 4 4 7v10c0 3 1 4 4 4h4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M14.5 3v3c0 2 1 3 3 3H20" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 18.5l2-2 2 2M17.5 16.5V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </div>
-          <div class="notification-content">
-            <div class="fz-14 fw-medium mb-10 black-text">Price proposal sent</div>
-            <div class="fz-12 text-gray">Your price proposal was sent successfully.</div>
-          </div>
-          <div class="d-flex align-items-center gap-4">
-            <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
-            <a href="#" class="icon-container gray-outline-btn">
-              <img src="images/arrow-next.svg" alt="Next">
-            </a>
-          </div>
-        </div>
-
-        <div class="notification-item">
-          <div class="notification-icon info">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8.5 19H8c-4 0-6-1-6-6V8c0-4 2-6 6-6h8c4 0 6 2 6 6v5c0 4-2 6-6 6h-.5c-.3 0-.6.2-.8.4l-1.5 2c-.7.9-1.7.9-2.4 0l-1.5-2c-.2-.2-.5-.4-.8-.4Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M7 8h10M7 13h6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          </div>
-          <div class="notification-content">
-            <div class="fz-14 fw-medium mb-10 black-text">Response from admin</div>
-            <div class="fz-12 text-gray">Administration added a note to your request. Please review it.</div>
-          </div>
-          <div class="d-flex align-items-center gap-4">
-            <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
-            <a href="#" class="icon-container gray-outline-btn">
-              <img src="images/arrow-next.svg" alt="Next">
-            </a>
-          </div>
-        </div>
+<div class="notification-item">
+              <div class="notification-icon rejected">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M9.2 14.8l5.6-5.6M14.8 14.8L9.2 9.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="notification-content">
+                <div class="fz-14 fw-medium mb-10 black-text">Request rejected</div>
+                <div class="fz-12 text-gray">We are sorry to tell you that your tender request was rejected. You can review the details to see why.</div>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <a href="#" class="icon-container gray-outline-btn">
+                  <img src="images/arrow-next.svg" alt="Next">
+                </a>
+              </div>
+            </div>
+<div class="notification-item">
+              <div class="notification-icon pending">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M13.3 3.6L5 12.4c-.3.3-.6 1-.7 1.4l-.4 3.2c-.1 1.2.7 2 1.9 1.8l3.2-.5c.4-.1 1.1-.4 1.4-.8l8.3-8.8c1.4-1.5 2.1-3.2-.1-5.3-2.2-2.1-3.9-1.3-5.3.2Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M11.9 5.1c.4 2.8 2.7 4.9 5.5 5.2M3 22h18" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="notification-content">
+                <div class="fz-14 fw-medium mb-10 black-text">The request needs changes</div>
+                <div class="fz-12 text-gray">Please make the required edits on your tender request to continue the review.
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <a href="#" class="icon-container gray-outline-btn">
+                  <img src="images/arrow-next.svg" alt="Next">
+                </a>
+              </div>
+            </div>
       </div>
-    </div>
+      <div class="customer-inbox-pager">
+        <button type="button" class="t-btn t-btn--secondary" disabled aria-disabled="true">Previous</button>
+        <button type="button" class="t-btn t-btn--secondary">Next</button>
+      </div>
+    </section>
   </div>
 
   <!-- jQuery -->

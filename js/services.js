@@ -1,4 +1,4 @@
-/* Services by plan: what each plan opens, the "إعداد العرض" part of a tender, the upgrade pop-up and the sample proposal.
+/* Services by plan: what each plan opens, the three proposal buttons of a tender, the upgrade pop-up and the sample proposal.
    Styles: css/services.css. The page of a service outside the plan is drawn by js/service-intro.js.
 
    Backend
@@ -38,29 +38,25 @@
   };
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  /* ---------- Sample proposal: SAMPLE CONTENT until the real copy is ready ----------
-     Sizes are in em, so the same page works as a small picture and in the viewer. */
+  /* ---------- Sample proposal ----------
+     Pages of real Trsyat proposals, in images/proposals. The customer's name, logo, footer and tender details are cut out of each picture.
+     To add a page: cut the same details out, save it there and add a line here. "at" is the part the clip zooms into. */
   const TENDER = "صيانة وتشغيل أنظمة الإنذار ومكافحة الحريق";
-  const ITEMS = [["صيانة أنظمة الإنذار", 12, 8500], ["صيانة أنظمة مكافحة الحريق", 12, 6200], ["قطع غيار ومواد استهلاكية", 1, 18000]];
-  const num = (n) => n.toLocaleString("en-US"), sum = ITEMS.reduce((a, [, q, p]) => a + q * p, 0);
-  const table = (head, rows, foot = "") => `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>${foot}</table>`;
-  const cover = (name) => ({ cover: true, html: `<span class="pd-kind">${name}</span><h4>${TENDER}</h4><dl><div><dt>الجهة</dt><dd>وزارة الصحة</dd></div><div><dt>الرقم المرجعي</dt><dd>261239005230</dd></div><div><dt>مقدم العرض</dt><dd>شركة المثال للصيانة</dd></div></dl>` });
   const DOCS = {
     tech: { name: "العرض الفني", pages: [
-      cover("العرض الفني"),
-      { html: `<h4>فهم نطاق العمل</h4><p>يشمل النطاق صيانة أنظمة الإنذار ومكافحة الحريق وتشغيلها في مواقع الجهة، والاستجابة للأعطال، وتوفير قطع الغيار الأصلية.</p><h4>منهجية التنفيذ</h4><ol><li><b>زيارة وقائية شهرية</b>فحص اللوحات والكواشف والمضخات في كل موقع.</li><li><b>استجابة للأعطال</b>تسجيل البلاغ ومتابعته حتى إغلاقه.</li><li><b>تقرير بعد كل زيارة</b>حالة الأنظمة والتوصيات بالصور.</li></ol>` },
-      { html: `<h4>خطة التنفيذ</h4><div class="pd-plan">${[["استلام المواقع والحصر", 0, 15], ["الصيانة الوقائية الشهرية", 12, 88], ["تدريب مشغلي الجهة", 22, 18], ["التقارير الدورية", 25, 75], ["التسليم النهائي", 88, 12]].map(([n, a, w]) => `<div><span>${n}</span><i><u style="inset-inline-start:${a}%;width:${w}%"></u></i></div>`).join("")}</div><p class="pd-note">مدة العقد 12 شهرًا</p><h4>مؤشرات الأداء</h4>${table(["المؤشر", "المستهدف"], [["تنفيذ الزيارات في موعدها", "100%"], ["زمن الاستجابة للبلاغ الطارئ", "4 ساعات"], ["جاهزية الأنظمة", "99%"]])}` },
-      { html: `<h4>فريق العمل</h4>${table(["الاسم", "المسمى", "الخبرة"], [["م. خالد العمري", "مهندس سلامة", "8 سنوات"], ["سعد الحربي", "فني أنظمة إنذار", "5 سنوات"], ["ماجد الزهراني", "فني مضخات", "6 سنوات"]])}<h4>الخبرات السابقة</h4>${table(["المشروع", "القيمة"], [["صيانة أنظمة إنذار مستشفى", "850,000 ريال"], ["تشغيل أنظمة مكافحة الحريق لمجمع إداري", "620,000 ريال"]])}` },
-      { html: `<h4>مطابقة اشتراطات الكراسة</h4>${table(["الاشتراط", "الحالة", "الصفحة"], [["عقدان سابقان مشابهان", "<em>مستوفى</em>", "4"], ["مهندس سلامة ضمن الفريق", "<em>مستوفى</em>", "4"], ["خطة صيانة شهرية", "<em>مستوفى</em>", "3"], ["تقارير دورية", "<em>مستوفى</em>", "2"], ["زمن استجابة لا يتجاوز 6 ساعات", "<em>مستوفى</em>", "3"]])}` }
+      { file: "schedule", name: "البرنامج الزمني التفصيلي", at: "100% 0%" },
+      { file: "wbs", name: "هيكل تجزئة العمل", at: "100% 0%" },
+      { file: "s-curve", name: "منحنى الإنجاز المخطط", at: "100% 0%" },
+      { file: "integration", name: "التوافق والربط والتكامل", at: "100% 0%" },
+      { file: "compliance", name: "مصفوفة الامتثال لمتطلبات الكراسة", at: "100% 0%" }
     ] },
     fin: { name: "العرض المالي", pages: [
-      cover("العرض المالي"),
-      { html: `<h4>جدول الكميات والأسعار</h4>${table(["البند", "الكمية", "سعر الوحدة", "الإجمالي"], ITEMS.map(([n, q, p]) => [n, q, num(p), num(q * p)]), `<tfoot><tr><td colspan="3">المجموع</td><td>${num(sum)}</td></tr><tr><td colspan="3">ضريبة القيمة المضافة 15%</td><td>${num(sum * 0.15)}</td></tr><tr class="is-total"><td colspan="3">الإجمالي بالريال</td><td>${num(sum * 1.15)}</td></tr></tfoot>`)}<h4>شروط العرض</h4><ul><li>الأسعار شاملة قطع الغيار المذكورة.</li><li>مدة سريان العرض 90 يومًا.</li><li>الدفع حسب شروط المنافسة.</li></ul>` }
+      { file: "prices", name: "جدول الكميات والأسعار", at: "100% 0%" }
     ] }
   };
   function paper(doc, i) {
     const p = DOCS[doc].pages[i];
-    return `<div class="pd"><div class="pd-page${p.cover ? " is-cover" : ""} is-${doc}">${p.cover ? "" : `<div class="pd-top"><span>شركة المثال للصيانة</span><span>${DOCS[doc].name}</span></div>`}<div class="pd-body">${p.html}</div>${p.cover ? "" : `<div class="pd-end"><span>${TENDER}</span><span>${i + 1}</span></div>`}</div></div>`;
+    return `<div class="pd" style="--at:${p.at}"><img src="images/proposals/${p.file}.webp" alt="${DOCS[doc].name}: ${p.name}"></div>`;
   }
 
   /* ---------- Pop-ups ---------- */
@@ -112,7 +108,7 @@
     asked = { kind, tender };
     const el = modal("serviceUpgradeModal", ""), w = WAYS[kind], plan = PLANS[SERVICES[kind]];
     const days = tender?.deadline ? Math.ceil((new Date(tender.deadline) - Date.now()) / 864e5) : 0;
-    el.querySelector(".modal-content").innerHTML = `${head(el.id, "إعداد العرض")}
+    el.querySelector(".modal-content").innerHTML = `${head(el.id, "إنشاء العرض")}
       <div class="modal-body">
         ${tender?.title ? `<div class="sv-tender"><b>${esc(tender.title)}</b><span>${esc(tender.agency)}${days > 0 ? ` <i></i> متبقٍّ ${days} ${days > 10 ? "يومًا" : "أيام"}` : ""}</span></div>` : ""}
         ${has("writer") ? "" : tabs(Object.entries(WAYS).map(([k, x]) => [k, x.tab]), kind, "data-sv-way")}
@@ -120,7 +116,7 @@
           <div class="sv-offer-head"><span class="sv-mark">${ICON[kind](24)}</span><div><h3>${w.name}</h3><p>${plan.name} <i></i> ${price(SERVICES[kind])}</p></div></div>
           <p class="sv-offer-text">${w.text}</p>
           <ul class="sv-points">${w.points.map((p) => `<li>${ICON.check}<span>${p}</span></li>`).join("")}</ul>
-          <button type="button" class="sv-peek" data-sv-sample><span class="sv-peek-docs">${paper("fin", 1)}${paper("tech", 0)}</span><span><b>نموذج من العرض</b><small>تصفّح العرض الفني والعرض المالي</small></span>${ICON.go(20)}</button>
+          <button type="button" class="sv-peek" data-sv-sample><span class="sv-peek-docs">${paper("fin", 0)}${paper("tech", 0)}</span><span><b>نموذج من العرض</b><small>تصفّح العرض الفني والعرض المالي</small></span>${ICON.go(20)}</button>
           ${w.note ? `<p class="sv-offer-note">${w.note}</p>` : ""}
         </div>
       </div>
@@ -128,9 +124,12 @@
     if (!el.classList.contains("show")) open(el);
   }
 
-  /* ---------- "إعداد العرض" on a tender ---------- */
+  /* ---------- Proposal buttons on a tender ---------- */
   const tenderOf = (el) => { try { return JSON.parse(el.closest("[data-tender]").dataset.tender); } catch { return {}; } };
-  const row = (kind, note, rest) => `<span class="sv-mark">${ICON[kind](22)}</span><span class="pw-text"><b>${WAYS[kind].name}</b><small>${note}</small></span>${rest}`;
+  const REQUEST_ICON = {
+    proposal: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M8 6.5V5.8C8 3.7 9 3 11 3h5.2L21 7.8v7.4c0 2-1 2.8-3 2.8h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M3 10.3C3 8.2 4 7.5 6 7.5h5.2L16 12.3v6.9c0 2.1-1 2.8-3 2.8H6c-2 0-3-.7-3-2.8v-8.9Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M6.5 15h5M6.5 18h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>',
+    consultation: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M9 5.6C10 3.5 12.1 2 14.6 2 18.1 2 21 4.7 21 8c0 1.4-.5 2.7-1.4 3.7l.9 2.8-2.8-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M16.5 11.5c0 3.3-2.9 6-6.5 6-1 0-1.9-.2-2.8-.5L3.5 18.5l1-3.3c-.6-1.1-1-2.4-1-3.7 0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.2 11.5h.01M10 11.5h.01M12.8 11.5h.01" stroke="currentColor" stroke-width="2.88" stroke-linecap="round" stroke-linejoin="round" /></svg>'
+  };
   class ProposalWays extends HTMLElement {
     connectedCallback() {
       this.draw();
@@ -139,11 +138,12 @@
     }
     disconnectedCallback() { document.removeEventListener("plan:changed", this.redraw); }
     draw() {
-      const b = document.body.dataset, ask = (type) => `data-bs-toggle="modal" data-bs-target="${this.dataset.request}" data-proposal-type="${type}"`;
-      const locked = (kind) => `<button type="button" class="pw-row is-locked" data-sv-up="${kind}">${row(kind, `ضمن ${PLANS[SERVICES[kind]].name}`, `${ICON.lock(20)}<span class="visually-hidden">خارج باقتك الحالية</span>`)}</button>`;
-      const writer = has("writer") ? `<a class="pw-row" href="${WAYS.writer.page}?start=government" data-sv-write>${row("writer", has("team") ? "ضمن باقتك" : `متبقٍّ <bdi>${b.writerLeft || 60}%</bdi> من رصيدك`, ICON.go(20))}</a>` : locked("writer");
-      const team = has("team") ? `<div class="pw-row is-open">${row("team", `متبقٍّ ${b.teamLeft || 4} من ${b.teamTotal || 5} عروض`, "")}<span class="pw-actions"><button type="button" class="t-btn t-btn--strong t-btn--sm" ${ask("proposal")}>اطلب العرض</button><button type="button" class="t-btn t-btn--secondary t-btn--sm" ${ask("consultation")}>اطلب استشارة</button></span></div>` : locked("team");
-      this.innerHTML = `<p class="pw-title">إعداد العرض</p><div class="pw-list">${has("team") ? team + writer : writer + team}</div>`;
+      // a service outside the plan keeps its button, with a lock; it opens the upgrade pop-up
+      const lock = `${ICON.lock(16)}<span class="visually-hidden">خارج باقتك الحالية</span>`;
+      const ask = (type, look, text) => `<button type="button" class="t-btn ${look}${has("team") ? "" : " is-locked"}" ${has("team") ? `data-bs-toggle="modal" data-bs-target="${this.dataset.request}" data-proposal-type="${type}"` : 'data-sv-up="team"'}>${REQUEST_ICON[type]}${text}${has("team") ? "" : lock}</button>`;
+      const writer = `${ICON.writer(18)}إنشاء عرض بالكاتب الذكي`;
+      this.innerHTML = (has("writer") ? `<a class="t-btn t-btn--soft" href="${WAYS.writer.page}?start=government" data-sv-write>${writer}</a>` : `<button type="button" class="t-btn t-btn--soft" data-sv-up="writer">${writer}${lock}</button>`)
+        + ask("proposal", "t-btn--strong", "طلب عرض") + ask("consultation", "t-btn--secondary", "طلب استشارة");
     }
   }
   customElements.define("proposal-ways", ProposalWays);

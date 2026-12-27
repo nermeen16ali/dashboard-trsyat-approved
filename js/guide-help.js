@@ -321,7 +321,7 @@
   });
 
   /* ---------- Never on top of a message box: the button moves above it, then back to the corner ---------- */
-  const boxes = document.querySelectorAll(".spc-foot, .chat-input-area");
+  const boxes = document.querySelectorAll(".spc-foot, .chat-input-area, .pf-bar");
   if (boxes.length) {
     let waiting = false;
     const lift = () => {

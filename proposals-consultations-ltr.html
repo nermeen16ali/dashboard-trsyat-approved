@@ -5,122 +5,58 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="images/trsyat-logo.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>proposals & Consultations Details</title>
+  <title>Proposals by the Trsyat Team</title>
   <meta name="description"
     content="We provide you with an intelligent environment for managing tenders—from search to submission. Our goal is to support your growth by simplifying access to opportunities and enhancing your competitive edge." />
 
-  <!-- Bootstrap 5 LTR CSS -->
+  <!-- Bootstrap 5 RTL CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <!-- Flatpickr CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/themes/material_blue.css" />
   <!-- DataTables CSS -->
   <link href="https://cdn.jsdelivr.net/npm/datatables.net-bs5@1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/datatables.net-responsive-bs5@2.5.0/css/responsive.bootstrap5.min.css" rel="stylesheet" />
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/buttons.css" />
+  <link rel="stylesheet" href="css/services.css">
   <link rel="stylesheet" href="css/modals.css">
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- Filter Modal -->
   <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content g-4 w-620">
-        <div class="modal-header brd-btm">
-          <h6 class="modal-title" id="filterModalLabel">Filter</h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="tender-card p-12">
-            <h6 class="black-text mb-3">Basic Information</h6>
-            <div class="tender-card p-12 rounded-12 bg-white d-flex flex-column gap-3">
-              <div class="search-wrapper position-relative">
-                <div class="icon-box">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path
-                      d="M9.58335 17.5003C13.9556 17.5003 17.5 13.9559 17.5 9.58366C17.5 5.2114 13.9556 1.66699 9.58335 1.66699C5.2111 1.66699 1.66669 5.2114 1.66669 9.58366C1.66669 13.9559 5.2111 17.5003 9.58335 17.5003Z"
-                      stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    <path opacity="0.4" d="M18.3334 18.3337L16.6667 16.667" stroke="white" stroke-width="1.5"
-                      stroke-linecap="round" stroke-linejoin="round"></path>
-                  </svg>
+        <form method="get" action="proposals-consultations-ltr.html">
+          <div class="modal-header brd-btm">
+            <h6 class="modal-title" id="filterModalLabel">Filter</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="tender-card p-12">
+              <h6 class="black-text mb-3">Basic information</h6>
+              <div class="tender-card p-12 rounded-12 bg-white d-flex flex-column gap-3">
+                <input type="text" name="search" placeholder="Enter reference number" class="form-control" aria-label="Search">
+                <div>
+                  <label class="form-label">Request status</label>
+                  <select class="form-select form-control" name="status"><option value="">All statuses</option><option>Under review</option><option>Approved</option><option>Rejected</option></select>
                 </div>
-                <input type="text" placeholder="Enter reference number" class="form-control">
-              </div>
-              <div>
-                <label class="form-label">Competition Status</label>
-                <select class="form-select form-control">
-                  <option selected disabled>Select competition status</option>
-                  <option value="1">Available</option>
-                  <option value="2">Accepted</option>
-                  <option value="3">Rejected</option>
-                </select>
-              </div>
-              <div>
-                <label class="form-label">Regions</label>
-                <select class="form-select form-control">
-                  <option selected disabled>Select region</option>
-                  <option value="1">Riyadh</option>
-                  <option value="2">Jeddah</option>
-                </select>
-              </div>
-              <div class="position-relative">
-                <label class="form-label">Main Activity</label>
-                <div class="custom-select-trigger form-select d-flex align-items-center justify-content-between"
-                  id="activityTrigger">
-                  <span class="customplaceholder">Select main activity</span>
-                  <div class="selected-count d-none">0</div>
+                <div>
+                  <label class="form-label">Request type</label>
+                  <select class="form-select form-control" name="type"><option value="">All</option><option>Proposals</option><option>Consultations</option></select>
                 </div>
-
-                <div class="activity-dropdown-container mt-1 tender-card d-none" id="activityDropdown">
-                  <div class="search-wrapper position-relative">
-                    <div class="icon-box">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path
-                          d="M9.58335 17.5003C13.9556 17.5003 17.5 13.9559 17.5 9.58366C17.5 5.2114 13.9556 1.66699 9.58335 1.66699C5.2111 1.66699 1.66669 5.2114 1.66669 9.58366C1.66669 13.9559 5.2111 17.5003 9.58335 17.5003Z"
-                          stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        <path opacity="0.4" d="M18.3334 18.3337L16.6667 16.667" stroke="white" stroke-width="1.5"
-                          stroke-linecap="round" stroke-linejoin="round">
-                        </path>
-                      </svg>
-                    </div>
-                    <input type="text" id="activitySearch" placeholder="Search for main activity" class="form-control">
-                  </div>
-
-                  <div class="selected-activities-section">
-                    <div class="d-flex align-items-center justify-content-between">
-                      <span class="fz-14 base-text">Selected</span>
-                      <button type="button" class="t-btn t-btn--strong" id="saveActivitiesBtn">Save</button>
-                    </div>
-                    <div class="selected-tags d-flex flex-wrap gap-2" id="selectedActivitiesContainer">
-                      <!-- Selected tags will appear here -->
-                    </div>
-                  </div>
-
-                  <div class="available-activities-list" id="availableActivitiesList">
-                    <!-- Available items will be populated by JS -->
-                  </div>
+                <div class="row g-3">
+                  <div class="col-6"><label class="form-label">From date</label><input type="date" class="form-control" name="from"></div>
+                  <div class="col-6"><label class="form-label">To date</label><input type="date" class="form-control" name="to"></div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-        <div class="modal-footer pt-0 gap-3 flex-nowrap">
-          <button type="button" class="t-btn t-btn--primary t-btn--block">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path
-                d="M9.58366 17.4993C13.9559 17.4993 17.5003 13.9549 17.5003 9.58268C17.5003 5.21043 13.9559 1.66602 9.58366 1.66602C5.2114 1.66602 1.66699 5.21043 1.66699 9.58268C1.66699 13.9549 5.2114 17.4993 9.58366 17.4993Z"
-                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4" d="M18.3337 18.3327L16.667 16.666" stroke="currentColor" stroke-width="1.5"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>Search</span>
-          </button>
-          <button type="button" class="t-btn t-btn--secondary t-btn--block">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M17.5 4.98307C14.725 4.70807 11.9333 4.56641 9.15 4.56641C7.5 4.56641 5.85 4.64974 4.2 4.81641L2.5 4.98307" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.34" d="M7.08301 4.14199L7.26634 3.05033C7.39967 2.25866 7.49967 1.66699 8.90801 1.66699H11.0913C12.4997 1.66699 12.608 2.29199 12.733 3.05866L12.9163 4.14199" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.7087 7.61621L15.167 16.0079C15.0753 17.3162 15.0003 18.3329 12.6753 18.3329H7.32533C5.00033 18.3329 4.92533 17.3162 4.83366 16.0079L4.29199 7.61621" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.34" d="M8.6084 13.75H11.3834" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.34" d="M7.91699 10.417H12.0837" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Clear</span>
-          </button>
-        </div>
+          <div class="modal-footer pt-0 gap-3 flex-nowrap">
+            <button type="submit" class="t-btn t-btn--primary t-btn--block">Search</button>
+            <a href="proposals-consultations-ltr.html" class="t-btn t-btn--secondary t-btn--block">Delete</a>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -142,7 +78,7 @@
           <div class="notification-tabs fw-medium">
             <button class="notification-tab active">All</button>
             <button class="notification-tab">Unread (12)</button>
-            <a href="notifications-ltr.html" class="ms-auto colored">Mark all read</a>
+            <a href="notifications-ltr.html" class="ms-auto colored">Mark all as read</a>
           </div>
           <div class="notification-list">
             <!-- Today -->
@@ -151,8 +87,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.8 12l2.8 2.8 5.7-5.6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <h6 class="fz-14 fw-medium mb-10 black-text">Submission received</h6>
-                <p class="fz-12 text-gray">Your tender submission was received successfully and is under review.</p>
+                <h6 class="fz-14 fw-medium mb-10 black-text">Your request has been received</h6>
+                <p class="fz-12 text-gray">Your tender request was received and is under review.</p>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -168,8 +104,8 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Your request is under review</div>
-                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any
-                  action.</div>
+                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any action.
+                </div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -185,8 +121,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Request rejected</div>
-                <div class="fz-12 text-gray">We regret to inform you that your tender request was rejected. Please
-                  review the details for the reason.</div>
+                <div class="fz-12 text-gray">We are sorry to tell you that your tender request was rejected. You can review the details to see why.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -201,9 +136,9 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M13.3 3.6L5 12.4c-.3.3-.6 1-.7 1.4l-.4 3.2c-.1 1.2.7 2 1.9 1.8l3.2-.5c.4-.1 1.1-.4 1.4-.8l8.3-8.8c1.4-1.5 2.1-3.2-.1-5.3-2.2-2.1-3.9-1.3-5.3.2Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M11.9 5.1c.4 2.8 2.7 4.9 5.5 5.2M3 22h18" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Edits required</div>
-                <div class="fz-12 text-gray">Please make the required edits on your tender request to continue the
-                  review.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">The request needs changes</div>
+                <div class="fz-12 text-gray">Please make the required edits on your tender request to continue the review.
+                </div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -222,7 +157,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Tender closing soon</div>
-                <div class="fz-12 text-gray">There is little time left to submit for this tender.</div>
+                <div class="fz-12 text-gray">There is little time left until the submission deadline for this tender.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -237,9 +172,9 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 15a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.4 13.9L7.5 22l4.5-2.5 4.5 2.5-.9-8.1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10 8.5l1.5 1.5 2.5-2.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Tender announced</div>
-                <div class="fz-12 text-gray">The Tender result for this tender has been announced. You can view the
-                  details.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Award announced</div>
+                <div class="fz-12 text-gray">The award result for this tender has been announced. You can view the details.
+                </div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -250,15 +185,15 @@
             </div>
 
             <!-- Older -->
-            <div class="black-text fw-medium mb-3">5 Nov 2025</div>
+            <div class="black-text fw-medium mb-3">5 November 2025</div>
 
             <div class="notification-item">
               <div class="notification-icon success">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 10.5V8.5L14.5 3H8C5 3 4 4 4 7v10c0 3 1 4 4 4h4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M14.5 3v3c0 2 1 3 3 3H20" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 18.5l2-2 2 2M17.5 16.5V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Price proposal sent</div>
-                <div class="fz-12 text-gray">Your price proposal was sent successfully.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Financial proposal sent</div>
+                <div class="fz-12 text-gray">Your financial proposal was sent successfully.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -273,8 +208,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8.5 19H8c-4 0-6-1-6-6V8c0-4 2-6 6-6h8c4 0 6 2 6 6v5c0 4-2 6-6 6h-.5c-.3 0-.6.2-.8.4l-1.5 2c-.7.9-1.7.9-2.4 0l-1.5-2c-.2-.2-.5-.4-.8-.4Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M7 8h10M7 13h6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Response from admin</div>
-                <div class="fz-12 text-gray">Administration added a note to your request. Please review it.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Response from administration</div>
+                <div class="fz-12 text-gray">The administration added a note to your request. Please review it.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -301,7 +236,7 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <!-- Search, check, confirm and send: js/create-request.js -->
-        <form id="create-request-form" method="post" action="/Customer/CustomerTendersRequest/CreateRequest" data-success="Your request was sent. We will contact you in the conversation." data-upgrade="upgrade-ltr.html" novalidate>
+        <form id="create-request-form" method="post" action="/Customer/CustomerTendersRequest/CreateRequest" data-success="Your request was sent. We will contact you in chat." data-upgrade="upgrade-ltr.html" novalidate>
           <div class="modal-body">
             <div>
               <h6 class="black-text mb-10">Choose the request type</h6>
@@ -339,7 +274,7 @@
             <div class="tender-card p-3 d-none" id="tender-lookup-result">
               <div class="tender-header d-flex align-items-center justify-content-between mb-3">
                 <div class="tender-number">
-                  <span>Tender number/code</span>
+                  <span>Tender number</span>
                   <span class="fz-14 black-text fw-medium ff-onest" data-mt="reference"></span>
                 </div>
 <div class="tender-header-end"><span class="etimad-badge" data-mt="platform"></span></div>
@@ -356,7 +291,7 @@
                     </div>
                     <h6 class="tender-title" data-mt="title"></h6>
                     <div class="tender-price" data-mt-row>
-                      <span class="fz-10 d-block mb-2 gray-text">Document price</span>
+                      <span class="fz-10 d-block mb-2 gray-text">Documents price</span>
                       <span class="fs-6 black-text fw-medium"><span class="ff-onest" data-mt="documentPrice"></span> <img src="images/ryall.svg" alt="SAR"></span>
                     </div>
                   </div>
@@ -377,7 +312,7 @@
                   <div class="d-flex align-items-center" data-mt-row>
                     <div class="sm-logo"><img src="images/folder-open.svg" alt=""></div>
                     <div>
-                      <span class="fz-10 gray-text">Entity</span>
+                      <span class="fz-10 gray-text">Announcing entity</span>
                       <div class="fz-14 black-text" data-mt="agency"></div>
                     </div>
                   </div>
@@ -397,7 +332,7 @@
                   <div class="d-flex align-items-center" data-mt-row>
                     <div class="sm-logo"><img src="images/clock.svg" alt=""></div>
                     <div>
-                      <span class="fz-10 gray-text">Results announcement</span>
+                      <span class="fz-10 gray-text">Results announcement date</span>
                       <div class="black-text fz-12 fw-medium ff-onest" data-mt="resultsOn"></div>
                     </div>
                   </div>
@@ -430,6 +365,7 @@
       </div>
     </div>
   </div>
+
   <!--Success Modal-->
   <div class="modal fade" id="SuccessModal" tabindex="-1" aria-labelledby="centeredModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -440,18 +376,16 @@
         <div class="modal-body text-center">
           <span class="mdl-icon mdl-icon--success"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 12.500 4 4 8-9"/></svg></span>
           <div>
-            <h4 class="black-text fz-20 mb-3">Financial proposal Submitted Successfully</h4>
+            <h4 class="black-text fz-20 mb-3">The financial proposal request was sent</h4>
             <p class="fz-14 text-gray">It will be reviewed and you will be contacted via chat shortly.</p>
           </div>
         </div>
         <button type="button" class="t-btn t-btn--primary" data-bs-dismiss="modal">
-          Back to List
+          Back to the list
         </button>
       </div>
     </div>
   </div>
-
-
   <!-- Top Navigation Bar -->
   <nav class="navbar navbar-dark top-navbar navbar-expand-lg">
     <div class="container-fluid">
@@ -471,11 +405,11 @@
         <div class="nav-header d-lg-none d-flex justify-content-between align-items-center mb-4 w-100">
           <a class="navbar-brand m-0" href="index-ltr.html"><img src="images/trsyat-white-logo.svg" alt="Trsyat" /></a>
           <button type="button" class="btn-close btn-close-white" data-bs-toggle="collapse"
-            data-bs-target="#navbarContent" aria-label="Close"></button>
+            data-bs-target="#navbarContent" aria-label="Close the menu"></button>
         </div>
         <div class="navbar-nav gap-4 gap-lg-3 d-flex flex-lg-row flex-column w-100">
-          <div class="search-box position-relative flex-grow-1">
-            <input type="text" class="form-control" placeholder="Search in Dashboard" name="Search" />
+          <form method="get" class="search-box position-relative flex-grow-1 customer-header-search" action="tenders-management-ltr.html">
+            <input type="text" class="form-control" placeholder="Search tenders" name="search" aria-label="Search tenders" maxlength="200" />
             <span class="search-icon position-absolute">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path
@@ -485,7 +419,7 @@
                   stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-          </div>
+          </form>
           <a href="proposals-consultations.html" class="nav-link">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g opacity="0.4">
@@ -506,7 +440,7 @@
             <span>العربية</span>
           </a>
 
-          <a href="#" type="button" class="nav-link" data-bs-toggle="modal" data-bs-target="#notificationModal">
+          <button type="button" class="nav-link customer-notification-trigger" data-bs-toggle="modal" data-bs-target="#notificationModal" aria-label="Notifications">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M10.0167 2.42505C7.25841 2.42505 5.01674 4.66672 5.01674 7.42505V9.83338C5.01674 10.3417 4.80007 11.1167 4.54174 11.55L3.58341 13.1417C2.99174 14.125 3.40007 15.2167 4.48341 15.5834C8.07507 16.7834 11.9501 16.7834 15.5417 15.5834C16.5501 15.25 16.9917 14.0584 16.4417 13.1417L15.4834 11.55C15.2334 11.1167 15.0167 10.3417 15.0167 9.83338V7.42505C15.0167 4.67505 12.7667 2.42505 10.0167 2.42505Z"
@@ -521,7 +455,8 @@
                 stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" />
             </svg>
             <span>Notifications</span>
-          </a>
+            <span class="customer-unread-badge" data-inbox-count aria-label="2 unread notifications">2</span>
+          </button>
 
           <a href="user-guide-ltr.html" class="nav-link">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500V20" opacity=".5"/></svg>
@@ -530,7 +465,7 @@
           <div class="dropdown">
             <button class="dropdown-toggle nav-link" type="button" id="dropdownMenuButtonheader"
               data-bs-toggle="dropdown" aria-expanded="false">
-              <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="Header Avatar" />
+              <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="Profile picture" />
               <span class="text-white">Rafat salah</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
                 <path d="M14.6 1.45825L9.16669 6.89159C8.52502 7.53325 7.47503 7.53325 6.83336 6.89159L1.40002 1.45825"
@@ -556,7 +491,7 @@
                 </a>
               </li>
               <li>
-                <a class="dropdown-item" href="profile-ltr.html">
+                <a class="dropdown-item" href="profile-ltr.html#security">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path opacity="0.34"
                       d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
@@ -572,7 +507,7 @@
               </li>
               <hr class="m-0">
               <li>
-                <a class="dropdown-item" href="login-ltr.html">
+                <a class="dropdown-item" href="create-account-ltr.html">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M15.0996 7.56023C14.7896 3.96023 12.9396 2.49023 8.88961 2.49023H8.75961C4.28961 2.49023 2.49961 4.28023 2.49961 8.75023V15.2702C2.49961 19.7402 4.28961 21.5302 8.75961 21.5302H8.88961C12.9096 21.5302 14.7596 20.0802 15.0896 16.5402"
@@ -587,7 +522,7 @@
                         stroke-linecap="round" stroke-linejoin="round" />
                     </g>
                   </svg>
-                  Logout
+                  Log out
                 </a>
               </li>
             </ul>
@@ -597,13 +532,14 @@
 
             <span>Support</span>
           </a>
-          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade Account</a>
+          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade account</a>
         </div>
       </div>
+    </div>
   </nav>
   <!-- Main Tab Navigation -->
-  <div class="container-fluid main-content">
-    <nav class="nav-tabs">
+  <div class="container-fluid main-content" id="main-content" tabindex="-1">
+    <nav class="nav-tabs" aria-label="Account sections">
       <div class="nav page-tabs" id="tabsContainer">
         <a href="index-ltr.html" class="nav-link">
           <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
@@ -656,57 +592,11 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M8.33333 3.33333L9.42083 6.27167C9.65 6.89 9.765 7.19917 9.98333 7.4175C10.2017 7.63583 10.5108 7.75083 11.1292 7.98L14.1667 9.16667L11.1292 10.2875C10.5108 10.5167 10.2017 10.6317 9.98333 10.85C9.765 11.0683 9.65 11.3775 9.42083 11.9958L8.33333 15L7.24583 11.9958C7.01667 11.3775 6.90167 11.0683 6.68333 10.85C6.465 10.6317 6.15583 10.5167 5.5375 10.2875L2.5 9.16667L5.5375 7.98C6.15583 7.75083 6.465 7.63583 6.68333 7.4175C6.90167 7.19917 7.01667 6.89 7.24583 6.27167L8.33333 3.33333Z" stroke="#6F6F6F" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M15 1.66667V5M16.6667 3.33333H13.3333M15.8333 13.3333V16.6667M17.5 15H14.1667" stroke="#6F6F6F" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Smart Proposal Generator</span>
         </a>
-
-        <a href="proposals-consultations-ltr.html" class="nav-link active">
-          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-            <path opacity="0.4"
-              d="M12.6312 6.50663V8.59995C12.6312 8.73329 12.6245 8.86662 12.6112 8.99329C12.4912 10.4066 11.6578 11.1133 10.1245 11.1133H9.91783C9.78449 11.1133 9.65783 11.1733 9.58449 11.28L8.95782 12.12C8.67782 12.4933 8.23117 12.4933 7.95117 12.12L7.3245 11.28C7.25784 11.1933 7.1045 11.1133 6.99117 11.1133H6.78451C5.11117 11.1133 4.27783 10.7 4.27783 8.60663V6.51328C4.27783 4.97995 4.98449 4.14663 6.39783 4.02663C6.52449 4.0133 6.65782 4.00663 6.79116 4.00663H10.1445C11.7912 3.99996 12.6312 4.83996 12.6312 6.50663Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <path
-              d="M6.4445 14.6666H10.4445C13.7778 14.6666 15.1112 13.3333 15.1112 9.99992V5.99992C15.1112 2.66659 13.7778 1.33325 10.4445 1.33325H6.4445C3.11117 1.33325 1.77783 2.66659 1.77783 5.99992V9.99992C1.77783 13.3333 3.11117 14.6666 6.4445 14.6666Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>proposals and Consultations</span>
+        <a href="proposals-consultations-ltr.html" class="nav-link active" aria-current="page">
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12.500 8a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0ZM2.500 19.500c.6-3.500 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c1.900.8 3.100 2.500 3.500 5" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Proposals by the Trsyat Team</span>
         </a>
-        <div class="dropdown">
-          <button class="dropdown-toggle nav-link w-100" type="button" id="allTenders" data-bs-toggle="dropdown"
-            aria-expanded="false">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-              <path
-                d="M11.92 6.92008V9.07341C11.92 10.8667 11.2 11.5868 9.40666 11.5868H7.25332C5.45999 11.5868 4.73999 10.8667 4.73999 9.07341V6.92008C4.73999 5.12675 5.45999 4.40674 7.25332 4.40674H9.40666C11.2067 4.4134 11.92 5.12675 11.92 6.92008Z"
-                stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4"
-                d="M14.9998 3.84658V5.99992C14.9998 7.79325 14.2798 8.51324 12.4865 8.51324H11.9198V6.92659C11.9198 5.13326 11.1998 4.41325 9.40649 4.41325H7.81982V3.84658C7.81982 2.05324 8.53982 1.33325 10.3332 1.33325H12.4865C14.2798 1.33325 14.9998 2.05324 14.9998 3.84658Z"
-                stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4"
-                d="M1.6665 12.1532V9.9999C1.6665 8.20656 2.3865 7.48657 4.17984 7.48657H4.7465V9.07322C4.7465 10.8666 5.4665 11.5866 7.25984 11.5866H8.8465V12.1532C8.8465 13.9466 8.1265 14.6666 6.33317 14.6666H4.17984C2.3865 14.6666 1.6665 13.9466 1.6665 12.1532Z"
-                stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span class="d-flex align-items-center gap-2">
-              <span>All Tenders</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M16.6004 7.45898L11.1671 12.8923C10.5254 13.534 9.47539 13.534 8.83372 12.8923L3.40039 7.45898"
-                  stroke="black" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </span>
-          </button>
-          <ul class="dropdown-menu main-menu" aria-labelledby="allTenders">
-            <li>
-              <a class="dropdown-item" href="etimated-tenders-ltr.html">
-                <img src="images/Etimated-Logo.svg" alt="Etimated">
-                Etimad Tenders
-              </a>
-            </li>
-            <li>
-              <a class="dropdown-item" href="forsa-tenders-ltr.html">
-                <img src="images/Forsa-Logo.svg" alt="Forsa">
-                Forsa Tenders
-              </a>
-            </li>
-          </ul>
-        </div>
+
         <!-- More Button (Ellipsis) -->
         <div class="dropdown">
           <button id="moreMenuBtn" class="nav-link more-btn dropdown-toggle" style="display: none">
@@ -721,1417 +611,249 @@
       </div>
     </nav>
     <!-- Page Header -->
-    <div class="page-header d-flex align-items-center">
-      <div class="page-breadcrumb">
-        <a href="index-ltr.html" class="active fw-medium black-text">proposals and Consultations</a>
-      </div>
-      <button data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
-        <span>Video Guide</span>
-        <img src="images/play-cricle.svg" alt="Video Guide">
-      </button>
-    </div>
-    <nav class="d-md-flex align-items-center justify-content-between mb-4 mb-md-0">
-      <div class="sub-nav-tabs" id="sub-nav-tab" role="tablist">
-        <button class="nav-link active" id="nav-proposals-tab" data-bs-toggle="tab" data-bs-target="#nav-proposals"
-          type="button" role="tab" aria-controls="nav-proposals" aria-selected="true">
-          proposals
-        </button>
-        <button class="nav-link" id="nav-consult-tab" data-bs-toggle="tab" data-bs-target="#nav-consult" type="button"
-          role="tab" aria-controls="nav-consult" aria-selected="false" tabindex="-1">
-          Consultations
-        </button>
-      </div>
-      <div class="d-flex align-items-center gap-12">
-        <div class="add-time flex-grow-1 justify-content-between ">
-          <span class="fz-12 fw-medium">23 : 02 :14 Hours</span>
-          <div class="progress d-none d-md-flex">
-            <div class="progress-bar bg-prim" style="width: 30%"></div>
-          </div>
-          <a href="#" class="t-btn t-btn--primary t-btn--sm">
-            Add Time
-          </a>
+    <div class="page-header d-flex flex-column flex-md-row gap-4 align-items-md-center justify-content-md-between">
+      <div class="d-flex align-items-center gap-3">
+        <div class="page-breadcrumb">
+          <h2 class="active">Proposals by the Trsyat Team</h2>
         </div>
-        <button class="t-btn t-btn--strong t-btn--sm w-fit-content" type="button" data-bs-toggle="modal"
-          data-bs-target="#CreateModal">
-          <span>Create proposal</span>
-          <span class="btn-primary sm-ele fz-12 bordered-40 border-white">
-            Available
-          </span>
+        <button data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
+          <span>How-to video</span>
+          <img src="images/play-cricle.svg" alt="How-to video">
         </button>
-      </div>
-    </nav>
-    <div class="tab-content" id="Sub-nav-tabContent">
-      <div class="tab-pane fade active show" id="nav-proposals" role="tabpanel" aria-labelledby="nav-proposals-tab">
-        <div class="dash-widget sm-0 p-lg-3">
-          <!-- Search and Filter Bar -->
-          <div class="filter-bar">
-            <div class="filter-btns d-flex align-items-center gap-3 ">
-              <button class="active">All</button>
-              <button>Under Review</button>
-              <button>Returned with note</button>
-              <button>Draft</button>
-              <button>Cancelled</button>
-            </div>
-            <div class="d-flex justify-content-between align-items-center w-100 search-filter-bar gap-3">
-              <div class="search-box w-100 position-relative">
-                <input type="text" class="form-control table-search" id="tableSearch" placeholder="Search Competitions"
-                  name="Search" />
-                <span class="search-icon position-absolute">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path
-                      d="M9.58341 17.5001C13.9557 17.5001 17.5001 13.9557 17.5001 9.58341C17.5001 5.21116 13.9557 1.66675 9.58341 1.66675C5.21116 1.66675 1.66675 5.21116 1.66675 9.58341C1.66675 13.9557 5.21116 17.5001 9.58341 17.5001Z"
-                      fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    </path>
-                    <path opacity="0.4" d="M18.3334 18.3334L16.6667 16.6667" stroke="#0C2030" stroke-width="1.5"
-                      stroke-linecap="round" stroke-linejoin="round"></path>
-                  </svg>
-                </span>
-              </div>
-              <button class="t-btn t-btn--secondary" type="button" data-bs-toggle="modal" data-bs-target="#filterModal">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                <span>Filter</span>
-              </button>
-            </div>
-          </div>
-          <div class="table-container">
-            <div class="table-responsive">
-              <table class="table table-bordered align-middle competition-table">
-                <thead>
-                  <tr>
-                    <th>proposal Number</th>
-                    <th>Competition Title</th>
-                    <th>Main Activity</th>
-                    <th>Document Price</th>
-                    <th>Type</th>
-                    <th>Status</th>
-                    <th class="text-center">Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="proposal Number"><span class="ff-onest black-text fw-medium">250739020707</span>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap prim-opacity-outlined">Sent</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Sent&class=prim-opacity-outlined"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Sent'); sessionStorage.setItem('tenderClass', 'prim-opacity-outlined');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton1"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number"><span class="ff-onest black-text fw-medium">250739020707</span>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap prim-opacity-outlined">Sent</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Sent&class=prim-opacity-outlined"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Sent'); sessionStorage.setItem('tenderClass', 'prim-opacity-outlined');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton2"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton2">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number"><span class="ff-onest black-text fw-medium">250739020707</span>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap badge-draft">Draft</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Draft&class=badge-draft"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Draft'); sessionStorage.setItem('tenderClass', 'badge-draft');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton3"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton3">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number"><span class="ff-onest black-text fw-medium">250739020707</span>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap badge-reviewed">Under Review</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Under Review&class=badge-reviewed"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Under Review'); sessionStorage.setItem('tenderClass', 'badge-reviewed');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton4"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton4">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number"><span class="ff-onest black-text fw-medium">250739020707</span>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap badge-success">Returned with Note</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Returned with Note&class=badge-success"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Returned with Note'); sessionStorage.setItem('tenderClass', 'badge-success');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton5"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton5">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number"><span class="ff-onest black-text fw-medium">250739020707</span>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap prim-opacity-outlined">Sent</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Sent&class=prim-opacity-outlined"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Sent'); sessionStorage.setItem('tenderClass', 'prim-opacity-outlined');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton6"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton6">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number"><span class="ff-onest black-text fw-medium">250739020707</span>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap prim-opacity-outlined">Sent</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Sent&class=prim-opacity-outlined"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Sent'); sessionStorage.setItem('tenderClass', 'prim-opacity-outlined');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton7"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton7">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number"><span class="ff-onest black-text fw-medium">250739020707</span>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap badge-draft">Draft</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Draft&class=badge-draft"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Draft'); sessionStorage.setItem('tenderClass', 'badge-draft');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton8"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton8">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number"><span class="ff-onest black-text fw-medium">250739020707</span>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap badge-reviewed">Under Review</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Under Review&class=badge-reviewed"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Under Review'); sessionStorage.setItem('tenderClass', 'badge-reviewed');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton9"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton9">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number"><span class="ff-onest black-text fw-medium">250739020707</span>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap badge-success">Returned with Note</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Returned with Note&class=badge-success"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Returned with Note'); sessionStorage.setItem('tenderClass', 'badge-success');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton10"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton10">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="tab-pane fade" id="nav-consult" role="tabpanel" aria-labelledby="nav-consult-tab">
-        <div class="dash-widget sm-0 p-lg-3">
-          <!-- Search and Filter Bar -->
-          <div class="filter-bar">
-            <div class="filter-btns d-flex align-items-center gap-3 ">
-              <button class="active">All</button>
-              <button>Under Review</button>
-              <button>Returned with note</button>
-              <button>Draft</button>
-              <button>Cancelled</button>
-            </div>
-            <div class="d-flex justify-content-between align-items-center w-100 search-filter-bar gap-3">
-              <div class="search-box w-100 position-relative">
-                <input type="text" class="form-control table-search" id="tableSearch" placeholder="Search Competitions"
-                  name="Search" />
-                <span class="search-icon position-absolute">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path
-                      d="M9.58341 17.5001C13.9557 17.5001 17.5001 13.9557 17.5001 9.58341C17.5001 5.21116 13.9557 1.66675 9.58341 1.66675C5.21116 1.66675 1.66675 5.21116 1.66675 9.58341C1.66675 13.9557 5.21116 17.5001 9.58341 17.5001Z"
-                      fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    </path>
-                    <path opacity="0.4" d="M18.3334 18.3334L16.6667 16.6667" stroke="#0C2030" stroke-width="1.5"
-                      stroke-linecap="round" stroke-linejoin="round"></path>
-                  </svg>
-                </span>
-              </div>
-              <button class="t-btn t-btn--secondary" type="button" data-bs-toggle="modal" data-bs-target="#filterModal">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg>
-                <span>Filter</span>
-              </button>
-            </div>
-          </div>
-          <div class="table-container">
-            <div class="table-responsive">
-              <table class="table table-bordered align-middle competition-table">
-                <thead>
-                  <tr>
-                    <th>
-                      <div class="d-flex align-items-center gap-2">
-                        <input type="checkbox" class="form-check-input" id="selectAll">
-                        <span class="black-text">proposal Number</span>
-                      </div>
-                    </th>
-                    <th>Competition Title</th>
-                    <th>Main Activity</th>
-                    <th>Document Price</th>
-                    <th>Type</th>
-                    <th>Status</th>
-                    <th class="text-center">Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td data-label="proposal Number">
-                      <div class="d-flex align-items-center gap-2">
-                        <input type="checkbox" class="form-check-input mt-0">
-                        <span class="ff-onest fw-medium black-text">250739020713</span>
-                      </div>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap prim-opacity-outlined">Sent</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Sent&class=prim-opacity-outlined"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Sent'); sessionStorage.setItem('tenderClass', 'prim-opacity-outlined');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton2"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton2">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number">
-                      <div class="d-flex align-items-center gap-2">
-                        <input type="checkbox" class="form-check-input mt-0">
-                        <span class="ff-onest fw-medium black-text">250739020713</span>
-                      </div>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap prim-opacity-outlined">Sent</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Sent&class=prim-opacity-outlined"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Sent'); sessionStorage.setItem('tenderClass', 'prim-opacity-outlined');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton2"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton2">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number">
-                      <div class="d-flex align-items-center gap-2">
-                        <input type="checkbox" class="form-check-input mt-0">
-                        <span class="ff-onest fw-medium black-text">250739020713</span>
-                      </div>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap badge-draft">Draft</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Draft&class=badge-draft"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Draft'); sessionStorage.setItem('tenderClass', 'badge-draft');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton3"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton3">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number">
-                      <div class="d-flex align-items-center gap-2">
-                        <input type="checkbox" class="form-check-input mt-0">
-                        <span class="ff-onest fw-medium black-text">250739020713</span>
-                      </div>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap badge-reviewed">Under Review</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Under Review&class=badge-reviewed"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Under Review'); sessionStorage.setItem('tenderClass', 'badge-reviewed');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton4"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton4">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number">
-                      <div class="d-flex align-items-center gap-2">
-                        <input type="checkbox" class="form-check-input mt-0">
-                        <span class="ff-onest fw-medium black-text">250739020713</span>
-                      </div>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap badge-success">Returned with Note</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Returned with Note&class=badge-success"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Returned with Note'); sessionStorage.setItem('tenderClass', 'badge-success');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton5"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton5">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number">
-                      <div class="d-flex align-items-center gap-2">
-                        <input type="checkbox" class="form-check-input mt-0">
-                        <span class="ff-onest fw-medium black-text">250739020713</span>
-                      </div>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap prim-opacity-outlined">Sent</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Sent&class=prim-opacity-outlined"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Sent'); sessionStorage.setItem('tenderClass', 'prim-opacity-outlined');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton6"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton6">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number">
-                      <div class="d-flex align-items-center gap-2">
-                        <input type="checkbox" class="form-check-input mt-0">
-                        <span class="ff-onest fw-medium black-text">250739020713</span>
-                      </div>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap badge-draft">Draft</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Draft&class=badge-draft"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Draft'); sessionStorage.setItem('tenderClass', 'badge-draft');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton8"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton8">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number">
-                      <div class="d-flex align-items-center gap-2">
-                        <input type="checkbox" class="form-check-input mt-0">
-                        <span class="ff-onest fw-medium black-text">250739020713</span>
-                      </div>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap badge-reviewed">Under Review</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Under Review&class=badge-reviewed"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Under Review'); sessionStorage.setItem('tenderClass', 'badge-reviewed');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton9"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton9">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td data-label="proposal Number">
-                      <div class="d-flex align-items-center gap-2">
-                        <input type="checkbox" class="form-check-input mt-0">
-                        <span class="ff-onest fw-medium black-text">250739020713</span>
-                      </div>
-                    </td>
-                    <td data-label="Competition Title">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-open.svg" alt="icon">
-                        </span>
-                        <span>Healthcare Services</span>
-                      </div>
-                    </td>
-                    <td data-label="Main Activity">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/activity.svg" alt="icon">
-                        </span>
-                        <span class="black-text">Interior Design and Fit-out</span>
-                      </div>
-                    </td>
-                    <td data-label="Document Price">
-                      <span class="fw-medium ff-onest">100.23
-                        <img src="images/ryall.svg" class="ms-1" alt="Ryall">
-                      </span>
-                    </td>
-                    <td data-label="Type">
-                      <div class="d-flex align-items-center">
-                        <span class="sm-logo">
-                          <img src="images/folder-cloud.svg" alt="folder-cloud">
-                        </span>
-                        <span class="prim-sec">Technical Consultation</span>
-                      </div>
-                    </td>
-                    <td data-label="Status">
-                      <span class="sm-ele fz-12 bordered-8 text-nowrap badge-success">Returned with Note</span>
-                    </td>
-                    <td data-label="Actions">
-                      <div class="d-flex align-items-center justify-content-center gap-12">
-        <a href="proposals-consultations-details-ltr.html?status=Returned with Note&class=badge-success"
-                          class="t-btn t-btn--primary t-btn--sm"
-                          onclick="sessionStorage.setItem('tenderStatus', 'Returned with Note'); sessionStorage.setItem('tenderClass', 'badge-success');">
-                          Details
-                        </a>
-                        <div class="dropdown">
-                          <button class="dropdown-toggle smbtn-bg-wh" type="button" id="dropdownMenuButton10"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <img src="images/drop-bullets.svg" alt="menu">
-                          </button>
-                          <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton10">
-                            <li>
-                              <a class="dropdown-item b-dash" href="#">option 1
-                              </a>
-                            </li>
-                            <li>
-                              <a class="dropdown-item" href="#">
-                                option 2
-                              </a>
-                            </li>
-                          </ul>
-                        </div>
-                      </div>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
-    <!-- jQuery -->
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Outside the plan, js/service-intro.js explains the service above this part. The backend can then leave it empty. -->
+    <div class="sv-page" data-service="team">
+    <!-- Service balances (same quota-card component as the home page) -->
+    <section class="tender-card p-3 p-lg-4 mb-4" aria-labelledby="requestQuotaHeading">
+      <div class="cd-section-heading mb-3">
+        <div>
+          <h3 class="section-title heading" id="requestQuotaHeading">Your services balance</h3>
+          <p class="section-subtitle">What is left of your proposals and consultations in the current subscription period.</p>
+        </div>
+        <a href="upgrade-ltr.html" class="colored fz-14 fw-medium text-nowrap">Plan details</a>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <article class="cd-quota-card cd-quota-card--compact">
+            <header class="cd-quota-card-head">
+              <span class="cd-quota-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M8 6.5V5.8C8 3.7 9 3 11 3h5.2L21 7.8v7.4c0 2-1 2.8-3 2.8h-2" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M3 10.3C3 8.2 4 7.5 6 7.5h5.2L16 12.3v6.9c0 2.1-1 2.8-3 2.8H6c-2 0-3-.7-3-2.8v-8.9Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M6.5 15h5M6.5 18h3" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+              <div class="flex-grow-1">
+                <h4>Proposals</h4>
+                <span class="cd-chip">For the whole subscription</span>
+              </div>
+              <div class="cd-quota-main ms-auto">
+                <strong class="ff-inter">4</strong>
+                <span>Available</span>
+              </div>
+            </header>
+            <div class="cd-meter" role="img" aria-label="4 of 5 left"><span class="cd-meter-used" style="width:20%"></span><span class="cd-meter-reserved" style="width:0%"></span></div>
+            <div class="cd-meter-legend"><span class="cd-legend-used">1 used</span><span class="cd-legend-reserved">0 reserved</span><span class="ms-auto">4 of 5 left</span></div>
+            <dl class="cd-quota-grid cd-quota-grid--4">
+                <div><dt>Main quota</dt><dd class="ff-inter">5</dd></div>
+                <div><dt>Used</dt><dd class="ff-inter">1</dd></div>
+                <div><dt>Reserved</dt><dd class="ff-inter">0</dd></div>
+                <div><dt>Additional left</dt><dd class="ff-inter">0</dd></div>
+            </dl>
+            <div class="d-flex flex-wrap gap-2 justify-content-between">
+              <div class="cd-quota-daily"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2C17.52 2 22 6.48 22 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.71 15.18L12.61 13.33C12.07 13.01 11.63 12.24 11.63 11.61V7.51" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Available today: <strong class="ff-inter">1</strong></span></div>
+              <p class="cd-quota-foot align-self-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2V5M16 2V5M3.5 9.09H20.5M21 8.5V17C21 20 19.5 22 16 22H8C4.5 22 3 20 3 17V8.5C3 5.5 4.5 3.5 8 3.5H16C19.5 3.5 21 5.5 21 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ff-onest">Until 17-01-2027 13:17</span></p>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-6">
+          <article class="cd-quota-card cd-quota-card--compact cd-quota-card--unlimited">
+            <header class="cd-quota-card-head">
+              <span class="cd-quota-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M9 5.6C10 3.5 12.1 2 14.6 2 18.1 2 21 4.7 21 8c0 1.4-.5 2.7-1.4 3.7l.9 2.8-2.8-1" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M16.5 11.5c0 3.3-2.9 6-6.5 6-1 0-1.9-.2-2.8-.5L3.5 18.5l1-3.3c-.6-1.1-1-2.4-1-3.7 0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.2 11.5h.01M10 11.5h.01M12.8 11.5h.01" stroke="#397D86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+              <div class="flex-grow-1">
+                <h4>Consultations</h4>
+                <span class="cd-chip">For the whole subscription</span>
+              </div>
+              <div class="cd-quota-main ms-auto">
+                <strong class="ff-inter">Unlimited</strong>
+                <span>Available</span>
+              </div>
+            </header>
+            <div class="cd-meter cd-meter--unlimited" role="img" aria-label="Unlimited balance"><span style="width:100%"></span></div>
+            <div class="cd-meter-legend"><span class="cd-legend-used">0 used</span><span class="cd-legend-reserved">0 reserved</span><span class="ms-auto">No period limit</span></div>
+            <dl class="cd-quota-grid cd-quota-grid--4">
+                <div><dt>Main quota</dt><dd class="ff-inter">Unlimited</dd></div>
+                <div><dt>Used</dt><dd class="ff-inter">0</dd></div>
+                <div><dt>Reserved</dt><dd class="ff-inter">0</dd></div>
+                <div><dt>Additional left</dt><dd class="ff-inter">0</dd></div>
+            </dl>
+            <div class="d-flex flex-wrap gap-2 justify-content-between">
+              <div class="cd-quota-daily"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2C17.52 2 22 6.48 22 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.71 15.18L12.61 13.33C12.07 13.01 11.63 12.24 11.63 11.61V7.51" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Available today: <strong class="ff-inter">1</strong></span></div>
+              <p class="cd-quota-foot align-self-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2V5M16 2V5M3.5 9.09H20.5M21 8.5V17C21 20 19.5 22 16 22H8C4.5 22 3 20 3 17V8.5C3 5.5 4.5 3.5 8 3.5H16C19.5 3.5 21 5.5 21 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ff-onest">Until 17-01-2027 13:17</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <details class="cd-quota-explanation">
+          <summary><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 13.3333V9.16667M10.0046 6.66667H9.99708" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>How are quotas counted?</span><svg class="cd-how-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <dl class="cd-how-list">
+            <div>
+              <dt>Reserved</dt>
+              <dd>Reserved from your balance as soon as you send the request, and cannot be used for a new one.</dd>
+            </div>
+            <div>
+              <dt>Used</dt>
+              <dd>Counted once the operations team accepts the request, under your subscription terms.</dd>
+            </div>
+            <div>
+              <dt>Available</dt>
+              <dd>What you can request now, including any additional balance left.</dd>
+            </div>
+            <div>
+              <dt>Daily limit</dt>
+              <dd>Separate from the period balance, and does not renew when you replace the plan.</dd>
+            </div>
+          </dl>
+          <p class="cd-how-note"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M18.3333 10C18.3333 14.6 14.6 18.3333 10 18.3333C5.4 18.3333 1.66667 14.6 1.66667 10C1.66667 5.4 5.4 1.66667 10 1.66667C14.6 1.66667 18.3333 5.4 18.3333 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M13.0917 12.65L10.5083 11.1083C10.0583 10.8417 9.69167 10.2 9.69167 9.675V6.25833" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>At least <span class="ff-inter">72</span> hours must be left before the submission deadline to send the request.</span></p>
+          <p class="cd-how-note cd-how-note--plain">Dates are Gregorian, in Saudi Arabia time.</p>
+        </details>
+    </section>
 
-    <!-- DataTables JS -->
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net@1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net-bs5@1.13.6/js/dataTables.bootstrap5.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive@2.5.0/js/dataTables.responsive.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive-bs5@2.5.0/js/responsive.bootstrap5.min.js"></script>
-    <!-- Custom JS -->
-    <script src="js/main.js"></script>
+    <nav class="d-md-flex align-items-center justify-content-between mb-4 gap-3" aria-label="Request type">
+      <div class="sub-nav-tabs mb-3 mb-md-0" id="sub-nav-tab">
+        <a href="proposals-consultations-ltr.html" class="nav-link active" aria-current="page">All (1)</a>
+        <a href="proposals-consultations-ltr.html?type=proposal" class="nav-link">Proposals (1) <span class="outlined-base-prim fz-10">4 left for the period · 1 today</span></a>
+        <a href="proposals-consultations-ltr.html?type=consultation" class="nav-link">Consultations (0) <span class="outlined-base-prim fz-10">Unlimited for the period · 1 today</span></a>
+      </div>
+      <button class="t-btn t-btn--strong t-btn--sm" type="button" data-bs-toggle="modal" data-bs-target="#CreateModal">
+        <span>Create request</span>
+        <span class="btn-primary sm-ele fz-12 bordered-40 border-white">Available</span>
+      </button>
+    </nav>
+
+    <div class="dash-widget sm-0 p-lg-3 mb-4" id="tender-requests-index">
+      <div class="row g-3 mb-4">
+        <div class="col-4"><a href="proposals-consultations-ltr.html?status=review" class="stat-card"><span class="stat-label">Under review</span><span class="stat-value ff-onest">0</span></a></div>
+        <div class="col-4"><a href="proposals-consultations-ltr.html?status=approved" class="stat-card"><span class="stat-label">Approved</span><span class="stat-value ff-onest">1</span></a></div>
+        <div class="col-4"><a href="proposals-consultations-ltr.html?status=rejected" class="stat-card"><span class="stat-label">Rejected</span><span class="stat-value ff-onest">0</span></a></div>
+      </div>
+      <!-- Search and Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-btns d-flex align-items-center gap-3">
+          <a href="proposals-consultations-ltr.html" class="active">All</a>
+          <a href="proposals-consultations-ltr.html?status=review">Under review</a>
+          <a href="proposals-consultations-ltr.html?status=approved">Approved</a>
+          <a href="proposals-consultations-ltr.html?status=rejected">Rejected</a>
+        </div>
+        <div class="d-flex justify-content-between align-items-center w-100 search-filter-bar gap-3">
+          <form class="search-box w-100 position-relative" method="get" action="proposals-consultations-ltr.html">
+            <input type="hidden" name="type" />
+            <input type="text" class="form-control table-search" id="tableSearch" placeholder="Search tenders" name="search" aria-label="Search tenders" />
+            <span class="search-icon position-absolute"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M9.58268 17.4993C13.9549 17.4993 17.4993 13.9549 17.4993 9.58268C17.4993 5.21043 13.9549 1.66602 9.58268 1.66602C5.21043 1.66602 1.66602 5.21043 1.66602 9.58268C1.66602 13.9549 5.21043 17.4993 9.58268 17.4993Z" stroke="#C9C9C9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M18.3327 18.3327L16.666 16.666" stroke="#C9C9C9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+          </form>
+          <button class="t-btn t-btn--secondary" type="button" data-bs-toggle="modal" data-bs-target="#filterModal"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Filter</span></button>
+        </div>
+      </div>
+      <div class="table-container">
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle competition-table">
+            <thead>
+              <tr>
+                <th>Request number</th>
+                <th>Tender title</th>
+                <th>Main activity</th>
+                <th>Documents price</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th class="text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Proposal number"><span class="ff-onest black-text fw-medium">261239004117</span></td>
+                <td data-label="Tender title">
+                  <div class="d-flex align-items-center">
+                    <span class="sm-logo"><img src="images/folder-open.svg" alt=""></span>
+                    <div>
+                      <div class="fw-medium black-text">Supply and installation of a fire hose cabinet reel</div>
+                      <div class="fz-12 text-gray">Ministry of Human Resources and Social Development</div>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Main activity">
+                  <div class="d-flex align-items-center">
+                    <span class="sm-logo"><img src="images/activity.svg" alt=""></span>
+                    <span class="black-text">Security and safety activities</span>
+                  </div>
+                </td>
+                <td data-label="Documents price"><span class="fw-medium ff-onest">200.00 <img src="images/ryall.svg" class="ms-1" alt="SAR"></span></td>
+                <td data-label="Type">
+                  <div class="d-flex align-items-center">
+                    <span class="sm-logo"><img src="images/folder-cloud.svg" alt=""></span>
+                    <span class="prim-sec">Technical and financial proposal</span>
+                  </div>
+                </td>
+                <td data-label="Status"><span class="sm-ele fz-12 bordered-8 text-nowrap request-status-badge badge-success">Approved</span></td>
+                <td data-label="Actions">
+                  <div class="d-flex align-items-center justify-content-center">
+                    <a href="proposals-consultations-details-ltr.html" class="t-btn t-btn--primary t-btn--sm"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path opacity="0.5" d="M12.9833 10C12.9833 11.65 11.65 12.9833 10 12.9833C8.35 12.9833 7.01667 11.65 7.01667 10C7.01667 8.35 8.35 7.01667 10 7.01667C11.65 7.01667 12.9833 8.35 12.9833 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16.8917C12.9417 16.8917 15.6833 15.1583 17.5917 12.1583C18.3417 10.9833 18.3417 9.00833 17.5917 7.83333C15.6833 4.83333 12.9417 3.1 10 3.1C7.05833 3.1 4.31667 4.83333 2.40833 7.83333C1.65833 9.00833 1.65833 10.9833 2.40833 12.1583C4.31667 15.1583 7.05833 16.8917 10 16.8917Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Details</a>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <!-- jQuery -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- DataTables JS -->
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net@1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net-bs5@1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive@2.5.0/js/dataTables.responsive.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive-bs5@2.5.0/js/responsive.bootstrap5.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/en/feedback.js"></script>
+  <script src="js/main.js"></script>
+  <!-- Preview only: shows the page by plan. Delete for production, and print the plan on <body data-plan>. -->
+  <script src="js/en/plan-preview.js" defer></script>
+  <script src="js/en/services.js" defer></script>
+  <script src="js/en/service-intro.js" defer></script>
   <script src="js/user-guide-data.js" defer></script>
   <script src="js/guide-help.js" defer></script>
-    <script src="js/filtering.js" defer></script>
-    <script src="js/dataTable.js"></script>
-    <script>
-      $(document).ready(function () {
-        $('#selectAll').on('click', function () {
-          var isChecked = $(this).is(':checked');
-          $('.competition-table tbody input[type="checkbox"]').prop('checked', isChecked);
-        });
+  <script src="js/dataTable.js"></script>
+  <script src="js/en/filtering.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('#selectAll').on('click', function () {
+        var isChecked = $(this).is(':checked');
+        $('.competition-table tbody input[type="checkbox"]').prop('checked', isChecked);
       });
-    </script>
-    <script>
-      const type1 = document.getElementById("type1");
-      const type2 = document.getElementById("type2");
-      const typesChoices = document.getElementById("types-choices");
+    });
+  </script>
+  <script>
+    const type1 = document.getElementById("type1");
+    const type2 = document.getElementById("type2");
+    const typesChoices = document.getElementById("types-choices");
 
-      function toggleTypes() {
-        if (type1.checked) {
-          typesChoices.classList.remove("d-none");
-        } else {
-          typesChoices.classList.add("d-none");
-        }
+    function toggleTypes() {
+      if (type1.checked) {
+        typesChoices.classList.remove("d-none");
+      } else {
+        typesChoices.classList.add("d-none");
       }
+    }
 
-      // Initial check
-      toggleTypes();
+    // Initial check
+    toggleTypes();
 
-      // Listen for changes
-      type1.addEventListener("change", toggleTypes);
-      type2.addEventListener("change", toggleTypes);
-    </script>
-  <script src="js/feedback.js"></script>
+    // Listen for changes
+    type1.addEventListener("change", toggleTypes);
+    type2.addEventListener("change", toggleTypes);
+  </script>
+
+  <!-- Preview only: shows saving and success without a backend. Delete for production. -->
+  <script src="js/feedback-preview.js"></script>
   <script src="js/tender-card.js"></script>
   <script src="js/create-request.js"></script>
   <!-- Preview only: sample answers. Delete for production. -->

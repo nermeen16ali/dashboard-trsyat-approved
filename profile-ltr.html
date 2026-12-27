@@ -12,7 +12,7 @@
   <!-- Inter Font -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5 LTR CSS -->
+  <!-- Bootstrap 5 RTL CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <!-- Flatpickr CSS -->
@@ -26,6 +26,7 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!--Notification Modal-->
   <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="centeredModalLabel8" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -43,7 +44,7 @@
           <div class="notification-tabs fw-medium">
             <button class="notification-tab active">All</button>
             <button class="notification-tab">Unread (12)</button>
-            <a href="notifications-ltr.html" class="ms-auto colored">Mark all read</a>
+            <a href="notifications-ltr.html" class="ms-auto colored">Mark all as read</a>
           </div>
           <div class="notification-list">
             <!-- Today -->
@@ -52,8 +53,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.8 12l2.8 2.8 5.7-5.6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <h6 class="fz-14 fw-medium mb-10 black-text">Submission received</h6>
-                <p class="fz-12 text-gray">Your tender submission was received successfully and is under review.</p>
+                <h6 class="fz-14 fw-medium mb-10 black-text">Your request has been received</h6>
+                <p class="fz-12 text-gray">Your tender request was received and is under review.</p>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -69,8 +70,8 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Your request is under review</div>
-                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any
-                  action.</div>
+                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any action.
+                </div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -86,8 +87,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Request rejected</div>
-                <div class="fz-12 text-gray">We regret to inform you that your tender request was rejected. Please
-                  review the details for the reason.</div>
+                <div class="fz-12 text-gray">We are sorry to tell you that your tender request was rejected. You can review the details to see why.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -102,9 +102,9 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M13.3 3.6L5 12.4c-.3.3-.6 1-.7 1.4l-.4 3.2c-.1 1.2.7 2 1.9 1.8l3.2-.5c.4-.1 1.1-.4 1.4-.8l8.3-8.8c1.4-1.5 2.1-3.2-.1-5.3-2.2-2.1-3.9-1.3-5.3.2Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M11.9 5.1c.4 2.8 2.7 4.9 5.5 5.2M3 22h18" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Edits required</div>
-                <div class="fz-12 text-gray">Please make the required edits on your tender request to continue the
-                  review.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">The request needs changes</div>
+                <div class="fz-12 text-gray">Please make the required edits on your tender request to continue the review.
+                </div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -123,7 +123,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Tender closing soon</div>
-                <div class="fz-12 text-gray">There is little time left to submit for this tender.</div>
+                <div class="fz-12 text-gray">There is little time left until the submission deadline for this tender.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -138,9 +138,9 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 15a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.4 13.9L7.5 22l4.5-2.5 4.5 2.5-.9-8.1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10 8.5l1.5 1.5 2.5-2.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Tender announced</div>
-                <div class="fz-12 text-gray">The Tender result for this tender has been announced. You can view the
-                  details.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Award announced</div>
+                <div class="fz-12 text-gray">The award result for this tender has been announced. You can view the details.
+                </div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -151,15 +151,15 @@
             </div>
 
             <!-- Older -->
-            <div class="black-text fw-medium mb-3">5 Nov 2025</div>
+            <div class="black-text fw-medium mb-3">5 November 2025</div>
 
             <div class="notification-item">
               <div class="notification-icon success">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 10.5V8.5L14.5 3H8C5 3 4 4 4 7v10c0 3 1 4 4 4h4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M14.5 3v3c0 2 1 3 3 3H20" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 18.5l2-2 2 2M17.5 16.5V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Price proposal sent</div>
-                <div class="fz-12 text-gray">Your price proposal was sent successfully.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Financial proposal sent</div>
+                <div class="fz-12 text-gray">Your financial proposal was sent successfully.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -174,8 +174,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8.5 19H8c-4 0-6-1-6-6V8c0-4 2-6 6-6h8c4 0 6 2 6 6v5c0 4-2 6-6 6h-.5c-.3 0-.6.2-.8.4l-1.5 2c-.7.9-1.7.9-2.4 0l-1.5-2c-.2-.2-.5-.4-.8-.4Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M7 8h10M7 13h6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Response from admin</div>
-                <div class="fz-12 text-gray">Administration added a note to your request. Please review it.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Response from administration</div>
+                <div class="fz-12 text-gray">The administration added a note to your request. Please review it.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -194,94 +194,47 @@
     </div>
   </div>
   <!--Change Password Modal-->
-  <div class="modal fade" id="changePassword" tabindex="-1" aria-labelledby="centeredModalLabel8" aria-hidden="true">
+  <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content w-620">
-        <div class="modal-header brd-btm">
-          <h6 class="modal-title" id="centeredModalLabel8">
-            Change password
-          </h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="text-center">
-            <h4 class="mb-12 black-text fs-4 fw-normal">New password</h4>
-            <p class="text-gray fz-14">Keep your account secure by choosing a new password</p>
+        <form method="post" action="/Customer/Profile/ChangePassword" data-validate data-success="Password changed.">
+          <div class="modal-header brd-btm">
+            <h6 class="modal-title" id="changePasswordModalLabel">Change password</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
-          <div>
-            <div class="mb-3">
-              <label class="form-label">Password</label>
-
-              <div class="position-relative password-wrapper">
-                <input type="password" class="form-control password-input" placeholder="Enter password">
-
-                <span class="password-toggle" role="button">
-                  <i class="bi bi-eye" id="passwordIcon"></i>
-                </span>
+          <div class="modal-body">
+            <div class="text-center mb-4">
+              <p class="text-gray fz-14">Keep your account secure by setting a new password</p>
+            </div>
+            <div class="d-flex flex-column gap-3">
+              <div>
+                <label class="form-label" for="CurrentPassword">Current password</label>
+                <div class="position-relative password-wrapper">
+                  <input type="password" class="form-control password-input" id="CurrentPassword" name="CurrentPassword" autocomplete="current-password" required>
+                  <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <div>
+                <label class="form-label" for="NewPassword">New password</label>
+                <div class="position-relative password-wrapper">
+                  <input type="password" class="form-control password-input" id="NewPassword" name="NewPassword" autocomplete="new-password" required>
+                  <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                </div>
+              </div>
+              <div>
+                <label class="form-label" for="ConfirmPassword">Confirm password</label>
+                <div class="position-relative password-wrapper">
+                  <input type="password" class="form-control password-input" id="ConfirmPassword" name="ConfirmPassword" autocomplete="new-password" required data-match="NewPassword" data-msg="Enter the new password again.">
+                  <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                </div>
               </div>
             </div>
-            <div>
-              <label class="form-label">Confirm password</label>
-
-              <div class="position-relative password-wrapper">
-                <input type="password" class="form-control password-input" placeholder="Enter password">
-
-                <span class="password-toggle" role="button">
-                  <i class="bi bi-eye" id="passwordIcon"></i>
-                </span>
-              </div>
-            </div>
           </div>
-        </div>
-        <div class="modal-footer mt-3">
-          <button type="button" class="t-btn t-btn--primary t-btn--block">
-            Change password
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!--OTP Verification-->
-  <div class="modal fade" id="otpVerification" tabindex="-1" aria-labelledby="centeredModalLabel8" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content w-620">
-        <div class="modal-header brd-btm">
-          <h6 class="modal-title" id="centeredModalLabel8">
-            Reset password
-          </h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body w-fit-content mx-auto">
-          <div class="text-center">
-            <!-- Mail Icon -->
-            <img src="images/gmail-illustration.svg" class="gmail mb-32" alt="Gmail">
-
-            <h4 class="mb-12 pt-1 black-text fs-4 fw-normal">Check your email to continue</h4>
-            <p class="fz-14 text-gray mb-12">
-              We just sent an email to:
-              <span class="black-text" dir="ltr">Ayman555@gmail.com</span>
-              <br>
-              Please check your inbox and follow the link to verify your address.
-            </p>
-
-            <div class="verification-inputs">
-              <input type="text" inputmode="numeric" class="verification-input" maxlength="1" placeholder="4">
-              <input type="text" inputmode="numeric" class="verification-input" maxlength="1" placeholder="3">
-              <input type="text" inputmode="numeric" class="verification-input" maxlength="1" placeholder="2">
-              <input type="text" inputmode="numeric" class="verification-input" maxlength="1" placeholder="1">
-            </div>
-
-            <button class="t-btn t-btn--primary t-btn--lg t-btn--block mb-4" type="button" data-bs-toggle="modal"
-              data-bs-target="#changePassword">Confirm</button>
-
-            <div class="sm-badge mx-auto fz-12 colored mb-4">
-              23 seconds
-            </div>
-            <div class="fz-12 text-gray">
-              Didn't receive the code? <a href="#" class="colored fw-medium">Click to resend</a>
-            </div>
+          <div class="modal-footer gap-3 flex-nowrap">
+            <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="t-btn t-btn--primary t-btn--block">Change password</button>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   </div>
@@ -300,15 +253,16 @@
         <span></span>
       </button>
 
+      <!-- Collapsible Menu -->
       <div class="collapse navbar-collapse" id="navbarContent">
         <div class="nav-header d-lg-none d-flex justify-content-between align-items-center mb-4 w-100">
           <a class="navbar-brand m-0" href="index-ltr.html"><img src="images/trsyat-white-logo.svg" alt="Trsyat" /></a>
           <button type="button" class="btn-close btn-close-white" data-bs-toggle="collapse"
-            data-bs-target="#navbarContent" aria-label="Close"></button>
+            data-bs-target="#navbarContent" aria-label="Close the menu"></button>
         </div>
         <div class="navbar-nav gap-4 gap-lg-3 d-flex flex-lg-row flex-column w-100">
-          <div class="search-box position-relative flex-grow-1">
-            <input type="text" class="form-control" placeholder="Search dashboard" name="Search" />
+          <form method="get" class="search-box position-relative flex-grow-1 customer-header-search" action="tenders-management-ltr.html">
+            <input type="text" class="form-control" placeholder="Search tenders" name="search" aria-label="Search tenders" maxlength="200" />
             <span class="search-icon position-absolute">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path
@@ -318,7 +272,7 @@
                   stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-          </div>
+          </form>
           <a href="profile.html" class="nav-link">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g opacity="0.4">
@@ -339,7 +293,7 @@
             <span>العربية</span>
           </a>
 
-          <a href="#" type="button" class="nav-link" data-bs-toggle="modal" data-bs-target="#notificationModal">
+          <button type="button" class="nav-link customer-notification-trigger" data-bs-toggle="modal" data-bs-target="#notificationModal" aria-label="Notifications">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M10.0167 2.42505C7.25841 2.42505 5.01674 4.66672 5.01674 7.42505V9.83338C5.01674 10.3417 4.80007 11.1167 4.54174 11.55L3.58341 13.1417C2.99174 14.125 3.40007 15.2167 4.48341 15.5834C8.07507 16.7834 11.9501 16.7834 15.5417 15.5834C16.5501 15.25 16.9917 14.0584 16.4417 13.1417L15.4834 11.55C15.2334 11.1167 15.0167 10.3417 15.0167 9.83338V7.42505C15.0167 4.67505 12.7667 2.42505 10.0167 2.42505Z"
@@ -354,7 +308,8 @@
                 stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" />
             </svg>
             <span>Notifications</span>
-          </a>
+            <span class="customer-unread-badge" data-inbox-count aria-label="2 unread notifications">2</span>
+          </button>
 
           <a href="user-guide-ltr.html" class="nav-link">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500V20" opacity=".5"/></svg>
@@ -363,7 +318,7 @@
           <div class="dropdown">
             <button class="dropdown-toggle nav-link active" type="button" id="dropdownMenuButtonheader"
               data-bs-toggle="dropdown" aria-expanded="false">
-              <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="Header Avatar" />
+              <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="Profile picture" />
               <span class="text-white">Rafat salah</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
                 <path d="M14.6 1.45825L9.16669 6.89159C8.52502 7.53325 7.47503 7.53325 6.83336 6.89159L1.40002 1.45825"
@@ -373,7 +328,7 @@
             </button>
             <ul class="dropdown-menu main-menu" aria-labelledby="dropdownMenuButtonheader">
               <li>
-                <a class="dropdown-item active" href="profile-ltr.html">
+                <a class="dropdown-item active" href="profile-ltr.html" aria-current="page">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path opacity="0.4"
                       d="M12.1207 12.7805C12.0507 12.7705 11.9607 12.7705 11.8807 12.7805C10.1207 12.7205 8.7207 11.2805 8.7207 9.51047C8.7207 7.70047 10.1807 6.23047 12.0007 6.23047C13.8107 6.23047 15.2807 7.70047 15.2807 9.51047C15.2707 11.2805 13.8807 12.7205 12.1207 12.7805Z"
@@ -389,7 +344,7 @@
                 </a>
               </li>
               <li>
-                <a class="dropdown-item" href="profile.html">
+                <a class="dropdown-item" href="profile-ltr.html#security">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path opacity="0.34"
                       d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
@@ -405,7 +360,7 @@
               </li>
               <hr class="m-0">
               <li>
-                <a class="dropdown-item" href="login.html">
+                <a class="dropdown-item" href="create-account-ltr.html">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M15.0996 7.56023C14.7896 3.96023 12.9396 2.49023 8.88961 2.49023H8.75961C4.28961 2.49023 2.49961 4.28023 2.49961 8.75023V15.2702C2.49961 19.7402 4.28961 21.5302 8.75961 21.5302H8.88961C12.9096 21.5302 14.7596 20.0802 15.0896 16.5402"
@@ -420,7 +375,7 @@
                         stroke-linecap="round" stroke-linejoin="round" />
                     </g>
                   </svg>
-                  Logout
+                  Log out
                 </a>
               </li>
             </ul>
@@ -430,13 +385,14 @@
 
             <span>Support</span>
           </a>
-          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade Account</a>
+          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade account</a>
         </div>
       </div>
+    </div>
   </nav>
   <!-- Main Tab Navigation -->
-  <div class="container-fluid main-content">
-    <nav class="nav-tabs">
+  <div class="container-fluid main-content" id="main-content" tabindex="-1">
+    <nav class="nav-tabs" aria-label="Account sections">
       <div class="nav page-tabs" id="tabsContainer">
         <a href="index-ltr.html" class="nav-link">
           <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
@@ -490,55 +446,10 @@
           <span>Smart Proposal Generator</span>
         </a>
         <a href="proposals-consultations-ltr.html" class="nav-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-            <path opacity="0.4"
-              d="M12.6312 6.50663V8.59995C12.6312 8.73329 12.6245 8.86662 12.6112 8.99329C12.4912 10.4066 11.6578 11.1133 10.1245 11.1133H9.91783C9.78449 11.1133 9.65783 11.1733 9.58449 11.28L8.95782 12.12C8.67782 12.4933 8.23117 12.4933 7.95117 12.12L7.3245 11.28C7.25784 11.1933 7.1045 11.1133 6.99117 11.1133H6.78451C5.11117 11.1133 4.27783 10.7 4.27783 8.60663V6.51328C4.27783 4.97995 4.98449 4.14663 6.39783 4.02663C6.52449 4.0133 6.65782 4.00663 6.79116 4.00663H10.1445C11.7912 3.99996 12.6312 4.83996 12.6312 6.50663Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <path
-              d="M6.4445 14.6666H10.4445C13.7778 14.6666 15.1112 13.3333 15.1112 9.99992V5.99992C15.1112 2.66659 13.7778 1.33325 10.4445 1.33325H6.4445C3.11117 1.33325 1.77783 2.66659 1.77783 5.99992V9.99992C1.77783 13.3333 3.11117 14.6666 6.4445 14.6666Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>Proposals &amp; Consultations</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12.500 8a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0ZM2.500 19.500c.6-3.500 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c1.900.8 3.100 2.500 3.500 5" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Proposals by the Trsyat Team</span>
         </a>
-        <div class="dropdown">
-          <button class="dropdown-toggle nav-link w-100" type="button" id="allTenders" data-bs-toggle="dropdown"
-            aria-expanded="false">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-              <path
-                d="M11.92 6.92008V9.07341C11.92 10.8667 11.2 11.5868 9.40666 11.5868H7.25332C5.45999 11.5868 4.73999 10.8667 4.73999 9.07341V6.92008C4.73999 5.12675 5.45999 4.40674 7.25332 4.40674H9.40666C11.2067 4.4134 11.92 5.12675 11.92 6.92008Z"
-                stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4"
-                d="M14.9998 3.84658V5.99992C14.9998 7.79325 14.2798 8.51324 12.4865 8.51324H11.9198V6.92659C11.9198 5.13326 11.1998 4.41325 9.40649 4.41325H7.81982V3.84658C7.81982 2.05324 8.53982 1.33325 10.3332 1.33325H12.4865C14.2798 1.33325 14.9998 2.05324 14.9998 3.84658Z"
-                stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4"
-                d="M1.6665 12.1532V9.9999C1.6665 8.20656 2.3865 7.48657 4.17984 7.48657H4.7465V9.07322C4.7465 10.8666 5.4665 11.5866 7.25984 11.5866H8.8465V12.1532C8.8465 13.9466 8.1265 14.6666 6.33317 14.6666H4.17984C2.3865 14.6666 1.6665 13.9466 1.6665 12.1532Z"
-                stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span class="d-flex align-items-center gap-2">
-              <span>All Tenders</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M16.6004 7.45898L11.1671 12.8923C10.5254 13.534 9.47539 13.534 8.83372 12.8923L3.40039 7.45898"
-                  stroke="black" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </span>
-          </button>
-          <ul class="dropdown-menu main-menu" aria-labelledby="allTenders">
-            <li>
-              <a class="dropdown-item" href="etimated-tenders-ltr.html">
-                <img src="images/Etimated-Logo.svg" alt="Etimated">
-                Etimad Tenders
-              </a>
-            </li>
-            <li>
-              <a class="dropdown-item" href="forsa-tenders-ltr.html">
-                <img src="images/Forsa-Logo.svg" alt="Forsa">
-                Forsa Tenders
-              </a>
-            </li>
-          </ul>
-        </div>
+
         <!-- More Button (Ellipsis) -->
         <div class="dropdown">
           <button id="moreMenuBtn" class="nav-link more-btn dropdown-toggle" style="display: none">
@@ -553,189 +464,139 @@
       </div>
     </nav>
     <!-- Page Header -->
-    <div class="page-header d-flex align-items-center gap-3">
-      <div class="page-breadcrumb">
-        <h2 class="active">Profile</h2>
-      </div>
-      <button data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
-        <span>Video Guide</span>
-        <img src="images/play-cricle.svg" alt="Video Guide">
-      </button>
-    </div>
-
-    <!-- Profile Card -->
-    <div class="tender-card p-3">
-      <div class="bg-white p-3 rounded-16">
-        <h6 class="fw-medium mb-32 fz-14 black-text">Basic information</h6>
-
-        <!-- Profile Image -->
-        <div class="d-flex align-items-center gap-3 mb-4">
-          <div class="img-container">
-            <img src="images/profile-img.png" alt="profile image">
-          </div>
-          <div class="d-flex flex-column gap-3">
-            <button class="t-btn t-btn--secondary"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M11.05 3L4.20833 10.2417C3.95 10.5167 3.7 11.0583 3.65 11.4333L3.34167 14.1333C3.23333 15.1083 3.93333 15.775 4.9 15.6083L7.58333 15.15C7.95833 15.0833 8.48333 14.8083 8.74167 14.525L15.5833 7.28333C16.7667 6.03333 17.3 4.6 15.4583 2.85833C13.625 1.13333 12.2333 1.75 11.05 3Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M9.90833 4.20833C10.2667 6.50833 12.1333 8.26667 14.45 8.5M2.5 18.3333H17.5" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg>Change</button>
-            <button class="red-colored fz-14 py-1 px-3 rounded-2 d-flex align-items-center gap-1">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <g clip-path="url(#clip0_10434_337845)">
-                  <path
-                    d="M1.19922 4.00718H14.7992M5.13202 4.00078V3.63438C5.13202 2.88286 5.43056 2.16213 5.96196 1.63072C6.49336 1.09932 7.2141 0.800781 7.96562 0.800781C8.71714 0.800781 9.43787 1.09932 9.96928 1.63072C10.5007 2.16213 10.7992 2.88286 10.7992 3.63438V4.00078M6.38162 7.20078V12.0008M9.62322 7.20078V12.0008M11.5992 15.2008H4.39922C3.97487 15.2008 3.56791 15.0322 3.26785 14.7322C2.96779 14.4321 2.79922 14.0251 2.79922 13.6008V4.00078H13.1992V13.6008C13.1992 14.0251 13.0306 14.4321 12.7306 14.7322C12.4305 15.0322 12.0236 15.2008 11.5992 15.2008Z"
-                    stroke="#DA1E1E" stroke-width="1.28" stroke-linecap="round" stroke-linejoin="round" />
-                </g>
-                <defs>
-                  <clipPath id="clip0_10434_337845">
-                    <rect width="16" height="16" fill="white" />
-                  </clipPath>
-                </defs>
-              </svg>
-              Delete
-            </button>
-          </div>
+    <div class="page-header d-flex flex-column flex-md-row gap-4 align-items-md-center justify-content-md-between">
+      <div class="d-flex align-items-center gap-3">
+        <div class="page-breadcrumb">
+          <h2 class="active">Profile</h2>
         </div>
-
-        <!-- Form Fields -->
-        <div class="row g-3 mb-4">
-          <div class="col-12">
-            <label class="form-label">Company name</label>
-            <input type="text" class="form-control" placeholder="Enter company name">
-          </div>
-
-          <div class="col-md-6">
-            <label class="form-label">Company size</label>
-            <select class="form-select">
-              <option selected>Select company size</option>
-              <option value="1">Small</option>
-              <option value="2">Medium</option>
-              <option value="3">Large</option>
-            </select>
-          </div>
-
-          <div class="col-md-6">
-            <label class="form-label">Company fields</label>
-            <select class="form-select">
-              <option selected>Select company fields</option>
-              <option value="1">Field 1</option>
-            </select>
-          </div>
-
-          <div class="col-md-6">
-            <label class="form-label">Commercial registration</label>
-            <input type="text" class="form-control" placeholder="Enter commercial registration">
-          </div>
-
-          <div class="col-md-6">
-            <label class="form-label">Bank account number</label>
-            <input type="text" class="form-control" placeholder="Enter bank account number">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label">Company phone number</label>
-            <input type="tel" class="form-control intl-phone" placeholder="Enter phone number">
-          </div>
-
-          <div class="col-md-6">
-            <label class="form-label">Address</label>
-            <input type="text" class="form-control" placeholder="Enter address">
-          </div>
-        </div>
-
-        <h6 class="fw-medium mb-32 fz-14 black-text">Account information</h6>
-        <div class="row g-3 mb-4">
-          <div class="col-12">
-            <label class="form-label">Username</label>
-            <input type="text" class="form-control" placeholder="Enter username">
-          </div>
-
-          <div class="col-md-6">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-control" placeholder="Enter email">
-          </div>
-
-          <div class="col-md-6">
-            <label class="form-label">Account phone number</label>
-            <input type="tel" class="form-control intl-phone" placeholder="Enter phone number">
-          </div>
-
-          <div class="col-12 text-end">
-            <button class="text-decoration-underline fz-14 fw-medium colored" data-bs-toggle="modal"
-              data-bs-target="#otpVerification">Want to change your password?</button>
-          </div>
-        </div>
-
-        <div class="d-flex w-355 gap-3">
-          <button class="t-btn t-btn--secondary t-btn--block">Cancel</button>
-          <button class="t-btn t-btn--primary t-btn--block">Save changes</button>
-        </div>
-
+        <button data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
+          <span>How-to video</span>
+          <img src="images/play-cricle.svg" alt="How-to video">
+        </button>
       </div>
     </div>
+
+    <!-- Profile: the values are the saved ones, printed by the backend -->
+    <form class="pf" id="profileForm" method="post" action="/Customer/Profile" data-validate data-success="Changes saved." enctype="multipart/form-data">
+      <div class="pf-hero">
+        <span class="pf-avatar"><img src="images/header-profile-user.png" id="profilePreview" alt="Profile picture"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9Z"/><path opacity="0.4" d="M4 21c0-3.500 3.600-6 8-6s8 2.500 8 6"/></svg></span>
+        <div class="pf-who">
+          <h3 data-pf="UserName">Rafat salah</h3>
+          <p data-pf="CompanyName">Example Contracting Co.</p>
+        </div>
+        <div class="pf-photo">
+          <button type="button" class="pf-remove" id="profileRemove" data-restore="Restore photo">Remove photo</button>
+          <input type="checkbox" id="RemoveProfileImage" name="RemoveProfileImage" value="true" hidden>
+          <label class="t-btn t-btn--on-dark" id="profilePick">
+            <input type="file" class="visually-hidden" id="ProfileImage" name="ProfileImage" accept="image/png, image/jpeg" aria-describedby="profileImageError">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7.500c1.300 0 1.800-.6 2.300-1.700C9.700 4.900 10.300 4.500 11.200 4.500h1.600c.9 0 1.500.4 1.900 1.300.5 1.100 1 1.700 2.300 1.700 2.300 0 3.500 1.200 3.500 3.500v5c0 2.300-1.200 3.500-3.500 3.500H7c-2.300 0-3.500-1.200-3.500-3.500v-5c0-2.300 1.200-3.500 3.500-3.500Z"/><path opacity="0.4" d="M12 16.500a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>Change photo
+          </label>
+          <p id="profileImageError" role="alert" hidden>Choose a JPG or PNG picture. This file is not supported.</p>
+        </div>
+      </div>
+
+      <div class="pf-cols">
+        <div class="pf-main">
+          <section class="pf-sec" aria-labelledby="pfAccount">
+            <header class="pf-head"><span class="pf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9Z"/><path opacity="0.4" d="M4 21c0-3.500 3.600-6 8-6s8 2.500 8 6"/></svg></span><div><h3 id="pfAccount">Your account</h3><p>Your login details. Notifications and invoices go to your email.</p></div></header>
+            <div class="pf-grid">
+            <div>
+              <label class="form-label" for="UserName">Username</label>
+              <input type="text" class="form-control" id="UserName" name="UserName" value="Rafat salah" required autocomplete="username">
+            </div>
+            <div>
+              <label class="form-label" for="Email">Email</label>
+              <input type="email" class="form-control" id="Email" name="Email" value="rafat@example.com" required autocomplete="email" dir="ltr">
+            </div>
+            <div>
+              <label class="form-label" for="PhoneNumber">Account mobile number <span class="pf-opt">(optional)</span></label>
+              <input type="tel" class="form-control intl-phone" id="PhoneNumber" name="PhoneNumber" value="51 234 5678" autocomplete="tel">
+            </div>
+            </div>
+          </section>
+
+          <section class="pf-sec" aria-labelledby="pfCompany">
+            <header class="pf-head"><span class="pf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V6.500C4 4.500 5 3.500 7 3.500h5c2 0 3 1 3 3V21M2.500 21h19"/><path opacity="0.4" d="M15 9.500h2.500c1.700 0 2.500.8 2.500 2.500v9M7.500 8h4M7.500 12h4M7.500 16h4"/></svg></span><div><h3 id="pfCompany">Your company</h3><p>We use these details to prepare your proposals.</p></div></header>
+            <div class="pf-grid">
+            <div>
+              <label class="form-label" for="CompanyName">Company name</label>
+              <input type="text" class="form-control" id="CompanyName" name="CompanyName" value="Example Contracting Co." required autocomplete="organization">
+            </div>
+            <div>
+              <label class="form-label" for="CommercialRegistration">Commercial registration <span class="pf-opt">(optional)</span></label>
+              <input type="text" class="form-control" id="CommercialRegistration" name="CommercialRegistration" value="1010123456" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" data-format="The commercial registration has 10 digits.">
+            </div>
+            <div>
+              <label class="form-label" for="CompanySize">Company size <span class="pf-opt">(optional)</span></label>
+              <select class="form-select form-control" id="CompanySize" name="CompanySize">
+                <option value="">Select company size</option>
+                <option>Small</option>
+                <option selected>Medium</option>
+                <option>Large</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="CompanyPhone">Company mobile number <span class="pf-opt">(optional)</span></label>
+              <input type="tel" class="form-control intl-phone" id="CompanyPhone" name="CompanyPhone" value="55 123 4567" autocomplete="off">
+            </div>
+            <div class="is-two">
+              <label class="form-label" for="CompanyAddress">Address <span class="pf-opt">(optional)</span></label>
+              <input type="text" class="form-control" id="CompanyAddress" name="CompanyAddress" value="Riyadh, Al Olaya District" autocomplete="street-address" placeholder="City, district, street">
+            </div>
+            <fieldset class="is-row">
+              <legend class="form-label">Company fields <span class="pf-opt">(choose one or more fields)</span></legend>
+              <div class="cn-chips" id="SelectedSectors">
+                <label class="cn-chip"><input type="checkbox" class="visually-hidden" name="SelectedSectors" value="Information and communications technology"><span>Information and communications technology</span></label>
+                <label class="cn-chip"><input type="checkbox" class="visually-hidden" name="SelectedSectors" value="Maintenance & Support" checked><span>Maintenance & Support</span></label>
+                <label class="cn-chip"><input type="checkbox" class="visually-hidden" name="SelectedSectors" value="Industrial Services"><span>Industrial Services</span></label>
+                <label class="cn-chip"><input type="checkbox" class="visually-hidden" name="SelectedSectors" value="Construction" checked><span>Construction</span></label>
+                <label class="cn-chip"><input type="checkbox" class="visually-hidden" name="SelectedSectors" value="Legal Services"><span>Legal Services</span></label>
+                <label class="cn-chip"><input type="checkbox" class="visually-hidden" name="SelectedSectors" value="Studies & Research"><span>Studies & Research</span></label>
+                </div>
+            </fieldset>
+            </div>
+          </section>
+
+          <div class="pf-bar" id="profileBar">
+            <p role="status" data-clean="All changes are saved." data-dirty="You have unsaved changes."></p>
+            <button type="button" class="t-btn t-btn--secondary" id="profileUndo" hidden>Cancel</button>
+            <button type="submit" class="t-btn t-btn--primary">Save Changes</button>
+          </div>
+        </div>
+
+        <div class="pf-side">
+          <section class="pf-card" id="security" aria-labelledby="pfSecurity" tabindex="-1">
+            <header class="pf-head"><span class="pf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path opacity="0.4" d="M7 10V8c0-3 1.500-5 5-5s5 2 5 5v2"/><path d="M16.500 21h-9C4.500 21 3.500 20 3.500 17v-3c0-3 1-4 4-4h9c3 0 4 1 4 4v3c0 3-1 4-4 4Z"/><path d="M12 14.500v2"/></svg></span><div><h3 id="pfSecurity">Security</h3><p>The password you use to log in.</p></div></header>
+            <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-toggle="modal" data-bs-target="#changePasswordModal">Change password</button>
+          </section>
+          <section class="pf-card" aria-labelledby="pfPlan">
+            <header class="pf-head"><span class="pf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path opacity="0.4" d="M2.500 9.500h19"/><path d="M6.500 20h11c3 0 4-1 4-4V8c0-3-1-4-4-4h-11c-3 0-4 1-4 4v8c0 3 1 4 4 4Z"/><path d="M6.500 15.500h3"/></svg></span><div><h3 id="pfPlan">Subscription and Payment</h3><p>Your plan, invoices and renewal settings.</p></div></header>
+            <a class="t-btn t-btn--secondary t-btn--block" href="upgrade-ltr.html">Manage subscription</a>
+          </section>
+        </div>
+      </div>
+    </form>
+  </div>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <!--  Flatpickr JS -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+    <!--  Arabic language support -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ar.js"></script>
     <!-- Intl Tel Input JS -->
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.6.0/build/js/intlTelInput.min.js"></script>
 
     <!-- Custom JS -->
+    <script src="js/en/feedback.js"></script>
     <script src="js/main.js"></script>
   <script src="js/user-guide-data.js" defer></script>
   <script src="js/guide-help.js" defer></script>
-    <script src="js/form.js"></script>
+    <script src="js/en/form.js"></script>
     <script src="js/tele.js"></script>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        document.querySelectorAll(".password-toggle").forEach(toggle => {
-          toggle.addEventListener("click", function () {
-            const wrapper = this.closest(".password-wrapper");
-            const input = wrapper.querySelector(".password-input");
-            const icon = this.querySelector("i");
-
-            if (input.type === "password") {
-              input.type = "text";
-              icon.classList.replace("bi-eye", "bi-eye-slash");
-            } else {
-              input.type = "password";
-              icon.classList.replace("bi-eye-slash", "bi-eye");
-            }
-          });
-        });
-      });
-    </script>
-    <script>
-      const modal = document.getElementById('otpVerification');
-      const inputs = modal.querySelectorAll('.verification-input');
-
-      modal.addEventListener('shown.bs.modal', () => {
-        inputs[0].focus(); // Focus first input when modal opens
-      });
-
-      inputs.forEach((input, index) => {
-        input.addEventListener('input', () => {
-          input.value = input.value.replace(/[^0-9]/g, '');
-          if (input.value && index < inputs.length - 1) {
-            inputs[index + 1].focus();
-          }
-        });
-
-        input.addEventListener('keydown', (e) => {
-          if (e.key === "Backspace" && !input.value && index > 0) {
-            inputs[index - 1].focus();
-          }
-        });
-
-        input.addEventListener('paste', (e) => {
-          e.preventDefault();
-          const pasteData = e.clipboardData.getData('text').slice(0, inputs.length);
-          pasteData.split('').forEach((char, i) => {
-            if (inputs[i]) inputs[i].value = char.replace(/[^0-9]/g, '');
-          });
-          if (pasteData.length > 0) {
-            const nextIndex = Math.min(pasteData.length, inputs.length - 1);
-            inputs[nextIndex].focus();
-          }
-        });
-      });
-    </script>
+    <script src="js/profile.js"></script>
+  <!-- Preview only: shows saving and success without a backend. Delete for production. -->
+  <script src="js/feedback-preview.js"></script>
 </body>
 
 </html>

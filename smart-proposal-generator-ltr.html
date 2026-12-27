@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smart Proposal Generator</title>
 
-  <!-- Bootstrap 5 LTR CSS -->
+  <!-- Bootstrap 5 RTL CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <!-- DataTables CSS -->
   <link href="https://cdn.jsdelivr.net/npm/datatables.net-bs5@1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
@@ -16,11 +16,13 @@
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/buttons.css" />
+  <link rel="stylesheet" href="css/services.css">
   <link rel="stylesheet" href="css/spg-chat.css" />
   <link rel="stylesheet" href="css/modals.css">
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!--Notification Modal-->
   <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="centeredModalLabel8" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -38,7 +40,7 @@
           <div class="notification-tabs fw-medium">
             <button class="notification-tab active">All</button>
             <button class="notification-tab">Unread (12)</button>
-            <a href="notifications-ltr.html" class="ms-auto colored">Read All</a>
+            <a href="notifications-ltr.html" class="ms-auto colored">Mark all as read</a>
           </div>
           <div class="notification-list">
             <!-- Today -->
@@ -48,10 +50,10 @@
               </div>
               <div class="notification-content">
                 <h6 class="fz-14 fw-medium mb-10 black-text">Your request has been received</h6>
-                <p class="fz-12 text-gray">تم استلام طلب المنافسة بنجاح، وجار مراجعته من قبل الإدارة.</p>
+                <p class="fz-12 text-gray">Your tender request was received and is under review.</p>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -63,12 +65,12 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 2h10M7 22h10" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M8 2v3.5c0 1.7 1 3.2 2.5 4l1.5.9 1.5-.9C15 8.7 16 7.2 16 5.5V2M8 22v-3.5c0-1.7 1-3.2 2.5-4l1.5-.9 1.5.9c1.5.8 2.5 2.3 2.5 4V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10 19h4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">طلبك قيد المراجعة</div>
-                <div class="fz-12 text-gray">يتم حاليا مراجعة طلب المنافسة، وسيتم إشعارك فور اتخاذ إجراء.
+                <div class="fz-14 fw-medium mb-10 black-text">Your request is under review</div>
+                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any action.
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -80,12 +82,11 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M9.2 14.8l5.6-5.6M14.8 14.8L9.2 9.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">تم رفض الطلب</div>
-                <div class="fz-12 text-gray">We regret to inform you that your tender request has been
-                  rejected. You can review the details to see the reason.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Request rejected</div>
+                <div class="fz-12 text-gray">We are sorry to tell you that your tender request was rejected. You can review the details to see why.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -97,12 +98,12 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M13.3 3.6L5 12.4c-.3.3-.6 1-.7 1.4l-.4 3.2c-.1 1.2.7 2 1.9 1.8l3.2-.5c.4-.1 1.1-.4 1.4-.8l8.3-8.8c1.4-1.5 2.1-3.2-.1-5.3-2.2-2.1-3.9-1.3-5.3.2Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M11.9 5.1c.4 2.8 2.7 4.9 5.5 5.2M3 22h18" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">مطلوب تعديل على الطلب</div>
-                <div class="fz-12 text-gray">يرجى إجراء التعديلات المطلوبة على طلب المنافسة لاستكمال المراجعة.
+                <div class="fz-14 fw-medium mb-10 black-text">The request needs changes</div>
+                <div class="fz-12 text-gray">Please make the required edits on your tender request to continue the review.
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -110,7 +111,7 @@
             </div>
 
             <!-- Yesterday -->
-            <div class="black-text fw-medium mb-3">أمس</div>
+            <div class="black-text fw-medium mb-3">Yesterday</div>
 
             <div class="notification-item">
               <div class="notification-icon pending">
@@ -118,10 +119,10 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Tender closing soon</div>
-                <div class="fz-12 text-gray">تبقى وقت قليل على انتهاء موعد التقديم لهذه المناقصة.</div>
+                <div class="fz-12 text-gray">There is little time left until the submission deadline for this tender.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -133,12 +134,12 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 15a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.4 13.9L7.5 22l4.5-2.5 4.5 2.5-.9-8.1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10 8.5l1.5 1.5 2.5-2.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">تم إعلان الترسية</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Award announced</div>
                 <div class="fz-12 text-gray">The award result for this tender has been announced. You can view the details.
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -146,18 +147,18 @@
             </div>
 
             <!-- Older -->
-            <div class="black-text fw-medium mb-3">5 نوفمبر 2025</div>
+            <div class="black-text fw-medium mb-3">5 November 2025</div>
 
             <div class="notification-item">
               <div class="notification-icon success">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 10.5V8.5L14.5 3H8C5 3 4 4 4 7v10c0 3 1 4 4 4h4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M14.5 3v3c0 2 1 3 3 3H20" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 18.5l2-2 2 2M17.5 16.5V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">تم إرسال العرض المالي</div>
-                <div class="fz-12 text-gray">تم إرسال العرض المالي الخاص بك بنجاح.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Financial proposal sent</div>
+                <div class="fz-12 text-gray">Your financial proposal was sent successfully.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -169,11 +170,11 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8.5 19H8c-4 0-6-1-6-6V8c0-4 2-6 6-6h8c4 0 6 2 6 6v5c0 4-2 6-6 6h-.5c-.3 0-.6.2-.8.4l-1.5 2c-.7.9-1.7.9-2.4 0l-1.5-2c-.2-.2-.5-.4-.8-.4Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M7 8h10M7 13h6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">رد من الإدارة</div>
-                <div class="fz-12 text-gray">قامت الإدارة بإضافة ملاحظة على طلبك. يرجى الاطلاع عليها.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Response from administration</div>
+                <div class="fz-12 text-gray">The administration added a note to your request. Please review it.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -181,7 +182,7 @@
             </div>
             <a href="notifications-ltr.html"
               class="t-btn t-btn--primary t-btn--block">
-              عرض جميع Notifications
+              View all notifications
             </a>
           </div>
         </div>
@@ -208,11 +209,11 @@
         <div class="nav-header d-lg-none d-flex justify-content-between align-items-center mb-4 w-100">
           <a class="navbar-brand m-0" href="index-ltr.html"><img src="images/trsyat-white-logo.svg" alt="Trsyat" /></a>
           <button type="button" class="btn-close btn-close-white" data-bs-toggle="collapse"
-            data-bs-target="#navbarContent" aria-label="Close"></button>
+            data-bs-target="#navbarContent" aria-label="Close the menu"></button>
         </div>
         <div class="navbar-nav gap-4 gap-lg-3 d-flex flex-lg-row flex-column w-100">
-          <div class="search-box position-relative flex-grow-1">
-            <input type="text" class="form-control" placeholder="Search in Dashboard" name="Search" />
+          <form method="get" class="search-box position-relative flex-grow-1 customer-header-search" action="tenders-management-ltr.html">
+            <input type="text" class="form-control" placeholder="Search tenders" name="search" aria-label="Search tenders" maxlength="200" />
             <span class="search-icon position-absolute">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path
@@ -222,7 +223,7 @@
                   stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-          </div>
+          </form>
           <a href="smart-proposal-generator.html" class="nav-link">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g opacity="0.4">
@@ -243,7 +244,7 @@
             <span>العربية</span>
           </a>
 
-          <a href="#" type="button" class="nav-link" data-bs-toggle="modal" data-bs-target="#notificationModal">
+          <button type="button" class="nav-link customer-notification-trigger" data-bs-toggle="modal" data-bs-target="#notificationModal" aria-label="Notifications">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M10.0167 2.42505C7.25841 2.42505 5.01674 4.66672 5.01674 7.42505V9.83338C5.01674 10.3417 4.80007 11.1167 4.54174 11.55L3.58341 13.1417C2.99174 14.125 3.40007 15.2167 4.48341 15.5834C8.07507 16.7834 11.9501 16.7834 15.5417 15.5834C16.5501 15.25 16.9917 14.0584 16.4417 13.1417L15.4834 11.55C15.2334 11.1167 15.0167 10.3417 15.0167 9.83338V7.42505C15.0167 4.67505 12.7667 2.42505 10.0167 2.42505Z"
@@ -258,7 +259,8 @@
                 stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" />
             </svg>
             <span>Notifications</span>
-          </a>
+            <span class="customer-unread-badge" data-inbox-count aria-label="2 unread notifications">2</span>
+          </button>
 
           <a href="user-guide-ltr.html" class="nav-link">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500V20" opacity=".5"/></svg>
@@ -267,7 +269,7 @@
           <div class="dropdown">
             <button class="dropdown-toggle nav-link" type="button" id="dropdownMenuButtonheader"
               data-bs-toggle="dropdown" aria-expanded="false">
-              <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="Header Avatar" />
+              <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="Profile picture" />
               <span class="text-white">Rafat salah</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
                 <path d="M14.6 1.45825L9.16669 6.89159C8.52502 7.53325 7.47503 7.53325 6.83336 6.89159L1.40002 1.45825"
@@ -293,7 +295,7 @@
                 </a>
               </li>
               <li>
-                <a class="dropdown-item" href="profile-ltr.html">
+                <a class="dropdown-item" href="profile-ltr.html#security">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path opacity="0.34"
                       d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
@@ -304,12 +306,12 @@
                       stroke="black" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
                       stroke-linejoin="round" />
                   </svg>
-                  الأعدادت
+                  Settings
                 </a>
               </li>
               <hr class="m-0">
               <li>
-                <a class="dropdown-item" href="login-ltr.html">
+                <a class="dropdown-item" href="create-account-ltr.html">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M15.0996 7.56023C14.7896 3.96023 12.9396 2.49023 8.88961 2.49023H8.75961C4.28961 2.49023 2.49961 4.28023 2.49961 8.75023V15.2702C2.49961 19.7402 4.28961 21.5302 8.75961 21.5302H8.88961C12.9096 21.5302 14.7596 20.0802 15.0896 16.5402"
@@ -324,7 +326,7 @@
                         stroke-linecap="round" stroke-linejoin="round" />
                     </g>
                   </svg>
-                  الخروج
+                  Log out
                 </a>
               </li>
             </ul>
@@ -337,11 +339,12 @@
           <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade account</a>
         </div>
       </div>
+    </div>
   </nav>
 
   <!-- Main Content -->
-  <div class="container-fluid main-content">
-    <nav class="nav-tabs">
+  <div class="container-fluid main-content" id="main-content" tabindex="-1">
+    <nav class="nav-tabs" aria-label="Account sections">
       <div class="nav page-tabs" id="tabsContainer">
         <a href="index-ltr.html" class="nav-link">
           <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
@@ -390,60 +393,15 @@
           </svg>
           <span>Tender Results</span>
         </a>
-        <a href="smart-proposal-generator-ltr.html" class="nav-link active">
+        <a href="smart-proposal-generator-ltr.html" class="nav-link active" aria-current="page">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M8.33333 3.33333L9.42083 6.27167C9.65 6.89 9.765 7.19917 9.98333 7.4175C10.2017 7.63583 10.5108 7.75083 11.1292 7.98L14.1667 9.16667L11.1292 10.2875C10.5108 10.5167 10.2017 10.6317 9.98333 10.85C9.765 11.0683 9.65 11.3775 9.42083 11.9958L8.33333 15L7.24583 11.9958C7.01667 11.3775 6.90167 11.0683 6.68333 10.85C6.465 10.6317 6.15583 10.5167 5.5375 10.2875L2.5 9.16667L5.5375 7.98C6.15583 7.75083 6.465 7.63583 6.68333 7.4175C6.90167 7.19917 7.01667 6.89 7.24583 6.27167L8.33333 3.33333Z" stroke="#6F6F6F" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M15 1.66667V5M16.6667 3.33333H13.3333M15.8333 13.3333V16.6667M17.5 15H14.1667" stroke="#6F6F6F" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Smart Proposal Generator</span>
         </a>
         <a href="proposals-consultations-ltr.html" class="nav-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-            <path opacity="0.4"
-              d="M12.6312 6.50663V8.59995C12.6312 8.73329 12.6245 8.86662 12.6112 8.99329C12.4912 10.4066 11.6578 11.1133 10.1245 11.1133H9.91783C9.78449 11.1133 9.65783 11.1733 9.58449 11.28L8.95782 12.12C8.67782 12.4933 8.23117 12.4933 7.95117 12.12L7.3245 11.28C7.25784 11.1933 7.1045 11.1133 6.99117 11.1133H6.78451C5.11117 11.1133 4.27783 10.7 4.27783 8.60663V6.51328C4.27783 4.97995 4.98449 4.14663 6.39783 4.02663C6.52449 4.0133 6.65782 4.00663 6.79116 4.00663H10.1445C11.7912 3.99996 12.6312 4.83996 12.6312 6.50663Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <path
-              d="M6.4445 14.6666H10.4445C13.7778 14.6666 15.1112 13.3333 15.1112 9.99992V5.99992C15.1112 2.66659 13.7778 1.33325 10.4445 1.33325H6.4445C3.11117 1.33325 1.77783 2.66659 1.77783 5.99992V9.99992C1.77783 13.3333 3.11117 14.6666 6.4445 14.6666Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>Proposals &amp; Consultations</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12.500 8a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0ZM2.500 19.500c.6-3.500 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c1.900.8 3.100 2.500 3.500 5" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Proposals by the Trsyat Team</span>
         </a>
-        <div class="dropdown">
-          <button class="dropdown-toggle nav-link w-100" type="button" id="allTenders" data-bs-toggle="dropdown"
-            aria-expanded="false">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-              <path
-                d="M11.92 6.92008V9.07341C11.92 10.8667 11.2 11.5868 9.40666 11.5868H7.25332C5.45999 11.5868 4.73999 10.8667 4.73999 9.07341V6.92008C4.73999 5.12675 5.45999 4.40674 7.25332 4.40674H9.40666C11.2067 4.4134 11.92 5.12675 11.92 6.92008Z"
-                stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4"
-                d="M14.9998 3.84658V5.99992C14.9998 7.79325 14.2798 8.51324 12.4865 8.51324H11.9198V6.92659C11.9198 5.13326 11.1998 4.41325 9.40649 4.41325H7.81982V3.84658C7.81982 2.05324 8.53982 1.33325 10.3332 1.33325H12.4865C14.2798 1.33325 14.9998 2.05324 14.9998 3.84658Z"
-                stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4"
-                d="M1.6665 12.1532V9.9999C1.6665 8.20656 2.3865 7.48657 4.17984 7.48657H4.7465V9.07322C4.7465 10.8666 5.4665 11.5866 7.25984 11.5866H8.8465V12.1532C8.8465 13.9466 8.1265 14.6666 6.33317 14.6666H4.17984C2.3865 14.6666 1.6665 13.9466 1.6665 12.1532Z"
-                stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span class="d-flex align-items-center gap-2">
-              <span>All Tenders</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M16.6004 7.45898L11.1671 12.8923C10.5254 13.534 9.47539 13.534 8.83372 12.8923L3.40039 7.45898"
-                  stroke="black" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </span>
-          </button>
-          <ul class="dropdown-menu main-menu" aria-labelledby="allTenders">
-            <li>
-              <a class="dropdown-item" href="etimated-tenders-ltr.html">
-                <img src="images/Etimated-Logo.svg" alt="Etimated">
-                Etimad Tenders
-              </a>
-            </li>
-            <li>
-              <a class="dropdown-item" href="forsa-tenders-ltr.html">
-                <img src="images/Forsa-Logo.svg" alt="Forsa">
-                Forsa Tenders
-              </a>
-            </li>
-          </ul>
-        </div>
+
         <!-- More Button (Ellipsis) -->
         <div class="dropdown">
           <button id="moreMenuBtn" class="nav-link more-btn dropdown-toggle" style="display: none">
@@ -463,10 +421,12 @@
         <h2 class="active">Smart Proposal Generator</h2>
       </div>
       <button type="button" data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
-        <span>Video Guide</span>
+        <span>How-to video</span>
         <img src="images/play-cricle.svg" alt="How-to video">
       </button>
     </div>
+    <!-- Outside the plan, js/service-intro.js explains the service above this part. The backend can then leave it empty. -->
+    <div class="sv-page" data-service="writer">
     <div class="dash-widget sm-0 p-lg-4 spg-root">
       <div class="row g-lg-4">
         <div class="col-12 col-lg-3 spg-projects-sidebar-col">
@@ -547,7 +507,7 @@
               <div class="text-center py-4 d-none">
                 <p class="fz-14 text-gray">No projects yet. Start by adding a new project.</p>
               </div>
-              <button type="button" class="spc-side-usage spc-side-usage--list" data-bs-toggle="modal" data-bs-target="#spgUsageModal"><svg class="spc-side-usage-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.500 14.500A9 9 0 1 1 9.500 3.500"/><path d="M13.500 3a7.500 7.500 0 0 1 7.500 7.500h-7.500V3Z"/></svg><span class="spc-side-usage-text"><span class="spc-side-usage-name"><span data-src="plan">Usage</span><span data-src="extra">Additional balance</span></span><span class="spc-side-usage-val" data-src="extra"><span class="ff-inter" data-tkn-extra>80%</span> left</span></span><svg class="spc-side-usage-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+              <button type="button" class="spc-side-usage spc-side-usage--list" data-bs-toggle="modal" data-bs-target="#spgUsageModal"><svg class="spc-side-usage-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.500 14.500A9 9 0 1 1 9.500 3.500"/><path d="M13.500 3a7.500 7.500 0 0 1 7.500 7.500h-7.500V3Z"/></svg><span class="spc-side-usage-text"><span class="spc-side-usage-name"><span data-src="plan">Usage</span><span data-src="extra">Additional balance</span></span><span class="spc-side-usage-val" data-src="extra">Left: <span class="ff-inter" data-tkn-extra>80%</span> from your balance</span></span><svg class="spc-side-usage-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 24 0)"><path d="m9 6 6 6-6 6"/></g></svg></button>
             </div>
           </div>
         </div>
@@ -574,7 +534,7 @@
               <div class="row g-3 g-lg-4">
                 <div class="col-12">
                   <button type="button"
-                    class="service-choice-card stat-card spg-path-card w-100 border-0 text-start d-flex align-items-center gap-3"
+                    class="service-choice-card stat-card spg-path-card w-100 border-0 text-end d-flex align-items-center gap-3"
                     data-proposal-type="government">
                     <div class="service-choice-icon crown">
                       <img src="images/outlined-File.svg" alt="" width="24" height="24">
@@ -587,7 +547,7 @@
                 </div>
                 <div class="col-12">
                   <button type="button"
-                    class="service-choice-card stat-card spg-path-card w-100 border-0 text-start d-flex align-items-center gap-3"
+                    class="service-choice-card stat-card spg-path-card w-100 border-0 text-end d-flex align-items-center gap-3"
                     data-proposal-type="private">
                     <div class="service-choice-icon bell">
                       <img src="images/File-Text.svg" alt="" width="24" height="24">
@@ -600,7 +560,7 @@
                 </div>
                 <div class="col-12">
                   <div
-                    class="service-choice-card stat-card spg-path-card spg-path-card--disabled w-100 text-start d-flex align-items-center gap-3"
+                    class="service-choice-card stat-card spg-path-card spg-path-card--disabled w-100 text-end d-flex align-items-center gap-3"
                     aria-disabled="true">
                     <div class="service-choice-icon bell opacity-50">
                       <img src="images/document-normal.svg" alt="" width="24" height="24">
@@ -638,7 +598,7 @@
 
               <div id="spgWizardSteps">
                 <div class="spg-wizard-step" data-step="1">
-                  <p class="fz-14 text-gray mb-4">Enter the tender or project name and tender number to link the proposal to the correct competition.</p>
+                  <p class="fz-14 text-gray mb-4">Enter the tender or project name and the reference number to link the proposal to the right tender.</p>
                   <div class="row g-3">
                     <div class="col-12">
                       <label class="form-label" for="spgProjectName">Tender / project name <span class="red-colored" aria-hidden="true">*</span></label>
@@ -647,8 +607,7 @@
                     </div>
                     <div class="col-12">
                       <label class="form-label" for="spgTenderNumber">Reference number</label>
-                      <input type="text" class="form-control" id="spgTenderNumber" placeholder="e.g. 250739020707"
-                        dir="ltr" />
+                      <input type="text" class="form-control" id="spgTenderNumber" placeholder="e.g. 250739020707" />
                     </div>
                   </div>
                 </div>
@@ -656,7 +615,7 @@
                                     <div id="spgDocumentsPanel" class="spg-collection-section">
                     <h6 class="black-text fz-14 mb-2">Tender documents <span class="red-colored" aria-hidden="true">*</span><span class="visually-hidden">(required)</span></h6>
                     <p class="fz-12 text-gray mb-3">Enter document details, then upload the file. Add at least one document to continue.</p>
-                    <div class="info-note warning mb-3 d-none" id="spgDocumentsRequired" role="alert">Add at least one tender document before continuing.</div>
+                    <div class="info-note error mb-3 d-none" id="spgDocumentsRequired" role="alert">Add at least one tender document before you continue.</div>
 
                     <div class="tender-card p-3 bg-white mb-4 spg-collection-form-card" id="spgDocumentFormCard">
                       <div class="row g-3">
@@ -853,7 +812,7 @@
                           <input type="text" class="form-control" id="spgTeamDraftJobTitle" autocomplete="off" />
                         </div>
                         <div class="col-12 col-md-6">
-                          <label class="form-label" for="spgTeamDraftDegree">Degree</label>
+                          <label class="form-label" for="spgTeamDraftDegree">Qualification</label>
                           <input type="text" class="form-control" id="spgTeamDraftDegree" autocomplete="off" />
                         </div>
                         <div class="col-12 col-md-6">
@@ -903,8 +862,7 @@
                         <span class="fz-12 text-gray flex-grow-1">Editing saved member</span>
                         <button type="button" class="t-btn t-btn--secondary t-btn--sm"
                           id="spgTeamEditCancel">Cancel</button>
-                        <button type="button" class="t-btn t-btn--primary t-btn--sm" id="spgTeamEditSave">Save
-                          changes</button>
+                        <button type="button" class="t-btn t-btn--primary t-btn--sm" id="spgTeamEditSave">Save changes</button>
                       </div>
                       <div class="red-colored fz-12 d-none mt-2" id="spgTeamFormError"></div>
                     </div>
@@ -926,8 +884,8 @@
                             <tr data-spg-server-row="1" data-spg-entry-id="team-1" data-spg-name="Ahmed Mohammed Ali"
                               data-spg-nationality="Saudi" data-spg-job-title="Project manager"
                               data-spg-degree="B.Sc. Civil Engineering" data-spg-years="12"
-                              data-spg-experiences="إدارة مشاريع بنية تحتية حكومية وتشغيل فرق متعددة التخصصات."
-                              data-spg-summary="مدير مشاريع بخبرة في التخطيط والتنفيذ والتسليم وفق الجداول المعتمدة."
+                              data-spg-experiences="Managing government infrastructure projects and running multidisciplinary teams."
+                              data-spg-summary="A project manager experienced in planning, execution and delivery on approved schedules."
                               data-spg-cv-file-name="cv-ahmed-ali.pdf">
                               <td data-label="Employee name">
                                 <span class="text-dark-gray fw-medium">Ahmed Mohammed Ali</span>
@@ -965,8 +923,8 @@
                             <tr data-spg-server-row="1" data-spg-entry-id="team-2" data-spg-name="Sara Khalid Al-Otaibi"
                               data-spg-nationality="Saudi" data-spg-job-title="Systems engineer"
                               data-spg-degree="M.Sc. Computer Science" data-spg-years="8"
-                              data-spg-experiences="تحليل الأنظمة وربط الخدمات الإلكترونية وإعداد وثائق الحلول الفنية."
-                              data-spg-summary="Systems engineer متخصصة في التكامل التقني وجودة التسليم."
+                              data-spg-experiences="Analysing systems, connecting digital services and preparing technical solution documents."
+                              data-spg-summary="A systems engineer specialised in technical integration and delivery quality."
                               data-spg-cv-file-name="cv-sara-otaibi.pdf">
                               <td data-label="Employee name">
                                 <span class="text-dark-gray fw-medium">Sara Khalid Al-Otaibi</span>
@@ -1004,8 +962,8 @@
                             <tr data-spg-server-row="1" data-spg-entry-id="team-3"
                               data-spg-name="Fahad Abdulrahman Al-Qahtani" data-spg-nationality="Saudi"
                               data-spg-job-title="Cost accountant" data-spg-degree="B.Sc. Accounting" data-spg-years="6"
-                              data-spg-experiences="إعداد العروض المالية ومتابعة التكاليف ومطابقة بنود الكميات."
-                              data-spg-summary="Cost accountant مسؤول عن دقة التسعير والتقارير المالية للعرض."
+                              data-spg-experiences="Preparing financial proposals, tracking costs and matching bill of quantities items."
+                              data-spg-summary="A cost accountant responsible for accurate pricing and the proposal’s financial reports."
                               data-spg-cv-file-name="cv-fahad-qahtani.pdf">
                               <td data-label="Employee name">
                                 <span class="text-dark-gray fw-medium">Fahad Abdulrahman Al-Qahtani</span>
@@ -1087,11 +1045,11 @@
                             dir="ltr" />
                         </div>
                         <div class="col-4 col-md-4">
-                          <label class="form-label" for="spgContractDraftDuration">duration</label>
+                          <label class="form-label" for="spgContractDraftDuration">Project duration</label>
                           <input type="text" class="form-control" id="spgContractDraftDuration" autocomplete="off" />
                         </div>
                         <div class="col-4 col-md-4">
-                          <label class="form-label" for="spgContractDraftCost">cost</label>
+                          <label class="form-label" for="spgContractDraftCost">Project cost</label>
                           <input type="text" class="form-control" id="spgContractDraftCost" autocomplete="off"
                             dir="ltr" />
                         </div>
@@ -1123,8 +1081,7 @@
                         <span class="fz-12 text-gray flex-grow-1">Editing saved contract/project</span>
                         <button type="button" class="t-btn t-btn--secondary t-btn--sm"
                           id="spgContractEditCancel">Cancel</button>
-                        <button type="button" class="t-btn t-btn--primary t-btn--sm" id="spgContractEditSave">Save
-                          changes</button>
+                        <button type="button" class="t-btn t-btn--primary t-btn--sm" id="spgContractEditSave">Save changes</button>
                       </div>
                       <div class="red-colored fz-12 d-none mt-2" id="spgContractFormError"></div>
                     </div>
@@ -1345,20 +1302,20 @@
 
               <div
                 class="d-flex align-items-center justify-content-between gap-3 mt-4 pt-3 spg-wizard-actions">
-                <button type="button" class="t-btn t-btn--secondary" id="spgWizardPrev"> <svg
-                    xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path d="M7.975 4.94165L2.91666 10.0000L7.975 15.0583" stroke="currentColor" stroke-width="1.5"
+                <button type="button" class="t-btn t-btn--secondary t-btn--back" id="spgWizardPrev"> <svg
+                    xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><g transform="matrix(-1 0 0 1 20 0)">
+                    <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5"
                       stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                    <path opacity="0.4" d="M17.0833 10H3.05829" stroke="currentColor" stroke-width="1.5"
+                    <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5"
                       stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                  </svg> Back</button>
-                <button type="button" class="t-btn t-btn--primary" id="spgWizardNext">Next <svg
-                    xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
-                    <path d="M12.5251 5.44172L17.5835 10.5L12.5251 15.5583" stroke="currentColor" stroke-width="1.5"
+                  </g></svg> Back</button>
+                <button type="button" class="t-btn t-btn--primary t-btn--next" id="spgWizardNext">Next <svg
+                    xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none"><g transform="matrix(-1 0 0 1 21 0)">
+                    <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="currentColor" stroke-width="1.5"
                       stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                    <path opacity="0.4" d="M3.417 10.5H17.442" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"
+                    <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"
                       stroke-linecap="round" stroke-linejoin="round"></path>
-                  </svg></button>
+                  </g></svg></button>
               </div>
             </section>
 
@@ -1504,7 +1461,7 @@
             </section>
 
             <!-- Proposal ready. Same pattern as the pricing "ملخص التكلفة" step. -->
-            <!-- Chat workspace, works like a chat assistant (css/spg-chat.css, js/spg-chat.js).
+            <!-- Chat workspace (css/spg-chat.css, js/spg-chat.js).
                  Backend hooks and events are listed at the top of js/spg-chat.js. -->
             <section id="spgViewReady" class="spg-view d-none spc" aria-labelledby="spcTitle">
               <!-- Same design as the projects list on the start page (#spgProjectsSidebar) -->
@@ -1554,7 +1511,7 @@
                     </button>
                   </div>
                   <p class="spc-side-none" hidden>No projects match.</p>
-                  <button type="button" class="spc-side-usage" data-bs-toggle="modal" data-bs-target="#spgUsageModal"><svg class="spc-side-usage-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.500 14.500A9 9 0 1 1 9.500 3.500"/><path d="M13.500 3a7.500 7.500 0 0 1 7.500 7.500h-7.500V3Z"/></svg><span class="spc-side-usage-text"><span class="spc-side-usage-name"><span data-src="plan">Usage</span><span data-src="extra">Additional balance</span></span><span class="spc-side-usage-val" data-src="extra"><span class="ff-inter" data-tkn-extra>80%</span> left</span></span><svg class="spc-side-usage-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+                  <button type="button" class="spc-side-usage" data-bs-toggle="modal" data-bs-target="#spgUsageModal"><svg class="spc-side-usage-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.500 14.500A9 9 0 1 1 9.500 3.500"/><path d="M13.500 3a7.500 7.500 0 0 1 7.500 7.500h-7.500V3Z"/></svg><span class="spc-side-usage-text"><span class="spc-side-usage-name"><span data-src="plan">Usage</span><span data-src="extra">Additional balance</span></span><span class="spc-side-usage-val" data-src="extra">Left: <span class="ff-inter" data-tkn-extra>80%</span> from your balance</span></span><svg class="spc-side-usage-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 24 0)"><path d="m9 6 6 6-6 6"/></g></svg></button>
                 </div>
               </aside>
               <div class="spc-side-back" data-spc-side aria-hidden="true"></div>
@@ -1623,7 +1580,7 @@
                     <div class="spc-composer-row">
                       <button type="button" class="spc-icon" id="spcAttach" aria-label="Attach files" title="Attach files"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
                       <input type="file" id="spcFiles" multiple hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
-                      <button type="submit" class="spc-send" id="spcSend" data-label-send="Send" data-label-stop="Stop" aria-label="Send" disabled><span class="spc-send-up"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg></span><span class="spc-send-stop"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></span></button>
+                      <button type="submit" class="spc-send" id="spcSend" data-label-send="Send" data-label-stop="Off" aria-label="Send" disabled><span class="spc-send-up"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg></span><span class="spc-send-stop"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></span></button>
                     </div>
                   </form>
                 </div>
@@ -1656,7 +1613,7 @@
                     <div class="spg-doc-pages">
                           <article class="spg-page" id="spgTechPage1" data-spg-page="1" aria-label="Page 1 of 5">
                             <!-- Backend: replace the sample content with the rendered page image:
-                                 <img src="…/pages/1.png" alt="Page 1" loading="lazy" class="spg-page-img"> -->
+                                 <img src="…/pages/1.png" alt="صفحة 1" loading="lazy" class="spg-page-img"> -->
                             <div class="spg-page-sheet">
                             <div class="spg-p-cover"><img src="images/trsyat-logo.svg" alt="" class="spg-p-logo"><p class="spg-p-kicker">Technical proposal</p><h3 class="spg-p-title">Supply and installation of fire suppression systems</h3>
                           <dl class="spg-p-meta"><div><dt>Reference number</dt><dd class="ff-inter">250739020707</dd></div><div><dt>Submitted by</dt><dd>Example Contracting Co.</dd></div><div><dt>Date</dt><dd class="ff-inter">19-12-2026</dd></div></dl></div>
@@ -1665,7 +1622,7 @@
                           </article>
                           <article class="spg-page" id="spgTechPage2" data-spg-page="2" aria-label="Page 2 of 5">
                             <!-- Backend: replace the sample content with the rendered page image:
-                                 <img src="…/pages/2.png" alt="Page 2" loading="lazy" class="spg-page-img"> -->
+                                 <img src="…/pages/2.png" alt="صفحة 2" loading="lazy" class="spg-page-img"> -->
                             <div class="spg-page-sheet">
                             <p class="spg-p-kicker">Section 1</p><h3 class="spg-p-h">Project understanding</h3><p class="spg-p-sub">Scope of work</p><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span><span class="spg-ln" style="width:98%"></span><span class="spg-ln" style="width:70%"></span><span class="spg-ln" style="width:100%"></span><p class="spg-p-sub">Project objectives</p><ul class="spg-p-list"><li><span class="spg-ln" style="width:80%"></span></li><li><span class="spg-ln" style="width:66%"></span></li><li><span class="spg-ln" style="width:74%"></span></li></ul><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span><span class="spg-ln" style="width:98%"></span><span class="spg-ln" style="width:70%"></span>
                             </div>
@@ -1673,7 +1630,7 @@
                           </article>
                           <article class="spg-page" id="spgTechPage3" data-spg-page="3" aria-label="Page 3 of 5">
                             <!-- Backend: replace the sample content with the rendered page image:
-                                 <img src="…/pages/3.png" alt="Page 3" loading="lazy" class="spg-page-img"> -->
+                                 <img src="…/pages/3.png" alt="صفحة 3" loading="lazy" class="spg-page-img"> -->
                             <div class="spg-page-sheet">
                             <p class="spg-p-kicker">Section 2</p><h3 class="spg-p-h">Methodology and plan</h3><p class="spg-p-updated">Updated in version 2</p><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span><p class="spg-p-sub">Delivery phases</p>
                         <table class="spg-p-table"><thead><tr><th>Phase</th><th>Duration</th><th>Output</th></tr></thead><tbody><tr><td>Study and design</td><td>4 weeks</td><td>Approved drawings</td></tr><tr><td>Supply</td><td>6 weeks</td><td>Compliant materials, receipts</td></tr><tr><td>Installation</td><td>6 weeks</td><td>Installed network</td></tr><tr><td>Test and handover</td><td>2 weeks</td><td>Running system, handover</td></tr></tbody></table><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span><span class="spg-ln" style="width:98%"></span>
@@ -1682,17 +1639,17 @@
                           </article>
                           <article class="spg-page" id="spgTechPage4" data-spg-page="4" aria-label="Page 4 of 5">
                             <!-- Backend: replace the sample content with the rendered page image:
-                                 <img src="…/pages/4.png" alt="Page 4" loading="lazy" class="spg-page-img"> -->
+                                 <img src="…/pages/4.png" alt="صفحة 4" loading="lazy" class="spg-page-img"> -->
                             <div class="spg-page-sheet">
-                            <p class="spg-p-kicker">Section 3</p><h3 class="spg-p-h">Project team</h3><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span><table class="spg-p-table"><thead><tr><th>Role</th><th>Experience</th><th>Certificates</th></tr></thead><tbody><tr><td>Project manager</td><td>15 years</td><td>PMP</td></tr><tr><td>Safety engineer</td><td>10 years</td><td>NFPA</td></tr><tr><td>Site supervisor</td><td>8 years</td><td>OSHA</td></tr><tr><td>Electrical engineer</td><td>7 years</td><td>SCE</td></tr></tbody></table><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span><span class="spg-ln" style="width:98%"></span><span class="spg-ln" style="width:70%"></span>
+                            <p class="spg-p-kicker">Section 3</p><h3 class="spg-p-h">Team</h3><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span><table class="spg-p-table"><thead><tr><th>Role</th><th>Experience</th><th>Certificates</th></tr></thead><tbody><tr><td>Project manager</td><td>15 years</td><td>PMP</td></tr><tr><td>Safety engineer</td><td>10 years</td><td>NFPA</td></tr><tr><td>Site supervisor</td><td>8 years</td><td>OSHA</td></tr><tr><td>Electrical engineer</td><td>7 years</td><td>SCE</td></tr></tbody></table><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span><span class="spg-ln" style="width:98%"></span><span class="spg-ln" style="width:70%"></span>
                             </div>
                             <span class="spg-page-num ff-inter">4</span>
                           </article>
                           <article class="spg-page" id="spgTechPage5" data-spg-page="5" aria-label="Page 5 of 5">
                             <!-- Backend: replace the sample content with the rendered page image:
-                                 <img src="…/pages/5.png" alt="Page 5" loading="lazy" class="spg-page-img"> -->
+                                 <img src="…/pages/5.png" alt="صفحة 5" loading="lazy" class="spg-page-img"> -->
                             <div class="spg-page-sheet">
-                            <p class="spg-p-kicker">Section 4</p><h3 class="spg-p-h">Experience and past contracts</h3><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span><p class="spg-p-sub">Similar contracts</p><table class="spg-p-table"><thead><tr><th>Client</th><th>Project</th><th>Year</th></tr></thead><tbody><tr><td>Riyadh Municipality</td><td>Suppression for admin buildings</td><td>2025</td></tr><tr><td>King Saud University</td><td>Alarm system upgrade</td><td>2024</td></tr></tbody></table><p class="spg-p-sub">Certificates</p><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span><span class="spg-ln" style="width:98%"></span>
+                            <p class="spg-p-kicker">Section 4</p><h3 class="spg-p-h">Experience and past contracts</h3><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span><p class="spg-p-sub">Similar contracts</p><table class="spg-p-table"><thead><tr><th>Entity</th><th>Project</th><th>Year</th></tr></thead><tbody><tr><td>Riyadh Region Municipality</td><td>Suppression for admin buildings</td><td>2025</td></tr><tr><td>King Saud University</td><td>Alarm system upgrade</td><td>2024</td></tr></tbody></table><p class="spg-p-sub">Certificates</p><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span><span class="spg-ln" style="width:98%"></span>
                             </div>
                             <span class="spg-page-num ff-inter">5</span>
                           </article>
@@ -1705,16 +1662,16 @@
                     <div class="spg-doc-pages">
                           <article class="spg-page" id="spgFinPage1" data-spg-page="1" aria-label="Page 1 of 2">
                             <!-- Backend: replace the sample content with the rendered page image:
-                                 <img src="…/pages/1.png" alt="Page 1" loading="lazy" class="spg-page-img"> -->
+                                 <img src="…/pages/1.png" alt="صفحة 1" loading="lazy" class="spg-page-img"> -->
                             <div class="spg-page-sheet">
-                            <p class="spg-p-kicker">Financial proposal</p><h3 class="spg-p-h">Bill of quantities</h3><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span>
+                            <p class="spg-p-kicker">Financial proposal</p><h3 class="spg-p-h">Bill of quantities and prices</h3><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span>
                         <table class="spg-p-table"><thead><tr><th>Item</th><th>Unit</th><th>Qty</th><th>Total (SAR)</th></tr></thead><tbody><tr><td>Fire pumps</td><td>No.</td><td>4</td><td><span class='ff-inter'>320,000</span></td></tr><tr><td>Pipe network</td><td>m</td><td><span class='ff-inter'>1,200</span></td><td><span class='ff-inter'>540,000</span></td></tr><tr><td>Control panels</td><td>No.</td><td>6</td><td><span class='ff-inter'>210,000</span></td></tr><tr><td>Sprinklers</td><td>No.</td><td><span class='ff-inter'>850</span></td><td><span class='ff-inter'>212,500</span></td></tr><tr><td>Install and commission</td><td>Lump sum</td><td>1</td><td><span class='ff-inter'>180,000</span></td></tr></tbody></table><span class="spg-ln" style="width:100%"></span><span class="spg-ln" style="width:96%"></span><span class="spg-ln" style="width:92%"></span>
                             </div>
                             <span class="spg-page-num ff-inter">1</span>
                           </article>
                           <article class="spg-page" id="spgFinPage2" data-spg-page="2" aria-label="Page 2 of 2">
                             <!-- Backend: replace the sample content with the rendered page image:
-                                 <img src="…/pages/2.png" alt="Page 2" loading="lazy" class="spg-page-img"> -->
+                                 <img src="…/pages/2.png" alt="صفحة 2" loading="lazy" class="spg-page-img"> -->
                             <div class="spg-page-sheet">
                             <p class="spg-p-kicker">Financial proposal</p><h3 class="spg-p-h">Total and payment terms</h3>
                         <table class="spg-p-table"><thead><tr><th>Item</th><th>Value (SAR)</th></tr></thead><tbody><tr><td>Total before VAT</td><td><span class='ff-inter'>1,462,500</span></td></tr><tr><td>VAT 15%</td><td><span class='ff-inter'>219,375</span></td></tr></tbody><tfoot><tr><td colspan="1">Total incl. VAT</td><td><span class='ff-inter'>1,681,875</span></td></tr></tfoot></table>
@@ -1743,14 +1700,14 @@
                           <span class="spgw-cons-mark is-alert" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 6.66667V10.8333M9.99542 13.3333H10.0029" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                           <div class="spgw-cons-body">
                             <h4 class="spgw-cons-title">A 2% bid bond is required</h4>
-                            <p class="spgw-cons-desc">The terms require an initial bank guarantee of 2% of the bid value, valid for 90 days.</p><div class="spgw-cons-foot"><a href="#spgFinPage2" class="spgw-cons-link" data-spgw-open="fin" data-spg-goto="2"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Financial proposal · Page <span class="ff-inter">2</span> · Total and payment terms</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Add the bid bond clause to the payment terms in the financial proposal"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
+                            <p class="spgw-cons-desc">The terms require an initial bank guarantee of 2% of the bid value, valid for 90 days.</p><div class="spgw-cons-foot"><a href="#spgFinPage2" class="spgw-cons-link" data-spgw-open="fin" data-spg-goto="2"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Financial proposal · Page <span class="ff-inter">2</span> · Total and payment terms</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Add a bid bond paragraph to the payment terms in the financial proposal"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
                           </div>
                         </li>
                         <li class="spgw-cons-item" data-spgw-cat="alert">
                           <span class="spgw-cons-mark is-alert" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 6.66667V10.8333M9.99542 13.3333H10.0029" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                           <div class="spgw-cons-body">
                             <h4 class="spgw-cons-title">Site visit is mandatory</h4>
-                            <p class="spgw-cons-desc">The terms require a site visit before submitting and the visit record attached to the technical proposal.</p><div class="spgw-cons-foot"><a href="#spgTechPage2" class="spgw-cons-link" data-spgw-open="tech" data-spg-goto="2"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Technical proposal · Page <span class="ff-inter">2</span> · Project understanding</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Mention the site visit record in the project understanding section"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
+                            <p class="spgw-cons-desc">The terms require a site visit before submitting and the visit record attached to the technical proposal.</p><div class="spgw-cons-foot"><a href="#spgTechPage2" class="spgw-cons-link" data-spgw-open="tech" data-spg-goto="2"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Technical proposal · Page <span class="ff-inter">2</span> · Project understanding</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Add a reference to the site visit report in the project understanding section"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
                           </div>
                         </li>
                       </ul>
@@ -1769,14 +1726,14 @@
                           <span class="spgw-cons-mark is-warn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10 7.5V11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17.8417H4.95C2.05833 17.8417 0.85 15.775 2.25 13.25L4.85 8.56667L7.3 4.16667C8.78333 1.49167 11.2167 1.49167 12.7 4.16667L15.15 8.575L17.75 13.2583C19.15 15.7833 17.9333 17.85 15.05 17.85H10V17.8417Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M9.99542 14.1667H10.0029" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                           <div class="spgw-cons-body">
                             <h4 class="spgw-cons-title">Unit mismatch in the pipe network item</h4>
-                            <p class="spgw-cons-desc">The financial proposal uses "m" while the tender bill of quantities uses "linear m". The item could be excluded.</p><div class="spgw-cons-foot"><a href="#spgFinPage1" class="spgw-cons-link" data-spgw-open="fin" data-spg-goto="1"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Financial proposal · Page <span class="ff-inter">1</span> · Bill of quantities</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Match the pipe network unit to the tender bill of quantities"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
+                            <p class="spgw-cons-desc">The financial proposal uses "m" while the tender bill of quantities uses "linear m". The item could be excluded.</p><div class="spgw-cons-foot"><a href="#spgFinPage1" class="spgw-cons-link" data-spgw-open="fin" data-spg-goto="1"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Financial proposal · Page <span class="ff-inter">1</span> · Bill of quantities</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Match the unit of measure of the piping network item to the bill of quantities in the tender documents"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
                           </div>
                         </li>
                         <li class="spgw-cons-item" data-spgw-cat="warn">
                           <span class="spgw-cons-mark is-warn" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10 7.5V11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 17.8417H4.95C2.05833 17.8417 0.85 15.775 2.25 13.25L4.85 8.56667L7.3 4.16667C8.78333 1.49167 11.2167 1.49167 12.7 4.16667L15.15 8.575L17.75 13.2583C19.15 15.7833 17.9333 17.85 15.05 17.85H10V17.8417Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M9.99542 14.1667H10.0029" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                           <div class="spgw-cons-body">
                             <h4 class="spgw-cons-title">Saudization ratio of the team is missing</h4>
-                            <p class="spgw-cons-desc">The terms ask for the share of Saudi staff in the delivery team; it is not stated in the team section.</p><div class="spgw-cons-foot"><a href="#spgTechPage4" class="spgw-cons-link" data-spgw-open="tech" data-spg-goto="4"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Technical proposal · Page <span class="ff-inter">4</span> · Project team</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Add the share of Saudi staff to the project team section"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
+                            <p class="spgw-cons-desc">The terms ask for the share of Saudi staff in the delivery team; it is not stated in the team section.</p><div class="spgw-cons-foot"><a href="#spgTechPage4" class="spgw-cons-link" data-spgw-open="tech" data-spg-goto="4"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Technical proposal · Page <span class="ff-inter">4</span> · Project team</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Add the share of Saudi staff to the team section"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
                           </div>
                         </li>
                       </ul>
@@ -1788,21 +1745,21 @@
                           <span class="spgw-cons-mark is-tip" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M6.91667 15.0333V14.0667C5 12.9083 3.425 10.65 3.425 8.25C3.425 4.125 7.21667 0.891667 11.5 1.825C13.3833 2.24167 15.0333 3.49167 15.8917 5.21667C17.6333 8.71667 15.8 12.4333 13.1083 14.0583V15.025C13.1083 15.2667 13.2 15.825 12.3083 15.825H7.71667C6.8 15.8333 6.91667 15.475 6.91667 15.0333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M7.08333 18.3333C8.99167 17.7917 11.0083 17.7917 12.9167 18.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                           <div class="spgw-cons-body">
                             <h4 class="spgw-cons-title">Link the timeline to delivery phases</h4>
-                            <p class="spgw-cons-desc">Split the plan into phases with clear outputs and dates; this raises the technical score.</p><div class="spgw-cons-foot"><a href="#spgTechPage3" class="spgw-cons-link" data-spgw-open="tech" data-spg-goto="3"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Technical proposal · Page <span class="ff-inter">3</span> · Methodology and plan</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Link the implementation timeline to delivery phases and outputs"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
+                            <p class="spgw-cons-desc">Split the plan into phases with clear outputs and dates; this raises the technical score.</p><div class="spgw-cons-foot"><a href="#spgTechPage3" class="spgw-cons-link" data-spgw-open="tech" data-spg-goto="3"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Technical proposal · Page <span class="ff-inter">3</span> · Methodology and plan</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Link the timeline in the execution plan to clear milestones and deliverables"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
                           </div>
                         </li>
                         <li class="spgw-cons-item" data-spgw-cat="tip">
                           <span class="spgw-cons-mark is-tip" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M6.91667 15.0333V14.0667C5 12.9083 3.425 10.65 3.425 8.25C3.425 4.125 7.21667 0.891667 11.5 1.825C13.3833 2.24167 15.0333 3.49167 15.8917 5.21667C17.6333 8.71667 15.8 12.4333 13.1083 14.0583V15.025C13.1083 15.2667 13.2 15.825 12.3083 15.825H7.71667C6.8 15.8333 6.91667 15.475 6.91667 15.0333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M7.08333 18.3333C8.99167 17.7917 11.0083 17.7917 12.9167 18.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                           <div class="spgw-cons-body">
                             <h4 class="spgw-cons-title">Highlight results from similar contracts</h4>
-                            <p class="spgw-cons-desc">Add measurable results from at least two similar projects, such as on-time delivery and client satisfaction.</p><div class="spgw-cons-foot"><a href="#spgTechPage5" class="spgw-cons-link" data-spgw-open="tech" data-spg-goto="5"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Technical proposal · Page <span class="ff-inter">5</span> · Experience and past contracts</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Add measurable results of our similar contracts to the experience section"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
+                            <p class="spgw-cons-desc">Add measurable results from at least two similar projects, such as on-time delivery and client satisfaction.</p><div class="spgw-cons-foot"><a href="#spgTechPage5" class="spgw-cons-link" data-spgw-open="tech" data-spg-goto="5"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Technical proposal · Page <span class="ff-inter">5</span> · Experience and past contracts</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Add measurable results for our similar contracts in the experience section"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
                           </div>
                         </li>
                         <li class="spgw-cons-item" data-spgw-cat="tip">
                           <span class="spgw-cons-mark is-tip" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M6.91667 15.0333V14.0667C5 12.9083 3.425 10.65 3.425 8.25C3.425 4.125 7.21667 0.891667 11.5 1.825C13.3833 2.24167 15.0333 3.49167 15.8917 5.21667C17.6333 8.71667 15.8 12.4333 13.1083 14.0583V15.025C13.1083 15.2667 13.2 15.825 12.3083 15.825H7.71667C6.8 15.8333 6.91667 15.475 6.91667 15.0333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M7.08333 18.3333C8.99167 17.7917 11.0083 17.7917 12.9167 18.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                           <div class="spgw-cons-body">
                             <h4 class="spgw-cons-title">Offer an early-payment discount</h4>
-                            <p class="spgw-cons-desc">A small early-payment discount or material alternatives can set your financial proposal apart without cutting the base price.</p><div class="spgw-cons-foot"><a href="#spgFinPage2" class="spgw-cons-link" data-spgw-open="fin" data-spg-goto="2"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Financial proposal · Page <span class="ff-inter">2</span> · Total and payment terms</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Suggest an early-payment discount option in the financial proposal"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
+                            <p class="spgw-cons-desc">A small early-payment discount or material alternatives can set your financial proposal apart without cutting the base price.</p><div class="spgw-cons-foot"><a href="#spgFinPage2" class="spgw-cons-link" data-spgw-open="fin" data-spg-goto="2"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Financial proposal · Page <span class="ff-inter">2</span> · Total and payment terms</span></a><button type="button" class="spgw-cons-link is-ask" data-spgw-ask="Suggest an early payment discount option in the financial proposal"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.08333 15.8333H6.66667C3.33333 15.8333 1.66667 15 1.66667 10.8333V6.66667C1.66667 3.33333 3.33333 1.66667 6.66667 1.66667H13.3333C16.6667 1.66667 18.3333 3.33333 18.3333 6.66667V10.8333C18.3333 14.1667 16.6667 15.8333 13.3333 15.8333H12.9167C12.6583 15.8333 12.4083 15.9583 12.25 16.1667L11 17.8333C10.45 18.5667 9.55 18.5667 9 17.8333L7.75 16.1667C7.61667 15.9833 7.30833 15.8333 7.08333 15.8333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 6.66667H14.1667M5.83333 10.8333H10.8333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask to fix</span></button></div>
                           </div>
                         </li>
                       </ul>
@@ -1852,6 +1809,7 @@
         </div>
       </div>
     </div>
+    </div>
   </div>
 
   <div class="modal fade" id="spgCollectionDetailModal" tabindex="-1" aria-labelledby="spgCollectionDetailTitle"
@@ -1898,7 +1856,7 @@
         </div>
         <div class="modal-body">
           <section>
-            <div class="spc-usage-head"><h3 class="spc-usage-h">Plan limits</h3><p class="spc-usage-src">Now using: <span data-src="plan">plan balance</span><span data-src="extra">additional balance</span></p></div>
+            <div class="spc-usage-head"><h3 class="spc-usage-h">Plan limits</h3><p class="spc-usage-src">Now using: <span data-src="plan">Plan balance</span><span data-src="extra">Additional balance</span></p></div>
             <!-- Backend: the used share of each limit -->
             <div class="spc-usage-row">
               <p class="spc-usage-name">Today</p>
@@ -1913,14 +1871,14 @@
               <p class="spc-usage-sub">Ends with your subscription on 21 January 2027</p>
             </div>
           </section>
-          <!-- Additional balance. Backend: TrsyatSPG.tokens.setExtra({ left: 80, until: "26 January 2027" }) + setExtraState(…).
+          <!-- Additional balance. Backend: TrsyatSPG.tokens.setExtra({ left: 80, until: "26 يناير 2027" }) + setExtraState(…).
                The switch fires "spg:tokens-activate" / "spg:tokens-deactivate" -->
           <section class="spc-extra">
             <h3 class="spc-usage-h">Additional balance</h3>
             <p class="spc-extra-about">A balance separate from your plan. You top it up yourself and pay for it in advance. Use it to finish your work when you reach your daily limit or your plan balance runs out, with no daily limit.</p>
             <div class="spc-usage-row" data-extra-when="available active">
               <p class="spc-usage-sub">Valid until <span data-tkn-extra-until>26 January 2027</span></p>
-              <p class="spc-usage-val"><span class="ff-inter" data-tkn-extra>80%</span> left</p>
+              <p class="spc-usage-val"><span class="ff-inter" data-tkn-extra>80%</span> Left:</p>
               <div class="spc-meter spc-meter--extra" role="progressbar" aria-label="Additional balance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" data-tkn-extra-meter><span data-tkn-extra-bar style="width:80%"></span></div>
             </div>
             <label class="spc-extra-use" data-extra-when="available active">
@@ -1932,7 +1890,7 @@
             </label>
             <div class="spc-extra-none" data-extra-when="none">
               <p class="spc-usage-sub">You have no additional balance now.</p>
-              <button type="button" class="t-btn t-btn--secondary t-btn--sm" data-tkn-topup>Top up balance</button>
+              <button type="button" class="t-btn t-btn--secondary t-btn--sm" data-tkn-topup>Top up additional balance</button>
             </div>
           </section>
           <details class="spc-usage-how">
@@ -1975,12 +1933,12 @@
           <h3 class="tkn-ex-h">Continue now</h3>
 
           <!-- Shown only when the user has an additional balance -->
-          <button type="button" class="tkn-card tkn-card--wide tkn-card--extra" data-when="extra" data-tkn-activate data-tkn-resume data-label-working="Turning on…">
+          <button type="button" class="tkn-card tkn-card--wide tkn-card--extra" data-when="extra" data-tkn-activate data-tkn-resume data-label-working="Activating…">
             <span class="tkn-card-main">
               <span class="tkn-card-tag">You have additional balance</span>
               <span class="tkn-card-title">Continue with your additional balance</span>
               <span class="tkn-card-desc">Already paid for, no extra payment. You work on it alone, with no daily limit, until your daily limit renews.</span>
-              <span class="tkn-extra-left"><span><strong class="ff-inter" data-tkn-extra>80%</strong> left</span><span>Valid until <span data-tkn-extra-until>26 January 2027</span></span><span class="spc-meter spc-meter--extra" aria-hidden="true"><span data-tkn-extra-bar style="width:80%"></span></span></span>
+              <span class="tkn-extra-left"><span><strong class="ff-inter" data-tkn-extra>80%</strong> Left:</span><span>Valid until <span data-tkn-extra-until>26 January 2027</span></span><span class="spc-meter spc-meter--extra" aria-hidden="true"><span data-tkn-extra-bar style="width:80%"></span></span></span>
             </span>
             <span class="tkn-card-cta" data-tkn-label>Continue now</span>
           </button>
@@ -2006,7 +1964,7 @@
           <!-- Opens the payment window (#tknPayModal). Offered only here, under the plans -->
           <button type="button" class="tkn-topup" data-tkn-buy>
             <span class="tkn-topup-text">
-              <span class="tkn-topup-title">Top up</span>
+              <span class="tkn-topup-title">Top up additional balance</span>
               <span class="tkn-card-desc">Enough to finish today’s work. You can top up more than once; each top-up is valid for a month.</span>
             </span>
             <span class="tkn-topup-price"><span class="ff-inter">99</span> SAR</span>
@@ -2046,7 +2004,7 @@
             <div class="tkn-pay-field">
               <label class="form-label" for="tkn-cc-exp">Expiry date</label>
               <input class="form-control" id="tkn-cc-exp" type="text" required inputmode="numeric" autocomplete="cc-exp" dir="ltr" maxlength="7" placeholder="MM / YY" pattern="(0[1-9]|1[0-2]) ?/ ?[0-9]{2}" aria-describedby="tkn-cc-exp-e">
-              <p class="invalid-feedback tkn-pay-err" id="tkn-cc-exp-e">Enter the month then the year, such as 08 / 28.</p>
+              <p class="invalid-feedback tkn-pay-err" id="tkn-cc-exp-e">Enter the month then the year, such as 08 / 28. <bdi dir="ltr" class="text-nowrap">08/28</bdi></p>
             </div>
             <div class="tkn-pay-field">
               <label class="form-label" for="tkn-cc-csc">Security code (CVV)</label>
@@ -2081,7 +2039,7 @@
           </div>
         </div>
         <div class="modal-footer tkn-done-foot">
-          <button type="button" class="t-btn t-btn--primary t-btn--block" data-tkn-activate data-tkn-resume data-label-working="Turning on…"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.8 12l2.8 2.8 5.7-5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg><span data-tkn-label>Continue with additional balance</span></button>
+          <button type="button" class="t-btn t-btn--primary t-btn--block" data-tkn-activate data-tkn-resume data-label-working="Activating…"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.8 12l2.8 2.8 5.7-5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg><span data-tkn-label>Continue with additional balance</span></button>
           <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal" data-tkn-later><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M15.7 15.2l-3.1-1.9c-.5-.3-1-1.1-1-1.7V7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>Later, save it</button>
         </div>
       </div>
@@ -2099,8 +2057,13 @@
   <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive-bs5@2.5.0/js/responsive.bootstrap5.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
   <!-- Custom JS -->
+  <script src="js/en/feedback.js"></script>
   <script src="js/dataTable.js"></script>
   <script src="js/main.js" defer></script>
+  <!-- Preview only: shows the page by plan. Delete for production, and print the plan on <body data-plan>. -->
+  <script src="js/en/plan-preview.js" defer></script>
+  <script src="js/en/services.js" defer></script>
+  <script src="js/en/service-intro.js" defer></script>
   <script src="js/user-guide-data.js" defer></script>
   <script src="js/guide-help.js" defer></script>
   <script src="js/smart-proposal-generator.js" defer></script>

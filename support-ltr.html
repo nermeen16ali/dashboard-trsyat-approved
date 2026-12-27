@@ -8,10 +8,9 @@
   <title>Support</title>
 
   <!-- Inter Font -->
-  <!--
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"> -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5 LTR CSS -->
+  <!-- Bootstrap 5 RTL CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
 
   <!-- Custom CSS -->
@@ -21,13 +20,16 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!--Notification Modal-->
   <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="centeredModalLabel8" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content w-620">
         <div class="modal-header">
           <div class="d-flex flex-column gap-10">
-            <h4 class="modal-title fz-20" id="centeredModalLabel8">Notifications</h4>
+            <h4 class="modal-title fz-20" id="centeredModalLabel8">
+              Notifications
+            </h4>
             <p class="text-gray fz-14">Stay updated with notifications</p>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -46,8 +48,7 @@
               </div>
               <div class="notification-content">
                 <h6 class="fz-14 fw-medium mb-10 black-text">Your request has been received</h6>
-                <p class="fz-12 text-gray">Your tender request was successfully received and is under review by the
-                  administration.</p>
+                <p class="fz-12 text-gray">Your tender request was received and is under review.</p>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -63,8 +64,8 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Your request is under review</div>
-                <div class="fz-12 text-gray">Your tender request is currently being reviewed and you will be notified
-                  once action is taken.</div>
+                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any action.
+                </div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -80,8 +81,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Request rejected</div>
-                <div class="fz-12 text-gray">We regret to inform you that the tender request was rejected. You can
-                  review details to see the reason.</div>
+                <div class="fz-12 text-gray">We are sorry to tell you that your tender request was rejected. You can review the details to see why.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -96,9 +96,9 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M13.3 3.6L5 12.4c-.3.3-.6 1-.7 1.4l-.4 3.2c-.1 1.2.7 2 1.9 1.8l3.2-.5c.4-.1 1.1-.4 1.4-.8l8.3-8.8c1.4-1.5 2.1-3.2-.1-5.3-2.2-2.1-3.9-1.3-5.3.2Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M11.9 5.1c.4 2.8 2.7 4.9 5.5 5.2M3 22h18" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Modification required</div>
-                <div class="fz-12 text-gray">Please apply the required modifications to the tender request to complete
-                  the review.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">The request needs changes</div>
+                <div class="fz-12 text-gray">Please make the required edits on your tender request to continue the review.
+                </div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -117,7 +117,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Tender closing soon</div>
-                <div class="fz-12 text-gray">There is little time left to submit for this tender.</div>
+                <div class="fz-12 text-gray">There is little time left until the submission deadline for this tender.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -132,9 +132,9 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 15a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.4 13.9L7.5 22l4.5-2.5 4.5 2.5-.9-8.1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10 8.5l1.5 1.5 2.5-2.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Tender announced</div>
-                <div class="fz-12 text-gray">The Tender result for this tender has been announced. You can check the
-                  details.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Award announced</div>
+                <div class="fz-12 text-gray">The award result for this tender has been announced. You can view the details.
+                </div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -152,8 +152,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 10.5V8.5L14.5 3H8C5 3 4 4 4 7v10c0 3 1 4 4 4h4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M14.5 3v3c0 2 1 3 3 3H20" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 18.5l2-2 2 2M17.5 16.5V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Price proposal sent</div>
-                <div class="fz-12 text-gray">Your price proposal was sent successfully.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Financial proposal sent</div>
+                <div class="fz-12 text-gray">Your financial proposal was sent successfully.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -168,7 +168,7 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8.5 19H8c-4 0-6-1-6-6V8c0-4 2-6 6-6h8c4 0 6 2 6 6v5c0 4-2 6-6 6h-.5c-.3 0-.6.2-.8.4l-1.5 2c-.7.9-1.7.9-2.4 0l-1.5-2c-.2-.2-.5-.4-.8-.4Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M7 8h10M7 13h6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Message from admin</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Response from administration</div>
                 <div class="fz-12 text-gray">The administration added a note to your request. Please review it.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
@@ -207,11 +207,11 @@
         <div class="nav-header d-lg-none d-flex justify-content-between align-items-center mb-4 w-100">
           <a class="navbar-brand m-0" href="index-ltr.html"><img src="images/trsyat-white-logo.svg" alt="Trsyat" /></a>
           <button type="button" class="btn-close btn-close-white" data-bs-toggle="collapse"
-            data-bs-target="#navbarContent" aria-label="Close"></button>
+            data-bs-target="#navbarContent" aria-label="Close the menu"></button>
         </div>
         <div class="navbar-nav gap-4 gap-lg-3 d-flex flex-lg-row flex-column w-100">
-          <div class="search-box position-relative flex-grow-1">
-            <input type="text" class="form-control" placeholder="Search dashboard" name="Search" />
+          <form method="get" class="search-box position-relative flex-grow-1 customer-header-search" action="tenders-management-ltr.html">
+            <input type="text" class="form-control" placeholder="Search tenders" name="search" aria-label="Search tenders" maxlength="200" />
             <span class="search-icon position-absolute">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path
@@ -221,7 +221,7 @@
                   stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-          </div>
+          </form>
           <a href="support.html" class="nav-link">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g opacity="0.4">
@@ -242,7 +242,7 @@
             <span>العربية</span>
           </a>
 
-          <a href="#" type="button" class="nav-link" data-bs-toggle="modal" data-bs-target="#notificationModal">
+          <button type="button" class="nav-link customer-notification-trigger" data-bs-toggle="modal" data-bs-target="#notificationModal" aria-label="Notifications">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M10.0167 2.42505C7.25841 2.42505 5.01674 4.66672 5.01674 7.42505V9.83338C5.01674 10.3417 4.80007 11.1167 4.54174 11.55L3.58341 13.1417C2.99174 14.125 3.40007 15.2167 4.48341 15.5834C8.07507 16.7834 11.9501 16.7834 15.5417 15.5834C16.5501 15.25 16.9917 14.0584 16.4417 13.1417L15.4834 11.55C15.2334 11.1167 15.0167 10.3417 15.0167 9.83338V7.42505C15.0167 4.67505 12.7667 2.42505 10.0167 2.42505Z"
@@ -257,7 +257,8 @@
                 stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" />
             </svg>
             <span>Notifications</span>
-          </a>
+            <span class="customer-unread-badge" data-inbox-count aria-label="2 unread notifications">2</span>
+          </button>
 
           <a href="user-guide-ltr.html" class="nav-link">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500V20" opacity=".5"/></svg>
@@ -266,7 +267,7 @@
           <div class="dropdown">
             <button class="dropdown-toggle nav-link" type="button" id="dropdownMenuButtonheader"
               data-bs-toggle="dropdown" aria-expanded="false">
-              <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="Header Avatar" />
+              <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="Profile picture" />
               <span class="text-white">Rafat salah</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
                 <path d="M14.6 1.45825L9.16669 6.89159C8.52502 7.53325 7.47503 7.53325 6.83336 6.89159L1.40002 1.45825"
@@ -292,7 +293,7 @@
                 </a>
               </li>
               <li>
-                <a class="dropdown-item" href="profile-ltr.html">
+                <a class="dropdown-item" href="profile-ltr.html#security">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path opacity="0.34"
                       d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
@@ -308,7 +309,7 @@
               </li>
               <hr class="m-0">
               <li>
-                <a class="dropdown-item" href="login-ltr.html">
+                <a class="dropdown-item" href="create-account-ltr.html">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M15.0996 7.56023C14.7896 3.96023 12.9396 2.49023 8.88961 2.49023H8.75961C4.28961 2.49023 2.49961 4.28023 2.49961 8.75023V15.2702C2.49961 19.7402 4.28961 21.5302 8.75961 21.5302H8.88961C12.9096 21.5302 14.7596 20.0802 15.0896 16.5402"
@@ -323,24 +324,25 @@
                         stroke-linecap="round" stroke-linejoin="round" />
                     </g>
                   </svg>
-                  Logout
+                  Log out
                 </a>
               </li>
             </ul>
           </div>
-          <a href="support-ltr.html" class="nav-link active">
+          <a href="support-ltr.html" class="nav-link active" aria-current="page">
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M5 18v-5.5C5 8.4 8.1 5 12 5s7 3.4 7 7.5V18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M5 13.5h1c1.1 0 2 .9 2 2V18c0 1.1-.9 2-2 2H5c-.6 0-1-.4-1-1v-4.5c0-.6.4-1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M19 13.5h-1c-1.1 0-2 .9-2 2V18c0 1.1.9 2 2 2h1c.6 0 1-.4 1-1v-4.5c0-.6-.4-1-1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
 
             <span>Support</span>
           </a>
-          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade Account</a>
+          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade account</a>
         </div>
       </div>
+    </div>
   </nav>
 
   <!-- Main Content -->
-  <div class="container-fluid main-content">
-    <nav class="nav-tabs">
+  <div class="container-fluid main-content" id="main-content" tabindex="-1">
+    <nav class="nav-tabs" aria-label="Account sections">
       <div class="nav page-tabs" id="tabsContainer">
         <a href="index-ltr.html" class="nav-link">
           <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
@@ -394,55 +396,10 @@
           <span>Smart Proposal Generator</span>
         </a>
         <a href="proposals-consultations-ltr.html" class="nav-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-            <path opacity="0.4"
-              d="M12.6312 6.50663V8.59995C12.6312 8.73329 12.6245 8.86662 12.6112 8.99329C12.4912 10.4066 11.6578 11.1133 10.1245 11.1133H9.91783C9.78449 11.1133 9.65783 11.1733 9.58449 11.28L8.95782 12.12C8.67782 12.4933 8.23117 12.4933 7.95117 12.12L7.3245 11.28C7.25784 11.1933 7.1045 11.1133 6.99117 11.1133H6.78451C5.11117 11.1133 4.27783 10.7 4.27783 8.60663V6.51328C4.27783 4.97995 4.98449 4.14663 6.39783 4.02663C6.52449 4.0133 6.65782 4.00663 6.79116 4.00663H10.1445C11.7912 3.99996 12.6312 4.83996 12.6312 6.50663Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <path
-              d="M6.4445 14.6666H10.4445C13.7778 14.6666 15.1112 13.3333 15.1112 9.99992V5.99992C15.1112 2.66659 13.7778 1.33325 10.4445 1.33325H6.4445C3.11117 1.33325 1.77783 2.66659 1.77783 5.99992V9.99992C1.77783 13.3333 3.11117 14.6666 6.4445 14.6666Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>Proposals &amp; Consultations</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12.500 8a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0ZM2.500 19.500c.6-3.500 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c1.900.8 3.100 2.500 3.500 5" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Proposals by the Trsyat Team</span>
         </a>
-        <div class="dropdown">
-          <button class="dropdown-toggle nav-link w-100" type="button" id="allTenders" data-bs-toggle="dropdown"
-            aria-expanded="false">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-              <path
-                d="M11.92 6.92008V9.07341C11.92 10.8667 11.2 11.5868 9.40666 11.5868H7.25332C5.45999 11.5868 4.73999 10.8667 4.73999 9.07341V6.92008C4.73999 5.12675 5.45999 4.40674 7.25332 4.40674H9.40666C11.2067 4.4134 11.92 5.12675 11.92 6.92008Z"
-                stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4"
-                d="M14.9998 3.84658V5.99992C14.9998 7.79325 14.2798 8.51324 12.4865 8.51324H11.9198V6.92659C11.9198 5.13326 11.1998 4.41325 9.40649 4.41325H7.81982V3.84658C7.81982 2.05324 8.53982 1.33325 10.3332 1.33325H12.4865C14.2798 1.33325 14.9998 2.05324 14.9998 3.84658Z"
-                stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4"
-                d="M1.6665 12.1532V9.9999C1.6665 8.20656 2.3865 7.48657 4.17984 7.48657H4.7465V9.07322C4.7465 10.8666 5.4665 11.5866 7.25984 11.5866H8.8465V12.1532C8.8465 13.9466 8.1265 14.6666 6.33317 14.6666H4.17984C2.3865 14.6666 1.6665 13.9466 1.6665 12.1532Z"
-                stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span class="d-flex align-items-center gap-2">
-              <span>All Tenders</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M16.6004 7.45898L11.1671 12.8923C10.5254 13.534 9.47539 13.534 8.83372 12.8923L3.40039 7.45898"
-                  stroke="black" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </span>
-          </button>
-          <ul class="dropdown-menu main-menu" aria-labelledby="allTenders">
-            <li>
-              <a class="dropdown-item" href="etimated-tenders-ltr.html">
-                <img src="images/Etimated-Logo.svg" alt="Etimated">
-                Etimad Tenders
-              </a>
-            </li>
-            <li>
-              <a class="dropdown-item" href="forsa-tenders-ltr.html">
-                <img src="images/Forsa-Logo.svg" alt="Forsa">
-                Forsa Tenders
-              </a>
-            </li>
-          </ul>
-        </div>
+
         <!-- More Button (Ellipsis) -->
         <div class="dropdown">
           <button id="moreMenuBtn" class="nav-link more-btn dropdown-toggle" style="display: none">
@@ -456,245 +413,63 @@
         </div>
       </div>
     </nav>
-
     <!-- Page Header -->
-    <div class="page-header d-flex flex-column flex-md-row justify-content-between">
+    <div class="page-header d-flex flex-column flex-md-row gap-4 align-items-md-center justify-content-md-between">
       <div class="d-flex align-items-center gap-3">
         <div class="page-breadcrumb">
-          <span class="active fw-medium black-text"><span>Support</span></span>
+          <h2 class="active">Support</h2>
         </div>
-        <button data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
-          <span>Video Guide</span>
-          <img src="images/play-cricle.svg" alt="Video Guide">
+        <button type="button" data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
+          <span>How-to video</span>
+          <img src="images/play-cricle.svg" alt="">
         </button>
       </div>
-      <button class="green-btn btn-main h-36 fw-medium fz-14 text-white">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-          <path
-            d="M5.78268 17.191C7.01602 17.916 8.45768 18.3327 9.99935 18.3327C14.5993 18.3327 18.3327 14.5993 18.3327 9.99935C18.3327 5.39935 14.5993 1.66602 9.99935 1.66602C5.39935 1.66602 1.66602 5.39935 1.66602 9.99935C1.66602 11.516 2.07437 12.941 2.7827 14.166L1.66602 18.3327L5.78268 17.191Z"
-            stroke="white" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
-          <path opacity="0.4"
-            d="M14.1673 12.6414C14.1673 12.7914 14.134 12.9497 14.059 13.0997C13.984 13.2497 13.8923 13.3914 13.7757 13.5247C13.5673 13.7497 13.3423 13.9164 13.0923 14.0164C12.8423 14.1247 12.5673 14.1747 12.2756 14.1747C11.8506 14.1747 11.3923 14.0747 10.9173 13.8664C10.434 13.6581 9.95899 13.3831 9.48399 13.0414C9.00066 12.6914 8.55064 12.2997 8.11731 11.8747C7.68398 11.4414 7.30067 10.9831 6.95067 10.5081C6.60901 10.0331 6.33397 9.55806 6.13397 9.08306C5.93397 8.60806 5.83398 8.14974 5.83398 7.71641C5.83398 7.43307 5.88398 7.15807 5.98398 6.90807C6.08398 6.64974 6.24233 6.41641 6.46733 6.20807C6.73399 5.94141 7.02564 5.81641 7.33397 5.81641C7.45064 5.81641 7.56734 5.8414 7.67567 5.8914C7.784 5.9414 7.88397 6.0164 7.95897 6.12474L8.92567 7.49139C9.00067 7.59972 9.05896 7.69139 9.0923 7.78306C9.13396 7.87473 9.15063 7.95806 9.15063 8.04139C9.15063 8.14139 9.11731 8.24141 9.05898 8.34141C9.00065 8.44141 8.92567 8.54139 8.82567 8.64139L8.509 8.97472C8.459 9.02472 8.44232 9.07473 8.44232 9.1414C8.44232 9.17473 8.45067 9.20806 8.459 9.24139C8.47567 9.27473 8.48399 9.29973 8.49232 9.32473C8.56732 9.4664 8.70063 9.64139 8.88396 9.85805C9.07563 10.0747 9.27566 10.2997 9.49233 10.5164C9.71733 10.7414 9.93399 10.9414 10.159 11.1331C10.3757 11.3164 10.559 11.4414 10.7007 11.5164C10.7257 11.5247 10.7506 11.5414 10.7756 11.5497C10.809 11.5664 10.8423 11.5664 10.884 11.5664C10.959 11.5664 11.009 11.5414 11.059 11.4914L11.3757 11.1747C11.484 11.0664 11.584 10.9914 11.6757 10.9414C11.7757 10.8831 11.8673 10.8497 11.9756 10.8497C12.059 10.8497 12.1423 10.8664 12.234 10.9081C12.3256 10.9497 12.4257 10.9997 12.5257 11.0747L13.909 12.0581C14.0173 12.1331 14.0923 12.2247 14.1423 12.3247C14.1423 12.4247 14.1673 12.5247 14.1673 12.6414Z"
-            stroke="white" stroke-miterlimit="10" />
-        </svg>
-        Go to WhatsApp
-      </button>
     </div>
-
-    <div class="dash-widget sm-0 p-lg-4">
-      <div class="row chat-layout g-4">
-
-        <!-- Left Sidebar: Chat List -->
-        <div class="col-lg-4 order-2 order-lg-1">
-          <div class="tender-card sm-0 p-lg-3">
-            <div
-              class="sidebar-header d-flex flex-column flex-lg-row align-items-lg-center gap-4 justify-content-between mb-4">
-              <div class="d-flex align-items-center justify-content-between">
-                <h6 class="black-text">Support <span>Chats</span></h6>
-                <svg class="chats-icon d-lg-none" role="button" xmlns="http://www.w3.org/2000/svg" width="20"
-                  height="20" viewBox="0 0 20 20" fill="none">
-                  <path d="M2.5 5.83398H17.5H2.5Z" fill="white" />
-                  <path d="M2.5 5.83398H17.5" stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" />
-                  <path opacity="0.34" d="M2.5 10H17.5" stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" />
-                  <path d="M2.5 14.166H17.5" stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" />
-                </svg>
-              </div>
-              <button class="t-btn t-btn--strong t-btn--sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M8 3.33398V12.6673" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                  <path d="M3.3335 8H12.6668" stroke="currentColor" stroke-width="1.33333" stroke-linecap="round"
-                    stroke-linejoin="round" />
-                </svg>
-                <span>New chat</span>
-              </button>
+    <div class="dash-widget p-3 p-lg-4 mb-4">
+      <div class="tender-card p-3 p-lg-4 support-card">
+        <div class="support-card-head">
+          <div class="d-flex align-items-center gap-12">
+            <div class="chat-item-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M5 18v-5.5C5 8.4 8.1 5 12 5s7 3.4 7 7.5V18" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M5 13.5h1c1.1 0 2 .9 2 2V18c0 1.1-.9 2-2 2H5c-.6 0-1-.4-1-1v-4.5c0-.6.4-1 1-1Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M19 13.5h-1c-1.1 0-2 .9-2 2V18c0 1.1.9 2 2 2h1c.6 0 1-.4 1-1v-4.5c0-.6-.4-1-1-1Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </div>
-
-            <div class="support-chats">
-              <div class="search-box w-100 position-relative mb-4">
-                <input type="text" class="form-control" id="tableSearch" placeholder="Search conversations"
-                  name="Search" />
-                <span class="search-icon position-absolute">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path
-                      d="M9.58341 17.5001C13.9557 17.5001 17.5001 13.9557 17.5001 9.58341C17.5001 5.21116 13.9557 1.66675 9.58341 1.66675C5.21116 1.66675 1.66675 5.21116 1.66675 9.58341C1.66675 13.9557 5.21116 17.5001 9.58341 17.5001Z"
-                      fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    </path>
-                    <path opacity="0.4" d="M18.3334 18.3334L16.6667 16.6667" stroke="#0C2030" stroke-width="1.5"
-                      stroke-linecap="round" stroke-linejoin="round"></path>
-                  </svg>
-                </span>
-              </div>
-              <div class="btn-primary w-fit-content p-8-12 rounded-12 fz-14 d-flex align-items-center gap-10 mb-4">
-                <span class="fw-medium">122</span>
-                <span>Unread</span>
-              </div>
-              <div class="chat-list">
-                <!-- Active Item -->
-                <div class="chat-item active d-flex align-items-center gap-12 w-100">
-                  <div class="chat-item-icon">
-                    <img src="images/document-normal.svg" alt="icon">
-                  </div>
-                  <div class="w-100">
-                    <div class="d-flex align-items-center justify-content-between mb-10">
-                      <div class="ticket-id">1244556</div>
-                      <span class="online"><span></span>Online now</span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                      <div class="fz-10 text-gray chat-preview">Thanks a lot for your good recommendation</div>
-                      <div class="chat-date text-dark-gray fz-10 d-flex align-items-center gap-1">
-                        <span dir="ltr">09:00 am</span> <span>Dec 15</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <!-- Other Items (examples) -->
-                <div class="chat-item d-flex align-items-center gap-12 w-100">
-                  <div class="chat-item-icon"><img src="images/document-normal.svg" alt="icon"></div>
-                  <div class="w-100">
-                    <div class="d-flex align-items-center justify-content-between mb-10">
-                      <div class="ticket-id">1244557</div>
-                      <span class="online"><span></span>Online now</span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                      <div class="fz-10 text-gray chat-preview">We'll check and get back to you</div>
-                      <div class="chat-date text-dark-gray fz-10 d-flex align-items-center gap-1">
-                        <span dir="ltr">09:15 am</span> <span>Dec 15</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="chat-item d-flex align-items-center gap-12 w-100">
-                  <div class="chat-item-icon"><img src="images/document-normal.svg" alt="icon"></div>
-                  <div class="w-100">
-                    <div class="d-flex align-items-center justify-content-between mb-10">
-                      <div class="ticket-id">1244557</div>
-                      <span class="online"><span></span>Online now</span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                      <div class="fz-10 text-gray chat-preview">We'll check and get back to you</div>
-                      <div class="chat-date text-dark-gray fz-10 d-flex align-items-center gap-1">
-                        <span dir="ltr">09:15 am</span> <span>Dec 15</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="chat-item d-flex align-items-center gap-12 w-100">
-                  <div class="chat-item-icon"><img src="images/document-normal.svg" alt="icon"></div>
-                  <div class="w-100">
-                    <div class="d-flex align-items-center justify-content-between mb-10">
-                      <div class="ticket-id">1244557</div>
-                      <span class="online"><span></span>Online now</span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                      <div class="fz-10 text-gray chat-preview">We'll check and get back to you</div>
-                      <div class="chat-date text-dark-gray fz-10 d-flex align-items-center gap-1">
-                        <span dir="ltr">09:15 am</span> <span>Dec 15</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="chat-item d-flex align-items-center gap-12 w-100">
-                  <div class="chat-item-icon"><img src="images/document-normal.svg" alt="icon"></div>
-                  <div class="w-100">
-                    <div class="d-flex align-items-center justify-content-between mb-10">
-                      <div class="ticket-id">1244557</div>
-                      <span class="online"><span></span>Online now</span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                      <div class="fz-10 text-gray chat-preview">We'll check and get back to you</div>
-                      <div class="chat-date text-dark-gray fz-10 d-flex align-items-center gap-1">
-                        <span dir="ltr">09:15 am</span> <span>Dec 15</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="chat-item d-flex align-items-center gap-12 w-100">
-                  <div class="chat-item-icon"><img src="images/document-normal.svg" alt="icon"></div>
-                  <div class="w-100">
-                    <div class="d-flex align-items-center justify-content-between mb-10">
-                      <div class="ticket-id">1244557</div>
-                      <span class="online"><span></span>Online now</span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                      <div class="fz-10 text-gray chat-preview">We'll check and get back to you</div>
-                      <div class="chat-date text-dark-gray fz-10 d-flex align-items-center gap-1">
-                        <span dir="ltr">09:15 am</span> <span>Dec 15</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div>
+              <h5 class="black-text fz-16 fw-medium mb-1">Trsyat customer service team</h5>
+              <p class="text-gray fz-12 mb-0">Send your question and the reply will appear here.</p>
             </div>
           </div>
+          <span class="tender-status colored" id="supportStatus">Online</span>
         </div>
-
-        <!-- Right Main: Chat Area -->
-        <div class="col-lg-8 order-1 order-lg-2">
-          <div class="tender-card p-3 d-flex flex-column h-100">
-            <div class="tender-number mb-3 mb-md-4">
-              <span>Conversation ID</span>
-              <span class="fz-14 black-text fw-medium">250739020709</span>
+        <div class="support-messages" id="supportMessages" aria-live="polite">
+          <div class="support-welcome">
+            <div class="icon-con bg-light-prim">
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M5 18v-5.5C5 8.4 8.1 5 12 5s7 3.4 7 7.5V18" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M5 13.5h1c1.1 0 2 .9 2 2V18c0 1.1-.9 2-2 2H5c-.6 0-1-.4-1-1v-4.5c0-.6.4-1 1-1Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M19 13.5h-1c-1.1 0-2 .9-2 2V18c0 1.1.9 2 2 2h1c.6 0 1-.4 1-1v-4.5c0-.6-.4-1-1-1Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </div>
-            <div class="chat-main">
-              <div class="chat-messages mb-32">
-                <div class="d-flex flex-column gap-10">
-                  <!-- Received Message -->
-                  <div class="message-group received">
-                    <div class="message-bubble">Next time you'll be awake at this hour; why not now?</div>
-                  </div>
-
-                  <div class="message-group received">
-                    <div class="message-bubble">Didn't I tell you not to charge your phone just because it's the
-                      weekend?</div>
-                    <span class="message-time">Sat 5:10 AM</span>
-                  </div>
-                </div>
-
-                <div class="d-flex flex-column gap-10">
-                  <div class="message-group received">
-                    <div class="message-bubble">Please confirm the documents and send them back.</div>
-                  </div>
-
-                  <div class="message-group received">
-                    <div class="message-bubble">We will escalate the issue to the technical team.</div>
-                    <span class="message-time">Sat 5:10 AM</span>
-                  </div>
-                </div>
-
-                <div class="d-flex flex-column gap-10">
-                  <!-- Sent Message -->
-                  <div class="message-group sent">
-                    <div class="message-bubble">I woke up calm, put the phone on the charger. It was off beside me.
-                    </div>
-                  </div>
-
-                  <div class="message-group sent">
-                    <div class="message-bubble">While you win in love, you continue to win in other things.</div>
-                    <span class="message-time">Sat 5:15 AM</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="chat-input-area">
-                <div class="input-wrapper d-flex align-items-center gap-10 p-8-12">
-                  <div class="input-box d-flex align-items-center w-100 bg-white rounded-12">
-                    <input type="text" class="form-control chat-input border-0" placeholder="Start a new message">
-                    <div class="d-flex align-items-center gap-2 gap-md-3">
-                      <button class="action-btn" title="Attach file">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <h6 class="black-text fw-medium mb-2">Welcome to technical support</h6>
+            <p class="text-gray fz-14 mb-0">Write your message and the customer service team will follow it up.</p>
+          </div>
+        </div>
+        <form class="support-compose chat-input-area" id="supportForm" method="post" action="/Customer/Support/Send" enctype="multipart/form-data">
+          <input class="d-none" id="supportAttachment" name="attachment" type="file" />
+          <div class="input-wrapper d-flex align-items-center gap-10 p-8-12">
+            <div class="input-box d-flex align-items-center w-100 bg-white rounded-12">
+              <label for="supportBody" class="visually-hidden">Message text</label>
+              <input type="text" class="form-control chat-input border-0" id="supportBody" name="body" placeholder="Start a new message" autocomplete="off">
+              <div class="d-flex align-items-center gap-2 gap-md-3">
+                <label class="action-btn mb-0" for="supportAttachment" role="button" aria-label="Attach a file">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                           <path
-                            d="M21.6698 14.3L21.2698 19.3C21.1198 20.83 20.9998 22 18.2898 22H5.70977C2.99977 22 2.87977 20.83 2.72977 19.3L2.32977 14.3C2.24977 13.47 2.50977 12.7 2.97977 12.11C3.54977 11.42 4.37977 11 5.30977 11H18.6898C19.6198 11 20.4398 11.42 20.9798 12.07C21.4898 12.69 21.7598 13.46 21.6698 14.3Z"
+                            d="M21.6698 14.3L21.2698 19.3C21.1198 20.83 20.9998 22 18.2898 22H5.70977C2.99977 22 2.87977 20.83 2.72977 19.3L2.32977 14.3C2.24977 13.47 2.50977 12.7 2.97977 12.11C2.98977 12.1 2.98977 12.1 2.99977 12.09C3.54977 11.42 4.37977 11 5.30977 11H18.6898C19.6198 11 20.4398 11.42 20.9798 12.07C20.9898 12.08 20.9998 12.09 20.9998 12.1C21.4898 12.69 21.7598 13.46 21.6698 14.3Z"
                             stroke="#6F6F6F" stroke-width="1.5" stroke-miterlimit="10" />
                           <path opacity="0.4"
                             d="M3.5 11.4293V6.2793C3.5 2.8793 4.35 2.0293 7.75 2.0293H9.02C10.29 2.0293 10.58 2.4093 11.06 3.0493L12.33 4.7493C12.65 5.1693 12.84 5.4293 13.69 5.4293H16.24C19.64 5.4293 20.49 6.2793 20.49 9.6793V11.4693"
                             stroke="#6F6F6F" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
                             stroke-linejoin="round" />
+                          <path opacity="0.4" d="M9.43018 17H14.5702" stroke="#6F6F6F" stroke-width="1.5"
+                            stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
-                      </button>
-                      <button class="action-btn" title="Attach image">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
+                </label>
+                <label class="action-btn mb-0" for="supportAttachment" role="button" aria-label="Attach an image">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
                           <rect x="0.5" y="0.5" width="21" height="21" rx="3.5" stroke="black" stroke-opacity="0.19" />
                           <path
                             d="M19.8732 15.5473L17.004 8.84648C16.0323 6.57315 14.2448 6.48148 13.044 8.64481L11.3115 11.7706C10.4315 13.3565 8.79068 13.494 7.65402 12.0731L7.45235 11.8165C6.26985 10.3315 4.60152 10.5148 3.74902 12.2106L2.17235 15.3731C1.06318 17.5731 2.66735 20.1673 5.12402 20.1673H16.8207C19.204 20.1673 20.8082 17.7381 19.8732 15.5473Z"
@@ -703,21 +478,18 @@
                             d="M6.38916 7.33398C7.90794 7.33398 9.13916 6.10277 9.13916 4.58398C9.13916 3.0652 7.90794 1.83398 6.38916 1.83398C4.87038 1.83398 3.63916 3.0652 3.63916 4.58398C3.63916 6.10277 4.87038 7.33398 6.38916 7.33398Z"
                             stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
-                      </button>
-                    </div>
-                  </div>
-                  <button class="send-btn" title="Send">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="send-btn" aria-label="Send">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                       <path
                         d="M0.400948 9.3371L17.9169 0.0871053C18.2069 -0.0648947 18.5569 -0.0148948 18.7899 0.213105C19.0199 0.439105 19.0829 0.790105 18.9399 1.08111L14.5779 10.0011L18.9399 18.9211C19.0829 19.2131 19.0199 19.5641 18.7899 19.7891C18.6449 19.9291 18.4569 20.0011 18.2669 20.0011C18.1469 20.0011 18.0269 19.9731 17.9169 19.9141L0.399946 10.6641C0.154945 10.5341 -5.34058e-05 10.2781 -5.34058e-05 10.0001C-5.34058e-05 9.72211 0.154945 9.46811 0.399946 9.33811L0.400948 9.3371ZM16.5829 2.48911L3.77895 9.25111H13.2759L16.5829 2.49111V2.48911ZM13.2759 10.7491H3.77795L16.5829 17.5141L13.2759 10.7511V10.7491Z"
                         fill="#6BAFB8" />
                     </svg>
-                  </button>
-                </div>
-              </div>
-            </div>
+            </button>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   </div>
@@ -727,7 +499,10 @@
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Custom JS -->
-  <script src="js/main.js"></script>
+  <script src="js/en/feedback.js"></script>
+  <!-- Preview only: shows a sent message without a backend. Delete for production. -->
+  <script src="js/chat-preview.js" defer></script>
+  <script src="js/main.js" defer></script>
   <script src="js/user-guide-data.js" defer></script>
   <script src="js/guide-help.js" defer></script>
 </body>

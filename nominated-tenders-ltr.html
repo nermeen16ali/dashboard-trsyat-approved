@@ -9,15 +9,104 @@
   <meta name="description"
     content="We provide you with an intelligent environment for managing tenders—from search to submission. Our goal is to support your growth by simplifying access to opportunities and enhancing your competitive edge." />
 
-  <!-- Bootstrap 5 LTR CSS -->
+  <!-- Bootstrap 5 RTL CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/buttons.css" />
+  <link rel="stylesheet" href="css/services.css">
   <link rel="stylesheet" href="css/modals.css">
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- Smart plan upsell modal -->
+  <div class="modal fade cn-modal" id="customerNotificationPreferencesModal" tabindex="-1" aria-labelledby="customerNotificationPreferencesTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="customerNotificationPreferencesForm" method="post" action="/Customer/TendersNotifcation/SavePreferences" class="d-flex flex-column h-100 overflow-hidden" data-validate data-keep data-success="Preferences saved.">
+          <div class="modal-header brd-btm position-relative">
+            <div>
+              <span class="cn-eyebrow">Nomination preferences</span>
+              <h5 class="modal-title fz-20 black-text fw-medium" id="customerNotificationPreferencesTitle">Set the nominated tenders that suit you</h5>
+              <p class="fz-14 text-gray mt-2">Choose fields, regions and keywords, and we will update your nominations to match.</p>
+            </div>
+            <button type="button" class="btn-close cn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <label class="cn-switch-card cn-block">
+              <span>
+                <strong class="cn-block-title">Email notifications</strong>
+              </span>
+              <span class="form-check form-switch m-0">
+                <input class="form-check-input" type="checkbox" name="EmailNotificationsEnabled" value="true" checked>
+                <input type="hidden" name="EmailNotificationsEnabled" value="false">
+              </span>
+            </label>
+            <div class="cn-block">
+              <strong class="cn-block-title">Nomination method</strong>
+              <span class="cn-block-hint">Set how much the system relies on keywords besides activity and region.</span>
+              <div class="row g-2">
+                <div class="col-md-4"><label class="cn-mode-card"><input class="form-check-input mt-1" type="radio" name="RecommendationMode" value="Basic"><span><strong>Main nomination only</strong><small>Based on activity and regions.</small></span></label></div>
+                <div class="col-md-4"><label class="cn-mode-card"><input class="form-check-input mt-1" type="radio" name="RecommendationMode" value="Keywords"><span><strong>Keywords only</strong><small>Searches for the words within the main activities, regions and types you chose.</small></span></label></div>
+                <div class="col-md-4"><label class="cn-mode-card"><input class="form-check-input mt-1" type="radio" name="RecommendationMode" value="Combined" checked><span><strong>Main + keywords</strong><small>Combines activity nominations and keywords within the main activities you chose.</small></span></label></div>
+              </div>
+            </div>
+            <div class="cn-block" id="cnActivitySection" tabindex="-1">
+              <strong class="cn-block-title">Main activities and sub-activities</strong>
+              <span class="cn-block-hint">You can choose up to 4 main activities, each with its own sub-activities.</span>
+              <!-- js/preferences.js draws one group for each activity in data-selected, from the template below -->
+              <div class="d-grid gap-3" id="cnActivityGroups" data-selected="[]"></div>
+              <template id="cnActivityTpl">
+                <div class="tender-card cn-activity">
+                  <div class="d-flex align-items-center justify-content-between mb-2">
+                    <label class="form-label mb-0">Main activity <span data-cn-no>1</span></label>
+                    <button type="button" class="cn-remove" data-cn-remove><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.500 9.500l.6 8.700C6.200 19.900 6.900 21 9 21h6c2.100 0 2.800-1.100 2.900-2.800l.6-8.700" fill="currentColor" fill-opacity="0.14"/><path d="M4 6.500c5.300-.6 10.700-.6 16 0M9 6l.3-1.600C9.500 3.500 9.900 3 11 3h2c1.100 0 1.500.5 1.700 1.400L15 6"/><path d="M9.700 12.500h4.600M10.500 16.500h3" opacity="0.55"/></svg>Remove the activity</button>
+                  </div>
+                  <select class="form-select form-control cn-select" name="SelectedMainSectorIds" required><option value="">Choose the main activity</option><option value="Media, publishing and distribution">Media, publishing and distribution</option><option value="Safety and security">Safety and security</option><option value="Communications and information technology">Communications and information technology</option><option value="Trade">Trade</option><option value="Operation, maintenance and cleaning of facilities">Operation, maintenance and cleaning of facilities</option><option value="Education and training">Education and training</option><option value="Employment and recruitment">Employment and recruitment</option><option value="Other services">Other services</option><option value="Healthcare and convalescence">Healthcare and convalescence</option><option value="Agriculture and fishing">Agriculture and fishing</option><option value="Tourism, restaurants, hotels and exhibitions">Tourism, restaurants, hotels and exhibitions</option><option value="Manufacturing, mining and recycling">Manufacturing, mining and recycling</option><option value="Real estate and land">Real estate and land</option><option value="Gas, water and energy">Gas, water and energy</option><option value="Finance and insurance">Finance and insurance</option><option value="Contracting">Contracting</option><option value="Mining, petroleum and quarries">Mining, petroleum and quarries</option><option value="Consulting professions">Consulting professions</option><option value="Transport, post and storage">Transport, post and storage</option></select>
+                  <p class="fz-12 text-gray mt-2 mb-0" data-cn-hint>Choose a main activity to see its sub-activities.</p>
+                  <div class="cn-subs" data-cn-subs role="group" aria-label="Sub-activities" hidden>
+                    <p class="cn-subs-title">Sub-activities <span class="fz-12 text-gray" data-cn-count role="status"></span></p>
+                    <input type="search" class="form-control mb-2" data-cn-find placeholder="Search sub-activities" aria-label="Search sub-activities" hidden>
+                    <div class="cn-chips cn-chips--long" data-cn-all></div>
+                    <div class="d-none" data-cn-note></div>
+                  </div>
+                </div>
+              </template>
+              <button type="button" class="t-btn t-btn--secondary t-btn--block mt-3" id="cnAddActivity"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>Add a main activity <span class="cn-used" data-cn-used></span></button>
+              <p class="fz-12 text-gray mt-3 mb-0" id="cnActivityLimit" hidden>You added 4 main activities, which is the limit. Remove one to add another.</p>
+            </div>
+            <div class="cn-block" id="cnRegionSection" tabindex="-1">
+              <strong class="cn-block-title">Regions</strong>
+              <span class="cn-block-hint">You can choose more than one region to get more nominations.</span>
+              <div class="cn-chips"><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Al Bahah"><span>Al Bahah</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Al Jouf"><span>Al Jouf</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Northern Borders"><span>Northern Borders</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Riyadh"><span>Riyadh</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Eastern Province"><span>Eastern Province</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Al Qassim"><span>Al Qassim</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Madinah"><span>Madinah</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Tabuk"><span>Tabuk</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Jazan"><span>Jazan</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Hail"><span>Hail</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Asir"><span>Asir</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Makkah"><span>Makkah</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Najran"><span>Najran</span></label></div>
+            </div>
+            <div class="cn-block">
+              <strong class="cn-block-title">Tender types</strong>
+              <span class="cn-block-hint">Choosing all means nominations are not limited to one tender type.</span>
+              <div class="cn-chips" data-cn-all><label class="cn-chip cn-chip-all"><input type="checkbox" class="visually-hidden js-cn-tender-type-all" checked><span>All</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Electronic reverse auction"><span>Electronic reverse auction</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Revenue sharing"><span>Revenue sharing</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Two-stage tender (first stage)"><span>Two-stage tender (first stage)</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Direct purchase"><span>Direct purchase</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Major companies’ tenders"><span>Major companies’ tenders</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Framework agreement tender"><span>Framework agreement tender</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Public tender"><span>Public tender</span></label></div>
+            </div>
+            <div class="cn-block mb-0">
+              <strong class="cn-block-title">Keywords</strong>
+              <span class="cn-block-hint">Type a word, then press Enter. The limit is 30 words.</span>
+              <div class="cn-keyword-box">
+                <div class="cn-keyword-tags" id="cnKeywordTags"></div>
+                <input type="text" class="cn-keyword-input" id="cnKeywordInput" placeholder="Example: supply, maintenance, IT" aria-label="Keywords">
+              </div>
+              <small class="fz-12 text-gray d-block mt-2 cn-keyword-note" id="cnKeywordNote" role="status"></small>
+              <input type="hidden" id="cnKeywordsText" name="KeywordsText">
+              <small class="text-gray fz-12 d-block mt-2">A keyword match alone is not enough: the tender must also be in one of your main activities. Choose short, direct words.</small>
+            </div>
+          </div>
+          <div class="modal-footer gap-3 flex-nowrap">
+            <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="t-btn t-btn--primary t-btn--block">Save preferences</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!--Notification Modal-->
   <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="centeredModalLabel8" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -35,29 +124,150 @@
           <div class="notification-tabs fw-medium">
             <button class="notification-tab active">All</button>
             <button class="notification-tab">Unread (12)</button>
-            <a href="notifications-ltr.html" class="ms-auto colored">Read
-              All</a>
+            <a href="notifications-ltr.html" class="ms-auto colored">Mark all as read</a>
           </div>
-          <!-- Notification List Placeholder -->
           <div class="notification-list">
+            <!-- Today -->
             <div class="notification-item unread">
               <div class="notification-icon success">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.8 12l2.8 2.8 5.7-5.6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <h6 class="fz-14 fw-medium mb-10 black-text">Your request has
-                  been received</h6>
-                <p class="fz-12 text-gray">The tender request has been
-                  successfully received and is being reviewed by
-                  the administration.</p>
+                <h6 class="fz-14 fw-medium mb-10 black-text">Your request has been received</h6>
+                <p class="fz-12 text-gray">Your tender request was received and is under review.</p>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium">11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
-                  <img src="images/arrow-next.svg" class="rotate-180" alt="Next">
+                  <img src="images/arrow-next.svg" alt="Next">
                 </a>
               </div>
             </div>
+
+            <div class="notification-item">
+              <div class="notification-icon pending">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 2h10M7 22h10" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M8 2v3.5c0 1.7 1 3.2 2.5 4l1.5.9 1.5-.9C15 8.7 16 7.2 16 5.5V2M8 22v-3.5c0-1.7 1-3.2 2.5-4l1.5-.9 1.5.9c1.5.8 2.5 2.3 2.5 4V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10 19h4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="notification-content">
+                <div class="fz-14 fw-medium mb-10 black-text">Your request is under review</div>
+                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any action.
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="text-dark-gray fz-12 fw-medium">11:30 PM</span>
+                <a href="#" class="icon-container gray-outline-btn">
+                  <img src="images/arrow-next.svg" alt="Next">
+                </a>
+              </div>
+            </div>
+
+            <div class="notification-item">
+              <div class="notification-icon rejected">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M9.2 14.8l5.6-5.6M14.8 14.8L9.2 9.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="notification-content">
+                <div class="fz-14 fw-medium mb-10 black-text">Request rejected</div>
+                <div class="fz-12 text-gray">We are sorry to tell you that your tender request was rejected. You can review the details to see why.</div>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="text-dark-gray fz-12 fw-medium">11:30 PM</span>
+                <a href="#" class="icon-container gray-outline-btn">
+                  <img src="images/arrow-next.svg" alt="Next">
+                </a>
+              </div>
+            </div>
+
+            <div class="notification-item">
+              <div class="notification-icon pending">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M13.3 3.6L5 12.4c-.3.3-.6 1-.7 1.4l-.4 3.2c-.1 1.2.7 2 1.9 1.8l3.2-.5c.4-.1 1.1-.4 1.4-.8l8.3-8.8c1.4-1.5 2.1-3.2-.1-5.3-2.2-2.1-3.9-1.3-5.3.2Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M11.9 5.1c.4 2.8 2.7 4.9 5.5 5.2M3 22h18" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="notification-content">
+                <div class="fz-14 fw-medium mb-10 black-text">The request needs changes</div>
+                <div class="fz-12 text-gray">Please make the required edits on your tender request to continue the review.
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="text-dark-gray fz-12 fw-medium">11:30 PM</span>
+                <a href="#" class="icon-container gray-outline-btn">
+                  <img src="images/arrow-next.svg" alt="Next">
+                </a>
+              </div>
+            </div>
+
+            <!-- Yesterday -->
+            <div class="black-text fw-medium mb-3">Yesterday</div>
+
+            <div class="notification-item">
+              <div class="notification-icon pending">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 21.5a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 9.5v4l2.5 1.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M3 5.5L6 3M21 5.5L18 3" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="notification-content">
+                <div class="fz-14 fw-medium mb-10 black-text">Tender closing soon</div>
+                <div class="fz-12 text-gray">There is little time left until the submission deadline for this tender.</div>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="text-dark-gray fz-12 fw-medium">11:30 PM</span>
+                <a href="#" class="icon-container gray-outline-btn">
+                  <img src="images/arrow-next.svg" alt="Next">
+                </a>
+              </div>
+            </div>
+
+            <div class="notification-item">
+              <div class="notification-icon success">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 15a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.4 13.9L7.5 22l4.5-2.5 4.5 2.5-.9-8.1" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M10 8.5l1.5 1.5 2.5-2.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="notification-content">
+                <div class="fz-14 fw-medium mb-10 black-text">Award announced</div>
+                <div class="fz-12 text-gray">The award result for this tender has been announced. You can view the details.
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="text-dark-gray fz-12 fw-medium">11:30 PM</span>
+                <a href="#" class="icon-container gray-outline-btn">
+                  <img src="images/arrow-next.svg" alt="Next">
+                </a>
+              </div>
+            </div>
+
+            <!-- Older -->
+            <div class="black-text fw-medium mb-3">5 November 2025</div>
+
+            <div class="notification-item">
+              <div class="notification-icon success">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M20 10.5V8.5L14.5 3H8C5 3 4 4 4 7v10c0 3 1 4 4 4h4" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M14.5 3v3c0 2 1 3 3 3H20" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 18.5l2-2 2 2M17.5 16.5V22" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="notification-content">
+                <div class="fz-14 fw-medium mb-10 black-text">Financial proposal sent</div>
+                <div class="fz-12 text-gray">Your financial proposal was sent successfully.</div>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="text-dark-gray fz-12 fw-medium">11:30 PM</span>
+                <a href="#" class="icon-container gray-outline-btn">
+                  <img src="images/arrow-next.svg" alt="Next">
+                </a>
+              </div>
+            </div>
+
+            <div class="notification-item">
+              <div class="notification-icon info">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M8.5 19H8c-4 0-6-1-6-6V8c0-4 2-6 6-6h8c4 0 6 2 6 6v5c0 4-2 6-6 6h-.5c-.3 0-.6.2-.8.4l-1.5 2c-.7.9-1.7.9-2.4 0l-1.5-2c-.2-.2-.5-.4-.8-.4Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M7 8h10M7 13h6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </div>
+              <div class="notification-content">
+                <div class="fz-14 fw-medium mb-10 black-text">Response from administration</div>
+                <div class="fz-12 text-gray">The administration added a note to your request. Please review it.</div>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="text-dark-gray fz-12 fw-medium">11:30 PM</span>
+                <a href="#" class="icon-container gray-outline-btn">
+                  <img src="images/arrow-next.svg" alt="Next">
+                </a>
+              </div>
+            </div>
+            <a href="notifications-ltr.html"
+              class="t-btn t-btn--primary t-btn--block">
+              View all notifications
+            </a>
           </div>
         </div>
       </div>
@@ -68,446 +278,157 @@
   <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content g-4 w-620">
-        <div class="modal-header brd-btm">
-          <h6 class="modal-title" id="filterModalLabel">Filter</h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="tender-card p-12">
-            <h6 class="black-text mb-3">Basic Information</h6>
-            <div class="tender-card p-12 rounded-12 bg-white d-flex flex-column gap-3">
-              <div class="search-wrapper position-relative">
-                <div class="icon-box">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                    <path
-                      d="M9.58335 17.5003C13.9556 17.5003 17.5 13.9559 17.5 9.58366C17.5 5.2114 13.9556 1.66699 9.58335 1.66699C5.2111 1.66699 1.66669 5.2114 1.66669 9.58366C1.66669 13.9559 5.2111 17.5003 9.58335 17.5003Z"
-                      stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    <path opacity="0.4" d="M18.3334 18.3337L16.6667 16.667" stroke="white" stroke-width="1.5"
-                      stroke-linecap="round" stroke-linejoin="round"></path>
-                  </svg>
+        <form method="get" action="nominated-tenders-ltr.html">
+          <input type="hidden" name="bucket" />
+          <input type="hidden" name="search" />
+          <div class="modal-header brd-btm">
+            <h6 class="modal-title" id="filterModalLabel">Filter</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="tender-card p-12">
+              <h6 class="black-text mb-3">Basic information</h6>
+              <div class="tender-card p-12 rounded-12 bg-white d-flex flex-column gap-3">
+                <div class="search-wrapper position-relative">
+                  <input type="text" name="referenceNumber" placeholder="Enter the reference number" class="form-control" aria-label="Reference number">
                 </div>
-                <input type="text" placeholder="Enter reference number" class="form-control">
-              </div>
-              <div>
-                <label class="form-label">Competition Status</label>
-                <select class="form-select form-control">
-                  <option selected disabled>Select competition status</option>
-                  <option value="1">Available</option>
-                  <option value="2">Accepted</option>
-                  <option value="3">Rejected</option>
-                </select>
-              </div>
-              <div>
-                <label class="form-label">Regions</label>
-                <select class="form-select form-control">
-                  <option selected disabled>Select region</option>
-                  <option value="1">Riyadh</option>
-                  <option value="2">Jeddah</option>
-                </select>
-              </div>
-              <div class="position-relative">
-                <label class="form-label">Main Activity</label>
-                <div class="custom-select-trigger form-select d-flex align-items-center justify-content-between"
-                  id="activityTrigger">
-                  <span class="customplaceholder">Select main activity</span>
-                  <div class="selected-count d-none">0</div>
+                <div>
+                  <label class="form-label" for="notificationStatusFilter">Tender status</label>
+                  <select class="form-select form-control" id="notificationStatusFilter" name="status"><option value="">All statuses</option><option value="Approved">Approved</option></select>
                 </div>
-
-                <div class="activity-dropdown-container mt-1 tender-card d-none" id="activityDropdown">
-                  <div class="search-wrapper position-relative">
-                    <div class="icon-box">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                        <path
-                          d="M9.58335 17.5003C13.9556 17.5003 17.5 13.9559 17.5 9.58366C17.5 5.2114 13.9556 1.66699 9.58335 1.66699C5.2111 1.66699 1.66669 5.2114 1.66669 9.58366C1.66669 13.9559 5.2111 17.5003 9.58335 17.5003Z"
-                          stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        <path opacity="0.4" d="M18.3334 18.3337L16.6667 16.667" stroke="white" stroke-width="1.5"
-                          stroke-linecap="round" stroke-linejoin="round">
-                        </path>
-                      </svg>
-                    </div>
-                    <input type="text" id="activitySearch" placeholder="Search for main activity" class="form-control">
-                  </div>
-
-                  <div class="selected-activities-section">
-                    <div class="d-flex align-items-center justify-content-between">
-                      <span class="fz-14 base-text">Selected</span>
-                      <button type="button" class="t-btn t-btn--strong" id="saveActivitiesBtn">Save</button>
-                    </div>
-                    <div class="selected-tags d-flex flex-wrap gap-2" id="selectedActivitiesContainer">
-                      <!-- Selected tags will appear here -->
-                    </div>
-                  </div>
-
-                  <div class="available-activities-list" id="availableActivitiesList">
-                    <!-- Available items will be populated by JS -->
-                  </div>
+                <div>
+                  <label class="form-label" for="notificationRegionFilter">Regions</label>
+                  <select class="form-select form-control" id="notificationRegionFilter" name="region"><option value="">All regions</option><option>Al Bahah</option><option>Al Jouf</option><option>Northern Borders</option><option>Riyadh</option><option>Eastern Province</option><option>Al Qassim</option><option>Madinah</option><option>Tabuk</option><option>Jazan</option><option>Hail</option><option>Asir</option><option>Makkah</option><option>Najran</option></select>
+                </div>
+                <div>
+                  <label class="form-label" for="notificationMainActivityFilter">Main activity</label>
+                  <select class="form-select form-control" id="notificationMainActivityFilter" name="mainActivity"><option value="">All activities</option><option value="Security and safety activities">Security and safety activities</option><option value="Information technology">Information technology</option><option value="General construction contracting (building public facilities) - general construction">General construction contracting (building public facilities) - general construction</option></select>
+                </div>
+                <div>
+                  <label class="form-label" for="notificationCompetitionTypeFilter">Tender type</label>
+                  <select class="form-select form-control" id="notificationCompetitionTypeFilter" name="competitionType"><option value="">All types</option><option>Electronic reverse auction</option><option>Revenue sharing</option><option>Two-stage tender (first stage)</option><option>Direct purchase</option><option>Major companies’ tenders</option><option>Framework agreement tender</option><option>Public tender</option></select>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-        <div class="modal-footer pt-0 gap-3 flex-nowrap">
-          <button type="button" class="t-btn t-btn--primary t-btn--block">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path
-                d="M9.58366 17.4993C13.9559 17.4993 17.5003 13.9549 17.5003 9.58268C17.5003 5.21043 13.9559 1.66602 9.58366 1.66602C5.2114 1.66602 1.66699 5.21043 1.66699 9.58268C1.66699 13.9549 5.2114 17.4993 9.58366 17.4993Z"
-                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4" d="M18.3337 18.3327L16.667 16.666" stroke="currentColor" stroke-width="1.5"
-                stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span>Search</span>
-          </button>
-          <button type="button" class="t-btn t-btn--secondary t-btn--block">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M17.5 4.98307C14.725 4.70807 11.9333 4.56641 9.15 4.56641C7.5 4.56641 5.85 4.64974 4.2 4.81641L2.5 4.98307" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.34" d="M7.08301 4.14199L7.26634 3.05033C7.39967 2.25866 7.49967 1.66699 8.90801 1.66699H11.0913C12.4997 1.66699 12.608 2.29199 12.733 3.05866L12.9163 4.14199" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.7087 7.61621L15.167 16.0079C15.0753 17.3162 15.0003 18.3329 12.6753 18.3329H7.32533C5.00033 18.3329 4.92533 17.3162 4.83366 16.0079L4.29199 7.61621" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.34" d="M8.6084 13.75H11.3834" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.34" d="M7.91699 10.417H12.0837" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Clear</span>
-          </button>
-        </div>
+          <div class="modal-footer pt-0 gap-3 flex-nowrap">
+            <button type="submit" class="t-btn t-btn--primary t-btn--block"><span>Search</span></button>
+            <a href="nominated-tenders-ltr.html" class="t-btn t-btn--secondary t-btn--block"><span>Delete</span></a>
+          </div>
+        </form>
       </div>
     </div>
   </div>
   <!--Create Modal-->
-  <div class="modal fade" id="CreateModal" tabindex="-1" aria-labelledby="centeredModalLabel2" aria-hidden="true">
+  <!-- Order Modal -->
+  <div class="modal fade" id="CreateModal" tabindex="-1" aria-labelledby="CreateModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content w-620">
-        <div class="modal-header brd-btm">
-          <h6 class="modal-title" id="centeredModalLabel2">
-            Create Proposal
-          </h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body gap-4">
-          <div class="tender-card p-12">
-            <div class="d-flex align-items-center justify-content-between gap-2 mb-4">
-              <div>
-                <h6 class="black-text mb-10">Choose Proposal Type</h6>
-                <p class="fz-12 text-gray">Select the option that suits you</p>
-              </div>
-              <div class="add-time">
-                <span class="fz-12 fw-medium">23 : 02 :14 Hours</span>
-                <div class="progress d-none d-md-flex">
-                  <div class="progress-bar bg-prim" style="width: 30%"></div>
-                </div>
-                <a href="#" class="t-btn t-btn--primary">
-                  Add Time
-                </a>
-              </div>
-            </div>
-            <div class="modal-nav-tabs mb-20">
-              <div class="form-check">
-                <input class="form-check-input d-none" checked type="radio" name="type" id="type1">
-                <label class="w-100" for="type1">
-                  New proposal
-                </label>
-              </div>
-              <div class="form-check">
-                <input class="form-check-input d-none" type="radio" name="type" id="type2">
-                <label class="w-100" for="type2">
-                  Consultation
-                </label>
-              </div>
-            </div>
-            <div class="d-none" id="types-choices">
-              <span class="fz-14 fw-medium black-text d-block mb-3">Select Type</span>
-              <div
-                class="p-3 bg-white rounded-4 d-flex flex-column gap-2 flex-md-row align-items-md-center justify-content-md-between mb-4">
-                <div class="form-check">
-                  <input class="form-check-input" type="radio" name="proposal" id="proposal1" />
-                  <label class="form-check-label fz-12 black-text" for="proposal1">
-                    Financial Proposal Only
-                  </label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="radio" name="proposal" id="proposal2" checked />
-                  <label class="form-check-label fz-12 black-text" for="proposal2">
-                    Technical Proposal Only
-                  </label>
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="radio" name="proposal" id="proposal3" checked />
-                  <label class="form-check-label fz-12 black-text" for="proposal3">
-                    Financial & Technical Proposal
-                  </label>
-                </div>
-              </div>
-            </div>
-            <h6 class="black-text fw-normal mb-12">Reference Number</h6>
-            <p class="fz-12 text-gray mb-4">
-              Choose the option that suits how you use the platform.
-            </p>
-            <div class="search-wrapper position-relative">
-              <div class="icon-box">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                  <path
-                    d="M9.58335 17.5003C13.9556 17.5003 17.5 13.9559 17.5 9.58366C17.5 5.2114 13.9556 1.66699 9.58335 1.66699C5.2111 1.66699 1.66669 5.2114 1.66669 9.58366C1.66669 13.9559 5.2111 17.5003 9.58335 17.5003Z"
-                    stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                  <path opacity="0.4" d="M18.3334 18.3337L16.6667 16.667" stroke="white" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round"></path>
-                </svg>
-              </div>
-              <input type="text" placeholder="Enter Reference Number" class="form-control">
-            </div>
+        <form id="customerTenderOrderForm" method="post" action="/Customer/TendersNotifcation/SubmitOrder" data-validate data-success="Your request was sent. We will contact you in chat.">
+          <input type="hidden" id="orderReferenceNumber" name="ReferenceNumber" />
+          <input type="hidden" name="ReturnUrl" />
+          <div class="modal-header brd-btm">
+            <h6 class="modal-title" id="CreateModalLabel">Create proposal</h6>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
-          <span class="d-block fz-12 black-text fw-medium">Search Results</span>
-
-          <div class="tender-card p-3">
-            <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-<div class="tender-number">
-              <span>Reference Number </span>
-              <span class="fz-14 black-text fw-medium">250739020709</span>
-            </div>
-<div class="tender-header-end"><span class="etimad-badge">Etimad Platform</span></div>
-</div>
-            <div class="tender-sections p-3 rounded-12 bg-white">
-              <div class="tender-section d-flex align-items-start justify-content-between position-relative">
-                <div>
-                  <div>
-                    <span class="fz-10 gray-text">Publication Date</span>
-                    <span class="fz-14 black-text fw-medium">05-12-2025</span>
+          <div class="modal-body gap-4">
+            <div class="tender-card p-12">
+              <div class="mb-4">
+                <h6 class="black-text mb-10">Choose the request type</h6>
+                <p class="fz-12 text-gray mb-0">At least 72 hours must be left before the submission deadline. One request is reserved from your service balance when you send it.</p>
+              </div>
+              <div class="d-none mb-20" data-request-note></div>
+              <div class="modal-nav-tabs mb-20">
+                <button type="button" class="w-100 js-order-mode active">New proposal</button>
+                <button type="button" class="w-100 js-order-mode">Consultation</button>
+              </div>
+              <div id="proposalTypeChoices">
+                <span class="fz-14 fw-medium black-text d-block mb-3">Choose the proposal type</span>
+                <div class="p-3 bg-white rounded-4 d-flex flex-column gap-2 flex-md-row align-items-md-center justify-content-md-between mb-4">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="RequestedOrderType" id="proposalFinancial" value="Financial" />
+                    <label class="form-check-label fz-12 black-text" for="proposalFinancial">Financial proposal only</label>
                   </div>
-
-                  <h6 class="tender-title">Office Equipment and Furniture</h6>
-                  <div class="tender-price">
-                    <span class="fz-10 d-block mb-1 gray-text">Document Price</span>
-                    <span class="fz-14 black-text fw-medium">200.50
-                      <img src="images/ryall.svg" alt="Ryall">
-                    </span>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="RequestedOrderType" id="proposalTechnical" value="Technical" />
+                    <label class="form-check-label fz-12 black-text" for="proposalTechnical">Technical proposal only</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="RequestedOrderType" id="proposalBoth" value="Both" checked />
+                    <label class="form-check-label fz-12 black-text" for="proposalBoth">Financial and technical proposal</label>
                   </div>
                 </div>
-
-                <div class="d-flex justify-content-center">
-                  <div class="position-relative">
-                    <svg class="rotate-180" width="96" height="96">
-                      <circle cx="50" cy="50" r="42" stroke="#F7F7F7" stroke-width="4" fill="none"></circle>
-                      <circle cx="50" cy="50" r="42" stroke="#6BAFB8" stroke-width="4" fill="none"
-                        stroke-dasharray="134.6 125.6"></circle>
-                    </svg>
-
-                    <div class="position-absolute top-50 start-50 translate-middle text-center">
-                      <div>200</div>
-                      <div>Days</div>
+              </div>
+              <div class="tender-card p-3" data-request-card>
+              <div class="tender-header d-flex align-items-center justify-content-between mb-3">
+                <div class="tender-number">
+                  <span>Reference number</span>
+                  <span class="fz-14 black-text fw-medium ff-onest" data-mt="reference"></span>
+                </div>
+                <span class="etimad-badge">Etimad Platform</span>
+              </div>
+              <div class="tender-sections p-3 rounded-12 bg-white">
+                <div class="tender-section d-flex align-items-start justify-content-between gap-3 position-relative">
+                  <div>
+                    <div class="d-lg-flex align-items-start tender-details gap-3">
+                      <span data-mt-row><span class="tender-status" data-mt="status"></span></span>
+                      <div data-mt-row>
+                        <span class="fz-10 gray-text">Publish date</span>
+                        <span class="fz-14 black-text fw-medium" data-mt="publishedOn"></span>
+                      </div>
+                    </div>
+                    <h6 class="tender-title mb-3" data-mt="title"></h6>
+                    <div class="tender-price" data-mt-row>
+                      <span class="fz-10 d-block mb-2 gray-text">Documents price</span>
+                      <span class="fs-6 black-text fw-medium"><span data-mt="documentPrice"></span> <img src="images/ryall.svg" alt="SAR"></span>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-center flex-shrink-0">
+                    <div class="position-relative">
+                      <svg class="rotate-180 progress-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                        <circle cx="50" cy="50" r="42" stroke="#F7F7F7" stroke-width="4" fill="none"></circle>
+                        <circle cx="50" cy="50" r="42" stroke="#6BAFB8" stroke-width="4" fill="none" data-mt-ring></circle>
+                      </svg>
+                      <div class="position-absolute top-50 start-50 translate-middle text-center">
+                        <div data-mt-days></div>
+                        <div data-mt-days-label></div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              <div
-                class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between position-relative company-details">
-                <div class="gap-12 d-flex align-items-center">
-                  <img src="images/company-logo.png" class="company-logo" alt="company" />
-                  <div>
-                    <span class="fz-10 gray-text">Announcing Entity</span>
-                    <div class="fz-14 black-text">Al-Rajhi Company</div>
+                <div class="tender-section position-relative">
+                  <div class="row gy-3">
+                  <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">Announcing entity</span><div class="fz-14 black-text" data-mt="agency"></div></div>
+                  <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">Main activity</span><div class="fz-14 black-text" data-mt="activity"></div></div>
                   </div>
                 </div>
-                <div class="pe-md-1">
-                  <span class="fz-10 gray-text">Main Activity</span>
-                  <div class="fz-14 black-text">
-                    Interior Design and Equipment
-                  </div>
-                </div>
-              </div>
-              <div
-                class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between">
-                <div class=" d-flex align-items-center">
-                  <div class="sm-logo">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path
-                        d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                        fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      </path>
-                      <path opacity="0.4"
-                        d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                        stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                  </div>
-                  <div>
-                    <span class="fz-10 gray-text">Submission Deadline</span>
+                <div class="tender-section">
+                  <div class="row gy-3">
+                  <div class="col-12"><div class="d-flex align-items-center" data-mt-row>
+                    <div class="sm-logo flex-shrink-0"><img src="images/clock.svg" alt=""></div>
                     <div>
-                      <span class="black-text fz-12 fw-medium d-inline-block me-1">
-                        04:30 pm
-                      </span>
-                      <span class="black-text fz-12 fw-medium">
-                        05-12-2025
-                      </span>
+                      <span class="fz-10 gray-text">Submission deadline</span>
+                      <div class="black-text fz-12 fw-medium" data-mt="deadline"></div>
                     </div>
-                  </div>
-                </div>
-                <div class=" d-flex align-items-center">
-                  <div class="sm-logo">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path
-                        d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                        fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                      </path>
-                      <path opacity="0.4"
-                        d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                        stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                  </div>
-                  <div>
-                    <span class="fz-10 gray-text">Results Announcement</span>
-                    <div>
-                      <span class="black-text fz-12 fw-medium d-inline-block me-1">
-                        09:00 am
-                      </span>
-                      <span class="black-text fz-12 fw-medium">
-                        12-12-2025
-                      </span>
-                    </div>
+                  </div></div>
+                  <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">Tender type</span><div class="fz-14 black-text" data-mt="type"></div></div>
+                  <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">Region</span><div class="fz-14 black-text" data-mt="region"></div></div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="t-btn t-btn--primary t-btn--block" data-bs-toggle="modal" data-bs-target="#SuccessModal">
-            Submit Proposal
-          </button>
-          <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal">
-            Cancel
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!-- Customize Notifications Modal -->
-  <div class="modal fade" id="customizeNotifications" tabindex="-1" aria-labelledby="centeredModalLabel8"
-    aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content w-620">
-        <div class="modal-header brd-btm">
-          <h6 class="modal-title d-flex align-items-center" id="centeredModalLabel2">
-            <span class="me-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path opacity="0.4"
-                  d="M15.833 6.66699C17.2137 6.66699 18.333 5.5477 18.333 4.16699C18.333 2.78628 17.2137 1.66699 15.833 1.66699C14.4523 1.66699 13.333 2.78628 13.333 4.16699C13.333 5.5477 14.4523 6.66699 15.833 6.66699Z"
-                  fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                <path
-                  d="M11.6837 1.83366C11.1337 1.72533 10.5753 1.66699 10.0003 1.66699C5.40033 1.66699 1.66699 5.40033 1.66699 10.0003C1.66699 14.6003 5.40033 18.3337 10.0003 18.3337C14.6003 18.3337 18.3337 14.6003 18.3337 10.0003C18.3337 9.43366 18.2753 8.87533 18.167 8.34199"
-                  stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-            Customize Notifications
-          </h6>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <!-- Basic Information Section -->
-          <div class="tender-card p-12">
-            <button class="filter-section-header w-100 d-flex justify-content-between align-items-center" type="button"
-              data-bs-toggle="collapse" data-bs-target="#basicInfoSection">
-              <h6 class="black-text mb-0">Basic Information</h6>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M13 6L8 11L3 6" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </button>
-            <div class="collapse show mt-3" id="basicInfoSection">
-              <div class="tender-sections bg-white p-12 rounded-12">
-                <div class="sub-nav-tabs mb-20" id="sub-nav-tab" role="tablist">
-                  <button class="nav-link active" id="modal-nav-uploaded-tab" data-bs-toggle="tab"
-                    data-bs-target="#modal-nav-uploaded" type="button" role="tab" aria-controls="modal-nav-uploaded"
-                    aria-selected="true">
-                    Trsyat
-                  </button>
-                  <button class="nav-link" id="modal-nav-tender-tab" data-bs-toggle="tab"
-                    data-bs-target="#modal-nav-tender" type="button" role="tab" aria-controls="modal-nav-tender"
-                    aria-selected="false">
-                    Etimad
-                  </button>
-                </div>
-                <div class="tab-content" id="Sub-nav-tabContent">
-                  <div class="tab-pane fade active show" id="modal-nav-uploaded" role="tabpanel"
-                    aria-labelledby="modal-nav-uploaded-tab">
-                    <div class="form-check form-switch mb-20">
-                      <input class="form-check-input switch-control" type="checkbox" role="switch"
-                        id="whatsappnotifications" checked>
-                      <label class="form-check-label" for="whatsappnotifications">
-                        Get daily summary via WhatsApp.<br>
-                        The summary will be sent to our verified number.
-                      </label>
-                    </div>
-                    <div class="form-check form-switch mb-20">
-                      <input class="form-check-input switch-control" type="checkbox" role="switch"
-                        id="emailnotifications" checked>
-                      <label class="form-check-label" for="emailnotifications">
-                        Detailed notifications via Email
-                      </label>
-                    </div>
-                    <!-- Regions -->
-                    <div class="mb-20">
-                      <label class="form-label">Regions</label>
-                      <select class="form-select">
-                        <option value selected>Select Region</option>
-                        <option value="1">Riyadh</option>
-                        <option value="2">Jeddah</option>
-                        <option value="3">Dammam</option>
-                      </select>
-                    </div>
-
-                    <!-- Main Activity -->
-                    <div class="mb-20">
-                      <label class="form-label">Main Activity</label>
-                      <select class="form-select">
-                        <option value selected>Select Main Activity</option>
-                        <option value="1">Activity 1</option>
-                        <option value="2">Activity 2</option>
-                      </select>
-                    </div>
-
-                    <!-- Sub Activity -->
-                    <div class="mb-0">
-                      <label class="form-label">Sub Activity</label>
-                      <select class="form-select">
-                        <option value selected>Select Sub Activity</option>
-                        <option value="1">Sub Activity 1</option>
-                        <option value="2">Sub Activity 2</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="tab-pane fade" id="modal-nav-tender" role="tabpanel"
-                    aria-labelledby="modal-nav-tender-tab">
-                    <div class="form-check form-switch mb-20">
-                      <input class="form-check-input switch-control" type="checkbox" role="switch"
-                        id="emailnotifications2" checked>
-                      <label class="form-check-label" for="emailnotifications2">
-                        Detailed notifications via Email
-                      </label>
-                    </div>
-                    <!-- Regions -->
-                    <div class="mb-20">
-                      <label class="form-label">Regions</label>
-                      <select class="form-select">
-                        <option value selected>Select Region</option>
-                        <option value="1">Riyadh</option>
-                        <option value="2">Jeddah</option>
-                        <option value="3">Dammam</option>
-                      </select>
-                    </div>
-
-                    <!-- Main Activity -->
-                    <div class="mb-20">
-                      <label class="form-label">Main Activity</label>
-                      <select class="form-select">
-                        <option value selected>Select Main Activity</option>
-                        <option value="1">Activity 1</option>
-                        <option value="2">Activity 2</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
+              </div>
+              
+              <div class="mt-3">
+                <label class="form-label" for="orderCustomerNotes">Notes for the request <span class="text-gray">(optional)</span></label>
+                <textarea class="form-control" id="orderCustomerNotes" name="CustomerNotes" rows="3" placeholder="Add any details the operations team needs"></textarea>
               </div>
             </div>
           </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="t-btn t-btn--primary t-btn--block">
-            Save Changes
-          </button>
-          <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal">
-            Cancel
-          </button>
-        </div>
+          <div class="modal-footer gap-3 flex-nowrap">
+            <button type="submit" class="t-btn t-btn--primary t-btn--block" id="submitTenderOrderButton">Send proposal request</button>
+            <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -531,11 +452,11 @@
         <div class="nav-header d-lg-none d-flex justify-content-between align-items-center mb-4 w-100">
           <a class="navbar-brand m-0" href="index-ltr.html"><img src="images/trsyat-white-logo.svg" alt="Trsyat" /></a>
           <button type="button" class="btn-close btn-close-white" data-bs-toggle="collapse"
-            data-bs-target="#navbarContent" aria-label="Close"></button>
+            data-bs-target="#navbarContent" aria-label="Close the menu"></button>
         </div>
         <div class="navbar-nav gap-4 gap-lg-3 d-flex flex-lg-row flex-column w-100">
-          <div class="search-box position-relative flex-grow-1">
-            <input type="text" class="form-control" placeholder="Search in Dashboard" name="Search" />
+          <form method="get" class="search-box position-relative flex-grow-1 customer-header-search" action="tenders-management-ltr.html">
+            <input type="text" class="form-control" placeholder="Search tenders" name="search" aria-label="Search tenders" maxlength="200" />
             <span class="search-icon position-absolute">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path
@@ -545,7 +466,7 @@
                   stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-          </div>
+          </form>
           <a href="nominated-tenders.html" class="nav-link">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g opacity="0.4">
@@ -566,7 +487,7 @@
             <span>العربية</span>
           </a>
 
-          <a href="#" type="button" class="nav-link" data-bs-toggle="modal" data-bs-target="#notificationModal">
+          <button type="button" class="nav-link customer-notification-trigger" data-bs-toggle="modal" data-bs-target="#notificationModal" aria-label="Notifications">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M10.0167 2.42505C7.25841 2.42505 5.01674 4.66672 5.01674 7.42505V9.83338C5.01674 10.3417 4.80007 11.1167 4.54174 11.55L3.58341 13.1417C2.99174 14.125 3.40007 15.2167 4.48341 15.5834C8.07507 16.7834 11.9501 16.7834 15.5417 15.5834C16.5501 15.25 16.9917 14.0584 16.4417 13.1417L15.4834 11.55C15.2334 11.1167 15.0167 10.3417 15.0167 9.83338V7.42505C15.0167 4.67505 12.7667 2.42505 10.0167 2.42505Z"
@@ -581,7 +502,8 @@
                 stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" />
             </svg>
             <span>Notifications</span>
-          </a>
+            <span class="customer-unread-badge" data-inbox-count aria-label="2 unread notifications">2</span>
+          </button>
 
           <a href="user-guide-ltr.html" class="nav-link">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500V20" opacity=".5"/></svg>
@@ -590,7 +512,7 @@
           <div class="dropdown">
             <button class="dropdown-toggle nav-link" type="button" id="dropdownMenuButtonheader"
               data-bs-toggle="dropdown" aria-expanded="false">
-              <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="Header Avatar" />
+              <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="Profile picture" />
               <span class="text-white">Rafat salah</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
                 <path d="M14.6 1.45825L9.16669 6.89159C8.52502 7.53325 7.47503 7.53325 6.83336 6.89159L1.40002 1.45825"
@@ -616,7 +538,7 @@
                 </a>
               </li>
               <li>
-                <a class="dropdown-item" href="profile-ltr.html">
+                <a class="dropdown-item" href="profile-ltr.html#security">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path opacity="0.34"
                       d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
@@ -632,7 +554,7 @@
               </li>
               <hr class="m-0">
               <li>
-                <a class="dropdown-item" href="login-ltr.html">
+                <a class="dropdown-item" href="create-account-ltr.html">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M15.0996 7.56023C14.7896 3.96023 12.9396 2.49023 8.88961 2.49023H8.75961C4.28961 2.49023 2.49961 4.28023 2.49961 8.75023V15.2702C2.49961 19.7402 4.28961 21.5302 8.75961 21.5302H8.88961C12.9096 21.5302 14.7596 20.0802 15.0896 16.5402"
@@ -647,7 +569,7 @@
                         stroke-linecap="round" stroke-linejoin="round" />
                     </g>
                   </svg>
-                  Logout
+                  Log out
                 </a>
               </li>
             </ul>
@@ -657,15 +579,14 @@
 
             <span>Support</span>
           </a>
-          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade Account</a>
+          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade account</a>
         </div>
       </div>
+    </div>
   </nav>
-
-  <!-- Main Content -->
-  <div class="container-fluid main-content">
-    <!-- Main Tabs -->
-    <nav class="nav-tabs">
+  <!-- Main Tab Navigation -->
+  <div class="container-fluid main-content" id="main-content" tabindex="-1">
+    <nav class="nav-tabs" aria-label="Account sections">
       <div class="nav page-tabs" id="tabsContainer">
         <a href="index-ltr.html" class="nav-link">
           <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
@@ -683,7 +604,7 @@
           </svg>
           <span>Home</span>
         </a>
-        <a href="nominated-tenders-ltr.html" class="nav-link active">
+        <a href="nominated-tenders-ltr.html" class="nav-link active" aria-current="page">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-6.2-8.56" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M17 12a5 5 0 1 1-3.6-4.8" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 12l7-7" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 4.5L19 5l.5 3.5" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 12h.01" stroke="#6F6F6F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span>Nominated Tenders</span>
         </a>
@@ -719,55 +640,10 @@
           <span>Smart Proposal Generator</span>
         </a>
         <a href="proposals-consultations-ltr.html" class="nav-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-            <path opacity="0.4"
-              d="M12.6312 6.50663V8.59995C12.6312 8.73329 12.6245 8.86662 12.6112 8.99329C12.4912 10.4066 11.6578 11.1133 10.1245 11.1133H9.91783C9.78449 11.1133 9.65783 11.1733 9.58449 11.28L8.95782 12.12C8.67782 12.4933 8.23117 12.4933 7.95117 12.12L7.3245 11.28C7.25784 11.1933 7.1045 11.1133 6.99117 11.1133H6.78451C5.11117 11.1133 4.27783 10.7 4.27783 8.60663V6.51328C4.27783 4.97995 4.98449 4.14663 6.39783 4.02663C6.52449 4.0133 6.65782 4.00663 6.79116 4.00663H10.1445C11.7912 3.99996 12.6312 4.83996 12.6312 6.50663Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <path
-              d="M6.4445 14.6666H10.4445C13.7778 14.6666 15.1112 13.3333 15.1112 9.99992V5.99992C15.1112 2.66659 13.7778 1.33325 10.4445 1.33325H6.4445C3.11117 1.33325 1.77783 2.66659 1.77783 5.99992V9.99992C1.77783 13.3333 3.11117 14.6666 6.4445 14.6666Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span>Proposals &amp; Consultations</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12.500 8a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0ZM2.500 19.500c.6-3.500 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c1.900.8 3.100 2.500 3.500 5" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Proposals by the Trsyat Team</span>
         </a>
-        <div class="dropdown">
-          <button class="dropdown-toggle nav-link w-100" type="button" id="allTenders" data-bs-toggle="dropdown"
-            aria-expanded="false">
-            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-              <path
-                d="M11.92 6.92008V9.07341C11.92 10.8667 11.2 11.5868 9.40666 11.5868H7.25332C5.45999 11.5868 4.73999 10.8667 4.73999 9.07341V6.92008C4.73999 5.12675 5.45999 4.40674 7.25332 4.40674H9.40666C11.2067 4.4134 11.92 5.12675 11.92 6.92008Z"
-                stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4"
-                d="M14.9998 3.84658V5.99992C14.9998 7.79325 14.2798 8.51324 12.4865 8.51324H11.9198V6.92659C11.9198 5.13326 11.1998 4.41325 9.40649 4.41325H7.81982V3.84658C7.81982 2.05324 8.53982 1.33325 10.3332 1.33325H12.4865C14.2798 1.33325 14.9998 2.05324 14.9998 3.84658Z"
-                stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4"
-                d="M1.6665 12.1532V9.9999C1.6665 8.20656 2.3865 7.48657 4.17984 7.48657H4.7465V9.07322C4.7465 10.8666 5.4665 11.5866 7.25984 11.5866H8.8465V12.1532C8.8465 13.9466 8.1265 14.6666 6.33317 14.6666H4.17984C2.3865 14.6666 1.6665 13.9466 1.6665 12.1532Z"
-                stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <span class="d-flex align-items-center gap-2">
-              <span>All Tenders</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path d="M16.6004 7.45898L11.1671 12.8923C10.5254 13.534 9.47539 13.534 8.83372 12.8923L3.40039 7.45898"
-                  stroke="black" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-                  stroke-linejoin="round" />
-              </svg>
-            </span>
-          </button>
-          <ul class="dropdown-menu main-menu" aria-labelledby="allTenders">
-            <li>
-              <a class="dropdown-item" href="etimated-tenders-ltr.html">
-                <img src="images/Etimated-Logo.svg" alt="Etimated">
-                Etimad Tenders
-              </a>
-            </li>
-            <li>
-              <a class="dropdown-item active" href="forsa-tenders-ltr.html">
-                <img src="images/Forsa-Logo.svg" alt="Forsa">
-                Forsa Tenders
-              </a>
-            </li>
-          </ul>
-        </div>
+
         <!-- More Button (Ellipsis) -->
         <div class="dropdown">
           <button id="moreMenuBtn" class="nav-link more-btn dropdown-toggle" style="display: none">
@@ -781,1724 +657,217 @@
         </div>
       </div>
     </nav>
-
     <!-- Page Header -->
-    <div class="page-header d-flex align-items-center">
-      <div class="page-breadcrumb">
-        <h3 class="active">Nominated Tenders</h3>
-      </div>
-      <button data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
-        <span>Video Guide</span>
-        <img src="images/play-cricle.svg" alt="Video Guide">
-      </button>
-    </div>
-
-    <!-- Sub Tabs -->
-    <div
-      class="d-flex flex-column flex-lg-row align-items-end align-items-lg-center justify-content-between mb-4 gap-3">
-      <div class="sub-nav-tabs mb-0" id="sub-nav-tab" role="tablist">
-        <button class="nav-link active" id="nav-uploaded-tab" data-bs-toggle="tab" data-bs-target="#nav-uploaded"
-          type="button" role="tab" aria-controls="nav-uploaded" aria-selected="true">
-          Trsyat Tenders
-        </button>
-        <button class="nav-link" id="nav-tender-tab" data-bs-toggle="tab" data-bs-target="#nav-tender" type="button"
-          role="tab" aria-controls="nav-tender" aria-selected="false">
-          Etimad Platform Tenders
-        </button>
-        <button class="nav-link" id="nav-forsa-tab" data-bs-toggle="tab" data-bs-target="#nav-forsa" type="button"
-          role="tab" aria-controls="nav-forsa" aria-selected="false">
-          Forsa Tenders
-        </button>
-        <button class="nav-link d-flex align-items-center">
-          <p class="me-2 opacity-50">Aramco Tenders</p>
-          <p class="outlined-base-prim fz-10">Coming Soon</p>
-        </button>
-        <button class="nav-link d-flex align-items-center">
-          <p class="me-2 opacity-50">Electricity Tenders</p>
-          <p class="outlined-base-prim fz-10">Coming Soon</p>
-        </button>
-      </div>
-      <button class="t-btn t-btn--strong" type="button" data-bs-toggle="modal"
-        data-bs-target="#customizeNotifications">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-          <path
-            d="M10.0175 2.4248C7.25914 2.4248 5.01747 4.66647 5.01747 7.4248V9.83314C5.01747 10.3415 4.80081 11.1165 4.54247 11.5498L3.58414 13.1415C2.99247 14.1248 3.40081 15.2165 4.48414 15.5831C8.07581 16.7831 11.9508 16.7831 15.5425 15.5831C16.5508 15.2498 16.9925 14.0581 16.4425 13.1415L15.4841 11.5498C15.2341 11.1165 15.0175 10.3415 15.0175 9.83314V7.4248C15.0175 4.6748 12.7675 2.4248 10.0175 2.4248Z"
-            fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"
-            stroke-linecap="round" />
-        </svg>
-        Customize Notifications
-      </button>
-    </div>
-
-    <div class="tab-content" id="Sub-nav-tabContent">
-      <div class="tab-pane fade active show" id="nav-uploaded" role="tabpanel" aria-labelledby="nav-uploaded-tab">
-        <div class="dash-widget sm-0 p-lg-3">
-          <!-- Search and Filter Bar -->
-          <div class="d-flex justify-content-between align-items-center search-filter-bar gap-2 gap-md-3 mb-4">
-            <div class="search-box w-100 position-relative">
-              <input type="text" class="form-control" placeholder="Search in Tenders" name="Search" />
-              <span class="search-icon position-absolute">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                  <path
-                    d="M9.58341 17.5001C13.9557 17.5001 17.5001 13.9557 17.5001 9.58341C17.5001 5.21116 13.9557 1.66675 9.58341 1.66675C5.21116 1.66675 1.66675 5.21116 1.66675 9.58341C1.66675 13.9557 5.21116 17.5001 9.58341 17.5001Z"
-                    fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <path opacity="0.4" d="M18.3334 18.3334L16.6667 16.6667" stroke="#0C2030" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-            </div>
-            <button class="t-btn t-btn--secondary" type="button" data-bs-toggle="modal" data-bs-target="#filterModal">
-              <svg xmlns="http://www.w3.org/2000/svg" class="me-1" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Filter</span>
-            </button>
-          </div>
-
-          <!-- Tender Cards Grid -->
-          <div class="row">
-            <div class="col-md-6 col-xxl-4">
-              <div class="tender-card p-3 mb-4">
-                <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-                  <div class="tender-number">
-                    <span class="me-1">Tender No/Ref</span>
-                    <span class="fz-14 black-text fw-medium ff-onest">250739020709</span>
-                  </div>
-                  <div class="tender-header-end"><span class="etimad-badge">Etimad Platform</span><button class="smbtn-bg-wh fav-btn" data-bs-toggle="tooltip" data-bs-placement="top"
-                    title="Add to Tenders Management">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-                      <path
-                        d="M9.07976 13.8733C8.85309 13.9533 8.47976 13.9533 8.25309 13.8733C6.31976 13.2133 1.99976 10.46 1.99976 5.79332C1.99976 3.73332 3.65976 2.06665 5.70642 2.06665C6.91976 2.06665 7.99309 2.65332 8.66642 3.55998C9.33976 2.65332 10.4198 2.06665 11.6264 2.06665C13.6731 2.06665 15.3331 3.73332 15.3331 5.79332C15.3331 10.46 11.0131 13.2133 9.07976 13.8733Z"
-                        stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                  </button></div>
-                </div>
-                <div class="tender-sections p-3 rounded-12 bg-white">
-                  <div class="tender-section d-flex align-items-start justify-content-between position-relative">
-                    <div>
-                      <div class="d-lg-flex align-items-start tender-details gap-3">
-                        <span class="tender-status">Available</span>
-                        <div>
-                          <span class="fz-10 gray-text me-2">Published
-                            Date</span>
-                          <span class="fz-14 black-text fw-medium">05-12-2025</span>
-                        </div>
-                      </div>
-
-                      <h6 class="tender-title mb-3">Office Equipment and
-                        Furniture</h6>
-                      <div class="tender-price">
-                        <span class="fz-10 d-block mb-1 gray-text">Doc.
-                          Price</span>
-                        <span class="fs-6 black-text fw-medium">200.50
-                          <img src="images/ryall.svg" alt="ريال">
-                        </span>
-                      </div>
-                    </div>
-
-                    <div class="d-flex justify-content-center">
-                      <div class="position-relative">
-                        <svg class="rotate-180 progress-svg" viewBox="0 0 100 100">
-                          <circle cx="50" cy="50" r="42" stroke="#F7F7F7" stroke-width="4" fill="none"></circle>
-                          <circle cx="50" cy="50" r="42" stroke="#6BAFB8" stroke-width="4" fill="none"
-                            stroke-dasharray="134.6 125.6"></circle>
-                        </svg>
-
-                        <div class="position-absolute top-50 start-50 translate-middle text-center">
-                          <div>20</div>
-                          <div>Days</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between position-relative company-details">
-                    <div class="gap-12 d-flex align-items-center">
-                      <img src="images/company-logo.png" class="company-logo" alt="company">
-                      <div>
-                        <span class="fz-12 gray-text">Organization</span>
-                        <div class="fz-14 black-text">Al Rajhi Company</div>
-                      </div>
-                    </div>
-                    <div class="pe-md-1">
-                      <span class="fz-12 gray-text">Main Activity</span>
-                      <div class="fz-14 black-text">
-                        Interior Design and Fitouts
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between">
-                    <div class=" d-flex align-items-center">
-                      <div class="sm-logo me-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                            fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                          <path opacity="0.4"
-                            d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                            stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="fz-10 gray-text">Submission
-                          Deadline</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1" dir="ltr">
-                            04:30 pm
-                          </span>
-                          <span class="black-text fz-12 fw-medium">
-                            05-12-2025
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class=" d-flex align-items-center">
-                      <div class="sm-logo me-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                            fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                          <path opacity="0.4"
-                            d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                            stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="fz-10 gray-text">Results Announcement
-                          Date</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1" dir="ltr">
-                            09:00 am
-                          </span>
-                          <span class="black-text fz-12 fw-medium">
-                            12-12-2025
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="tender-footer gap-12">
-                  <a href="details-ltr.html?view=details" class="t-btn t-btn--primary t-btn--sm flex-grow-1">Details</a>
-                  <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                    data-bs-target="#CreateModal" data-proposal-type="consultation">
-                    Consultation
-                  </a>
-                  <a href="details-ltr.html" class="t-btn t-btn--strong t-btn--sm">
-                    Apply for Tender
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6 col-xxl-4">
-              <div class="tender-card p-3 mb-4">
-                <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-                  <div class="tender-number">
-                    <span class="me-1">Tender No/Ref</span>
-                    <span class="fz-14 black-text fw-medium ff-onest">250739020709</span>
-                  </div>
-                  <div class="tender-header-end"><span class="etimad-badge">Etimad Platform</span><button class="smbtn-bg-wh fav-btn" data-bs-toggle="tooltip" data-bs-placement="top"
-                    title="Add to Tenders Management">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-                      <path
-                        d="M9.07976 13.8733C8.85309 13.9533 8.47976 13.9533 8.25309 13.8733C6.31976 13.2133 1.99976 10.46 1.99976 5.79332C1.99976 3.73332 3.65976 2.06665 5.70642 2.06665C6.91976 2.06665 7.99309 2.65332 8.66642 3.55998C9.33976 2.65332 10.4198 2.06665 11.6264 2.06665C13.6731 2.06665 15.3331 3.73332 15.3331 5.79332C15.3331 10.46 11.0131 13.2133 9.07976 13.8733Z"
-                        stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                  </button></div>
-                </div>
-                <div class="tender-sections p-3 rounded-12 bg-white">
-                  <div class="tender-section d-flex align-items-start justify-content-between position-relative">
-                    <div>
-                      <div class="d-lg-flex align-items-start tender-details gap-3">
-                        <span class="tender-status">Available</span>
-                        <div>
-                          <span class="fz-10 gray-text me-2">Published
-                            Date</span>
-                          <span class="fz-14 black-text fw-medium">05-12-2025</span>
-                        </div>
-                      </div>
-
-                      <h6 class="tender-title mb-3">Office Equipment and
-                        Furniture</h6>
-                      <div class="tender-price">
-                        <span class="fz-10 d-block mb-1 gray-text">Doc.
-                          Price</span>
-                        <span class="fs-6 black-text fw-medium">200.50
-                          <img src="images/ryall.svg" alt="ريال">
-                        </span>
-                      </div>
-                    </div>
-
-                    <div class="d-flex justify-content-center">
-                      <div class="position-relative">
-                        <svg class="rotate-180 progress-svg" viewBox="0 0 100 100">
-                          <circle cx="50" cy="50" r="42" stroke="#F7F7F7" stroke-width="4" fill="none"></circle>
-                          <circle cx="50" cy="50" r="42" stroke="#6BAFB8" stroke-width="4" fill="none"
-                            stroke-dasharray="134.6 125.6"></circle>
-                        </svg>
-
-                        <div class="position-absolute top-50 start-50 translate-middle text-center">
-                          <div>20</div>
-                          <div>Days</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between position-relative company-details">
-                    <div class="gap-12 d-flex align-items-center">
-                      <img src="images/company-logo.png" class="company-logo" alt="company">
-                      <div>
-                        <span class="fz-12 gray-text">Organization</span>
-                        <div class="fz-14 black-text">Al Rajhi Company</div>
-                      </div>
-                    </div>
-                    <div class="pe-md-1">
-                      <span class="fz-12 gray-text">Main Activity</span>
-                      <div class="fz-14 black-text">
-                        Interior Design and Fitouts
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between">
-                    <div class=" d-flex align-items-center">
-                      <div class="sm-logo me-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                            fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                          <path opacity="0.4"
-                            d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                            stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="fz-10 gray-text">Submission
-                          Deadline</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1" dir="ltr">
-                            04:30 pm
-                          </span>
-                          <span class="black-text fz-12 fw-medium">
-                            05-12-2025
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class=" d-flex align-items-center">
-                      <div class="sm-logo me-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                            fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                          <path opacity="0.4"
-                            d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                            stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="fz-10 gray-text">Results Announcement
-                          Date</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1" dir="ltr">
-                            09:00 am
-                          </span>
-                          <span class="black-text fz-12 fw-medium">
-                            12-12-2025
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="tender-footer gap-12">
-                  <a href="details-ltr.html?view=details" class="t-btn t-btn--primary t-btn--sm flex-grow-1">Details</a>
-                  <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                    data-bs-target="#CreateModal" data-proposal-type="consultation">
-                    Consultation
-                  </a>
-                  <a href="details-ltr.html" class="t-btn t-btn--strong t-btn--sm">
-                    Apply for Tender
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6 col-xxl-4">
-              <div class="tender-card p-3 mb-4">
-                <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-                  <div class="tender-number">
-                    <span class="me-1">Tender No/Ref</span>
-                    <span class="fz-14 black-text fw-medium ff-onest">250739020709</span>
-                  </div>
-                  <div class="tender-header-end"><span class="etimad-badge">Etimad Platform</span><button class="smbtn-bg-wh fav-btn" data-bs-toggle="tooltip" data-bs-placement="top"
-                    title="Add to Tenders Management">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-                      <path
-                        d="M9.07976 13.8733C8.85309 13.9533 8.47976 13.9533 8.25309 13.8733C6.31976 13.2133 1.99976 10.46 1.99976 5.79332C1.99976 3.73332 3.65976 2.06665 5.70642 2.06665C6.91976 2.06665 7.99309 2.65332 8.66642 3.55998C9.33976 2.65332 10.4198 2.06665 11.6264 2.06665C13.6731 2.06665 15.3331 3.73332 15.3331 5.79332C15.3331 10.46 11.0131 13.2133 9.07976 13.8733Z"
-                        stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                  </button></div>
-                </div>
-                <div class="tender-sections p-3 rounded-12 bg-white">
-                  <div class="tender-section d-flex align-items-start justify-content-between position-relative">
-                    <div>
-                      <div class="d-lg-flex align-items-start tender-details gap-3">
-                        <span class="tender-status">Available</span>
-                        <div>
-                          <span class="fz-10 gray-text me-2">Published
-                            Date</span>
-                          <span class="fz-14 black-text fw-medium">05-12-2025</span>
-                        </div>
-                      </div>
-
-                      <h6 class="tender-title mb-3">Office Equipment and
-                        Furniture</h6>
-                      <div class="tender-price">
-                        <span class="fz-10 d-block mb-1 gray-text">Doc.
-                          Price</span>
-                        <span class="fs-6 black-text fw-medium">200.50
-                          <img src="images/ryall.svg" alt="ريال">
-                        </span>
-                      </div>
-                    </div>
-
-                    <div class="d-flex justify-content-center">
-                      <div class="position-relative">
-                        <svg class="rotate-180 progress-svg" viewBox="0 0 100 100">
-                          <circle cx="50" cy="50" r="42" stroke="#F7F7F7" stroke-width="4" fill="none"></circle>
-                          <circle cx="50" cy="50" r="42" stroke="#6BAFB8" stroke-width="4" fill="none"
-                            stroke-dasharray="134.6 125.6"></circle>
-                        </svg>
-
-                        <div class="position-absolute top-50 start-50 translate-middle text-center">
-                          <div>20</div>
-                          <div>Days</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between position-relative company-details">
-                    <div class="gap-12 d-flex align-items-center">
-                      <img src="images/company-logo.png" class="company-logo" alt="company">
-                      <div>
-                        <span class="fz-12 gray-text">Organization</span>
-                        <div class="fz-14 black-text">Al Rajhi Company</div>
-                      </div>
-                    </div>
-                    <div class="pe-md-1">
-                      <span class="fz-12 gray-text">Main Activity</span>
-                      <div class="fz-14 black-text">
-                        Interior Design and Fitouts
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between">
-                    <div class=" d-flex align-items-center">
-                      <div class="sm-logo me-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                            fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                          <path opacity="0.4"
-                            d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                            stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="fz-10 gray-text">Submission
-                          Deadline</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1" dir="ltr">
-                            04:30 pm
-                          </span>
-                          <span class="black-text fz-12 fw-medium">
-                            05-12-2025
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class=" d-flex align-items-center">
-                      <div class="sm-logo me-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                            fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                          <path opacity="0.4"
-                            d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                            stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="fz-10 gray-text">Results Announcement
-                          Date</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1" dir="ltr">
-                            09:00 am
-                          </span>
-                          <span class="black-text fz-12 fw-medium">
-                            12-12-2025
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="tender-footer gap-12">
-                  <a href="details-ltr.html?view=details" class="t-btn t-btn--primary t-btn--sm flex-grow-1">Details</a>
-                  <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                    data-bs-target="#CreateModal" data-proposal-type="consultation">
-                    Consultation
-                  </a>
-                  <a href="details-ltr.html" class="t-btn t-btn--strong t-btn--sm">
-                    Apply for Tender
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6 col-xxl-4">
-              <div class="tender-card p-3 mb-4">
-                <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-                  <div class="tender-number">
-                    <span class="me-1">Tender No/Ref</span>
-                    <span class="fz-14 black-text fw-medium ff-onest">250739020709</span>
-                  </div>
-                  <div class="tender-header-end"><span class="etimad-badge">Etimad Platform</span><button class="smbtn-bg-wh fav-btn" data-bs-toggle="tooltip" data-bs-placement="top"
-                    title="Add to Tenders Management">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-                      <path
-                        d="M9.07976 13.8733C8.85309 13.9533 8.47976 13.9533 8.25309 13.8733C6.31976 13.2133 1.99976 10.46 1.99976 5.79332C1.99976 3.73332 3.65976 2.06665 5.70642 2.06665C6.91976 2.06665 7.99309 2.65332 8.66642 3.55998C9.33976 2.65332 10.4198 2.06665 11.6264 2.06665C13.6731 2.06665 15.3331 3.73332 15.3331 5.79332C15.3331 10.46 11.0131 13.2133 9.07976 13.8733Z"
-                        stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                  </button></div>
-                </div>
-                <div class="tender-sections p-3 rounded-12 bg-white">
-                  <div class="tender-section d-flex align-items-start justify-content-between position-relative">
-                    <div>
-                      <div class="d-lg-flex align-items-start tender-details gap-3">
-                        <span class="tender-status">Available</span>
-                        <div>
-                          <span class="fz-10 gray-text me-2">Published
-                            Date</span>
-                          <span class="fz-14 black-text fw-medium">05-12-2025</span>
-                        </div>
-                      </div>
-
-                      <h6 class="tender-title mb-3">Office Equipment and
-                        Furniture</h6>
-                      <div class="tender-price">
-                        <span class="fz-10 d-block mb-1 gray-text">Doc.
-                          Price</span>
-                        <span class="fs-6 black-text fw-medium">200.50
-                          <img src="images/ryall.svg" alt="ريال">
-                        </span>
-                      </div>
-                    </div>
-
-                    <div class="d-flex justify-content-center">
-                      <div class="position-relative">
-                        <svg class="rotate-180 progress-svg" viewBox="0 0 100 100">
-                          <circle cx="50" cy="50" r="42" stroke="#F7F7F7" stroke-width="4" fill="none"></circle>
-                          <circle cx="50" cy="50" r="42" stroke="#6BAFB8" stroke-width="4" fill="none"
-                            stroke-dasharray="134.6 125.6"></circle>
-                        </svg>
-
-                        <div class="position-absolute top-50 start-50 translate-middle text-center">
-                          <div>20</div>
-                          <div>Days</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between position-relative company-details">
-                    <div class="gap-12 d-flex align-items-center">
-                      <img src="images/company-logo.png" class="company-logo" alt="company">
-                      <div>
-                        <span class="fz-12 gray-text">Organization</span>
-                        <div class="fz-14 black-text">Al Rajhi Company</div>
-                      </div>
-                    </div>
-                    <div class="pe-md-1">
-                      <span class="fz-12 gray-text">Main Activity</span>
-                      <div class="fz-14 black-text">
-                        Interior Design and Fitouts
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between">
-                    <div class=" d-flex align-items-center">
-                      <div class="sm-logo me-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                            fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                          <path opacity="0.4"
-                            d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                            stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="fz-10 gray-text">Submission
-                          Deadline</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1" dir="ltr">
-                            04:30 pm
-                          </span>
-                          <span class="black-text fz-12 fw-medium">
-                            05-12-2025
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class=" d-flex align-items-center">
-                      <div class="sm-logo me-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                            fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                          <path opacity="0.4"
-                            d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                            stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="fz-10 gray-text">Results Announcement
-                          Date</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1" dir="ltr">
-                            09:00 am
-                          </span>
-                          <span class="black-text fz-12 fw-medium">
-                            12-12-2025
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="tender-footer gap-12">
-                  <a href="details-ltr.html?view=details" class="t-btn t-btn--primary t-btn--sm flex-grow-1">Details</a>
-                  <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                    data-bs-target="#CreateModal" data-proposal-type="consultation">
-                    Consultation
-                  </a>
-                  <a href="details-ltr.html" class="t-btn t-btn--strong t-btn--sm">
-                    Apply for Tender
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6 col-xxl-4">
-              <div class="tender-card p-3 mb-4">
-                <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-                  <div class="tender-number">
-                    <span class="me-1">Tender No/Ref</span>
-                    <span class="fz-14 black-text fw-medium ff-onest">250739020709</span>
-                  </div>
-                  <div class="tender-header-end"><span class="etimad-badge">Etimad Platform</span><button class="smbtn-bg-wh fav-btn" data-bs-toggle="tooltip" data-bs-placement="top"
-                    title="Add to Tenders Management">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-                      <path
-                        d="M9.07976 13.8733C8.85309 13.9533 8.47976 13.9533 8.25309 13.8733C6.31976 13.2133 1.99976 10.46 1.99976 5.79332C1.99976 3.73332 3.65976 2.06665 5.70642 2.06665C6.91976 2.06665 7.99309 2.65332 8.66642 3.55998C9.33976 2.65332 10.4198 2.06665 11.6264 2.06665C13.6731 2.06665 15.3331 3.73332 15.3331 5.79332C15.3331 10.46 11.0131 13.2133 9.07976 13.8733Z"
-                        stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                  </button></div>
-                </div>
-                <div class="tender-sections p-3 rounded-12 bg-white">
-                  <div class="tender-section d-flex align-items-start justify-content-between position-relative">
-                    <div>
-                      <div class="d-lg-flex align-items-start tender-details gap-3">
-                        <span class="tender-status">Available</span>
-                        <div>
-                          <span class="fz-10 gray-text me-2">Published
-                            Date</span>
-                          <span class="fz-14 black-text fw-medium">05-12-2025</span>
-                        </div>
-                      </div>
-
-                      <h6 class="tender-title mb-3">Office Equipment and
-                        Furniture</h6>
-                      <div class="tender-price">
-                        <span class="fz-10 d-block mb-1 gray-text">Doc.
-                          Price</span>
-                        <span class="fs-6 black-text fw-medium">200.50
-                          <img src="images/ryall.svg" alt="ريال">
-                        </span>
-                      </div>
-                    </div>
-
-                    <div class="d-flex justify-content-center">
-                      <div class="position-relative">
-                        <svg class="rotate-180 progress-svg" viewBox="0 0 100 100">
-                          <circle cx="50" cy="50" r="42" stroke="#F7F7F7" stroke-width="4" fill="none"></circle>
-                          <circle cx="50" cy="50" r="42" stroke="#6BAFB8" stroke-width="4" fill="none"
-                            stroke-dasharray="134.6 125.6"></circle>
-                        </svg>
-
-                        <div class="position-absolute top-50 start-50 translate-middle text-center">
-                          <div>20</div>
-                          <div>Days</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between position-relative company-details">
-                    <div class="gap-12 d-flex align-items-center">
-                      <img src="images/company-logo.png" class="company-logo" alt="company">
-                      <div>
-                        <span class="fz-12 gray-text">Organization</span>
-                        <div class="fz-14 black-text">Al Rajhi Company</div>
-                      </div>
-                    </div>
-                    <div class="pe-md-1">
-                      <span class="fz-12 gray-text">Main Activity</span>
-                      <div class="fz-14 black-text">
-                        Interior Design and Fitouts
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between">
-                    <div class=" d-flex align-items-center">
-                      <div class="sm-logo me-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                            fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                          <path opacity="0.4"
-                            d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                            stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="fz-10 gray-text">Submission
-                          Deadline</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1" dir="ltr">
-                            04:30 pm
-                          </span>
-                          <span class="black-text fz-12 fw-medium">
-                            05-12-2025
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class=" d-flex align-items-center">
-                      <div class="sm-logo me-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                            fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                          <path opacity="0.4"
-                            d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                            stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="fz-10 gray-text">Results Announcement
-                          Date</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1" dir="ltr">
-                            09:00 am
-                          </span>
-                          <span class="black-text fz-12 fw-medium">
-                            12-12-2025
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="tender-footer gap-12">
-                  <a href="details-ltr.html?view=details" class="t-btn t-btn--primary t-btn--sm flex-grow-1">Details</a>
-                  <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                    data-bs-target="#CreateModal" data-proposal-type="consultation">
-                    Consultation
-                  </a>
-                  <a href="details-ltr.html" class="t-btn t-btn--strong t-btn--sm">
-                    Apply for Tender
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6 col-xxl-4">
-              <div class="tender-card p-3 mb-4">
-                <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-                  <div class="tender-number">
-                    <span class="me-1">Tender No/Ref</span>
-                    <span class="fz-14 black-text fw-medium ff-onest">250739020709</span>
-                  </div>
-                  <div class="tender-header-end"><span class="etimad-badge">Etimad Platform</span><button class="smbtn-bg-wh fav-btn" data-bs-toggle="tooltip" data-bs-placement="top"
-                    title="Add to Tenders Management">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-                      <path
-                        d="M9.07976 13.8733C8.85309 13.9533 8.47976 13.9533 8.25309 13.8733C6.31976 13.2133 1.99976 10.46 1.99976 5.79332C1.99976 3.73332 3.65976 2.06665 5.70642 2.06665C6.91976 2.06665 7.99309 2.65332 8.66642 3.55998C9.33976 2.65332 10.4198 2.06665 11.6264 2.06665C13.6731 2.06665 15.3331 3.73332 15.3331 5.79332C15.3331 10.46 11.0131 13.2133 9.07976 13.8733Z"
-                        stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                  </button></div>
-                </div>
-                <div class="tender-sections p-3 rounded-12 bg-white">
-                  <div class="tender-section d-flex align-items-start justify-content-between position-relative">
-                    <div>
-                      <div class="d-lg-flex align-items-start tender-details gap-3">
-                        <span class="tender-status">Available</span>
-                        <div>
-                          <span class="fz-10 gray-text me-2">Published
-                            Date</span>
-                          <span class="fz-14 black-text fw-medium">05-12-2025</span>
-                        </div>
-                      </div>
-
-                      <h6 class="tender-title mb-3">Office Equipment and
-                        Furniture</h6>
-                      <div class="tender-price">
-                        <span class="fz-10 d-block mb-1 gray-text">Doc.
-                          Price</span>
-                        <span class="fs-6 black-text fw-medium">200.50
-                          <img src="images/ryall.svg" alt="ريال">
-                        </span>
-                      </div>
-                    </div>
-
-                    <div class="d-flex justify-content-center">
-                      <div class="position-relative">
-                        <svg class="rotate-180 progress-svg" viewBox="0 0 100 100">
-                          <circle cx="50" cy="50" r="42" stroke="#F7F7F7" stroke-width="4" fill="none"></circle>
-                          <circle cx="50" cy="50" r="42" stroke="#6BAFB8" stroke-width="4" fill="none"
-                            stroke-dasharray="134.6 125.6"></circle>
-                        </svg>
-
-                        <div class="position-absolute top-50 start-50 translate-middle text-center">
-                          <div>20</div>
-                          <div>Days</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between position-relative company-details">
-                    <div class="gap-12 d-flex align-items-center">
-                      <img src="images/company-logo.png" class="company-logo" alt="company">
-                      <div>
-                        <span class="fz-12 gray-text">Organization</span>
-                        <div class="fz-14 black-text">Al Rajhi Company</div>
-                      </div>
-                    </div>
-                    <div class="pe-md-1">
-                      <span class="fz-12 gray-text">Main Activity</span>
-                      <div class="fz-14 black-text">
-                        Interior Design and Fitouts
-                      </div>
-                    </div>
-                  </div>
-                  <div
-                    class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between">
-                    <div class=" d-flex align-items-center">
-                      <div class="sm-logo me-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                            fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                          <path opacity="0.4"
-                            d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                            stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="fz-10 gray-text">Submission
-                          Deadline</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1" dir="ltr">
-                            04:30 pm
-                          </span>
-                          <span class="black-text fz-12 fw-medium">
-                            05-12-2025
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class=" d-flex align-items-center">
-                      <div class="sm-logo me-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path
-                            d="M14.6663 7.99992C14.6663 11.6799 11.6797 14.6666 7.99967 14.6666C4.31967 14.6666 1.33301 11.6799 1.33301 7.99992C1.33301 4.31992 4.31967 1.33325 7.99967 1.33325C11.6797 1.33325 14.6663 4.31992 14.6663 7.99992Z"
-                            fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round"
-                            stroke-linejoin="round"></path>
-                          <path opacity="0.4"
-                            d="M10.4732 10.1199L8.40651 8.88659C8.04651 8.67326 7.75317 8.15992 7.75317 7.73992V5.00659"
-                            stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                        </svg>
-                      </div>
-                      <div>
-                        <span class="fz-10 gray-text">Results Announcement
-                          Date</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1" dir="ltr">
-                            09:00 am
-                          </span>
-                          <span class="black-text fz-12 fw-medium">
-                            12-12-2025
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="tender-footer gap-12">
-                  <a href="details-ltr.html?view=details" class="t-btn t-btn--primary t-btn--sm flex-grow-1">Details</a>
-                  <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                    data-bs-target="#CreateModal" data-proposal-type="consultation">
-                    Consultation
-                  </a>
-                  <a href="details-ltr.html" class="t-btn t-btn--strong t-btn--sm">
-                    Apply for Tender
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
+    <div class="page-header d-flex flex-column flex-md-row gap-4 align-items-md-center justify-content-md-between">
+      <div class="d-flex align-items-center gap-3">
+        <div class="page-breadcrumb">
+          <h2 class="active">Nominated Tenders</h2>
         </div>
-      </div>
-      <div class="tab-pane fade" id="nav-tender" role="tabpanel" aria-labelledby="nav-tender-tab">
-        <div class="dash-widget sm-0 p-lg-3 results-widget">
-          <!-- Search and Filter Bar -->
-          <div class="d-flex justify-content-between align-items-center search-filter-bar gap-2 gap-md-3 mb-4">
-            <div class="search-box w-100 position-relative">
-              <input type="text" class="form-control" placeholder="Search Tenders" name="Search" />
-              <span class="search-icon position-absolute">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                  <path
-                    d="M9.58341 17.5001C13.9557 17.5001 17.5001 13.9557 17.5001 9.58341C17.5001 5.21116 13.9557 1.66675 9.58341 1.66675C5.21116 1.66675 1.66675 5.21116 1.66675 9.58341C1.66675 13.9557 5.21116 17.5001 9.58341 17.5001Z"
-                    fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <path opacity="0.4" d="M18.3334 18.3334L16.6667 16.6667" stroke="#0C2030" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-            </div>
-            <button class="t-btn t-btn--secondary" type="button" data-bs-toggle="modal" data-bs-target="#filterModal">
-              <svg xmlns="http://www.w3.org/2000/svg" class="me-1" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Filter</span>
-            </button>
-          </div>
-
-          <div class="tender-card p-3 mb-4 abs-card">
-            <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-              <div class="tender-number">
-                <span>Reference Number</span>
-                <span class="fz-14 black-text fw-medium">250739020709</span>
-              </div>
-
-              <div class="tender-header-end"><span class="etimad-badge">Etimad Platform</span><div class="tender-actions p-sm-absolute">
-                <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                  data-bs-target="#CreateModal" data-proposal-type="consultation">
-                  Consultation
-                </a>
-                <a href="#" class="t-btn t-btn--strong t-btn--sm" data-bs-toggle="modal"
-                  data-bs-target="#CreateModal" data-proposal-type="proposal">
-                  proposal
-                </a>
-                <a href="etimad-tenders-details-ltr.html" class="t-btn t-btn--primary t-btn--sm">
-                  Details
-                </a>
-              </div></div>
-            </div>
-
-            <div class="tender-sections p-3 rounded-12 bg-white">
-              <div class="tender-section position-relative">
-                <div class="row align-items-md-center">
-                  <div class="col-8 col-md-6">
-                    <div class="d-flex flex-column flex-md-row align-items-md-center gap-10">
-                      <span class="tender-status me-3 flex-shrink-0">Call for Bids</span>
-                      <span class="fz-12 gray-text flex-shrink-0">Publication Date</span>
-                      <span class="fz-14 black-text fw-medium flex-shrink-0">05-12-2025</span>
-                    </div>
-
-                    <div class="d-flex flex-column flex-lg-row gap-3 justify-content-between">
-                      <div>
-                        <h6 class="tender-title">Office Setup and Furnishing</h6>
-                        <div class="tender-subtitle">Ministry of Health</div>
-                      </div>
-                      <div>
-                        <span class="fz-12 gray-text">Main Activity</span>
-                        <div class="fz-14 black-text">
-                          Interior Design and Fit-Out
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-4 col-md-6">
-                    <div class="d-flex justify-content-end">
-                      <div class="position-relative">
-                        <svg class="rotate-180 progress-svg" viewBox="0 0 100 100">
-                          <circle cx="50" cy="50" r="42" stroke="#F7F7F7" stroke-width="4" fill="none"></circle>
-                          <circle cx="50" cy="50" r="42" stroke="#6BAFB8" stroke-width="4" fill="none"
-                            stroke-dasharray="134.6 125.6"></circle>
-                        </svg>
-
-                        <div class="position-absolute top-50 start-50 translate-middle text-center">
-                          <div>200</div>
-                          <div>Days</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="tender-section">
-                <div class="row gy-3">
-                  <div class="col-md-4">
-                    <div class="d-flex align-items-center">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="Clock">
-                      </div>
-                      <div>
-                        <span class="fz-12 gray-text">Bid Submission Deadline</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1">04:30
-                            pm</span>
-                          <span class="black-text fz-12 fw-medium">05-12-2025</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-3">
-                    <div class="d-flex align-items-center">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="Clock">
-                      </div>
-                      <div>
-                        <span class="fz-12 gray-text">Discussion Meeting Date</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1">01:00
-                            pm</span>
-                          <span class="black-text fz-12 fw-medium">05-12-2025</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-3">
-                    <div class="date-item d-flex align-items-center justify-content-md-end">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="Clock">
-                      </div>
-                      <div>
-                        <span class="fz-12 gray-text">Results Announcement Date</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1">09:00
-                            am</span>
-                          <span class="black-text fz-12 fw-medium">12-12-2025</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-2">
-                    <div class="tender-price d-flex justify-content-end">
-                      <div>
-                        <span class="fz-12 gray-text d-block mb-2">Document Price</span>
-                        <span class="fs-6 black-text fw-medium">
-                          200.50
-                          <img src="images/ryall.svg" alt="SAR">
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tender-card p-3 mb-4 abs-card">
-            <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-              <div class="tender-number">
-                <span>Reference Number</span>
-                <span class="fz-14 black-text fw-medium">250739020709</span>
-              </div>
-
-              <div class="tender-header-end"><span class="etimad-badge">Etimad Platform</span><div class="tender-actions p-sm-absolute">
-                <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                  data-bs-target="#CreateModal" data-proposal-type="consultation">
-                  Consultation
-                </a>
-                <a href="#" class="t-btn t-btn--strong t-btn--sm" data-bs-toggle="modal"
-                  data-bs-target="#CreateModal" data-proposal-type="proposal">
-                  proposal
-                </a>
-                <a href="etimad-tenders-details-ltr.html" class="t-btn t-btn--primary t-btn--sm">
-                  Details
-                </a>
-              </div></div>
-            </div>
-
-            <div class="tender-sections p-3 rounded-12 bg-white">
-              <div class="tender-section position-relative">
-                <div class="row align-items-md-center">
-                  <div class="col-8 col-md-6">
-                    <div class="d-flex flex-column flex-md-row align-items-md-center gap-10">
-                      <span class="tender-status me-3 flex-shrink-0">Call for Bids</span>
-                      <span class="fz-12 gray-text flex-shrink-0">Publication Date</span>
-                      <span class="fz-14 black-text fw-medium flex-shrink-0">05-12-2025</span>
-                    </div>
-
-                    <div class="d-flex flex-column flex-lg-row gap-3 justify-content-between">
-                      <div>
-                        <h6 class="tender-title">Office Setup and Furnishing</h6>
-                        <div class="tender-subtitle">Ministry of Health</div>
-                      </div>
-                      <div>
-                        <span class="fz-12 gray-text">Main Activity</span>
-                        <div class="fz-14 black-text">
-                          Interior Design and Fit-Out
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-4 col-md-6">
-                    <div class="d-flex justify-content-end">
-                      <div class="position-relative">
-                        <svg class="rotate-180 progress-svg" viewBox="0 0 100 100">
-                          <circle cx="50" cy="50" r="42" stroke="#F7F7F7" stroke-width="4" fill="none"></circle>
-                          <circle cx="50" cy="50" r="42" stroke="#6BAFB8" stroke-width="4" fill="none"
-                            stroke-dasharray="134.6 125.6"></circle>
-                        </svg>
-
-                        <div class="position-absolute top-50 start-50 translate-middle text-center">
-                          <div>200</div>
-                          <div>Days</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="tender-section">
-                <div class="row gy-3">
-                  <div class="col-md-4">
-                    <div class="d-flex align-items-center">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="Clock">
-                      </div>
-                      <div>
-                        <span class="fz-12 gray-text">Bid Submission Deadline</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1">04:30
-                            pm</span>
-                          <span class="black-text fz-12 fw-medium">05-12-2025</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-3">
-                    <div class="d-flex align-items-center">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="Clock">
-                      </div>
-                      <div>
-                        <span class="fz-12 gray-text">Discussion Meeting Date</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1">01:00
-                            pm</span>
-                          <span class="black-text fz-12 fw-medium">05-12-2025</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-3">
-                    <div class="date-item d-flex align-items-center justify-content-md-end">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="Clock">
-                      </div>
-                      <div>
-                        <span class="fz-12 gray-text">Results Announcement Date</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1">09:00
-                            am</span>
-                          <span class="black-text fz-12 fw-medium">12-12-2025</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-2">
-                    <div class="tender-price d-flex justify-content-end">
-                      <div>
-                        <span class="fz-12 gray-text d-block mb-2">Document Price</span>
-                        <span class="fs-6 black-text fw-medium">
-                          200.50
-                          <img src="images/ryall.svg" alt="SAR">
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tender-card p-3 mb-4 abs-card">
-            <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-              <div class="tender-number">
-                <span>Reference Number</span>
-                <span class="fz-14 black-text fw-medium">250739020709</span>
-              </div>
-
-              <div class="tender-header-end"><span class="etimad-badge">Etimad Platform</span><div class="tender-actions p-sm-absolute">
-                <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                  data-bs-target="#CreateModal" data-proposal-type="consultation">
-                  Consultation
-                </a>
-                <a href="#" class="t-btn t-btn--strong t-btn--sm" data-bs-toggle="modal"
-                  data-bs-target="#CreateModal" data-proposal-type="proposal">
-                  proposal
-                </a>
-                <a href="etimad-tenders-details-ltr.html" class="t-btn t-btn--primary t-btn--sm">
-                  Details
-                </a>
-              </div></div>
-            </div>
-
-            <div class="tender-sections p-3 rounded-12 bg-white">
-              <div class="tender-section position-relative">
-                <div class="row align-items-md-center">
-                  <div class="col-8 col-md-6">
-                    <div class="d-flex flex-column flex-md-row align-items-md-center gap-10">
-                      <span class="tender-status me-3 flex-shrink-0">Call for Bids</span>
-                      <span class="fz-12 gray-text flex-shrink-0">Publication Date</span>
-                      <span class="fz-14 black-text fw-medium flex-shrink-0">05-12-2025</span>
-                    </div>
-
-                    <div class="d-flex flex-column flex-lg-row gap-3 justify-content-between">
-                      <div>
-                        <h6 class="tender-title">Office Setup and Furnishing</h6>
-                        <div class="tender-subtitle">Ministry of Health</div>
-                      </div>
-                      <div>
-                        <span class="fz-12 gray-text">Main Activity</span>
-                        <div class="fz-14 black-text">
-                          Interior Design and Fit-Out
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-4 col-md-6">
-                    <div class="d-flex justify-content-end">
-                      <div class="position-relative">
-                        <svg class="rotate-180 progress-svg" viewBox="0 0 100 100">
-                          <circle cx="50" cy="50" r="42" stroke="#F7F7F7" stroke-width="4" fill="none"></circle>
-                          <circle cx="50" cy="50" r="42" stroke="#6BAFB8" stroke-width="4" fill="none"
-                            stroke-dasharray="134.6 125.6"></circle>
-                        </svg>
-
-                        <div class="position-absolute top-50 start-50 translate-middle text-center">
-                          <div>200</div>
-                          <div>Days</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="tender-section">
-                <div class="row gy-3">
-                  <div class="col-md-4">
-                    <div class="d-flex align-items-center">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="Clock">
-                      </div>
-                      <div>
-                        <span class="fz-12 gray-text">Bid Submission Deadline</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1">04:30
-                            pm</span>
-                          <span class="black-text fz-12 fw-medium">05-12-2025</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-3">
-                    <div class="d-flex align-items-center">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="Clock">
-                      </div>
-                      <div>
-                        <span class="fz-12 gray-text">Discussion Meeting Date</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1">01:00
-                            pm</span>
-                          <span class="black-text fz-12 fw-medium">05-12-2025</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-3">
-                    <div class="date-item d-flex align-items-center justify-content-md-end">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="Clock">
-                      </div>
-                      <div>
-                        <span class="fz-12 gray-text">Results Announcement Date</span>
-                        <div>
-                          <span class="black-text fz-12 fw-medium d-inline-block me-1">09:00
-                            am</span>
-                          <span class="black-text fz-12 fw-medium">12-12-2025</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-2">
-                    <div class="tender-price d-flex justify-content-end">
-                      <div>
-                        <span class="fz-12 gray-text d-block mb-2">Document Price</span>
-                        <span class="fs-6 black-text fw-medium">
-                          200.50
-                          <img src="images/ryall.svg" alt="SAR">
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Pagination -->
-          <nav aria-label="Page navigation" class="d-flex justify-content-center">
-            <ul class="pagination">
-              <li class="page-item">
-                <a class="page-link" href="#" aria-label="Previous">
-                  <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="20"
-                      viewBox="0 0 21 20" fill="none">
-                      <path d="M8.4751 15.0586L3.41676 10.0002L8.4751 4.94189" stroke="#0C2030" stroke-width="1.5"
-                        stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
-                      <path opacity="0.4" d="M17.5833 10H3.55825" stroke="#0C2030" stroke-width="1.5"
-                        stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </span>
-                </a>
-              </li>
-              <li class="page-item">
-                <span class="page-link">...</span>
-              </li>
-              <li class="page-item">
-                <a class="page-link" href="#">3</a>
-              </li>
-              <li class="page-item">
-                <a class="page-link" href="#">2</a>
-              </li>
-              <li class="page-item">
-                <a class="page-link" href="#">1</a>
-              </li>
-              <li class="page-item">
-                <a class="page-link" href="#" aria-label="Next">
-                  <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="21" height="20"
-                      viewBox="0 0 21 20" fill="none">
-                      <path d="M12.5249 15.0586L17.5832 10.0002L12.5249 4.94189" stroke="#0C2030" stroke-width="1.5"
-                        stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M3.41675 10H17.4417" stroke="#0C2030" stroke-width="1.5"
-                        stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-        <!-- Other tabs would be similar but potentially different data -->
-      </div>
-      <div class="tab-pane fade" id="nav-forsa" role="tabpanel" aria-labelledby="nav-forsa-tab">
-        <div class="dash-widget sm-0 p-lg-3 results-widget">
-          <!-- Search and Filter Bar -->
-          <div class="d-flex justify-content-between align-items-center search-filter-bar gap-2 gap-md-3 mb-4">
-            <div class="search-box w-100 position-relative">
-              <input type="text" class="form-control" placeholder="Search Tenders" name="Search" />
-              <span class="search-icon position-absolute">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                  <path
-                    d="M9.58341 17.5001C13.9557 17.5001 17.5001 13.9557 17.5001 9.58341C17.5001 5.21116 13.9557 1.66675 9.58341 1.66675C5.21116 1.66675 1.66675 5.21116 1.66675 9.58341C1.66675 13.9557 5.21116 17.5001 9.58341 17.5001Z"
-                    fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                  <path opacity="0.4" d="M18.3334 18.3334L16.6667 16.6667" stroke="#0C2030" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-            </div>
-            <button class="t-btn t-btn--secondary" type="button" data-bs-toggle="modal" data-bs-target="#filterModal">
-              <svg xmlns="http://www.w3.org/2000/svg" class="me-1" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              <span>Filter</span>
-            </button>
-          </div>
-          <!-- Tender Cards Grid -->
-          <div class="row">
-            <div class="col-md-6 col-xxl-4">
-              <div class="tender-card p-3 mb-4 abs-card">
-                <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-                  <span class="fz-14 black-text fw-medium">250739020709</span>
-                  <div class="tender-actions">
-                    <span class="etimad-badge">Etimad Platform</span>
-                    <div class="p-sm-absolute">
-                      <a href="#" class="t-btn t-btn--strong t-btn--sm" data-bs-toggle="modal"
-                        data-bs-target="#CreateModal" data-proposal-type="proposal">
-                        proposal
-                      </a>
-                      <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                        data-bs-target="#CreateModal" data-proposal-type="consultation">
-                        Consultation
-                      </a>
-                    </div>
-                    <button class="smbtn-bg-wh fav-btn" data-bs-toggle="tooltip" data-bs-placement="top"
-                      title="Add to Tenders Management">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-                        <path
-                          d="M9.07976 13.8733C8.85309 13.9533 8.47976 13.9533 8.25309 13.8733C6.31976 13.2133 1.99976 10.46 1.99976 5.79332C1.99976 3.73332 3.65976 2.06665 5.70642 2.06665C6.91976 2.06665 7.99309 2.65332 8.66642 3.55998C9.33976 2.65332 10.4198 2.06665 11.6264 2.06665C13.6731 2.06665 15.3331 3.73332 15.3331 5.79332C15.3331 10.46 11.0131 13.2133 9.07976 13.8733Z"
-                          stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-                <div class="tender-sections p-3 rounded-12 bg-white">
-                  <div class="tender-section position-relative">
-                    <div class="tender-details d-flex align-items-center gap-10">
-                      <span class="tender-status mb-3">Active</span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                      <div class="d-flex align-items-center gap-10">
-                        <span class="fz-10 gray-text">Published Date</span>
-                        <span class="fz-14 black-text fw-medium">05-12-2025</span>
-                      </div>
-                      <div class="d-flex align-items-center gap-2">
-                        <img src="images/eye.svg" alt="Eye">
-                        <span class="black-text fw-medium fz-14">100</span>
-                      </div>
-                    </div>
-
-                    <h6 class="tender-title">Office Equipment and Furniture</h6>
-                    <p class="fz-14 text-gray">
-                      Al Rajhi Company seeks through this tender to update its technical
-                      infrastructure by supplying and installing a complete set.
-                    </p>
-                  </div>
-                  <div class="tender-section position-relative mb-3">
-                    <div class="mb-3">
-                      <span class="d-block fz-10 gray-text mb-2">Type</span>
-                      <div class="fz-14 black-text">Micro</div>
-                    </div>
-                    <div>
-                      <span class="d-block mb-2 fz-10 gray-text">Location</span>
-                      <div class="fz-14 black-text">Makkah</div>
-                    </div>
-                  </div>
-                  <div class="date-item d-flex align-items-center">
-                    <span class="fz-10 gray-text me-4">Time Remaining</span>
-                    <div class="d-flex align-items-center">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="icon">
-                      </div>
-                      <span class="fw-medium black-text fz-12"><span class="colored fz-14">12</span>
-                        Days
-                        <span class="colored fz-14">:20</span> Hours
-                        <span class="colored fz-14">:20 </span> Minutes</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6 col-xxl-4">
-              <div class="tender-card p-3 mb-4 abs-card">
-                <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-                  <span class="fz-14 black-text fw-medium">250739020709</span>
-                  <div class="tender-actions">
-                    <span class="etimad-badge">Etimad Platform</span>
-                    <div class="p-sm-absolute">
-                      <a href="#" class="t-btn t-btn--strong t-btn--sm" data-bs-toggle="modal"
-                        data-bs-target="#CreateModal" data-proposal-type="proposal">
-                        proposal
-                      </a>
-                      <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                        data-bs-target="#CreateModal" data-proposal-type="consultation">
-                        Consultation
-                      </a>
-                    </div>
-                    <button class="smbtn-bg-wh fav-btn" data-bs-toggle="tooltip" data-bs-placement="top"
-                      title="Add to Tenders Management">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-                        <path
-                          d="M9.07976 13.8733C8.85309 13.9533 8.47976 13.9533 8.25309 13.8733C6.31976 13.2133 1.99976 10.46 1.99976 5.79332C1.99976 3.73332 3.65976 2.06665 5.70642 2.06665C6.91976 2.06665 7.99309 2.65332 8.66642 3.55998C9.33976 2.65332 10.4198 2.06665 11.6264 2.06665C13.6731 2.06665 15.3331 3.73332 15.3331 5.79332C15.3331 10.46 11.0131 13.2133 9.07976 13.8733Z"
-                          stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-                <div class="tender-sections p-3 rounded-12 bg-white">
-                  <div class="tender-section position-relative">
-                    <div class="tender-details d-flex align-items-center gap-10">
-                      <span class="tender-status mb-3">Active</span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                      <div class="d-flex align-items-center gap-10">
-                        <span class="fz-10 gray-text">Published Date</span>
-                        <span class="fz-14 black-text fw-medium">05-12-2025</span>
-                      </div>
-                      <div class="d-flex align-items-center gap-2">
-                        <img src="images/eye.svg" alt="Eye">
-                        <span class="black-text fw-medium fz-14">100</span>
-                      </div>
-                    </div>
-
-                    <h6 class="tender-title">Office Equipment and Furniture</h6>
-                    <p class="fz-14 text-gray">
-                      Al Rajhi Company seeks through this tender to update its technical
-                      infrastructure by supplying and installing a complete set.
-                    </p>
-                  </div>
-                  <div class="tender-section position-relative mb-3">
-                    <div class="mb-3">
-                      <span class="d-block fz-10 gray-text mb-2">Type</span>
-                      <div class="fz-14 black-text">Micro</div>
-                    </div>
-                    <div>
-                      <span class="d-block mb-2 fz-10 gray-text">Location</span>
-                      <div class="fz-14 black-text">Makkah</div>
-                    </div>
-                  </div>
-                  <div class="date-item d-flex align-items-center">
-                    <span class="fz-10 gray-text me-4">Time Remaining</span>
-                    <div class="d-flex align-items-center">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="icon">
-                      </div>
-                      <span class="fw-medium black-text fz-12"><span class="colored fz-14">12</span>
-                        Days
-                        <span class="colored fz-14">:20</span> Hours
-                        <span class="colored fz-14">:20 </span> Minutes</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6 col-xxl-4">
-              <div class="tender-card p-3 mb-4 abs-card">
-                <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-                  <span class="fz-14 black-text fw-medium">250739020709</span>
-                  <div class="tender-actions">
-                    <span class="etimad-badge">Etimad Platform</span>
-                    <div class="p-sm-absolute">
-                      <a href="#" class="t-btn t-btn--strong t-btn--sm" data-bs-toggle="modal"
-                        data-bs-target="#CreateModal" data-proposal-type="proposal">
-                        proposal
-                      </a>
-                      <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                        data-bs-target="#CreateModal" data-proposal-type="consultation">
-                        Consultation
-                      </a>
-                    </div>
-                    <button class="smbtn-bg-wh fav-btn" data-bs-toggle="tooltip" data-bs-placement="top"
-                      title="Add to Tenders Management">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-                        <path
-                          d="M9.07976 13.8733C8.85309 13.9533 8.47976 13.9533 8.25309 13.8733C6.31976 13.2133 1.99976 10.46 1.99976 5.79332C1.99976 3.73332 3.65976 2.06665 5.70642 2.06665C6.91976 2.06665 7.99309 2.65332 8.66642 3.55998C9.33976 2.65332 10.4198 2.06665 11.6264 2.06665C13.6731 2.06665 15.3331 3.73332 15.3331 5.79332C15.3331 10.46 11.0131 13.2133 9.07976 13.8733Z"
-                          stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-                <div class="tender-sections p-3 rounded-12 bg-white">
-                  <div class="tender-section position-relative">
-                    <div class="tender-details d-flex align-items-center gap-10">
-                      <span class="tender-status mb-3">Active</span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                      <div class="d-flex align-items-center gap-10">
-                        <span class="fz-10 gray-text">Published Date</span>
-                        <span class="fz-14 black-text fw-medium">05-12-2025</span>
-                      </div>
-                      <div class="d-flex align-items-center gap-2">
-                        <img src="images/eye.svg" alt="Eye">
-                        <span class="black-text fw-medium fz-14">100</span>
-                      </div>
-                    </div>
-
-                    <h6 class="tender-title">Office Equipment and Furniture</h6>
-                    <p class="fz-14 text-gray">
-                      Al Rajhi Company seeks through this tender to update its technical
-                      infrastructure by supplying and installing a complete set.
-                    </p>
-                  </div>
-                  <div class="tender-section position-relative mb-3">
-                    <div class="mb-3">
-                      <span class="d-block fz-10 gray-text mb-2">Type</span>
-                      <div class="fz-14 black-text">Micro</div>
-                    </div>
-                    <div>
-                      <span class="d-block mb-2 fz-10 gray-text">Location</span>
-                      <div class="fz-14 black-text">Makkah</div>
-                    </div>
-                  </div>
-                  <div class="date-item d-flex align-items-center">
-                    <span class="fz-10 gray-text me-4">Time Remaining</span>
-                    <div class="d-flex align-items-center">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="icon">
-                      </div>
-                      <span class="fw-medium black-text fz-12"><span class="colored fz-14">12</span>
-                        Days
-                        <span class="colored fz-14">:20</span> Hours
-                        <span class="colored fz-14">:20 </span> Minutes</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-6 col-xxl-4">
-              <div class="tender-card p-3 mb-4 abs-card">
-                <div class="tender-header d-flex align-items-center justify-content-between mb-3">
-                  <span class="fz-14 black-text fw-medium">250739020709</span>
-                  <div class="tender-actions">
-                    <span class="etimad-badge">Etimad Platform</span>
-                    <div class="p-sm-absolute">
-                      <a href="#" class="t-btn t-btn--strong t-btn--sm" data-bs-toggle="modal"
-                        data-bs-target="#CreateModal" data-proposal-type="proposal">
-                        proposal
-                      </a>
-                      <a href="#" class="t-btn t-btn--secondary t-btn--sm" data-bs-toggle="modal"
-                        data-bs-target="#CreateModal" data-proposal-type="consultation">
-                        Consultation
-                      </a>
-                    </div>
-                    <button class="smbtn-bg-wh fav-btn" data-bs-toggle="tooltip" data-bs-placement="top"
-                      title="Add to Tenders Management">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-                        <path
-                          d="M9.07976 13.8733C8.85309 13.9533 8.47976 13.9533 8.25309 13.8733C6.31976 13.2133 1.99976 10.46 1.99976 5.79332C1.99976 3.73332 3.65976 2.06665 5.70642 2.06665C6.91976 2.06665 7.99309 2.65332 8.66642 3.55998C9.33976 2.65332 10.4198 2.06665 11.6264 2.06665C13.6731 2.06665 15.3331 3.73332 15.3331 5.79332C15.3331 10.46 11.0131 13.2133 9.07976 13.8733Z"
-                          stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-                <div class="tender-sections p-3 rounded-12 bg-white">
-                  <div class="tender-section position-relative">
-                    <div class="tender-details d-flex align-items-center gap-10">
-                      <span class="tender-status mb-3">Active</span>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between">
-                      <div class="d-flex align-items-center gap-10">
-                        <span class="fz-10 gray-text">Published Date</span>
-                        <span class="fz-14 black-text fw-medium">05-12-2025</span>
-                      </div>
-                      <div class="d-flex align-items-center gap-2">
-                        <img src="images/eye.svg" alt="Eye">
-                        <span class="black-text fw-medium fz-14">100</span>
-                      </div>
-                    </div>
-
-                    <h6 class="tender-title">Office Equipment and Furniture</h6>
-                    <p class="fz-14 text-gray">
-                      Al Rajhi Company seeks through this tender to update its technical
-                      infrastructure by supplying and installing a complete set.
-                    </p>
-                  </div>
-                  <div class="tender-section position-relative mb-3">
-                    <div class="mb-3">
-                      <span class="d-block fz-10 gray-text mb-2">Type</span>
-                      <div class="fz-14 black-text">Micro</div>
-                    </div>
-                    <div>
-                      <span class="d-block mb-2 fz-10 gray-text">Location</span>
-                      <div class="fz-14 black-text">Makkah</div>
-                    </div>
-                  </div>
-                  <div class="date-item d-flex align-items-center">
-                    <span class="fz-10 gray-text me-4">Time Remaining</span>
-                    <div class="d-flex align-items-center">
-                      <div class="sm-logo">
-                        <img src="images/clock.svg" alt="icon">
-                      </div>
-                      <span class="fw-medium black-text fz-12"><span class="colored fz-14">12</span>
-                        Days
-                        <span class="colored fz-14">:20</span> Hours
-                        <span class="colored fz-14">:20 </span> Minutes</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <button data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
+          <span>How-to video</span>
+          <img src="images/play-cricle.svg" alt="How-to video">
+        </button>
       </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
+    <!-- Outside the plan, js/service-intro.js explains the service above this part. The backend can then leave it empty. -->
+    <div class="sv-page" data-service="nominated">
+    <form class="d-none" id="tenderManagementFavoriteClient" method="get" action=""></form>
+
+    <!-- Recommendation preferences: ONE place to read and edit them -->
+    <section class="cn-prefs tender-card mb-4" aria-labelledby="cnPrefsTitle">
+      <header class="cn-prefs-head">
+        <div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+            <h3 class="cn-prefs-title" id="cnPrefsTitle">Nomination preferences</h3>
+            <span class="cn-status cn-status--on">On</span>
+          </div>
+          <p class="cn-prefs-sub">We nominate tenders based on your activity, regions and the keywords you choose.</p>
+        </div>
+        <button type="button" class="t-btn t-btn--secondary cn-prefs-edit" data-bs-toggle="modal" data-bs-target="#customerNotificationPreferencesModal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.26 3.6L5.05 12.29C4.74 12.62 4.44 13.27 4.38 13.72L4.01 16.96C3.88 18.13 4.72 18.93 5.88 18.73L9.1 18.18C9.55 18.1 10.18 17.77 10.49 17.43L18.7 8.74C20.12 7.24 20.76 5.53 18.55 3.44C16.35 1.37 14.68 2.1 13.26 3.6Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M11.89 5.05C12.32 7.81 14.56 9.92 17.34 10.2M3 22H21" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Edit preferences</span>
+        </button>
+      </header>
+      <dl class="cn-prefs-list">
+        <div class="cn-pref cn-pref--missing">
+          <dt>Main activities</dt>
+          <dd>
+            <span class="cn-pref-value"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9V14M12 21.41H5.94C2.47 21.41 1.02 18.93 2.7 15.9L5.82 10.28L8.76 5C10.54 1.79 13.46 1.79 15.24 5L18.18 10.29L21.3 15.91C22.98 18.94 21.52 21.42 18.06 21.42H12V21.41Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.995 17H12.004" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Not specified</span>
+            <button type="button" class="cn-pref-fix" data-bs-toggle="modal" data-bs-target="#customerNotificationPreferencesModal" data-cn-focus="cnActivitySection">Set now</button>
+          </dd>
+        </div>
+        <div class="cn-pref">
+          <dt>Nomination method</dt>
+          <dd><span class="cn-pref-value">Main + keywords</span></dd>
+        </div>
+        <div class="cn-pref">
+          <dt>Email notifications</dt>
+          <dd><span class="cn-pref-value">On</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Shown only when the current plan does not include the smart proposal generator -->
+    <div data-plans="alerts" class="decleration-row tm-upsell-row alert alert-dismissible fade show mb-4" role="region" aria-label="Smart Proposal Generator">
+      <span class="tm-upsell-row-icon"><svg width="24" height="24" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8.33333 3.33333L9.42083 6.27167C9.65 6.89 9.765 7.19917 9.98333 7.4175C10.2017 7.63583 10.5108 7.75083 11.1292 7.98L14.1667 9.16667L11.1292 10.2875C10.5108 10.5167 10.2017 10.6317 9.98333 10.85C9.765 11.0683 9.65 11.3775 9.42083 11.9958L8.33333 15L7.24583 11.9958C7.01667 11.3775 6.90167 11.0683 6.68333 10.85C6.465 10.6317 6.15583 10.5167 5.5375 10.2875L2.5 9.16667L5.5375 7.98C6.15583 7.75083 6.465 7.63583 6.68333 7.4175C6.90167 7.19917 7.01667 6.89 7.24583 6.27167L8.33333 3.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path opacity="0.5" d="M15 1.66667V5M16.6667 3.33333H13.3333M15.8333 13.3333V16.6667M17.5 15H14.1667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      <p class="tm-upsell-row-text mb-0"><span class="fw-medium">Create your proposals yourself in minutes with the smart proposal generator.</span> Available in the Trsyat Smart Plan.</p>
+      <div class="tm-upsell-row-actions">
+        <a href="smart-proposal-generator-ltr.html" class="t-btn t-btn--secondary"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 6.66667V10.8333M9.99542 13.3333H10.0029" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Learn more</a>
+        <a href="upgrade-ltr.html?package=smart" class="t-btn t-btn--upgrade"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade plan</a>
+      </div>
+      <button type="button" class="btn-close tm-upsell-row-close" data-bs-dismiss="alert" aria-label="Hide"></button>
+    </div>
+
+    <div class="dash-widget sm-0 p-lg-3 mb-4">
+      <div class="d-flex flex-column flex-lg-row gap-3 justify-content-between align-items-lg-center mb-4">
+        <nav class="sub-nav-tabs mb-0" aria-label="Nomination period">
+          <a href="nominated-tenders-ltr.html" class="nav-link active" aria-current="page">All <span class="outlined-base-prim fz-10 ff-onest">0</span></a>
+          <a href="nominated-tenders-ltr.html?bucket=today" class="nav-link">Today <span class="outlined-base-prim fz-10 ff-onest">0</span></a>
+          <a href="nominated-tenders-ltr.html?bucket=previous" class="nav-link">Previous <span class="outlined-base-prim fz-10 ff-onest">0</span></a>
+        </nav>
+      </div>
+      <!-- Search and Filter Bar -->
+      <form class="cn-search-form search-filter-bar mb-4" method="get" action="nominated-tenders-ltr.html">
+        <input type="hidden" name="bucket" />
+        <input type="hidden" name="referenceNumber" />
+        <input type="hidden" name="status" />
+        <input type="hidden" name="region" />
+        <input type="hidden" name="mainActivity" />
+        <input type="hidden" name="competitionType" />
+        <div class="search-box position-relative">
+          <input type="search" class="form-control h-44" name="search" placeholder="Search nominations by tender name, entity or reference number" aria-label="Search nominations" />
+          <span class="search-icon position-absolute"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M9.58268 17.4993C13.9549 17.4993 17.4993 13.9549 17.4993 9.58268C17.4993 5.21043 13.9549 1.66602 9.58268 1.66602C5.21043 1.66602 1.66602 5.21043 1.66602 9.58268C1.66602 13.9549 5.21043 17.4993 9.58268 17.4993Z" stroke="#C9C9C9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M18.3327 18.3327L16.666 16.666" stroke="#C9C9C9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+        </div>
+        <button type="submit" class="t-btn t-btn--primary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M9.58333 17.5C13.9556 17.5 17.5 13.9556 17.5 9.58333C17.5 5.21108 13.9556 1.66667 9.58333 1.66667C5.21108 1.66667 1.66667 5.21108 1.66667 9.58333C1.66667 13.9556 5.21108 17.5 9.58333 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M18.3333 18.3333L16.6667 16.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Search</button>
+        <button type="button" class="t-btn t-btn--secondary" data-bs-toggle="modal" data-bs-target="#filterModal"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Filter</span></button>
+      </form>
+
+      <!-- Empty state A – setup incomplete (current live state: no main activity chosen) -->
+      <div class="cn-empty-state" data-cn-state="setup" role="status">
+        <div class="icon-con cn-empty-icon mb-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M15 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM9 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M4 12h16" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+        <h6 class="black-text fw-medium">Complete your preferences to see nominations</h6>
+        <p class="fz-14 text-gray mb-4">We will not nominate tenders until you choose at least one main activity.</p>
+        <button type="button" class="t-btn t-btn--primary" data-bs-toggle="modal" data-bs-target="#customerNotificationPreferencesModal" data-cn-focus="cnActivitySection">Set the main activities</button>
+      </div>
+
+      <!-- Empty state B – preferences complete but nothing matches (backend shows instead of A) -->
+      <div class="cn-empty-state d-none" data-cn-state="none" role="status">
+        <div class="icon-con bg-light-prim mb-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M11 19.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M21.5 21.5l-4.4-4.4" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M8 11h6" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+        <h6 class="black-text fw-medium">No matching nominations now</h6>
+        <p class="fz-14 text-gray mb-4">Try widening the regions or adding more keywords to improve your nominations.</p>
+        <button type="button" class="t-btn t-btn--secondary" data-bs-toggle="modal" data-bs-target="#customerNotificationPreferencesModal" data-cn-focus="cnRegionSection">Widen the regions</button>
+      </div>
+
+      <!-- Empty state C – the search or the filter found nothing -->
+      <div class="cn-empty-state d-none" data-cn-state="search" role="status">
+        <div class="icon-con bg-light-prim mb-3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#397d86" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11.5" cy="11.5" r="8.5"/><path d="m22 22-3-3"/></svg></div>
+        <h6 class="black-text fw-medium">No nominations match your search</h6>
+        <p class="fz-14 text-gray mb-4">Try another word, or clear the search and filter to see all nominations.</p>
+        <a href="nominated-tenders-ltr.html" class="t-btn t-btn--secondary" data-cn-clear>Clear search and filter</a>
+      </div>
+      <!-- Shown while a search or a filter is on -->
+      <div class="cn-found d-none" data-cn-found><span role="status"></span><a href="nominated-tenders-ltr.html" data-cn-clear>Clear search and filter</a></div>
+      <!-- One card for each nominated tender. The backend renders the card below with its values,
+           and writes the tender in data-tender (see js/tender-request.js for the fields). -->
+      <div class="row cn-results"></div>
+      <template id="nominatedCard">
+        <div class="col-md-6 col-xxl-4 mb-4">
+          <article class="tender-card p-3 h-100 d-flex flex-column nominated-card">
+              <div class="tender-header d-flex align-items-center justify-content-between mb-3">
+                <div class="tender-number">
+                  <span>Reference number</span>
+                  <span class="fz-14 black-text fw-medium ff-onest" data-mt="reference"></span>
+                </div>
+                <div class="tender-header-end"><span class="etimad-badge">Etimad Platform</span><button type="button" class="smbtn-bg-wh fav-btn" aria-pressed="false" aria-label="Add to tender management" title="Add to tender management"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
+                      <path
+                        d="M9.07976 13.8733C8.85309 13.9533 8.47976 13.9533 8.25309 13.8733C6.31976 13.2133 1.99976 10.46 1.99976 5.79332C1.99976 3.73332 3.65976 2.06665 5.70642 2.06665C6.91976 2.06665 7.99309 2.65332 8.66642 3.55998C9.33976 2.65332 10.4198 2.06665 11.6264 2.06665C13.6731 2.06665 15.3331 3.73332 15.3331 5.79332C15.3331 10.46 11.0131 13.2133 9.07976 13.8733Z"
+                        stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg></button></div>
+              </div>
+              <div class="tender-sections p-3 rounded-12 bg-white">
+                <div class="tender-section d-flex align-items-start justify-content-between gap-3 position-relative">
+                  <div>
+                    <div class="d-lg-flex align-items-start tender-details gap-3">
+                      <span data-mt-row><span class="tender-status" data-mt="status"></span></span>
+                      <div data-mt-row>
+                        <span class="fz-10 gray-text">Publish date</span>
+                        <span class="fz-14 black-text fw-medium" data-mt="publishedOn"></span>
+                      </div>
+                    </div>
+                    <h6 class="tender-title mb-3" data-mt="title"></h6>
+                    <div class="tender-price" data-mt-row>
+                      <span class="fz-10 d-block mb-2 gray-text">Documents price</span>
+                      <span class="fs-6 black-text fw-medium"><span data-mt="documentPrice"></span> <img src="images/ryall.svg" alt="SAR"></span>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-center flex-shrink-0">
+                    <div class="position-relative">
+                      <svg class="rotate-180 progress-svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                        <circle cx="50" cy="50" r="42" stroke="#F7F7F7" stroke-width="4" fill="none"></circle>
+                        <circle cx="50" cy="50" r="42" stroke="#6BAFB8" stroke-width="4" fill="none" data-mt-ring></circle>
+                      </svg>
+                      <div class="position-absolute top-50 start-50 translate-middle text-center">
+                        <div data-mt-days></div>
+                        <div data-mt-days-label></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tender-section position-relative">
+                  <div class="row gy-3">
+                  <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">Announcing entity</span><div class="fz-14 black-text" data-mt="agency"></div></div>
+                  <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">Main activity</span><div class="fz-14 black-text" data-mt="activity"></div></div>
+                  </div>
+                </div>
+                <div class="tender-section">
+                  <div class="row gy-3">
+                  <div class="col-12"><div class="d-flex align-items-center" data-mt-row>
+                    <div class="sm-logo flex-shrink-0"><img src="images/clock.svg" alt=""></div>
+                    <div>
+                      <span class="fz-10 gray-text">Submission deadline</span>
+                      <div class="black-text fz-12 fw-medium" data-mt="deadline"></div>
+                    </div>
+                  </div></div>
+                  <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">Tender type</span><div class="fz-14 black-text" data-mt="type"></div></div>
+                  <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">Region</span><div class="fz-14 black-text" data-mt="region"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="tender-footer gap-12">
+                <a href="nominated-tender-details-ltr.html" data-mt-link class="t-btn t-btn--primary t-btn--sm flex-grow-1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path opacity="0.5" d="M12.9833 10C12.9833 11.65 11.65 12.9833 10 12.9833C8.35 12.9833 7.01667 11.65 7.01667 10C7.01667 8.35 8.35 7.01667 10 7.01667C11.65 7.01667 12.9833 8.35 12.9833 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16.8917C12.9417 16.8917 15.6833 15.1583 17.5917 12.1583C18.3417 10.9833 18.3417 9.00833 17.5917 7.83333C15.6833 4.83333 12.9417 3.1 10 3.1C7.05833 3.1 4.31667 4.83333 2.40833 7.83333C1.65833 9.00833 1.65833 10.9833 2.40833 12.1583C4.31667 15.1583 7.05833 16.8917 10 16.8917Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Details</a>
+              </div>
+              <proposal-ways data-request="#CreateModal"></proposal-ways>
+          </article>
+        </div>
+      </template>
+    </div>
+    </div>
+  </div>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/en/feedback.js"></script>
+  <script src="js/main.js"></script>
+  <!-- Preview only: shows the page by plan. Delete for production, and print the plan on <body data-plan>. -->
+  <script src="js/en/plan-preview.js" defer></script>
+  <script src="js/en/services.js" defer></script>
+  <script src="js/en/service-intro.js" defer></script>
   <script src="js/user-guide-data.js" defer></script>
   <script src="js/guide-help.js" defer></script>
-    <script src="js/filtering.js"></script>
-    <script>
-      const type1 = document.getElementById("type1");
-      const type2 = document.getElementById("type2");
-      const typesChoices = document.getElementById("types-choices");
+  <script src="js/en/filtering.js"></script>
+  <script src="js/order-mode.js"></script>
+  <script src="js/tender-card.js"></script>
+  <script src="js/tender-request.js"></script>
+  <script src="js/preferences-focus.js"></script>
+  <script src="js/en/preferences.js"></script>
 
-      function toggleTypes() {
-        if (type1.checked) {
-          typesChoices.classList.remove("d-none");
-        } else {
-          typesChoices.classList.add("d-none");
-        }
-      }
 
-      // Initial check
-      toggleTypes();
 
-      // Listen for changes
-      type1.addEventListener("change", toggleTypes);
-      type2.addEventListener("change", toggleTypes);
-
-      // Modal event listener
-      const myModalEl = document.getElementById('CreateModal');
-      if (myModalEl) {
-        myModalEl.addEventListener('show.bs.modal', function (event) {
-          const button = event.relatedTarget;
-          const proposalType = button.getAttribute('data-proposal-type');
-
-          if (proposalType === 'consultation') {
-            type2.checked = true;
-          } else if (proposalType === 'proposal') {
-            type1.checked = true;
-          }
-          toggleTypes();
-        });
-      }
-    </script>
+  <!-- Preview only: shows saving and success without a backend. Delete for production. -->
+  <script src="js/feedback-preview.js"></script>
+  <script src="js/en/nominated-data-preview.js"></script>
+  <script src="js/en/preferences-preview.js"></script>
+  <script src="js/en/nominated-preview.js"></script>
 </body>
 
 </html>

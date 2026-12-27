@@ -47,6 +47,7 @@
     if (!value) return v.badInput ? "أدخل رقمًا صحيحًا." : "";
     if (v.typeMismatch && input.type === "email") return "اكتب البريد كاملًا، مثل name@company.com.";
     if (input.type === "tel" && value.replace(/\D/g, "").length < 8) return "رقم الجوال غير مكتمل.";
+    if (v.patternMismatch && input.dataset.format) return input.dataset.format;
     if (v.rangeUnderflow) return `أدخل ${input.min} أو أكثر.`;
     return "";
   }

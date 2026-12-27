@@ -212,21 +212,21 @@
                 <label class="form-label" for="CurrentPassword">كلمة المرور الحالية</label>
                 <div class="position-relative password-wrapper">
                   <input type="password" class="form-control password-input" id="CurrentPassword" name="CurrentPassword" autocomplete="current-password" required>
-                  <span class="password-toggle" role="button" aria-label="إظهار كلمة المرور"><i class="bi bi-eye"></i></span>
+                  <button type="button" class="password-toggle" aria-label="إظهار كلمة المرور" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button>
                 </div>
               </div>
               <div>
                 <label class="form-label" for="NewPassword">كلمة المرور الجديدة</label>
                 <div class="position-relative password-wrapper">
                   <input type="password" class="form-control password-input" id="NewPassword" name="NewPassword" autocomplete="new-password" required>
-                  <span class="password-toggle" role="button" aria-label="إظهار كلمة المرور"><i class="bi bi-eye"></i></span>
+                  <button type="button" class="password-toggle" aria-label="إظهار كلمة المرور" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button>
                 </div>
               </div>
               <div>
                 <label class="form-label" for="ConfirmPassword">تأكيد كلمة المرور</label>
                 <div class="position-relative password-wrapper">
                   <input type="password" class="form-control password-input" id="ConfirmPassword" name="ConfirmPassword" autocomplete="new-password" required data-match="NewPassword" data-msg="أعد كتابة كلمة المرور الجديدة.">
-                  <span class="password-toggle" role="button" aria-label="إظهار كلمة المرور"><i class="bi bi-eye"></i></span>
+                  <button type="button" class="password-toggle" aria-label="إظهار كلمة المرور" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button>
                 </div>
               </div>
             </div>
@@ -317,7 +317,7 @@
             <span>دليل الاستخدام</span>
           </a>
           <div class="dropdown">
-            <button class="dropdown-toggle nav-link" type="button" id="dropdownMenuButtonheader"
+            <button class="dropdown-toggle nav-link active" type="button" id="dropdownMenuButtonheader"
               data-bs-toggle="dropdown" aria-expanded="false">
               <img src="images/header-profile-user.png" class="user-avatar rounded-circle" alt="صورة العميل" />
               <span class="text-white">Rafat salah</span>
@@ -329,7 +329,7 @@
             </button>
             <ul class="dropdown-menu main-menu" aria-labelledby="dropdownMenuButtonheader">
               <li>
-                <a class="dropdown-item" href="profile.html">
+                <a class="dropdown-item active" href="profile.html" aria-current="page">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path opacity="0.4"
                       d="M12.1207 12.7805C12.0507 12.7705 11.9607 12.7705 11.8807 12.7805C10.1207 12.7205 8.7207 11.2805 8.7207 9.51047C8.7207 7.70047 10.1807 6.23047 12.0007 6.23047C13.8107 6.23047 15.2807 7.70047 15.2807 9.51047C15.2707 11.2805 13.8807 12.7205 12.1207 12.7805Z"
@@ -345,7 +345,7 @@
                 </a>
               </li>
               <li>
-                <a class="dropdown-item" href="profile.html">
+                <a class="dropdown-item" href="profile.html#security">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path opacity="0.34"
                       d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
@@ -361,8 +361,7 @@
               </li>
               <hr class="m-0">
               <li>
-                <form method="post" data-inbox-logout action="login.html">
-                  <button type="submit" class="dropdown-item">
+                <a class="dropdown-item" href="create-account.html">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M15.0996 7.56023C14.7896 3.96023 12.9396 2.49023 8.88961 2.49023H8.75961C4.28961 2.49023 2.49961 4.28023 2.49961 8.75023V15.2702C2.49961 19.7402 4.28961 21.5302 8.75961 21.5302H8.88961C12.9096 21.5302 14.7596 20.0802 15.0896 16.5402"
@@ -378,8 +377,7 @@
                     </g>
                   </svg>
                   الخروج
-                  </button>
-                </form>
+                </a>
               </li>
             </ul>
           </div>
@@ -479,93 +477,103 @@
       </div>
     </div>
 
-    <!-- Profile Card -->
-    <form class="tender-card p-3 mb-4" method="post" action="/Customer/Profile" data-validate data-success="تم حفظ التعديلات." enctype="multipart/form-data">
-      <div class="bg-white p-3 rounded-16">
-        <h6 class="fw-medium mb-32 fz-14 black-text">المعلومات الأساسية</h6>
-
-        <!-- Profile Image -->
-        <div class="d-flex align-items-center gap-3 mb-4">
-          <div class="img-container">
-            <img src="images/profile-img.png" id="profilePreview" alt="صورة الملف الشخصي">
-          </div>
-          <div class="d-flex flex-column gap-3">
-            <label class="t-btn t-btn--secondary" role="button">
-              تغيير
-              <input type="file" class="d-none" id="ProfileImage" name="ProfileImage" accept="image/*">
-            </label>
-            <label class="red-colored fz-14 py-1 px-3 rounded-2 d-flex align-items-center gap-2" for="RemoveProfileImage">
-              <input class="form-check-input m-0" type="checkbox" id="RemoveProfileImage" name="RemoveProfileImage" value="true">
-              حذف الصورة
-            </label>
-          </div>
+    <!-- Profile: the values are the saved ones, printed by the backend -->
+    <form class="pf" id="profileForm" method="post" action="/Customer/Profile" data-validate data-success="تم حفظ التعديلات." enctype="multipart/form-data">
+      <div class="pf-hero">
+        <span class="pf-avatar"><img src="images/header-profile-user.png" id="profilePreview" alt="صورة الملف الشخصي"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9Z"/><path opacity="0.4" d="M4 21c0-3.500 3.600-6 8-6s8 2.500 8 6"/></svg></span>
+        <div class="pf-who">
+          <h3 data-pf="UserName">Rafat salah</h3>
+          <p data-pf="CompanyName">شركة المثال للمقاولات</p>
         </div>
+        <div class="pf-photo">
+          <button type="button" class="pf-remove" id="profileRemove" data-restore="استعادة الصورة">حذف الصورة</button>
+          <input type="checkbox" id="RemoveProfileImage" name="RemoveProfileImage" value="true" hidden>
+          <label class="t-btn t-btn--on-dark" id="profilePick">
+            <input type="file" class="visually-hidden" id="ProfileImage" name="ProfileImage" accept="image/png, image/jpeg" aria-describedby="profileImageError">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7.500c1.300 0 1.800-.6 2.300-1.700C9.700 4.900 10.300 4.500 11.200 4.500h1.600c.9 0 1.500.4 1.900 1.300.5 1.100 1 1.700 2.300 1.700 2.300 0 3.500 1.200 3.500 3.500v5c0 2.300-1.200 3.500-3.500 3.500H7c-2.300 0-3.500-1.200-3.500-3.500v-5c0-2.300 1.200-3.500 3.500-3.500Z"/><path opacity="0.4" d="M12 16.500a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg>تغيير الصورة
+          </label>
+          <p id="profileImageError" role="alert" hidden>اختر صورة بصيغة JPG أو PNG، فهذا الملف غير مدعوم.</p>
+        </div>
+      </div>
 
-        <!-- Form Fields -->
-        <div class="row g-3 mb-4">
-          <div class="col-12">
-            <label class="form-label" for="CompanyName">اسم الشركة</label>
-            <input type="text" class="form-control" id="CompanyName" name="CompanyName" placeholder="ادخل اسم الشركة" required>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label" for="CompanySize">حجم الشركة</label>
-            <select class="form-select" id="CompanySize" name="CompanySize">
-              <option value="">اختر حجم الشركة</option>
-              <option>صغيرة</option>
-              <option>متوسطة</option>
-              <option>كبيرة</option>
-            </select>
-          </div>
-          
-          <div class="col-md-6">
-            <label class="form-label" for="CommercialRegistration">السجل التجاري</label>
-            <input type="text" class="form-control" id="CommercialRegistration" name="CommercialRegistration" placeholder="ادخل السجل التجاري">
-          </div>
-          <div class="col-12">
-            <fieldset>
-              <legend class="form-label fz-14">مجالات الشركة <span class="text-gray fz-12">(اختر مجالًا أو أكثر)</span></legend>
+      <div class="pf-cols">
+        <div class="pf-main">
+          <section class="pf-sec" aria-labelledby="pfAccount">
+            <header class="pf-head"><span class="pf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12a4.500 4.500 0 1 0 0-9 4.500 4.500 0 0 0 0 9Z"/><path opacity="0.4" d="M4 21c0-3.500 3.600-6 8-6s8 2.500 8 6"/></svg></span><div><h3 id="pfAccount">حسابك</h3><p>بيانات الدخول، وعلى بريدك تصلك الإشعارات والفواتير.</p></div></header>
+            <div class="pf-grid">
+            <div>
+              <label class="form-label" for="UserName">اسم المستخدم</label>
+              <input type="text" class="form-control" id="UserName" name="UserName" value="Rafat salah" required autocomplete="username">
+            </div>
+            <div>
+              <label class="form-label" for="Email">البريد الإلكتروني</label>
+              <input type="email" class="form-control" id="Email" name="Email" value="rafat@example.com" required autocomplete="email" dir="ltr">
+            </div>
+            <div>
+              <label class="form-label" for="PhoneNumber">رقم جوال الحساب <span class="pf-opt">(اختياري)</span></label>
+              <input type="tel" class="form-control intl-phone" id="PhoneNumber" name="PhoneNumber" value="51 234 5678" autocomplete="tel">
+            </div>
+            </div>
+          </section>
+
+          <section class="pf-sec" aria-labelledby="pfCompany">
+            <header class="pf-head"><span class="pf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V6.500C4 4.500 5 3.500 7 3.500h5c2 0 3 1 3 3V21M2.500 21h19"/><path opacity="0.4" d="M15 9.500h2.500c1.700 0 2.500.8 2.500 2.500v9M7.500 8h4M7.500 12h4M7.500 16h4"/></svg></span><div><h3 id="pfCompany">شركتك</h3><p>نستخدم هذه البيانات في إعداد عروضك.</p></div></header>
+            <div class="pf-grid">
+            <div>
+              <label class="form-label" for="CompanyName">اسم الشركة</label>
+              <input type="text" class="form-control" id="CompanyName" name="CompanyName" value="شركة المثال للمقاولات" required autocomplete="organization">
+            </div>
+            <div>
+              <label class="form-label" for="CommercialRegistration">السجل التجاري <span class="pf-opt">(اختياري)</span></label>
+              <input type="text" class="form-control" id="CommercialRegistration" name="CommercialRegistration" value="1010123456" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" data-format="السجل التجاري 10 أرقام.">
+            </div>
+            <div>
+              <label class="form-label" for="CompanySize">حجم الشركة <span class="pf-opt">(اختياري)</span></label>
+              <select class="form-select form-control" id="CompanySize" name="CompanySize">
+                <option value="">اختر حجم الشركة</option>
+                <option>صغيرة</option>
+                <option selected>متوسطة</option>
+                <option>كبيرة</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="CompanyPhone">رقم جوال الشركة <span class="pf-opt">(اختياري)</span></label>
+              <input type="tel" class="form-control intl-phone" id="CompanyPhone" name="CompanyPhone" value="55 123 4567" autocomplete="off">
+            </div>
+            <div class="is-two">
+              <label class="form-label" for="CompanyAddress">العنوان <span class="pf-opt">(اختياري)</span></label>
+              <input type="text" class="form-control" id="CompanyAddress" name="CompanyAddress" value="الرياض، حي العليا" autocomplete="street-address" placeholder="المدينة، الحي، الشارع">
+            </div>
+            <fieldset class="is-row">
+              <legend class="form-label">مجالات الشركة <span class="pf-opt">(اختر مجالًا أو أكثر)</span></legend>
               <div class="cn-chips" id="SelectedSectors">
-              <label class="cn-chip"><input type="checkbox" class="d-none" name="SelectedSectors" value="تقنية المعلومات والاتصالات"><span>تقنية المعلومات والاتصالات</span></label>
-              <label class="cn-chip"><input type="checkbox" class="d-none" name="SelectedSectors" value="الصيانة والدعم الفني"><span>الصيانة والدعم الفني</span></label>
-              <label class="cn-chip"><input type="checkbox" class="d-none" name="SelectedSectors" value="الخدمات الصناعية"><span>الخدمات الصناعية</span></label>
-              <label class="cn-chip"><input type="checkbox" class="d-none" name="SelectedSectors" value="المقاولات والإنشاءات"><span>المقاولات والإنشاءات</span></label>
-              <label class="cn-chip"><input type="checkbox" class="d-none" name="SelectedSectors" value="الخدمات القانونية"><span>الخدمات القانونية</span></label>
-              <label class="cn-chip"><input type="checkbox" class="d-none" name="SelectedSectors" value="الدراسات والأبحاث"><span>الدراسات والأبحاث</span></label>
-              </div>
+                <label class="cn-chip"><input type="checkbox" class="visually-hidden" name="SelectedSectors" value="تقنية المعلومات والاتصالات"><span>تقنية المعلومات والاتصالات</span></label>
+                <label class="cn-chip"><input type="checkbox" class="visually-hidden" name="SelectedSectors" value="الصيانة والدعم الفني" checked><span>الصيانة والدعم الفني</span></label>
+                <label class="cn-chip"><input type="checkbox" class="visually-hidden" name="SelectedSectors" value="الخدمات الصناعية"><span>الخدمات الصناعية</span></label>
+                <label class="cn-chip"><input type="checkbox" class="visually-hidden" name="SelectedSectors" value="المقاولات والإنشاءات" checked><span>المقاولات والإنشاءات</span></label>
+                <label class="cn-chip"><input type="checkbox" class="visually-hidden" name="SelectedSectors" value="الخدمات القانونية"><span>الخدمات القانونية</span></label>
+                <label class="cn-chip"><input type="checkbox" class="visually-hidden" name="SelectedSectors" value="الدراسات والأبحاث"><span>الدراسات والأبحاث</span></label>
+                </div>
             </fieldset>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label" for="CompanyPhone">رقم جوال الشركة</label>
-            <input type="tel" class="form-control intl-phone" id="CompanyPhone" name="CompanyPhone" placeholder="ادخل رقم الجوال">
-          </div>
-          <div class="col-md-6">
-            <label class="form-label" for="CompanyAddress">العنوان</label>
-            <input type="text" class="form-control" id="CompanyAddress" name="CompanyAddress" placeholder="ادخل العنوان">
+            </div>
+          </section>
+
+          <div class="pf-bar" id="profileBar">
+            <p role="status" data-clean="كل التعديلات محفوظة." data-dirty="لديك تعديلات غير محفوظة."></p>
+            <button type="button" class="t-btn t-btn--secondary" id="profileUndo" hidden>تراجع</button>
+            <button type="submit" class="t-btn t-btn--primary">حفظ التعديلات</button>
           </div>
         </div>
 
-        <h6 class="fw-medium mb-32 fz-14 black-text">معلومات الحساب</h6>
-        <div class="row g-3 mb-4">
-          <div class="col-12">
-            <label class="form-label" for="UserName">اسم المستخدم</label>
-            <input type="text" class="form-control" id="UserName" name="UserName" placeholder="ادخل اسم المستخدم" required>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label" for="Email">البريد الإلكتروني</label>
-            <input type="email" class="form-control" id="Email" name="Email" placeholder="ادخل البريد الإلكتروني" required>
-          </div>
-          <div class="col-md-6">
-            <label class="form-label" for="PhoneNumber">رقم جوال الحساب</label>
-            <input type="tel" class="form-control intl-phone" id="PhoneNumber" name="PhoneNumber" placeholder="ادخل رقم الجوال">
-          </div>
-          <div class="col-12 text-end">
-            <button type="button" class="text-decoration-underline fz-14 fw-medium colored" data-bs-toggle="modal" data-bs-target="#changePasswordModal">هل تريد تغيير كلمة المرور؟</button>
-          </div>
-        </div>
-
-        <div class="d-flex w-355 gap-3">
-          <a href="index.html" class="t-btn t-btn--secondary t-btn--block">تراجع</a>
-          <button type="submit" class="t-btn t-btn--primary t-btn--block">حفظ التعديلات</button>
+        <div class="pf-side">
+          <section class="pf-card" id="security" aria-labelledby="pfSecurity" tabindex="-1">
+            <header class="pf-head"><span class="pf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path opacity="0.4" d="M7 10V8c0-3 1.500-5 5-5s5 2 5 5v2"/><path d="M16.500 21h-9C4.500 21 3.500 20 3.500 17v-3c0-3 1-4 4-4h9c3 0 4 1 4 4v3c0 3-1 4-4 4Z"/><path d="M12 14.500v2"/></svg></span><div><h3 id="pfSecurity">الأمان</h3><p>كلمة المرور التي تدخل بها إلى حسابك.</p></div></header>
+            <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-toggle="modal" data-bs-target="#changePasswordModal">تغيير كلمة المرور</button>
+          </section>
+          <section class="pf-card" aria-labelledby="pfPlan">
+            <header class="pf-head"><span class="pf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path opacity="0.4" d="M2.500 9.500h19"/><path d="M6.500 20h11c3 0 4-1 4-4V8c0-3-1-4-4-4h-11c-3 0-4 1-4 4v8c0 3 1 4 4 4Z"/><path d="M6.500 15.500h3"/></svg></span><div><h3 id="pfPlan">الاشتراك والدفع</h3><p>باقتك وفواتيرك وإعدادات التجديد.</p></div></header>
+            <a class="t-btn t-btn--secondary t-btn--block" href="upgrade.html">إدارة الاشتراك</a>
+          </section>
         </div>
       </div>
     </form>
@@ -587,25 +595,7 @@
   <script src="js/guide-help.js" defer></script>
     <script src="js/form.js"></script>
     <script src="js/tele.js"></script>
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        document.querySelectorAll(".password-toggle").forEach(toggle => {
-          toggle.addEventListener("click", function () {
-            const wrapper = this.closest(".password-wrapper");
-            const input = wrapper.querySelector(".password-input");
-            const icon = this.querySelector("i");
-
-            if (input.type === "password") {
-              input.type = "text";
-              icon.classList.replace("bi-eye", "bi-eye-slash");
-            } else {
-              input.type = "password";
-              icon.classList.replace("bi-eye-slash", "bi-eye");
-            }
-          });
-        });
-      });
-    </script>
+    <script src="js/profile.js"></script>
   <!-- Preview only: shows saving and success without a backend. Delete for production. -->
   <script src="js/feedback-preview.js"></script>
 </body>

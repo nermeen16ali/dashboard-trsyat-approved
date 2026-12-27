@@ -711,7 +711,7 @@
                 </a>
               </li>
               <li>
-                <a class="dropdown-item" href="profile.html">
+                <a class="dropdown-item" href="profile.html#security">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path opacity="0.34"
                       d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
@@ -727,8 +727,7 @@
               </li>
               <hr class="m-0">
               <li>
-                <form method="post" data-inbox-logout action="login.html">
-                  <button type="submit" class="dropdown-item">
+                <a class="dropdown-item" href="create-account.html">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M15.0996 7.56023C14.7896 3.96023 12.9396 2.49023 8.88961 2.49023H8.75961C4.28961 2.49023 2.49961 4.28023 2.49961 8.75023V15.2702C2.49961 19.7402 4.28961 21.5302 8.75961 21.5302H8.88961C12.9096 21.5302 14.7596 20.0802 15.0896 16.5402"
@@ -744,8 +743,7 @@
                     </g>
                   </svg>
                   الخروج
-                  </button>
-                </form>
+                </a>
               </li>
             </ul>
           </div>
@@ -814,7 +812,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M8.33333 3.33333L9.42083 6.27167C9.65 6.89 9.765 7.19917 9.98333 7.4175C10.2017 7.63583 10.5108 7.75083 11.1292 7.98L14.1667 9.16667L11.1292 10.2875C10.5108 10.5167 10.2017 10.6317 9.98333 10.85C9.765 11.0683 9.65 11.3775 9.42083 11.9958L8.33333 15L7.24583 11.9958C7.01667 11.3775 6.90167 11.0683 6.68333 10.85C6.465 10.6317 6.15583 10.5167 5.5375 10.2875L2.5 9.16667L5.5375 7.98C6.15583 7.75083 6.465 7.63583 6.68333 7.4175C6.90167 7.19917 7.01667 6.89 7.24583 6.27167L8.33333 3.33333Z" stroke="#6F6F6F" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M15 1.66667V5M16.6667 3.33333H13.3333M15.8333 13.3333V16.6667M17.5 15H14.1667" stroke="#6F6F6F" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>كاتب العروض الذكي</span>
         </a>
-        <a href="proposals-consultations.html" class="nav-link active">
+        <a href="proposals-consultations.html" class="nav-link active" aria-current="page">
           <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12.500 8a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0ZM2.500 19.500c.6-3.500 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c1.900.8 3.100 2.500 3.500 5" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>إنشاء العروض بواسطة فريق ترسيات</span>
         </a>
@@ -1233,6 +1231,8 @@
     </script>
   <!-- Preview only: shows saving and success without a backend. Delete for production. -->
   <script src="js/feedback-preview.js"></script>
+  <!-- Preview only: shows a sent message without a backend. Delete for production. -->
+  <script src="js/chat-preview.js" defer></script>
 </body>
 
 </html>

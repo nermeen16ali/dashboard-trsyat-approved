@@ -93,7 +93,7 @@
     window.addEventListener("load", function () { setTimeout(build, 60); });
   })();
 
-  /* Preview-site only: sample answers in the chat (the backend connects the AI model here, see js/spg-chat.js). */
+  /* Preview-site only: sample answers in the chat (the backend connects the AI here, see js/spg-chat.js). */
   document.addEventListener("DOMContentLoaded", function () {
     var en = document.documentElement.lang.indexOf("en") === 0;
     var timers = [], chat = function () { return window.TrsyatSPG.chat; };

@@ -398,10 +398,12 @@ if (activityDropdown) {
   const customplaceholder = trigger.querySelector(".customplaceholder");
 
   // Sample Data
-  const activities = [
-    "التصميم الداخلي والتجهيزات", "تجهيز المكاتب وأثاثها", "أعمال النجارة",
-    "أعمال السباكة", "أعمال الكهرباء", "أعمال تكييف الهواء", "أعمال الدهانات"
-  ];
+  const isEnglish = document.documentElement.lang.startsWith("en");
+  const activities = isEnglish
+    ? ["Interior design and fit-out", "Office fit-out and furnishing", "Carpentry works",
+      "Plumbing works", "Electrical works", "Air conditioning works", "Painting works"]
+    : ["التصميم الداخلي والتجهيزات", "تجهيز المكاتب وأثاثها", "أعمال النجارة",
+      "أعمال السباكة", "أعمال الكهرباء", "أعمال تكييف الهواء", "أعمال الدهانات"];
 
   let selectedActivities = new Set();
 
@@ -478,7 +480,7 @@ if (activityDropdown) {
       });
     } else {
       selectedCountBadge.classList.add("d-none");
-      customplaceholder.innerHTML = "اختر النشاط الأساسي";
+      customplaceholder.innerHTML = isEnglish ? "Choose the main activity" : "اختر النشاط الأساسي";
       customplaceholder.classList.add("customplaceholder");
     }
   }

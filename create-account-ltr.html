@@ -6,13 +6,12 @@
     <link rel="icon" type="image/png" href="images/trsyat-logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Create Account - Trsyat</title>
-    <meta name="description"
-        content="Create your account now and start your journey towards bigger opportunities and faster growth." />
+    <meta name="description" content="Create your account now and start your journey towards bigger opportunities and faster growth." />
 
     <!-- Inter Font -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
 
-    <!-- Bootstrap 5 LTR CSS -->
+    <!-- Bootstrap 5 RTL CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <!-- Flatpickr CSS -->
@@ -39,22 +38,21 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"
                                 fill="none">
                                 <g opacity="0.4">
-                                    <path d="M14.1581 7.4668H5.84143H14.1581Z" fill="white"></path>
+                                    <path d="M14.1581 7.4668H5.84143H14.1581Z" fill="white" />
                                     <path d="M14.1581 7.4668H5.84143" stroke="white" stroke-width="1.5"
-                                        stroke-linecap="round" stroke-linejoin="round"></path>
+                                        stroke-linecap="round" stroke-linejoin="round" />
                                     <path d="M10 6.06665V7.46664" stroke="white" stroke-width="1.5"
-                                        stroke-linecap="round" stroke-linejoin="round"></path>
+                                        stroke-linecap="round" stroke-linejoin="round" />
                                     <path d="M12.0834 7.44995C12.0834 11.0333 9.28337 13.9333 5.83337 13.9333"
                                         stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round"></path>
+                                        stroke-linejoin="round" />
                                     <path d="M14.1668 13.9333C12.6668 13.9333 11.3335 13.1333 10.3751 11.875"
                                         stroke="white" stroke-width="1.5" stroke-linecap="round"
-                                        stroke-linejoin="round"></path>
+                                        stroke-linejoin="round" />
                                 </g>
                                 <path
                                     d="M9.99996 18.3334C14.6023 18.3334 18.3333 14.6025 18.3333 10.0001C18.3333 5.39771 14.6023 1.66675 9.99996 1.66675C5.39759 1.66675 1.66663 5.39771 1.66663 10.0001C1.66663 14.6025 5.39759 18.3334 9.99996 18.3334Z"
-                                    stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                </path>
+                                    stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                             </svg>
                             العربية
                         </a>
@@ -62,10 +60,7 @@
                     <div class="register-text">
                         <h1 class="register-title">We open the doors of tenders to grow your business</h1>
                         <p class="branding-desc">
-                            We provide a smart environment for managing tenders, from search to submission.<br> Our goal
-                            is
-                            to support your growth by facilitating access to opportunities and enhancing your
-                            competitive capabilities.
+                            We provide a smart environment for managing tenders, from search to submission. <br>Our goal is to support your growth by facilitating access to opportunities and enhancing your competitive capabilities.
                         </p>
                     </div>
                     <span class="glow position-absolute"></span>
@@ -106,47 +101,68 @@
                     </div>
 
                     <div class="auth-container">
-                        <!-- Step 1 Content (Company Details) -->
+                        <!-- Create account: one form. Order: account details, company details, consent and submit, then Google. -->
                         <div id="step-1-content">
-                            <div class="text-center">
-                                <h1 class="section-title">Welcome to Trsyat</h1>
-                                <h4 class="heading-4">Create Account</h4>
-                                <p class="fz-14 text-gray">Create your account now and start your journey towards big
-                                    opportunities and faster growth.</p>
-                            </div>
-                            <!-- Stepper -->
-                            <div class="stepper">
-                                <div class="step-item active" id="s1-step1">
-                                    <div class="step-circle"></div>
-                                    <div class="step-label">Company Details</div>
-                                </div>
-                                <div class="step-item" id="s1-step2">
-                                    <div class="step-circle"></div>
-                                    <div class="step-label">Account Details</div>
-                                </div>
-                            </div>
+                            <header class="ca-head">
+                                <h1 class="ca-title">Welcome to Trsyat</h1>
+                                <h2 class="ca-name">Create account</h2>
+                                <p class="ca-sub">Create your account now and start your journey towards bigger opportunities and faster growth.</p>
+                            </header>
 
-                            <form onsubmit="event.preventDefault(); goToStep(2);">
-                                <div class="mb-3">
-                                    <label class="form-label">Username</label>
-                                    <input type="text" class="form-control" placeholder="Enter username">
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label">Company Name</label>
-                                    <input type="text" class="form-control" placeholder="Enter company name">
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label">Unified CR Number</label>
-                                    <input type="text" class="form-control" placeholder="Enter CR number">
-                                </div>
+                            <form data-validate onsubmit="event.preventDefault(); goToVerification();">
+                                <fieldset class="ca-group">
+                                    <legend class="ca-group-title">Account details</legend>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="caUserName">Username</label>
+                                            <input type="text" class="form-control" id="caUserName" autocomplete="username" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="caEmail">Email</label>
+                                            <input type="email" class="form-control" id="caEmail" autocomplete="email" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label" for="caPhone">Mobile number</label>
+                                            <input type="tel" class="form-control intl-phone" id="caPhone" autocomplete="tel" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                        <label class="form-label" for="caPassword">Password</label>
+                                        <div class="position-relative password-wrapper">
+                                            <input type="password" class="form-control password-input" id="caPassword" autocomplete="new-password" required>
+                                            <span class="password-toggle" role="button" aria-label="Show password">
+                                                <i class="bi bi-eye"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                        <div class="col-md-6">
+                                        <label class="form-label" for="caPasswordConfirm">Confirm password</label>
+                                        <div class="position-relative password-wrapper">
+                                            <input type="password" class="form-control password-input" id="caPasswordConfirm" autocomplete="new-password" required data-match="caPassword" data-msg="Enter the password again.">
+                                            <span class="password-toggle" role="button" aria-label="Show password">
+                                                <i class="bi bi-eye"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </fieldset>
 
-                                <div class="mb-4">
-                                    <label class="form-label">Company Sector</label>
-                                    <div class="sector-tags">
-                                        <!-- Tags -->
+                                <fieldset class="ca-group">
+                                    <legend class="ca-group-title">Company details</legend>
+                                    <div class="row g-3 mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="caCompany">Company name</label>
+                                            <input type="text" class="form-control" id="caCompany" autocomplete="organization" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label" for="caCr">Unified commercial registration number</label>
+                                            <input type="text" class="form-control" id="caCr" inputmode="numeric" required>
+                                        </div>
+                                    </div>
+                                    <p class="form-label mb-2" id="caSectorsLabel">Company sectors <span class="fz-12 text-gray">(choose one or more sectors)</span></p>
+                                    <div class="sector-tags" role="group" aria-labelledby="caSectorsLabel">
                                         <label class="sector-tag">
                                             <input type="checkbox" class="form-check-input">
-                                            <span>ICT</span>
+                                            <span>Information and communications technology</span>
                                         </label>
                                         <label class="sector-tag">
                                             <input type="checkbox" class="form-check-input">
@@ -174,7 +190,7 @@
                                         </label>
                                         <label class="sector-tag">
                                             <input type="checkbox" class="form-check-input">
-                                            <span>Safety & Security</span>
+                                            <span>Safety and security</span>
                                         </label>
                                         <label class="sector-tag">
                                             <input type="checkbox" class="form-check-input">
@@ -182,86 +198,35 @@
                                         </label>
                                         <label class="sector-tag">
                                             <input type="checkbox" class="form-check-input">
-                                            <span>Consulting Services</span>
+                                            <span>Management, financial and engineering consulting</span>
                                         </label>
                                         <label class="sector-tag">
                                             <input type="checkbox" class="form-check-input">
                                             <span>General Supplies</span>
                                         </label>
                                     </div>
+                                </fieldset>
+
+                                <div class="form-check d-flex align-items-center gap-2 mb-4 ps-0">
+                                    <input class="form-check-input m-0" type="checkbox" id="caTerms" required data-msg="Agree to the terms and conditions to continue.">
+                                    <label class="form-check-label fz-14 black-text" for="caTerms">I agree to the terms and conditions and the privacy policy</label>
                                 </div>
 
-                                <button type="submit" class="t-btn t-btn--primary t-btn--lg t-btn--block mb-4">Next</button>
+                                <button type="submit" class="t-btn t-btn--primary t-btn--lg t-btn--block mb-4">Create account</button>
 
-                                <div class="fz-12 text-gray text-center">
-                                    Already have an account? <a href="login-ltr.html" class="fw-medium colored">Login
-                                        Now</a>
-                                </div>
-                            </form>
-                        </div>
-
-                        <!-- Step 2 Content (Account Details) -->
-                        <div id="step-2-content" style="display: none;">
-                            <div class="text-center mb-40">
-                                <h1 class="section-title">Welcome to Trsyat</h1>
-                                <h4 class="heading-4">Create Account</h4>
-                                <p class="fz-14 text-gray">Create your account now and start your journey towards big
-                                    opportunities and faster growth.</p>
-                            </div>
-                            <!-- Stepper -->
-                            <div class="stepper">
-                                <div class="step-item completed" id="s2-step1" onclick="goToStep(1)">
-                                    <div class="step-circle"></div>
-                                    <div class="step-label">Company Details</div>
-                                </div>
-                                <div class="step-item active" id="s2-step2">
-                                    <div class="step-circle"></div>
-                                    <div class="step-label">Account Details</div>
-                                </div>
-                            </div>
-
-                            <form onsubmit="event.preventDefault(); goToVerification();">
-                                <div class="mb-3">
-                                    <label class="form-label">Email Address</label>
-                                    <input type="email" class="form-control" placeholder="Enter email address">
-                                </div>
-                                <div class="mb-3">
-                                    <label class="form-label">Phone Number</label>
-                                    <input type="tel" class="form-control intl-phone" placeholder="Enter phone number">
-                                </div>
-                                <div class="mb-3 position-relative">
-                                    <label class="form-label">Password</label>
-                                    <div class="position-relative password-wrapper">
-                                        <input type="password" class="form-control password-input"
-                                            placeholder="Enter password">
-
-                                        <span class="password-toggle" role="button">
-                                            <i class="bi bi-eye" id="passwordIcon"></i>
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="mb-4 position-relative">
-                                    <label class="form-label">Confirm Password</label>
-                                    <div class="position-relative password-wrapper">
-                                        <input type="password" class="form-control password-input"
-                                            placeholder="Confirm password">
-
-                                        <span class="password-toggle" role="button">
-                                            <i class="bi bi-eye" id="passwordIcon"></i>
-                                        </span>
-                                    </div>
+                                <div class="fz-12 text-gray text-center mb-4">
+                                    Already have an account? <a href="login-ltr.html" class="fw-medium colored">Log in</a>
                                 </div>
 
-                                <div class="d-flex align-items-center justify-content-between">
-                                    <button type="button" class="prim-alt-btn middle-btn h-48"
-                                        onclick="goToStep(1)">Back</button>
-                                    <button type="submit" class="t-btn t-btn--primary t-btn--lg">Next</button>
+                                <div class="d-flex align-items-center gap-12 seperator-part fz-14 mb-4">
+                                    <span></span>
+                                    <p class="flex-shrink-0 mb-0">or</p>
+                                    <span></span>
                                 </div>
-
-                                <div class="text-center mt-4 fz-12 text-gray">
-                                    Already have an account? <a href="login-ltr.html" class="colored fw-medium">Login
-                                        Now</a>
-                                </div>
+                                <button type="button" class="t-btn t-btn--secondary t-btn--lg t-btn--block mb-4">
+                                    <img src="images/google.svg" alt="">
+                                    Continue with Google
+                                </button>
                             </form>
                         </div>
 
@@ -272,13 +237,11 @@
                                 <img src="images/gmail-illustration.svg" class="gmail mb-32" alt="Gmail">
 
                                 <h4 class="heading-4">Check your email to continue</h4>
-                                <p class="fz-14 text-gray mb-2 lh-normal">
+                                <p class="fz-14 text-gray mb-12">
                                     We just sent an email to:
-                                    <span class="black-text mb-12" dir="ltr">Ayman555@gmail.com</span>
+                                    <span class="black-text" dir="ltr">Ayman555@gmail.com</span>
                                 </p>
-                                <p class="fz-14 text-gray mb-32 lh-normal">Please check your email and click the link to
-                                    verify
-                                    your address.</p>
+                                <p class="fz-14 text-gray mb-32"> Please check your email and click the link to verify your address.</p>
 
                                 <div class="verification-inputs">
                                     <input type="text" inputmode="numeric" class="verification-input" maxlength="1"
@@ -291,14 +254,13 @@
                                         placeholder="1">
                                 </div>
 
-                                <button class="t-btn t-btn--primary t-btn--lg t-btn--block mb-4"
-                                    onclick="goToSuccess()">Confirm</button>
+                                <button class="t-btn t-btn--primary t-btn--lg t-btn--block mb-4" type="button" onclick="TrsyatFeedback.code(this) &amp;&amp; goToSuccess()">Confirm</button>
 
                                 <div class="sm-badge mx-auto fz-12 colored mb-4">
                                     23 sec
                                 </div>
                                 <div class="fz-12 text-gray">
-                                    Didn't get the code? <a href="#" class="colored fw-medium">Resend</a>
+                                    Didn't get the code? <a href="#" class="colored fw-medium">Click to resend</a>
                                 </div>
                             </div>
                         </div>
@@ -337,8 +299,11 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <!--  Flatpickr JS -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+    <!--  Arabic language support -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ar.js"></script>
     <!-- Intl Tel Input JS -->
     <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.6.0/build/js/intlTelInput.min.js"></script>
+    <script src="js/en/feedback.js"></script>
     <script src="js/tele.js"></script>
     <script>
         /* =========================
@@ -346,10 +311,10 @@
         ========================= */
 
         function hideAllSteps() {
-            document.getElementById('step-1-content').style.display = 'none';
-            document.getElementById('step-2-content').style.display = 'none';
-            document.getElementById('verification-content').style.display = 'none';
-            document.getElementById('success-content').style.display = 'none';
+            ['step-1-content', 'verification-content', 'success-content'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.style.display = 'none';
+            });
         }
 
         function goToStep(step) {
@@ -357,8 +322,6 @@
 
             if (step === 1) {
                 document.getElementById('step-1-content').style.display = 'block';
-            } else if (step === 2) {
-                document.getElementById('step-2-content').style.display = 'block';
             }
         }
 
