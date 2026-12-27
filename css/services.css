@@ -350,12 +350,7 @@ proposal-ways.is-bar {
 
 /* ---------- 4. The page of a service outside the plan ---------- */
 .sv-page.is-locked {
-  max-height: 420px;
-  overflow: hidden;
-  opacity: 0.6;
-  -webkit-mask-image: linear-gradient(#000 20%, transparent);
-  mask-image: linear-gradient(#000 20%, transparent);
-  user-select: none;
+  display: none;
 }
 
 .sv-intro {
@@ -672,12 +667,6 @@ proposal-ways.is-bar {
   color: var(--text-gray-color);
 }
 
-.sv-under {
-  margin: 36px 0 16px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-gray-color);
-}
 
 @media (max-width: 1199.98px) {
   .sv-list {

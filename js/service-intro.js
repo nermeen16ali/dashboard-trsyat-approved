@@ -1,6 +1,6 @@
 /* The page of a service that is outside the customer's plan: what it does, a clip of how it works, and what the plan includes.
    Load js/services.js first. The page wraps its content in <div class="sv-page" data-service="nominated | manage | results | writer | team">.
-   The real page stays under the explanation, faded and not usable. The backend can leave its content out.
+   The real page is hidden until the plan includes it. The backend can leave its content out.
    The clip is made of captures of the platform (images/clip) and HTML, so it has no video file. Names, numbers and dates in it are samples. */
 (function () {
   "use strict";
@@ -147,8 +147,7 @@
           <div class="sv-controls"><button type="button" data-clip-play></button><div class="sv-track">${clips.map((s) => `<i style="flex:${s.len}"><u></u></i>`).join("")}<input type="range" min="0" step="0.1" value="0" aria-label="موضع الشرح"></div></div></div>
       </div>
       <div class="sv-card"><h4>ما تشمله ${p.name}</h4><ul class="sv-list" style="--n:${list.length === 6 ? 3 : list.length}">${list.map(([k, n, t]) => `<li${k === service ? ' class="is-this"' : ""}>${ICON.check}<span><b>${n}</b><small>${t}</small></span></li>`).join("")}</ul>${service === "team" ? '<p class="sv-note">يحتاج الفريق 72 ساعة على الأقل قبل موعد التقديم.</p>' : ""}</div>
-    </div>
-    <p class="sv-under">الصفحة بعد الاشتراك</p>`;
+    </div>`;
 
   /* ---------- Player ---------- */
   const $ = (s, r = intro) => r.querySelector(s), $$ = (s, r = intro) => [...r.querySelectorAll(s)];
@@ -236,7 +235,6 @@
   function lock() {
     const locked = !has(service);
     page.classList.toggle("is-locked", locked);
-    page.inert = locked;
     if (locked) {
       $("[data-sv-cta]").textContent = current() === "none" ? "اشترك في الباقة" : "ترقية الباقة";
       if (!intro.isConnected) page.before(intro);

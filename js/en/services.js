@@ -120,7 +120,7 @@
           ${w.note ? `<p class="sv-offer-note">${w.note}</p>` : ""}
         </div>
       </div>
-      <div class="modal-footer gap-3 flex-nowrap"><a class="t-btn t-btn--upgrade t-btn--block" href="${plan.link}">${ICON.upgrade(20)}${current() === "none" ? "Subscribe to the plan" : "Upgrade plan"}</a><a class="t-btn t-btn--secondary t-btn--block" href="${w.page}">${ICON.play(18)}See how it works</a></div>`;
+      <div class="modal-footer gap-3 flex-nowrap"><a class="t-btn t-btn--upgrade t-btn--block" href="${plan.link}">${ICON.upgrade(20)}${current() === "none" ? "Subscribe" : "Upgrade plan"}</a><a class="t-btn t-btn--secondary t-btn--block" href="${w.page}">${ICON.play(18)}See how it works</a></div>`;
     if (!el.classList.contains("show")) open(el);
   }
 
