@@ -161,6 +161,7 @@
     if (modal.classList.contains("show")) leave(() => show(card));
     else show(card);
     feedback.toast(T.added);
+    document.dispatchEvent(new CustomEvent("tender:added", { detail: saved }));
   }
 
   /* ---------- 4. Card on the board ---------- */

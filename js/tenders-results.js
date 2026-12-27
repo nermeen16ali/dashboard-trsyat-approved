@@ -353,6 +353,7 @@ document.addEventListener("DOMContentLoaded", () => {
     active = { title, today: true, date: today, view, data, filters: state.filters[view] && { ...state.filters[view] } };
     requests.unshift(active);
     opening = true;
+    document.dispatchEvent(new CustomEvent("results:searched", { detail: { title, view } }));
   }
   $("tr-history-search").addEventListener("input", renderHistory);
 

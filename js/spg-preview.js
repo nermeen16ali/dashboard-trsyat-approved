@@ -51,21 +51,28 @@
       var t = window.TrsyatSPG && window.TrsyatSPG.tokens, bar = document.getElementById("tknBar");
       if (!t || !bar) return;
       var ar = document.documentElement.dir === "rtl";
-      var normal = function(){ t.setExtraState("available"); t.setSource("plan"); };
+      var normal = function(){ t.setExtra({ left: 80 }); t.setSource("plan"); t.setExtraState("available"); };
+      var none = function(){ t.setSource("plan"); t.setExtraState("none"); };
       var items = ar ? [
         ["الوضع الطبيعي", normal, true],
+        ["لا يوجد رصيد إضافي", none, true],
         ["العمل على الرصيد الإضافي", function(){ t.setExtraState("active"); t.setSource("extra"); }, true],
         ["وصلت إلى حدك اليومي", function(){ normal(); t.showLimit("daily",{plan:"monthly",hasExtra:true}); }],
-        ["نفد رصيد باقتك", function(){ normal(); t.showLimit("plan",{plan:"monthly",hasExtra:false}); }],
-        ["نفد الرصيد الإضافي", function(){ normal(); t.showLimit("extra",{plan:"monthly",hasExtra:false}); }],
-        ["تم شحن رصيدك الإضافي", function(){ normal(); t.showPurchased(); }]
+        ["نفد رصيد باقتك", function(){ normal(); t.setExtraState("none"); t.showLimit("plan",{plan:"monthly",hasExtra:false}); }],
+        ["نفد الرصيد الإضافي", function(){ normal(); t.setExtraState("none"); t.showLimit("extra",{plan:"monthly",hasExtra:false}); }],
+        ["دفع الشحن", function(){ normal(); t.showTopup(); }],
+        ["تعذر الدفع", function(){ normal(); t.showTopup(); setTimeout(function(){ t.paymentFailed(); }, 500); }],
+        ["تم شحن رصيدك الإضافي", function(){ normal(); t.setExtra({ left: 100 }); t.showPurchased(); }]
       ] : [
         ["Normal", normal, true],
+        ["No additional balance", none, true],
         ["Working on additional", function(){ t.setExtraState("active"); t.setSource("extra"); }, true],
         ["Daily limit reached", function(){ normal(); t.showLimit("daily",{plan:"monthly",hasExtra:true}); }],
-        ["Plan balance used up", function(){ normal(); t.showLimit("plan",{plan:"monthly",hasExtra:false}); }],
-        ["Additional used up", function(){ normal(); t.showLimit("extra",{plan:"monthly",hasExtra:false}); }],
-        ["Top-up confirmed", function(){ normal(); t.showPurchased(); }]
+        ["Plan balance used up", function(){ normal(); t.setExtraState("none"); t.showLimit("plan",{plan:"monthly",hasExtra:false}); }],
+        ["Additional used up", function(){ normal(); t.setExtraState("none"); t.showLimit("extra",{plan:"monthly",hasExtra:false}); }],
+        ["Top-up payment", function(){ normal(); t.showTopup(); }],
+        ["Payment failed", function(){ normal(); t.showTopup(); setTimeout(function(){ t.paymentFailed(); }, 500); }],
+        ["Top-up confirmed", function(){ normal(); t.setExtra({ left: 100 }); t.showPurchased(); }]
       ];
       var icon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0c2030" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5" opacity=".6"/><path d="m3 16 9 5 9-5" opacity=".4"/></svg>';
       var d = document.createElement("div"); d.className = "pv-states";
@@ -86,7 +93,7 @@
     window.addEventListener("load", function () { setTimeout(build, 60); });
   })();
 
-  /* Preview-site only: sample answers in the chat (the backend connects Claude here, see js/spg-chat.js). */
+  /* Preview-site only: sample answers in the chat (the backend connects the AI model here, see js/spg-chat.js). */
   document.addEventListener("DOMContentLoaded", function () {
     var en = document.documentElement.lang.indexOf("en") === 0;
     var timers = [], chat = function () { return window.TrsyatSPG.chat; };
@@ -238,9 +245,15 @@
       }, 500);
     });
     document.addEventListener("click", function (e) {
-      if (e.target.closest("[data-spc-download]")) { e.preventDefault(); window.TrsyatFeedback.toast(S.dl); }
+      if (e.target.closest("[data-spc-download]")) { e.preventDefault(); window.TrsyatFeedback && window.TrsyatFeedback.toast(S.dl); }
     });
     document.addEventListener("spg:tokens-activate", function () {
-      setTimeout(function () { window.TrsyatSPG.tokens.setExtraState("active"); window.TrsyatSPG.tokens.setSource("extra"); }, 900);
+      setTimeout(function () { window.TrsyatSPG.tokens.setSource("extra"); window.TrsyatSPG.tokens.setExtraState("active"); }, 900);
+    });
+    document.addEventListener("spg:topup-pay", function () {
+      setTimeout(function () { var t = window.TrsyatSPG.tokens; t.setExtra({ left: 100 }); t.setExtraState("available"); t.showPurchased(); }, 1200);
+    });
+    document.addEventListener("spg:tokens-deactivate", function () {
+      setTimeout(function () { window.TrsyatSPG.tokens.setSource("plan"); window.TrsyatSPG.tokens.setExtraState("available"); }, 900);
     });
   });

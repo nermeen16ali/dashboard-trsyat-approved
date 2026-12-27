@@ -1,4 +1,4 @@
-/* Smart proposal generator: chat page. Works like Claude; the answers come from the backend.
+/* Smart proposal generator: chat page. Works like a chat assistant; the answers come from the backend.
  *
  * EVENTS (on #spgViewReady, they bubble to document)
  *   spg:chat-send      { message, files: File[], replacesFrom }  replacesFrom = index of the edited message, or null
@@ -40,13 +40,13 @@ document.addEventListener("DOMContentLoaded", () => {
         opening: "Opening the project…", openFailed: "The project could not be opened. Check your connection and try again.", files: (a, b) => `${a} ${a === 1 ? "attachment" : "attachments"}, ${b} ${b === 1 ? "file" : "files"}`, download: "Download ", thinking: "Thinking…", stopped: "Stopped.", failed: "The answer could not be completed. Check your connection and try again.", retry: "Try again",
         used: (n) => `You have used ${n}% of today’s limit. `, renews: "It renews in ", seeUsage: "View usage", close: "Close", remove: "Remove ",
         limit: { daily: "You reached your daily limit. It renews in ", plan: "Your plan balance is used up.", extra: "Your additional balance is used up. Your daily limit renews in " },
-        options: "See options", onExtra: "You are working on your additional balance until your daily limit renews.", cancel: "Cancel", send: "Send", version: "Version ", title: "Conversation name",
+        options: "See options", onExtra: (left) => `You are working on your additional balance until your daily limit renews. ${left} left.`, cancel: "Cancel", send: "Send", version: "Version ", title: "Conversation name",
       }
     : {
         opening: "جارٍ فتح المشروع…", openFailed: "تعذر فتح المشروع. تحقق من اتصالك ثم حاول مرة أخرى.", files: (a, b) => `المرفقات ${a}، الملفات ${b}`, download: "تحميل ", thinking: "يفكّر…", stopped: "أوقفتَ الرد.", failed: "تعذر إكمال الرد. تحقق من اتصالك ثم حاول مرة أخرى.", retry: "إعادة المحاولة",
         used: (n) => `استخدمت ${n}% من حدك اليومي. `, renews: "يتجدد بعد ", seeUsage: "عرض الاستخدام", close: "إغلاق", remove: "إزالة ",
         limit: { daily: "وصلت إلى حدك اليومي. يتجدد بعد ", plan: "نفد رصيد باقتك.", extra: "نفد رصيدك الإضافي. يتجدد حدك اليومي بعد " },
-        options: "خيارات المتابعة", onExtra: "تعمل الآن على الرصيد الإضافي حتى يتجدد حدك اليومي.", cancel: "إلغاء", send: "إرسال", version: "الإصدار ", title: "اسم المحادثة",
+        options: "خيارات المتابعة", onExtra: (left) => `تعمل الآن على الرصيد الإضافي حتى يتجدد حدك اليومي. متبقٍّ \u2066${left}\u2069 منه.`, cancel: "إلغاء", send: "إرسال", version: "الإصدار ", title: "اسم المحادثة",
       };
   const X = root.querySelector(".spc-side-close").innerHTML;
   const log = $("spcLog"), scroll = $("spcScroll"), form = $("spcForm"), input = $("spcInput"), send = $("spcSend"), notice = $("spcNotice");
@@ -640,7 +640,7 @@ document.addEventListener("DOMContentLoaded", () => {
     showNotice({ text: T.limit[reason], countdown: reason !== "plan", action: T.options, onAction: () => openModal("tknExhaustedModal"), limit: true });
   });
   document.addEventListener("spg:tokens-state", (e) => {
-    if (e.detail.state === "active") showNotice({ text: T.onExtra, action: T.seeUsage, onAction: () => openModal("spgUsageModal"), closable: true });
+    if (e.detail.state === "active") showNotice({ text: T.onExtra($("tknBar").querySelector("[data-tkn-extra]").textContent), action: T.seeUsage, onAction: () => openModal("spgUsageModal"), closable: true });
     else setUsageLine(Number($("tknBar").querySelector('[role="progressbar"]').getAttribute("aria-valuenow")));
   });
 

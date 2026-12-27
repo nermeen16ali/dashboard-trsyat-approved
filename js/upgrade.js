@@ -1,6 +1,6 @@
 /* Upgrade flow: shows the selected plan in the summary and switches views.
    Backend hooks (events on #billing-checkout):
-   upgrade:pay  -> detail { plan, coupon, method: "card" | "bank" }. Call preventDefault() to take over,
+   upgrade:pay  -> detail { plan, coupon, method: "card" | "bank" | "apple" | "google" }. Call preventDefault() to take over,
                    then TrsyatUpgrade.show("done", "card" | "bank") once the payment is confirmed. */
 (function () {
   const root = document.getElementById("billing-checkout");
@@ -14,6 +14,12 @@
   let coupon = "";
   let method = "card";
 
+  // the customer's plan: "none", "alerts", "smart" or "full"
+  const RANK = { notif: 1, smart: 2, shamel: 3 }, OWN = { none: 0, alerts: 1, smart: 2, full: 3 }[document.body.dataset.plan || "full"];
+  const tag = root.querySelector('input[name="package"][value="shamel"]').closest("label").querySelector(".upg-tag");
+  const ownInput = $$('input[name="package"]').find((el) => RANK[el.value] === OWN);
+  if (ownInput) ownInput.closest("label").querySelector(".upg-pkg-name").append(tag); else tag.remove();
+
   const plan = () => root.querySelector('input[name="plan"]:checked');
 
   function render() {
@@ -24,12 +30,12 @@
     const disc = coupon ? Math.round(price * COUPONS[coupon]) : 0;
     const total = price - disc;
     const custom = "custom" in pkg.dataset; // tailored plan: the sales team sets the price
-    const down = !custom && "downgrade" in p.dataset;
+    const down = !custom && (OWN === 3 ? "downgrade" in p.dataset : RANK[pkg.value] < OWN);
 
     $$("[data-for]").forEach((el) => (el.hidden = el.dataset.for !== pkg.value));
     $$("[data-step]").forEach((el) => (el.hidden = el.dataset.step !== view));
     // the billing overview above the flow (one-page version) only belongs to the plan step
-    document.querySelectorAll("[data-upg-overview]").forEach((el) => (el.hidden = view !== "plan"));
+    document.querySelectorAll("[data-upg-overview]").forEach((el) => (el.hidden = view !== "plan" || OWN !== 3)); // sample of the full plan
     $$("[data-only]").forEach((el) => (el.hidden = el.dataset.only !== view));
     $$("[data-buy]").forEach((el) => (el.hidden = down || custom));
     $$("[data-support]").forEach((el) => (el.hidden = !down));
@@ -70,7 +76,7 @@
 
   function pay(how) {
     const ev = new CustomEvent("upgrade:pay", { cancelable: true, bubbles: true, detail: { plan: plan().value, coupon, method: how } });
-    if (root.dispatchEvent(ev)) show("done", how);
+    if (root.dispatchEvent(ev)) show("done", how === "bank" ? "bank" : "card"); // wallets confirm at once, like a card
   }
 
   root.addEventListener("change", (e) => {
@@ -88,6 +94,8 @@
     const g = e.target.closest("[data-go]");
     if (g) go(g.dataset.go);
     if (e.target.closest("[data-done]")) pay("bank");
+    const wallet = e.target.closest("[data-wallet]");
+    if (wallet) pay(wallet.dataset.wallet);
     if (e.target.closest("[data-coupon-remove]")) { coupon = ""; render(); document.getElementById("coupon-input").focus(); }
   });
 
@@ -126,6 +134,14 @@
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([en]) => bar.classList.toggle("is-off", !en.isIntersecting), { rootMargin: "0px 0px -30% 0px" })
       .observe(root.querySelector(".upg-grid"));
+  }
+
+  // a link can open the page on one plan: upgrade.html?package=shamel
+  const asked = new URLSearchParams(location.search).get("package");
+  const wanted = $$('input[name="package"]').find((el) => el.value === asked);
+  if (wanted) {
+    wanted.click();
+    setTimeout(() => root.querySelector(".upg-band").scrollIntoView({ block: "start" }));
   }
 
   render();

@@ -12504,6 +12504,15 @@ b {
   opacity: 0.7;
 }
 
+/* beside other buttons (tender details): the lock sits in line after the label */
+.tm-smart-locked:not(.t-btn--block) {
+  padding-inline: 20px;
+}
+
+.tm-smart-locked:not(.t-btn--block) .tm-lock {
+  position: static;
+}
+
 .tm-upsell.tender-card {
   display: flex;
   align-items: center;
@@ -16126,6 +16135,7 @@ button[aria-busy] .spinner-border {
     width: 100%;
   }
 
+  .nominated-actions > .tm-smart,
   .nominated-actions > :last-child {
     grid-column: 1 / -1;
   }
@@ -16134,7 +16144,8 @@ button[aria-busy] .spinner-border {
 /* ---------- Main page by plan ---------- */
 [data-plan="full"] [data-plans]:not([data-plans~="full"]),
 [data-plan="smart"] [data-plans]:not([data-plans~="smart"]),
-[data-plan="alerts"] [data-plans]:not([data-plans~="alerts"]) {
+[data-plan="alerts"] [data-plans]:not([data-plans~="alerts"]),
+[data-plan="none"] [data-plans]:not([data-plans~="none"]) {
   display: none !important;
 }
 
@@ -16236,4 +16247,929 @@ a.summary-card.cd-stat-card.is-locked .summary-title svg {
   background: #0c2030;
   border-color: #0c2030;
   color: #fff;
+}
+
+/* award result cards: the number under its label, so the platform badge fits beside it */
+.tr-sector-listing-card .tender-number {
+  display: grid;
+  gap: 2px;
+}
+
+/* the award status sits opposite the title, which wraps beside it */
+.tr-card-status {
+  float: inline-end;
+  margin-block-end: 8px;
+  margin-inline-start: 12px;
+}
+
+.tr-card-status + .tender-title {
+  margin-top: 0;
+  padding-top: 4px;
+}
+
+/* a quota card with no main number */
+.cd-quota-card-head + .cd-quota-grid {
+  margin-top: 20px;
+}
+
+/* Apple Pay and Google Pay buttons: plan checkout and balance top-up */
+.tkn-pay-wallets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tkn-wallet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border: 1px solid #c9d1d6;
+  border-radius: 12px;
+  background: var(--white-color);
+}
+
+.tkn-wallet:hover {
+  border-color: var(--primary-secondary);
+}
+
+.tkn-wallet:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.tkn-wallet:disabled {
+  opacity: 0.5;
+}
+
+.tkn-wallet--apple {
+  border-color: #000;
+  background: #000;
+}
+
+.tkn-wallet--apple img {
+  filter: brightness(0) invert(1);
+}
+
+.tkn-pay-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-gray-color);
+}
+
+.tkn-pay-or::before,
+.tkn-pay-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gray-300);
+}
+
+.upg-card > .tkn-pay-wallets { margin-top: 20px; }
+.upg-card > .tkn-pay-or { margin: 20px 0; }
+
+/* ---------- Guide button, first four steps and spotlight (js/guide-help.js), on every dashboard page ---------- */
+.gs {
+  --gs-gap: 24px;
+  --gs-bottom: var(--gs-gap);
+}
+
+.gs [hidden] {
+  display: none !important;
+}
+
+.gs button {
+  white-space: normal;
+  font-family: inherit;
+}
+
+.gs p,
+.gs h3,
+.gs ol,
+.gs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gs a:focus-visible,
+.gs button:focus-visible {
+  outline: 2px solid var(--primary-secondary);
+  outline-offset: 2px;
+}
+
+/* the button */
+.gs-launch {
+  position: fixed;
+  inset-inline-end: var(--gs-gap);
+  bottom: calc(var(--gs-bottom) + env(safe-area-inset-bottom));
+  z-index: 1025;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary-secondary);
+  color: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 12px 28px rgba(12, 32, 48, 0.28);
+  text-align: start;
+  transition: background-color 0.16s ease;
+}
+
+.gs-launch:hover {
+  background: #1b3547;
+}
+
+.gs .gs-launch:focus-visible {
+  outline: 3px solid var(--primary-base-color);
+  outline-offset: 4px;
+}
+
+.gs-ring {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.gs-ring > svg:first-child {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.gs-ring circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 3;
+}
+
+.gs-ring .gs-ring-value {
+  stroke: var(--primary-base-color);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.4s ease;
+}
+
+.gs-launch.is-small .gs-ring > svg:first-child {
+  display: none;
+}
+
+/* the window */
+.gs-panel {
+  position: fixed;
+  inset-inline-end: var(--gs-gap);
+  bottom: calc(var(--gs-bottom) + 72px + env(safe-area-inset-bottom));
+  z-index: 1036;
+  display: flex;
+  flex-direction: column;
+  width: 384px;
+  max-width: calc(100vw - 32px);
+  max-height: min(640px, calc(100vh - var(--gs-bottom) - 84px));
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--primary-secondary);
+  box-shadow: 0 0 0 1px rgba(12, 32, 48, 0.08), 0 24px 56px rgba(12, 32, 48, 0.24);
+  animation: gs-in 0.22s ease-out;
+}
+
+.gs-panel.is-playing {
+  width: 420px;
+}
+
+@keyframes gs-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.gs-head {
+  flex: none;
+  padding: 20px 20px 18px;
+  background: var(--primary-secondary);
+  color: #fff;
+}
+
+.gs-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gs-head h3 {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.gs-head p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #b9d5da;
+}
+
+.gs-x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-block-start: -8px;
+  margin-inline-end: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+}
+
+.gs-x:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.gs .gs-head button:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+
+.gs-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.gs-progress > span:first-child {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.gs-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+  transition: width 0.4s ease;
+}
+
+/* scrolls on short screens, without a visible scrollbar */
+.gs-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.gs-body::-webkit-scrollbar {
+  display: none;
+}
+
+ol.gs-body {
+  padding: 10px;
+}
+
+.gs-step + .gs-step {
+  margin-top: 8px;
+}
+
+.gs-step {
+  position: relative;
+  border-radius: 14px;
+}
+
+.gs-step.is-open {
+  background: #f3f7f8;
+}
+
+.gs-step > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.gs-step:not(.is-open) > button:hover {
+  background: #f3f7f8;
+}
+
+.gs .gs-step > button:focus-visible {
+  outline-offset: -3px;
+}
+
+.gs-step > button > span:nth-child(2) {
+  flex: 1;
+}
+
+.gs-step > button > svg {
+  flex: none;
+  color: #6f6f6f;
+  transition: transform 0.16s ease;
+}
+
+.gs-step.is-open > button > svg {
+  transform: rotate(180deg);
+}
+
+/* the line that joins each step to the next one */
+.gs-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 24px;
+  top: 45px;
+  bottom: -19px;
+  z-index: 1;
+  width: 2px;
+  background: #dbe3e6;
+}
+
+.gs-step.is-done:not(:last-child)::after {
+  background: var(--primary-base-color);
+}
+
+.gs-no {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #dbe3e6;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 12px;
+}
+
+.gs-step.is-next .gs-no {
+  border-color: var(--primary-secondary);
+  background: var(--primary-secondary);
+  color: #fff;
+}
+
+.gs-step.is-done .gs-no {
+  border-color: var(--primary-base-color);
+  background: #eef5f6;
+  color: var(--primary-color);
+}
+
+.gs-step.is-done > button > span:nth-child(2) {
+  color: #5c676e;
+  font-weight: 400;
+}
+
+.gs-more {
+  display: grid;
+  gap: 12px;
+  padding: 0 0 14px;
+  padding-inline: 50px 14px;
+}
+
+.gs-more p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #55616a;
+}
+
+/* the two buttons of a step: half and half */
+.gs-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.gs-actions .t-btn {
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+
+/* a video: its picture and its name */
+.gs-watch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #dbe3e6;
+  border-radius: 12px;
+  background: #fff;
+  color: #2f6b73;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: start;
+}
+
+.gs-watch:hover {
+  border-color: var(--primary-color);
+}
+
+.gs-thumb {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #eef2f3;
+}
+
+.gs-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gs-thumb svg {
+  position: relative;
+  box-sizing: content-box;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--primary-secondary);
+  color: #fff;
+}
+
+.gs-watch:hover .gs-thumb svg {
+  background: var(--primary-color);
+}
+
+.gs-watch small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-gray-color);
+}
+
+.gs-watch--next {
+  color: var(--primary-secondary);
+}
+
+.gs-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 10px;
+  padding-inline: 20px 8px;
+  border-top: 1px solid #e8eaec;
+  background: #f5f7f8;
+}
+
+/* a video inside the window */
+.gs-panel.is-playing .gs-head {
+  padding-block: 8px;
+}
+
+.gs-panel.is-playing .gs-head-row {
+  align-items: center;
+}
+
+.gs-panel.is-playing .gs-x {
+  margin-block: 0;
+}
+
+.gs-player {
+  padding: 4px 20px 20px;
+}
+
+.gs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #2f6b73;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+[dir="ltr"] .gs-back svg {
+  transform: scaleX(-1);
+}
+
+.gs-video {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background: var(--primary-secondary);
+}
+
+.gs-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.gs .gs-player h3 {
+  margin-top: 14px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.gs-player p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #55616a;
+}
+
+.gs-player .gs-watch {
+  margin-top: 14px;
+}
+
+.gs-player .t-btn {
+  margin-top: 14px;
+}
+
+/* after the four steps */
+.gs-done {
+  padding: 24px 20px 20px;
+}
+
+.gs-done-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #eef5f6;
+  color: var(--primary-color);
+}
+
+.gs-done h3 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.gs-done > p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #55616a;
+}
+
+.gs .gs-topics {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 18px;
+}
+
+.gs-topics .gs-watch {
+  color: var(--primary-secondary);
+}
+
+.gs-done .t-btn {
+  width: 100%;
+}
+
+.gs-done .t-btn + .t-btn {
+  margin-top: 4px;
+}
+
+/* spotlight on a part of the page */
+.gs-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+}
+
+.gs-hole {
+  position: fixed;
+  z-index: 1051;
+  border-radius: 18px;
+  box-shadow: 0 0 0 3px var(--primary-base-color), 0 0 0 200vmax rgba(8, 22, 34, 0.66);
+  pointer-events: none;
+}
+
+.gs-tip {
+  position: fixed;
+  z-index: 1052;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  padding: 18px 20px 16px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--primary-secondary);
+  box-shadow: 0 20px 48px rgba(8, 22, 34, 0.3);
+}
+
+.gs-arrow {
+  position: absolute;
+  left: var(--gs-arrow);
+  display: none;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 3px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.gs-tip[data-side="below"] .gs-arrow {
+  top: -7px;
+  display: block;
+}
+
+.gs-tip[data-side="above"] .gs-arrow {
+  bottom: -7px;
+  display: block;
+}
+
+.gs-tip-x {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #55616a;
+}
+
+.gs-tip-x:hover {
+  background: #f3f7f8;
+  color: var(--primary-secondary);
+}
+
+.gs .gs-tip h3 {
+  margin-bottom: 6px;
+  padding-inline-end: 32px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.gs-tip p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #55616a;
+}
+
+.gs .gs-tip ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.gs-tip li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* same check as the plan features in upgrade.html */
+.gs-tip li svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  padding: 3px;
+  border-radius: 50%;
+  background: #eef5f6;
+  color: var(--primary-color);
+}
+
+/* two buttons share the row; one button stays at the end of it */
+.gs-tip-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.gs-tip-foot:not(.is-tour) > .t-btn {
+  flex: 1;
+}
+
+.gs-tip-foot:not(.is-tour) > .t-btn:only-child {
+  flex: none;
+  min-width: 112px;
+  margin-inline-start: auto;
+}
+
+.gs-tip-foot.is-tour > .t-btn {
+  min-width: 84px;
+}
+
+.gs-dots {
+  display: inline-flex;
+  gap: 6px;
+  margin-inline-end: auto;
+}
+
+.gs-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  background: #d3dcdf;
+}
+
+.gs-dots .is-on {
+  width: 22px;
+  background: var(--primary-color);
+}
+
+/* room under the last content, so the button never covers it */
+.has-guide-help .main-content {
+  padding-bottom: 104px;
+}
+
+@media (max-width: 991.98px) {
+  /* above the price bar of the plan page */
+  .has-guide-help:has(.upg-bar:not([hidden], .is-off)) .gs {
+    --gs-bottom: 92px;
+  }
+}
+
+@media (max-width: 600px) {
+  .gs {
+    --gs-gap: 16px;
+  }
+
+  .gs .gs-panel {
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 1040;
+    width: 100%;
+    max-width: none;
+    max-height: 86vh;
+    max-height: 86dvh;
+    border-radius: 20px 20px 0 0;
+  }
+}
+
+/* short laptop screens: the whole list fits */
+@media (max-height: 720px) and (min-width: 601px) {
+  .gs-head {
+    padding-block: 10px 12px;
+  }
+
+  .gs-panel:not(.is-playing) .gs-head-row p {
+    display: none;
+  }
+
+  .gs-panel:not(.is-playing) .gs-x {
+    margin-block: -6px;
+  }
+
+  .gs-progress {
+    margin-top: 6px;
+  }
+
+  ol.gs-body {
+    padding-block: 6px;
+  }
+
+  .gs-step > button {
+    min-height: 46px;
+    padding-block: 4px;
+  }
+
+  .gs-step:not(:last-child)::after {
+    top: 40px;
+    bottom: -10px;
+  }
+
+  .gs-step + .gs-step {
+    margin-top: 4px;
+  }
+
+  .gs-more {
+    gap: 8px;
+    padding-block-end: 10px;
+  }
+
+  .gs-thumb {
+    width: 70px;
+    height: 40px;
+  }
+
+  .gs-foot {
+    padding-block: 6px;
+  }
+
+  .gs-panel.is-playing {
+    width: 380px;
+  }
+
+  .gs-player .gs-watch,
+  .gs-player .t-btn {
+    margin-top: 10px;
+  }
+
+  .gs-done {
+    padding-block: 16px 12px;
+  }
+
+  .gs-done-mark {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs *,
+  .gs-panel {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  .gs {
+    display: none;
+  }
+}
+
+/* the two request types act as tabs: the whole tab is clickable */
+.modal-nav-tabs .form-check {
+  position: relative;
+}
+
+.modal-nav-tabs label {
+  cursor: pointer;
+}
+
+.modal-nav-tabs label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Six main tabs on laptops: all of them show, and a long name takes two lines ---------- */
+@media (min-width: 992px) {
+  .page-tabs > a.nav-link[href="proposals-consultations.html"] {
+    flex-grow: 1.3;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1439.98px) {
+  .page-tabs:not(:has(> .dropdown:not(:last-of-type))) > a.nav-link {
+    min-width: 0;
+    padding-inline: 10px;
+    white-space: normal;
+    line-height: 1.5;
+  }
+}
+
+.cd-quota-hero.cd-no-plan {
+  align-items: center;
+  padding-bottom: 28px;
+}
+
+/* a long service name: the lock follows its last word */
+.home-row a.summary-card.cd-stat-card.is-locked .summary-title {
+  display: block;
+}
+
+.home-row a.summary-card.cd-stat-card.is-locked .summary-title svg {
+  display: inline-block;
+  margin-inline-start: 4px;
+  vertical-align: -3px;
+}
+
+/* without a subscription every service is locked: one upgrade button is enough, and each card opens its page */
+[data-plan="none"] .home-row .cd-stat-upgrade {
+  display: none;
+}
+
+[data-plan="none"] .home-row a.summary-card.cd-stat-card.is-locked::after {
+  content: "";
 }

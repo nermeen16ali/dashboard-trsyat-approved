@@ -1,4 +1,5 @@
 /* Guide: library page (#ugLibrary) and video page (#ugVideo). Videos come from js/user-guide-data.js.
+   "Start here" shows the first four steps and is drawn by js/guide-help.js.
    Watched videos are kept in this browser; when the backend stores them per account,
    replace read() and save(). Events on document: guide:watched { id, watched }. */
 (function () {
@@ -6,8 +7,8 @@
   const { en, sections, videos } = window.TrsyatGuide;
   const $ = (id) => document.getElementById(id);
   const T = en
-    ? { watched: "Watched", open: "Watch", start: "Start watching", next: "Continue watching", again: "Watch again", progress: (a, b) => `Watched ${a} of ${b}`, count: (n) => (n === 1 ? "1 video" : `${n} videos`), all: "All", mark: "Mark as watched", marked: "Watched", play: "Play the video", now: "Now playing", frame: "Video" }
-    : { watched: "تمت المشاهدة", open: "مشاهدة", start: "ابدأ المشاهدة", next: "تابع المشاهدة", again: "شاهدها من جديد", progress: (a, b) => `شاهدت ${a} من ${b}`, count: (n) => (n === 1 ? "فيديو واحد" : n === 2 ? "فيديوهان" : n > 10 ? `${n} فيديو` : `${n} فيديوهات`), all: "الكل", mark: "تمييز كمُشاهَد", marked: "تمت المشاهدة", play: "تشغيل الفيديو", now: "يُعرض الآن", frame: "فيديو" };
+    ? { watched: "Watched", open: "Watch", count: (n) => (n === 1 ? "1 video" : `${n} videos`), all: "All", mark: "Mark as watched", marked: "Watched", play: "Play the video", now: "Now playing", frame: "Video" }
+    : { watched: "تمت المشاهدة", open: "مشاهدة", count: (n) => (n === 1 ? "فيديو واحد" : n === 2 ? "فيديوهان" : n > 10 ? `${n} فيديو` : `${n} فيديوهات`), all: "الكل", mark: "تمييز كمُشاهَد", marked: "تمت المشاهدة", play: "تشغيل الفيديو", now: "يُعرض الآن", frame: "فيديو" };
   const icon = (path, size = 18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
   const CHECK = '<path d="m5 12.500 4.500 4.500L19 7.500"/>', PLAY = '<path d="M8 5.500v13l10.500-6.500L8 5.500Z" fill="currentColor"/>';
   // same check as the plan features in upgrade.html
@@ -36,19 +37,6 @@
     // the same word typed in different ways still matches
     const plain = (s) => s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim();
 
-    function start() {
-      const done = path.filter((v) => watched.has(v.id)).length, next = path.find((v) => !watched.has(v.id));
-      $("ugStartCount").textContent = T.progress(done, path.length);
-      $("ugStartBar").style.width = (done / path.length) * 100 + "%";
-      $("ugStartGo").href = link(next || path[0]);
-      $("ugStartGo").lastElementChild.textContent = !next ? T.again : done ? T.next : T.start;
-      $("ugStartList").innerHTML = path.map((v) => {
-        const seen = watched.has(v.id);
-        return `<li><a class="ug-step${seen ? " is-watched" : ""}${v === next ? " is-next" : ""}" href="${link(v)}">
-          <span class="ug-step-no ff-onest">${seen ? icon(CHECK) : v.start}</span>
-          <span class="ug-step-text"><span class="ug-step-title">${esc(v.title)}</span><span class="ug-meta">${esc(sections[v.section])}</span></span>${seen ? `<span class="visually-hidden">${T.watched}</span>` : ""}</a></li>`;
-      }).join("");
-    }
     function filters() {
       $("ugFilters").innerHTML = [["", T.all], ...Object.entries(sections)].map(([id, name]) =>
         `<button type="button" data-section="${id}" class="${id === section ? "active" : ""}" aria-pressed="${id === section}">${esc(name)}</button>`).join("");
@@ -92,10 +80,8 @@
     window.addEventListener("pageshow", (e) => {
       if (!e.persisted) return;
       watched = read();
-      start();
       grid();
     });
-    start();
     filters();
     grid();
   }

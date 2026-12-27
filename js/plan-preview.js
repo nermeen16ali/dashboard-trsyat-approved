@@ -1,27 +1,32 @@
-/* Preview only: a row that switches the main page between the plans.
-   For production, delete this file and its <script> tag, and write the customer's plan in data-plan. */
+/* Preview only: a row that shows the page as the customer of each plan sees it. The choice stays while the prototype is open.
+   For production, delete this file and its <script> tags, and print the plan on <body data-plan>. */
 (function () {
-  const page = document.querySelector(".customer-dashboard[data-plan]"), KEY = "trsyat-plan";
-  const plans = [["full", "باقة ترسيات الشاملة"], ["smart", "باقة ترسيات الذكية"], ["alerts", "باقة الإشعارات"]];
-  const row = document.createElement("div");
-  row.className = "add-tender-samples plan-samples mb-4";
-  row.setAttribute("role", "group");
-  row.setAttribute("aria-label", "عرض النموذج حسب الباقة");
-  row.append(Object.assign(document.createElement("span"), { textContent: "للتجربة في النموذج:" }));
-  function show(plan) {
-    page.dataset.plan = plan;
-    row.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.show === plan)));
-    try { sessionStorage.setItem(KEY, plan); } catch {}
-    window.dispatchEvent(new Event("resize")); // the charts take their new width
-  }
-  plans.forEach(([plan, name]) => {
-    const button = Object.assign(document.createElement("button"), { type: "button", textContent: name });
-    button.dataset.show = plan;
-    button.addEventListener("click", () => show(plan));
-    row.append(button);
-  });
-  page.querySelector(".cd-page-header").after(row);
+  const KEY = "trsyat-plan", home = document.querySelector(".customer-dashboard[data-plan]");
+  const PLANS = [["none", "بدون اشتراك"], ["alerts", "باقة الإشعارات"], ["smart", "باقة ترسيات الذكية"], ["full", "باقة ترسيات الشاملة"]];
   let saved;
   try { saved = sessionStorage.getItem(KEY); } catch {}
-  show(plans.some(([plan]) => plan === saved) ? saved : page.dataset.plan);
+  const row = document.createElement("div");
+  function show(plan) {
+    document.body.dataset.plan = plan;
+    if (home) home.dataset.plan = plan;
+    row.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.show === plan)));
+    try { sessionStorage.setItem(KEY, plan); } catch {}
+    document.dispatchEvent(new CustomEvent("plan:changed", { detail: { plan } }));
+    window.dispatchEvent(new Event("resize")); // the charts take their new width
+  }
+  const header = document.querySelector(".main-content .page-header");
+  if (header && !document.querySelector("[data-upg-overview]")) {
+    row.className = "add-tender-samples plan-samples mb-4";
+    row.setAttribute("role", "group");
+    row.setAttribute("aria-label", "عرض النموذج حسب الباقة");
+    row.append(Object.assign(document.createElement("span"), { textContent: "الصفحة كما يراها عميل:" }));
+    PLANS.forEach(([plan, name]) => {
+      const button = Object.assign(document.createElement("button"), { type: "button", textContent: name });
+      button.dataset.show = plan;
+      button.addEventListener("click", () => show(plan));
+      row.append(button);
+    });
+    header.after(row);
+  }
+  show(PLANS.some(([plan]) => plan === saved) ? saved : home?.dataset.plan || "full");
 })();

@@ -260,7 +260,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Breakpoints
     const isMobile = window.innerWidth < 992;
-    const isSmallScreen = window.innerWidth < 1360;
+    // six tabs or fewer always fit: a long name takes two lines (css/main.css)
+    const isSmallScreen = window.innerWidth < 1360 && tabs.length > 6;
 
     if (isMobile) {
       tabs.forEach((tab) => {

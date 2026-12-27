@@ -139,8 +139,8 @@
 }
 
 .ug-step.is-watched .ug-step-no {
-  background: #e8f4ed;
-  color: #1d7a4a;
+  background: #eef5f6;
+  color: var(--primary-color);
 }
 
 .ug-step-text {

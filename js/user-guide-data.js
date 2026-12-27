@@ -10,7 +10,7 @@
   var en = document.documentElement.lang === "en" || document.documentElement.dir === "ltr", yt = "1RfFNjc-9Yk";
   var sections = en
     ? { home: "Home", nominated: "Nominated tenders", manage: "Tender management", requests: "Proposals and consultations", generator: "Smart proposal generator", results: "Tender results", account: "Account and plan" }
-    : { home: "الرئيسية", nominated: "المناقصات المرشحة", manage: "إدارة المناقصات", requests: "العروض والاستشارات", generator: "مولد العروض الذكي", results: "نتائج المناقصات", account: "الحساب والباقة" };
+    : { home: "الرئيسية", nominated: "المناقصات المرشحة", manage: "إدارة المناقصات", requests: "إنشاء العروض بواسطة فريق ترسيات", generator: "كاتب العروض الذكي", results: "نتائج المناقصات", account: "الحساب والباقة" };
   var rows = en ? [
     ["tour", "home", 1, "index", "A tour of the Trsyat dashboard", "Get to know the main menu and what each section does.", ["Read the numbers on the home page", "Move between the dashboard sections", "Find your plan and what is left of it"]],
     ["preferences", "nominated", 2, "nominated-tenders", "Set up tenders that suit your company", "Choose your activities, regions and keywords so the right tenders reach you.", ["Choose your main and sub activities", "Add regions and keywords", "Turn on email notifications"]],
@@ -28,10 +28,10 @@
     ["tour", "home", 1, "index", "جولة في لوحة ترسيات", "تعرّف على القائمة الرئيسية وما يقدمه كل قسم.", ["قراءة الأرقام في الصفحة الرئيسية", "التنقل بين أقسام اللوحة", "معرفة باقتك والمتبقي منها"]],
     ["preferences", "nominated", 2, "nominated-tenders", "اضبط المناقصات المناسبة لشركتك", "اختر أنشطتك ومناطقك وكلماتك المفتاحية لتصلك المناقصات المناسبة.", ["اختيار النشاط الأساسي والأنشطة الفرعية", "إضافة المناطق والكلمات المفتاحية", "تفعيل إشعارات البريد"]],
     ["add-tender", "manage", 3, "tenders-management", "أضف مناقصة بالرقم المرجعي", "ابحث عن المناقصة برقمها وأضفها إلى لوحة المتابعة.", ["إدخال الرقم المرجعي", "مراجعة بيانات المناقصة", "تأكيد إضافتها إلى مرحلة المعاينة"]],
-    ["create-proposal", "generator", 4, "smart-proposal-generator", "أنشئ عرضك الفني والمالي", "أدخل بيانات المشروع وارفع مستنداته ليجهز عرضك.", ["اختيار نوع المشروع", "رفع كراسة الشروط وجدول الكميات", "بدء إعداد العرض"]],
+    ["create-proposal", "generator", 4, "smart-proposal-generator", "أنشئ عرضك بالكاتب الذكي", "أدخل بيانات المشروع وارفع مستنداته ليجهز عرضك.", ["اختيار نوع المشروع", "رفع كراسة الشروط وجدول الكميات", "بدء إعداد العرض"]],
     ["nominated", "nominated", 0, "nominated-tenders", "تصفّح المناقصات المرشحة", "صل إلى المناقصة التي تريدها حسب الحالة أو المنطقة أو النشاط.", ["البحث بالاسم أو الرقم المرجعي", "استخدام التصفية", "فتح تفاصيل المناقصة"]],
     ["stages", "manage", 0, "tenders-management", "انقل المناقصة بين المراحل", "تابع كل مناقصة من المعاينة حتى الترسية في لوحة واحدة.", ["سحب البطاقة إلى المرحلة التالية", "نقلها من البطاقة على الجوال", "معرفة معنى كل مرحلة"]],
-    ["request", "requests", 0, "proposals-consultations", "اطلب عرضًا أو استشارة", "أرسل طلبك إلى فريق ترسيات وتابع المتبقي من حصتك.", ["اختيار عرض أو استشارة", "إدخال الرقم المرجعي للمناقصة", "إضافة ملاحظاتك وإرسال الطلب"]],
+    ["request", "requests", 0, "proposals-consultations", "اطلب عرضًا أو استشارة من فريق ترسيات", "أرسل طلبك إلى فريق ترسيات وتابع المتبقي من حصتك.", ["اختيار عرض أو استشارة", "إدخال الرقم المرجعي للمناقصة", "إضافة ملاحظاتك وإرسال الطلب"]],
     ["follow-up", "requests", 0, "proposals-consultations-details", "تابع طلبك مع الفريق", "تحدّث مع الفريق وأضف ملفاتك واستلم الملفات النهائية.", ["الكتابة في المحادثة", "إضافة فريق العمل والعقود السابقة", "تحميل الملفات النهائية"]],
     ["edit-proposal", "generator", 0, "smart-proposal-generator", "عدّل عرضك بالمحادثة", "اطلب أي تعديل واستلم إصدارًا جديدًا من الملف.", ["كتابة التعديل المطلوب", "فتح الإصدار الجديد بجانب المحادثة", "الرجوع إلى مشروع سابق وملفاته"]],
     ["results", "results", 0, "tenders-results", "ابحث في نتائج المناقصات", "اطّلع على المنافسات السابقة والمتقدمين والأسعار قبل التقديم.", ["اختيار نوع البحث", "قراءة النتيجة وتحليلها", "الرجوع إلى الطلبات السابقة"]],

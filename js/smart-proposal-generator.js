@@ -175,6 +175,7 @@
   }
 
   function setView(nextView) {
+    if (view === "generating" && nextView === "ready") document.dispatchEvent(new CustomEvent("spg:proposal-ready"));
     view = nextView;
 
     // landing → wizard (4 steps) → generating → ready
@@ -2755,6 +2756,11 @@
   // Usage balance. The page never changes balances or prices itself:
   // - "Use additional balance" / "كمّل عرضي بالرصيد الإضافي" fire "spg:tokens-activate" ({resume}),
   //   the backend confirms with TrsyatSPG.tokens.setExtraState("active") + setSource("extra").
+  // - The switch in the usage window fires "spg:tokens-activate" when turned on and "spg:tokens-deactivate" when
+  //   turned off; the backend confirms the second with setExtraState("available") + setSource("plan").
+  // - "Top up" opens the payment window (#tknPayModal). Paying fires "spg:topup-pay" { method: "apple" | "google" | "card" };
+  //   the backend takes the payment, then calls showPurchased() or paymentFailed(text).
+  // - setExtra({left, until}) writes what is left of the additional balance (percent) and its last day.
   // - At the daily reset (midnight Riyadh) the backend sets the source back to "plan".
   // - showLimit(reason, {plan, hasExtra}) opens the limit modal; showPurchased() opens the top-up confirmation.
   // The countdown reads [data-tkn-reset] (ISO time from the backend), else next midnight in Riyadh.
@@ -2799,9 +2805,110 @@
       btn.addEventListener("click", () => document.dispatchEvent(new CustomEvent("spg:tokens-later")))
     );
 
+    // the switch in the usage window: it moves only when the backend confirms
+    const use = bar.querySelector("[data-tkn-use]");
+    const syncSwitch = () => {
+      if (!use) return;
+      use.checked = bar.dataset.source === "extra";
+      use.disabled = false;
+    };
+    use?.addEventListener("change", () => {
+      use.disabled = true;
+      document.dispatchEvent(new CustomEvent(use.checked ? "spg:tokens-activate" : "spg:tokens-deactivate", { detail: { resume: false } }));
+    });
+    /** Close one window, then open the next. */
+    const swap = (from, to, before) => {
+      const el = document.getElementById(from);
+      const open = () => {
+        before?.();
+        modal(to)?.show();
+      };
+      if (!el?.classList.contains("show")) return open();
+      el.addEventListener("hidden.bs.modal", open, { once: true });
+      modal(from)?.hide();
+    };
+    // "top up" from the usage window: the plans first, the top-up under them, with no limit reached
+    const openOptions = (from, reason) => {
+      const real = limit.dataset.reason;
+      swap(from, "tknExhaustedModal", () => {
+        limit.dataset.reason = reason;
+        if (reason !== real) limit.addEventListener("hidden.bs.modal", () => (limit.dataset.reason = real), { once: true });
+      });
+    };
+    bar.querySelector("[data-tkn-topup]")?.addEventListener("click", () => openOptions("spgUsageModal", "topup"));
+
+    // the payment window
+    const pay = document.getElementById("tknPayModal");
+    const payForm = pay?.querySelector("form");
+    const paySubmit = payForm?.querySelector('[type="submit"]');
+    const payNote = pay?.querySelector("[data-tkn-pay-note]");
+    let cameFrom = "daily";
+    const payBusy = (on) => {
+      pay.querySelectorAll("button, input").forEach((el) => (el.disabled = on));
+      if (on) {
+        paySubmit.dataset.idle = paySubmit.innerHTML;
+        paySubmit.textContent = paySubmit.dataset.labelWorking;
+      } else if (paySubmit.dataset.idle) {
+        paySubmit.innerHTML = paySubmit.dataset.idle;
+        delete paySubmit.dataset.idle;
+      }
+    };
+    const clearNote = () => payNote.classList.add("d-none");
+    const startPay = (method) => {
+      clearNote();
+      payBusy(true);
+      document.dispatchEvent(new CustomEvent("spg:topup-pay", { detail: { method } }));
+    };
+    if (pay) {
+      const check = (el) => {
+        const ok = el.checkValidity();
+        el.setAttribute("aria-invalid", String(!ok));
+        el.classList.toggle("is-invalid", !ok);
+        document.getElementById(`${el.id}-e`).classList.toggle("d-block", !ok);
+        return ok;
+      };
+      document.querySelectorAll("[data-tkn-buy]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          cameFrom = limit.dataset.reason;
+          swap("tknExhaustedModal", "tknPayModal");
+        })
+      );
+      pay.querySelector("[data-tkn-pay-back]").addEventListener("click", () => openOptions("tknPayModal", cameFrom));
+      pay.querySelectorAll("[data-tkn-pay]").forEach((btn) => btn.addEventListener("click", () => startPay(btn.dataset.tknPay)));
+      const fields = [...payForm.querySelectorAll("input")];
+      payForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const bad = fields.filter((el) => !check(el));
+        if (bad.length) bad[0].focus();
+        else startPay("card");
+      });
+      fields.forEach((el) =>
+        el.addEventListener("input", () => {
+          if (el.id === "tkn-cc-number") el.value = el.value.replace(/\D/g, "").replace(/(.{4})(?=.)/g, "$1 ");
+          if (el.id === "tkn-cc-exp") {
+            const d = el.value.replace(/\D/g, "").slice(0, 4);
+            el.value = d.length > 2 ? `${d.slice(0, 2)} / ${d.slice(2)}` : d;
+          }
+          if (el.getAttribute("aria-invalid") === "true") check(el);
+        })
+      );
+      pay.addEventListener("hidden.bs.modal", () => {
+        payBusy(false);
+        payForm.reset();
+        clearNote();
+        fields.forEach((el) => {
+          el.removeAttribute("aria-invalid");
+          el.classList.remove("is-invalid");
+          document.getElementById(`${el.id}-e`).classList.remove("d-block");
+        });
+      });
+    }
+
     const resetButtons = () => {
+      syncSwitch();
       document.querySelectorAll("[data-tkn-activate]").forEach((btn) => {
         if (btn.dataset.labelIdle) btn.innerHTML = btn.dataset.labelIdle;
+        delete btn.dataset.labelIdle;
         btn.disabled = false;
       });
     };
@@ -2811,6 +2918,7 @@
       // state: none | available | active
       setExtraState(state) {
         if (limit) limit.dataset.extra = state === "available" ? "yes" : "no";
+        bar.dataset.extra = state;
         resetButtons();
         document.dispatchEvent(new CustomEvent("spg:tokens-state", { detail: { state } }));
         if (state === "active") ["tknExhaustedModal", "tknPurchasedModal"].forEach((id) => modal(id)?.hide());
@@ -2818,6 +2926,15 @@
       // source: plan | extra
       setSource(source) {
         bar.dataset.source = source;
+        document.documentElement.dataset.tknSource = source;
+        syncSwitch();
+      },
+      // left: percent of the additional balance not used yet ; until: its last day, as shown to the customer
+      setExtra({ left, until }) {
+        document.querySelectorAll("[data-tkn-extra]").forEach((el) => (el.textContent = `${left}%`));
+        document.querySelectorAll("[data-tkn-extra-bar]").forEach((el) => (el.style.width = `${left}%`));
+        bar.querySelector("[data-tkn-extra-meter]")?.setAttribute("aria-valuenow", left);
+        if (until) document.querySelectorAll("[data-tkn-extra-until]").forEach((el) => (el.textContent = until));
       },
       // reason: daily | plan | extra ; options.plan: monthly | semiannual | annual ; options.hasExtra: boolean
       showLimit(reason = "daily", options = {}) {
@@ -2834,8 +2951,17 @@
         this.showLimit("daily");
       },
       showPurchased() {
-        modal("tknExhaustedModal")?.hide();
-        modal("tknPurchasedModal")?.show();
+        swap(pay?.classList.contains("show") ? "tknPayModal" : "tknExhaustedModal", "tknPurchasedModal");
+      },
+      showTopup() {
+        swap("tknExhaustedModal", "tknPayModal");
+      },
+      /** The payment did not go through: the window stays open with the card details as typed. */
+      paymentFailed(text) {
+        payBusy(false);
+        if (text) payNote.querySelector("span").textContent = text;
+        payNote.classList.remove("d-none");
+        payNote.scrollIntoView({ block: "nearest" });
       },
       activationFailed: resetButtons,
     };

@@ -177,6 +177,8 @@ document.addEventListener('DOMContentLoaded', function () {
         changes.forEach(({ target, addedNodes, removedNodes }) => {
             const change = [...addedNodes].filter(isCard).length - [...removedNodes].filter(isCard).length;
             const count = document.querySelector(`.kanban-header[data-column="${target.dataset.column}"] .sm-logo`);
+            // the customer moved a tender: finishes that step of the guide
+            if (removedNodes.length && [...removedNodes].some(node => isCard(node) && node.isConnected)) document.dispatchEvent(new CustomEvent('tender:moved'));
             if (change && count) count.textContent = Number(count.textContent) + change;
             target.querySelector('.managed-column-empty')?.classList.toggle('d-none', Boolean(target.querySelector('.tender-card')));
         });

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Smart proposal generator: chat page (works like Claude, dashboard colours)
+   Smart proposal generator: chat page (works like a chat assistant, dashboard colours)
    Markup: #spgViewReady in smart-proposal-generator(-ltr).html
    Script: js/spg-chat.js
    ===================================================================== */
@@ -137,6 +137,7 @@ body.spc-open .spg-root {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-height: 52px;
   margin-top: 16px;
   padding: 12px 14px;
   border: 0;
@@ -185,22 +186,6 @@ body.spc-open .spg-root {
 .spc-side-usage-val .ff-inter {
   font-weight: 600;
   color: var(--white-color);
-}
-
-.spc-side-usage-bar {
-  display: block;
-  height: 6px;
-  margin-top: 8px;
-  overflow: hidden;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.spc-side-usage-bar > span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: var(--primary-base-color);
 }
 
 .spc-side-usage-go {
@@ -1373,4 +1358,253 @@ body.spc-open .spg-root {
   .spc-spark {
     animation: none;
   }
+}
+
+/* ---------- Additional balance ---------- */
+html:not([data-tkn-source="extra"]) .spg-root [data-src="extra"],
+html[data-tkn-source="extra"] .spg-root [data-src="plan"] {
+  display: none;
+}
+
+.spc-extra {
+  padding-top: 20px;
+  border-top: 1px solid var(--gray-300);
+}
+
+.spc-extra-about {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-gray-color);
+}
+
+.spc-extra .spc-usage-row {
+  margin-top: 12px;
+}
+
+.spc-extra .spc-usage-row .spc-usage-sub {
+  grid-column: auto;
+}
+
+.spc-usage .spc-meter.spc-meter--extra span {
+  background: var(--primary-secondary) !important;
+}
+
+.spc-extra-use {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #f5f7f8;
+  cursor: pointer;
+}
+
+.spc-extra-use strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primary-secondary);
+}
+
+.spc-usage[data-source="extra"] .spc-extra-use {
+  background: #e9f3f4;
+}
+
+.spc-extra-none {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.spc-usage[data-extra="none"] [data-extra-when]:not([data-extra-when="none"]),
+.spc-usage:not([data-extra="none"]) [data-extra-when="none"] {
+  display: none;
+}
+
+/* the line on the start page and the steps */
+.spg-extra-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  border: 1px solid var(--primary-base-color);
+  border-radius: 14px;
+  background: #eef6f7;
+}
+
+.spg-extra-line p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--primary-secondary);
+}
+
+.spg-extra-line strong {
+  font-weight: 500;
+}
+
+.spg-extra-line .ff-inter {
+  font-weight: 600;
+}
+
+.spg-extra-line:has(~ #spgViewReady:not(.d-none)) {
+  display: none;
+}
+
+/* upgrade and top-up opened from the usage window: no limit was reached */
+.tkn-ex[data-reason="topup"] [data-reason-show="topup"] {
+  display: inline;
+}
+
+.tkn-ex[data-reason="topup"] .tkn-ex-sum,
+.tkn-ex[data-reason="topup"] .tkn-ex-h,
+.tkn-ex[data-reason="topup"] .tkn-wait,
+.tkn-ex[data-reason="topup"] .tkn-card--extra {
+  display: none !important;
+}
+
+[data-tkn-extra] {
+  display: inline-block;
+  direction: ltr;
+}
+
+/* ---------- Top-up ---------- */
+.tkn-extra-left {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 16px;
+  align-items: baseline;
+  width: 100%;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-gray-color);
+}
+
+.tkn-extra-left strong {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--primary-secondary);
+}
+
+.tkn-extra-left .spc-meter {
+  grid-column: 1 / -1;
+  height: 8px;
+  background: #dfe8ea;
+}
+
+.spc-meter--extra > span {
+  background: var(--primary-secondary) !important;
+}
+
+button.tkn-topup {
+  width: 100%;
+  background: var(--white-color);
+  text-align: start;
+}
+
+.tkn-topup .tkn-topup-text {
+  flex: 1;
+}
+
+.tkn-topup .tkn-topup-price {
+  flex: none;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--primary-secondary);
+}
+
+.tkn-topup .tkn-topup-price .ff-inter {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tkn-pay.modal-content {
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+.tkn-pay-sum {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f5f7f8;
+  font-size: 14px;
+  color: var(--primary-secondary);
+}
+
+.tkn-pay-sum strong {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.tkn-pay-sum strong .ff-inter {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tkn-pay-sum p {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-gray-color);
+}
+
+.tkn-pay-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+}
+
+.tkn-pay-form .is-wide {
+  grid-column: 1 / -1;
+}
+
+.tkn-pay-field .form-control {
+  text-align: start;
+}
+
+.tkn-pay-cc {
+  position: relative;
+}
+
+.tkn-pay-brands {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  display: flex;
+  gap: 4px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.tkn-pay-brands img {
+  width: 26px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.tkn-pay-err {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #b42318;
+}
+
+.tkn-pay-safe {
+  margin: 0;
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-gray-color);
 }
