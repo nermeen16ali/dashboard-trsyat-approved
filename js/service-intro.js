@@ -6,9 +6,8 @@
   "use strict";
   const page = document.querySelector(".sv-page[data-service]");
   if (!page) return;
-  const { current, has, PLANS, SERVICES, price } = window.TrsyatPlan, { ICON, paper, TENDER } = window.TrsyatServices;
+  const { current, has, PLANS, SERVICES, price } = window.TrsyatPlan, { ICON, paper } = window.TrsyatServices;
   const service = page.dataset.service, plan = SERVICES[service];
-  const REF = "261239005230", BADGE = '<span class="etimad-badge">منصة اعتماد</span>';
 
   /* ---------- Clips ----------
      data-in / data-out: seconds when a part appears and leaves. data-type="start,length": typed text.
@@ -19,15 +18,7 @@
   const TABS = [...document.querySelectorAll("#tabsContainer a.nav-link")].map((a) => `<span class="${a.getAttribute("href").startsWith(HREF) ? "is-on" : ""}">${a.querySelector("svg").outerHTML}${a.getAttribute("href").startsWith(HREF) ? `<b>${a.textContent.trim()}</b>` : ""}</span>`).join("");
   const app = (inside, cls = "") => `<div class="sx-app"><div class="sx-bar"><img src="${logo}" alt=""><i></i><u></u><u></u><img class="sx-face" src="${face}" alt=""></div><div class="sx-shell ${cls}">${inside}</div></div>`;
   const win = (title, body, side = "") => app(`<div class="sx-tabs">${TABS}</div><div class="sx-title"><b>${title}</b>${side ? `<span>${side}</span>` : ""}</div><div class="sx-in">${body}</div>`);
-  // a pop-up over the page; it closes at "out"
-  const pop = (title, body, out = 999) => win("المناقصات المرشحة", '<div class="sx-ghost"><i></i><i></i><i></i></div>')
-    + `<div class="sx-over" data-in="0" data-out="${out}"><div class="sx-pop"><div class="sx-pop-head"><b>${title}</b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></div><div class="sx-in">${body}</div></div></div>`;
-  const field = (label, value, type, cls = "") => `<div class="sx-field"><span>${label}</span><b class="${cls}" data-type="${type}">${value}</b></div>`;
   const button = (text, cls, press, extra = "") => `<span class="sx-btn ${cls}" data-cls="press@${press}-${press + 0.25}${extra}">${text}</span>`;
-  const toast = (text, at) => `<div class="sx-toast" data-in="${at}">${ICON.check}<span>${text}</span></div>`;
-  const ring = (days, big = "") => `<span class="sx-ring ${big}" style="--p:${Math.min(100, days * 5)}"><b>${days}</b><small>يوم</small></span>`;
-  const tender = (title, agency, days, at, extra = "") => `<div class="sx-tender"${at === undefined ? "" : ` data-in="${at}"`}><span><b>${title}</b><small>${agency}</small>${BADGE}</span>${extra}${ring(days)}</div>`;
-  const chip = (text, at, cls = "") => `<span class="sx-chip ${cls}" data-cls="sel@${at}">${text}</span>`;
   const file = (name, note, at, side = "") => `<div class="sx-file"${at === undefined ? "" : ` data-in="${at}"`}><i>PDF</i><span><b>${name}</b><small>${note}</small></span>${side}</div>`;
   // the document reader: the page list beside the open page, which moves up so that all of it is seen
   const READ = [["tech", 0, 1.8, 4.5], ["tech", 1, 4.5, 6.900], ["tech", 2, 6.900, 9.300], ["tech", 3, 9.300, 11.700], ["tech", 4, 11.700, 14.100], ["fin", 0, 14.100, 17.200]];
@@ -39,10 +30,10 @@
         <div class="sx-read"><div class="sx-rail">${rail("tech", 1.8, 14.1)}${rail("fin", 14.1, 17.2)}</div><div class="sx-view">${READ.map(([d, i, a, z]) => `<div data-in="${a}" data-out="${z}"><div data-cls="zoom@${a + 0.9}">${paper(d, i)}</div></div>`).join("")}</div></div>`, "is-flush")}</div>
       <div class="sx-fill" data-in="17.2">${app(`<div class="sx-final"><div><figure>${paper("tech", 0)}<figcaption>العرض الفني</figcaption></figure><figure>${paper("fin", 0)}<figcaption>العرض المالي</figcaption></figure></div><p data-in="17.9">${ICON.check}العرضان جاهزان للتقديم</p></div>`, "is-flush")}</div>` });
 
-  /* Steps of the board, the writer and the team: captures of the platform itself, in images/clip (name-w: wide, name-n: phone).
+  /* The steps are captures of the platform itself, in images/clip (name-w: wide, name-n: phone).
      When one of these screens changes, capture it again at the same size (1366 x 845 and 400 x 520).
      POINT: where the pointer presses, in % of the picture: wide x, y, then phone x, y. */
-  const POINT = {"m-start": [9.7,17.5,50.0,46.5], "m-add0": [50.0,48.0,50.0,66.7], "m-add1": [32.0,48.0,9.0,66.7], "m-add2": [60.0,87.7,73.8,92.7], "m-board1": [76.7,27.9,14.0,50.1], "m-board2": [52.4,31.4,73.8,92.7], "m-board4": [28.0,31.4,73.8,92.7], "m-open": [36.1,71.7,50.0,51.9], "m-page": [79.2,12.8,40.4,18.2], "w-start":[38.4,49.3,50.0,73.7], "w-data0":[38.4,52.9,50.0,69.5], "w-data1":[38.4,63.2,50.0,86.2], "w-data2":[10.1,72.9,39.2,75.7], "w-docs0":[38.4,62.3,50.0,50.1], "w-docs1":[10.1,77.7], "w-team0":[17.7,43.1,76.2,61.3], "w-contracts":[11.5,93.8,39.2,90.1], "w-chat1":[14.6,80.6,17.0,93.4], "t-list":[8.4,36.1,80.0,26.8], "t-new1":[32.0,56.2,9.0,54.6], "t-new2":[40.3,83.5,83.8,54.7], "t-new3":[60.0,92.2,73.8,92.7], "t-team0":[9.3,50.7,50.0,36.9], "t-team1":[60.0,88.6,73.8,92.7], "t-cont0":[8.7,50.7,50.0,31.5], "t-cont1":[60.0,88.6,73.8,92.7]};
+  const POINT = {"m-start": [9.7, 17.5, 50.0, 46.5], "m-add0": [50.0, 48.0, 50.0, 66.7], "m-add1": [32.0, 48.0, 9.0, 66.7], "m-add2": [60.0, 87.8, 73.8, 92.7], "m-board1": [76.7, 27.9, 14.0, 50.1], "m-board2": [52.4, 31.4, 73.8, 92.7], "m-board4": [28.0, 31.4, 73.8, 92.7], "m-open": [36.1, 71.7, 50.0, 51.9], "m-page": [79.2, 12.8, 40.4, 18.2], "w-start": [38.4, 49.3, 50.0, 73.7], "w-data0": [38.4, 52.5, 50.0, 69.5], "w-data1": [38.4, 62.8, 50.0, 86.2], "w-data2": [10.1, 72.5, 39.2, 75.7], "w-docs0": [38.4, 62.3, 50.0, 50.1], "w-docs1": [10.1, 77.7], "w-team0": [17.7, 43.1, 76.2, 61.3], "w-contracts": [11.5, 93.8, 39.2, 90.1], "w-chat1": [14.6, 80.6, 17.0, 93.4], "t-list": [8.4, 36.1, 80.0, 26.8], "t-new1": [32.0, 56.2, 9.0, 54.6], "t-new2": [40.3, 83.5, 83.8, 54.7], "t-new3": [60.0, 92.2, 73.8, 92.7], "t-team0": [9.3, 50.7, 50.0, 36.9], "t-team1": [60.0, 88.6, 73.8, 92.7], "t-cont0": [8.7, 50.7, 50.0, 31.5], "t-cont1": [60.0, 88.6, 73.8, 92.7], "n-edit": [10.4, 41.8, 50.0, 45.3], "n-fav0": [53.1, 14.4, 10.8, 20.9], "n-mail0": [24.2, 22.4, 10.0, 45.7], "n-pref0": [50.0, 33.9, 50.0, 67.8], "n-pref2": [64.0, 92.2, 73.8, 92.7], "n-start": [50.0, 90.3, 50.0, 84.2], "r-detail": [38.4, 57.3, 50.0, 49.9], "r-form0": [38.4, 38.1, 50.0, 60.2], "r-form1": [11.5, 46.2, 19.4, 73.3], "r-list1": [53.8, 50.4, 50.0, 58.1], "r-start": [60.2, 44.8, 50.0, 54.8]};
   // parts: [closer to x%, y%, times, [[picture, from, to], ...]]
   const film = (name, text, len, parts) => ({ name, text, len,
     aim: parts.flatMap(([, , , shots]) => shots.map(([k, a]) => [a, POINT[k] ? `.at-${k}` : ".sx-top"])),
@@ -53,18 +44,16 @@
 
   const CLIPS = {
     nominated: [
-      { name: "حدّد نشاط شركتك", text: "تختار أنشطتك ومناطقك وكلماتك المفتاحية مرة واحدة، وتعدّلها متى أردت.", len: 7.5,
-        aim: [[0, ".a1"], [1.9, ".a2"], [3, ".a3"], [4.2, ".a4"], [5, ".a5"]],
-        html: pop("تفضيلات الترشيح", field("النشاط الأساسي", "الأمن والسلامة", "0.5,0.9", "a1") + `<div class="sx-group"><span>الأنشطة الفرعية</span><div>${chip("صيانة أنظمة الإنذار", 2.6, "a2")}${chip("مكافحة الحريق", 3.7, "a3")}${chip("الحراسة", 99)}</div></div><div class="sx-group"><span>المناطق</span><div>${chip("الرياض", 4.7, "a4")}${chip("مكة المكرمة", 99)}${chip("الشرقية", 99)}</div></div>` + button("حفظ التفضيلات", "a5 is-wide", 5.7), 6.1) + toast("حُفظت تفضيلاتك، وستصلك المناقصات المناسبة", 6.2) },
-      { name: "تصلك المناقصات المناسبة", text: "نرشّح لك من منصة اعتماد ما يطابق نشاطك، مع الوقت المتبقي للتقديم.", len: 7,
-        aim: [[0, ".sx-top"]],
-        html: win("المناقصات المرشحة", tender(TENDER, "وزارة الصحة", 18, 0.4) + tender("توريد وتركيب أنظمة إطفاء تلقائي", "جامعة الملك فيصل", 12, 1.4) + tender("صيانة مضخات الحريق للمباني الإدارية", "أمانة منطقة الرياض", 9, 2.4), "مطابقة لنشاطك") },
-      { name: "يصلك إشعار بالجديد", text: "نرسل لك بريدًا عند ظهور مناقصات جديدة تناسبك، فلا تفوتك.", len: 6.5,
-        aim: [[0, ".sx-top"], [3, ".a1"]],
-        html: pop("البريد الإلكتروني", `<div class="sx-mail" data-in="0.6"><small>من ترسيات</small><b>مناقصتان جديدتان تناسبان نشاطك</b><ul><li data-in="1.4">${TENDER}</li><li data-in="2">توريد وتركيب أنظمة إطفاء تلقائي</li></ul>${button("عرض المناقصات", "a1", 4.2)}</div>`) },
-      { name: "تابع ما يهمك منها", text: "تضيف المناقصة إلى إدارة المناقصات بضغطة، وتكمل متابعتها هناك.", len: 6,
-        aim: [[0, ".sx-top"], [0.8, ".a1"]],
-        html: win("المناقصات المرشحة", tender(TENDER, "وزارة الصحة", 18, undefined, `<span class="sx-heart a1" data-cls="sel@2,press@2-2.25"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7.500-4.400-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.600-7.500 10-7.500 10Z"/></svg></span>`) + tender("توريد وتركيب أنظمة إطفاء تلقائي", "جامعة الملك فيصل", 12)) + toast("أُضيفت إلى إدارة المناقصات", 2.6) }
+      film("حدّد نشاط شركتك", "تختار أنشطتك ومناطقك وكلماتك المفتاحية مرة واحدة، وتعدّلها متى أردت.", 11.5, [
+        [50, 95, 1.25, [["n-start", 0, 2]]],
+        [50, 25, 1.45, [["n-pref0", 2, 3.8], ["n-pref1", 3.8, 5.8]]], [50, 100, 1.3, [["n-pref2", 5.8, 8.4]]],
+        [70, 60, 1.1, [["n-saved", 8.4, 11.5]]]]),
+      film("تصلك المناقصات المناسبة", "نرشّح لك من منصة اعتماد ما يطابق نشاطك، مع الوقت المتبقي للتقديم.", 8, [
+        [100, 10, 1.3, [["n-list0", 0, 4.4]]], [100, 90, 1.2, [["n-list1", 4.4, 8]]]]),
+      film("يصلك بريد بالجديد", "تفعّل إشعارات البريد من تفضيلاتك، فتصلك المناقصات الجديدة المناسبة على بريدك.", 8.5, [
+        [0, 25, 1.35, [["n-edit", 0, 2.2]]], [50, 12, 1.5, [["n-mail0", 2.2, 4.2], ["n-mail1", 4.2, 8.5]]]]),
+      film("تابع ما يهمك منها", "تضيف المناقصة إلى إدارة المناقصات بضغطة، وتكمل متابعتها هناك.", 10, [
+        [90, 15, 1.35, [["n-fav0", 0, 2.4]]], [55, 80, 1.1, [["n-fav1", 2.4, 5.4]]], [100, 15, 1.3, [["n-board", 5.4, 10]]]])
     ],
     manage: [
       film("أضف المناقصة برقمها", "تكتب الرقم المرجعي، ونحضر بياناتها من منصة اعتماد لتؤكد إضافتها.", 11, [
@@ -77,15 +66,13 @@
         [40, 45, 1.25, [["m-open", 0, 2.2]]], [100, 10, 1.25, [["m-page", 2.2, 4.8]]], [100, 60, 1.2, [["m-dates", 4.8, 10]]]])
     ],
     results: [
-      { name: "ابحث في المنافسات السابقة", text: "تبحث باسم المنافسة أو الجهة أو النشاط، وترى قيمة كل ترسية.", len: 7.5,
-        aim: [[0, ".a1"], [1.9, ".a2"]],
-        html: win("نتائج المناقصات", `<div class="sx-line">${field("البحث", "صيانة أنظمة الحريق", "0.5,1.2", "a1")}${button("بحث", "a2", 2.4)}</div><table class="sx-table" data-in="2.9"><tr><th>المنافسة</th><th>الجهة</th><th>قيمة الترسية</th></tr>${[["صيانة أنظمة الإنذار والإطفاء", "وزارة الصحة", "486,000"], ["تشغيل أنظمة مكافحة الحريق", "جامعة الملك فيصل", "352,500"], ["صيانة مضخات الحريق", "أمانة الرياض", "214,000"]].map((r, i) => `<tr data-in="${3 + i * 0.4}">${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`) },
-      { name: "اعرف من تقدّم وبكم", text: "أسماء المتقدمين وأسعارهم، ومن فاز بالترسية.", len: 7,
-        aim: [[0, ".sx-top"]],
-        html: win("المتقدمون", `<table class="sx-table"><tr><th>المتقدم</th><th>السعر</th><th>النتيجة</th></tr>${[["شركة أ للصيانة", "486,000", '<em class="is-win">الترسية</em>'], ["شركة ب للمقاولات", "512,400", "<em>مؤهل</em>"], ["شركة ج لأنظمة السلامة", "548,900", "<em>مؤهل</em>"], ["شركة د للتشغيل", "601,200", '<em class="is-out">غير مؤهل</em>']].map((r, i) => `<tr data-in="${0.4 + i * 0.6}">${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table>`, "صيانة أنظمة الإنذار والإطفاء") },
-      { name: "سعّر عرضك على بيّنة", text: "تقارن أقل سعر وأعلى سعر والمتوسط قبل أن تحدد سعرك.", len: 7,
-        aim: [[0, ".sx-top"]],
-        html: win("أسعار المنافسات المشابهة", `<div class="sx-bars">${[["أقل سعر", "352,500", 52], ["قيمة الترسية", "486,000", 72], ["المتوسط", "512,000", 76], ["أعلى سعر", "601,200", 90]].map(([n, v, w], i) => `<div class="${i === 1 ? "is-win" : ""}"><span>${n}</span><i><u style="--w:${w}%" data-cls="on@${0.5 + i * 0.5}"></u></i><b data-in="${0.9 + i * 0.5}">${v}</b></div>`).join("")}</div>`, "ريال") }
+      film("ابحث في المنافسات السابقة", "تبحث باسم المنافسة أو الجهة أو النشاط، وترى قيمة كل ترسية.", 11.5, [
+        [25, 45, 1.3, [["r-start", 0, 2]]], [10, 25, 1.4, [["r-form0", 2, 3.4], ["r-form1", 3.4, 5.6]]],
+        [10, 100, 1.3, [["r-list0", 5.6, 11.5]]]]),
+      film("اعرف من تقدّم وبكم", "أسماء المتقدمين وأسعارهم، ومن فاز بالترسية.", 11, [
+        [15, 60, 1.25, [["r-list1", 0, 2.2]]], [10, 25, 1.35, [["r-detail", 2.2, 5]]], [10, 60, 1.4, [["r-bids", 5, 11]]]]),
+      film("سعّر عرضك على بيّنة", "تقارن متوسط القيم وأسعار المتقدمين وقيمة الترسية قبل أن تحدد سعرك.", 10, [
+        [10, 50, 1.4, [["r-stats", 0, 4.6]]], [10, 45, 1.35, [["r-awards", 4.6, 10]]]])
     ],
     writer: [
       film("أدخل بيانات المنافسة ومستنداتها", "تكتب اسم المنافسة ورقمها المرجعي، ثم ترفع كراسة الشروط وجدول الكميات.", 11, [

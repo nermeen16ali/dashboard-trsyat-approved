@@ -76,6 +76,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Helpers ---------- */
   const num = (n) => n.toLocaleString("en-US");
+
+  const has = (text, part) => text.toLowerCase().includes(String(part).trim().toLowerCase()); // capital letters do not matter in English
   const money = (n) => (n == null ? "Not available" : `${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SAR`);
   const percent = (n) => `${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}%`;
   const date = (iso) => iso.split("-").reverse().join("/");
@@ -105,11 +107,11 @@ document.addEventListener("DOMContentLoaded", () => {
     return TENDERS.filter((t) => {
       const day = t[f.basis || "expected"];
       return (
-        (!f.q || t.title.includes(f.q) || t.ref.includes(f.q)) &&
+        (!f.q || has(t.title, f.q) || t.ref.includes(f.q)) &&
         (!f.type || t.type === f.type) &&
         (!f.agency || t.agency === f.agency) &&
         (!f.activity || t.acts.includes(f.activity)) &&
-        (!f.sub || t.acts.some((a) => a.includes(f.sub))) &&
+        (!f.sub || t.acts.some((a) => has(a, f.sub))) &&
         (!f.region || t.region === f.region) &&
         (!f.city || t.city === f.city) &&
         (!f.from || day >= f.from) &&
@@ -123,7 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (mode === "exactReference" || !name) return [];
       if (t.title === name && mode !== "similar") return [{ ...t, match: "The name matches." }];
       if (mode === "exactName") return [];
-      return t.title.includes(name) ? [{ ...t, match: "The name contains the search phrase. This is a similar result that needs a review and does not prove a repeat publication." }] : [];
+      return has(t.title, name) ? [{ ...t, match: "The name contains the search phrase. This is a similar result that needs a review and does not prove a repeat publication." }] : [];
     });
   }
   const takesPart = (t, s) => t.bids.some((b) => b[0] === s) || t.awards.some((a) => a[0] === s);
@@ -321,7 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (historyState === "empty") return box.append(el("p", "fz-12 text-gray text-center py-3 mb-0", "The searches you save will appear here."));
     [["Today", true], ["Previous", false]].forEach(([label, today]) => {
-      const rows = requests.filter((r) => Boolean(r.today) === today && r.title.includes(query));
+      const rows = requests.filter((r) => Boolean(r.today) === today && has(r.title, query));
       if (!rows.length) return;
       const list = el("div", "chat-list d-flex flex-column gap-2 mb-3");
       rows.forEach((r) => {
@@ -375,7 +377,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const VIEWS = {
     "tr-results": {
       title: () => state.query,
-      find: (f) => apply(f).filter((t) => t.title.includes(state.query) || t.ref.includes(state.query)),
+      find: (f) => apply(f).filter((t) => has(t.title, state.query) || t.ref.includes(state.query)),
       draw: (list, size) => listing(list, size),
     },
     "tr-history-list": {
