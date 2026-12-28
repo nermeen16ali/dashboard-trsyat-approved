@@ -1411,38 +1411,6 @@ html[data-tkn-source="extra"] .spg-root [data-src="plan"] {
   display: none;
 }
 
-/* the line on the start page and the steps */
-.spg-extra-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 16px;
-  padding: 10px 16px;
-  border: 1px solid var(--primary-base-color);
-  border-radius: 14px;
-  background: #eef6f7;
-}
-
-.spg-extra-line p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--primary-secondary);
-}
-
-.spg-extra-line strong {
-  font-weight: 500;
-}
-
-.spg-extra-line .ff-inter {
-  font-weight: 600;
-}
-
-.spg-extra-line:has(~ #spgViewReady:not(.d-none)) {
-  display: none;
-}
-
 /* upgrade and top-up opened from the usage window: no limit was reached */
 .tkn-ex[data-reason="topup"] [data-reason-show="topup"] {
   display: inline;
