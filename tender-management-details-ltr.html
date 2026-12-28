@@ -20,7 +20,8 @@
   <link rel="stylesheet" href="css/modals.css">
 </head>
 
-<body>
+<!-- Opens from the alerts plan up. A customer without a plan is sent to the service page: the backend does the same redirect. -->
+<body data-from-plan="alerts" data-service-page="tenders-management-ltr.html">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- Order Modal -->
   <div class="modal fade" id="GeneralTenderOrderModal" tabindex="-1" aria-labelledby="GeneralTenderOrderModalLabel" aria-hidden="true">
@@ -480,7 +481,7 @@
         </a>
         <a href="tenders-management-ltr.html" class="nav-link active" aria-current="page">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M21 7.5v9c0 3-1.5 5-5 5H8c-3.5 0-5-2-5-5v-9c0-3 1.5-5 5-5h8c3.5 0 5 2 5 5Z" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 2.5v7.3c0 .5-.6.7-.9.4l-2.250-2.100a.5.5 0 0 0-.7 0L9.400 10.200c-.3.3-.9.1-.9-.4V2.5" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M12.5 14h4.5M8.5 17.5H17" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></svg>
-          <span>Tender Management</span>
+          <span>Tender Organizer</span>
         </a>
         <a href="tenders-results-ltr.html" class="nav-link">
           <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
@@ -511,7 +512,7 @@
         </a>
         <a href="proposals-consultations-ltr.html" class="nav-link">
           <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12.500 8a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0ZM2.500 19.500c.6-3.500 3.200-5.500 6.500-5.500s5.900 2 6.500 5.500" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path opacity=".5" d="M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c1.900.8 3.100 2.500 3.500 5" stroke="#6F6F6F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Proposals by the Trsyat Team</span>
+          <span>Tender Management by the Trsyat Team</span>
         </a>
 
         <!-- More Button (Ellipsis) -->
@@ -529,9 +530,9 @@
     </nav>
     <!-- Page Header -->
     <div class="page-header d-flex align-items-center gap-3">
-      <a href="tenders-management-ltr.html" class="icon-container gray-outline-btn" aria-label="Back to Tender Management"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><g transform="matrix(-1 0 0 1 20 0)"><path d="M11.6667 5L16.6667 10L11.6667 15" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M3.33325 10H16.6666" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></a>
+      <a href="tenders-management-ltr.html" class="icon-container gray-outline-btn" aria-label="Back to Tender Organizer"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><g transform="matrix(-1 0 0 1 20 0)"><path d="M11.6667 5L16.6667 10L11.6667 15" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M3.33325 10H16.6666" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></a>
       <div class="page-breadcrumb">
-          <a href="tenders-management-ltr.html">Tender Management</a>
+          <a href="tenders-management-ltr.html">Tender Organizer</a>
           <svg xmlns="http://www.w3.org/2000/svg" width="8" height="15" viewBox="0 0 8 15" fill="none"><g transform="matrix(-1 0 0 1 8 0)">
           <path d="M6.66504 0.750196L1.23171 6.18353C0.590038 6.8252 0.590038 7.8752 1.23171 8.51686L6.66504 13.9502"
             fill="white" />
@@ -703,7 +704,7 @@
                                         stroke-linejoin="round"></path>
                                     <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5"
                                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                                </g></svg><span>Back to Tender Management</span></a>
+                                </g></svg><span>Back to Tender Organizer</span></a>
       </div>
     </div>
   </div>

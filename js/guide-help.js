@@ -1,12 +1,13 @@
-/* Guide button at the bottom corner of every dashboard page, with the customer's first four steps.
+/* Guide button at the bottom corner of every dashboard page: a journey through the dashboard, one page after the other.
+   Each stop opens its page, lights the part it explains and offers its video. "Next" moves the customer to the following page.
    Styles: "Guide button" in css/main.css. Load js/user-guide-data.js first.
 
    Backend
-   - Keep the finished steps per account instead of localStorage: replace read() and save().
-   - Print the customer's plan on <body data-plan="none | alerts | smart | full">. Step 4 depends on it.
-   - A step is finished when the customer really does it, not when the page opens. The pages send these events:
-       form:saved on #customerNotificationPreferencesForm, tender:added, request:sent, spg:proposal-ready, tender:moved, upgrade:pay
-     After a full page load, call TrsyatSteps.complete("preferences" | "add-tender" | "create-proposal" | "request" | "stages" | "plans"). */
+   - Keep the finished stops per account instead of localStorage: replace read() and save().
+   - Print the customer's plan on <body data-plan="none | alerts | smart | full">.
+   - A stop is finished with "Next", or when the customer does what it explains. The pages send these events:
+       form:saved on #customerNotificationPreferencesForm, tender:added, request:sent, spg:proposal-ready, upgrade:pay
+     After a full page load, call TrsyatSteps.complete("home" | "nominated" | "manage" | "writer" | "team" | "profile" | "plans"). */
 (function () {
   "use strict";
   const { en, sections, videos } = window.TrsyatGuide;
@@ -23,38 +24,51 @@
   const BADGE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.12"/><path d="M7.750 12l2.830 2.830 5.670-5.660" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   const T = en ? {
-    guide: "User guide", title: "Get started with Trsyat", lead: "Four short steps to get your account ready.", minimise: "Close the guide",
+    guide: "User guide", title: "Get started with Trsyat", lead: "A tour that moves with you, page by page.", minimise: "Close the guide",
     count: (a, b) => `${a} of ${b}`, label: (a, b) => `User guide, ${a} of ${b} steps done`, doneMark: " (done)",
-    again: "Do it again", watch: "Watch video", skip: "Skip the steps", frame: "Video", back: "Back to the steps", nextVideo: "Next video",
-    doneTitle: "You finished the four steps", doneText: "To get to know the rest of the platform, go to the user guide. It has a video for every page, including:", goGuide: "Go to the user guide", later: "Later",
+    again: "Show it again", start: "Start the tour", hideVideo: "Hide video", watch: "Watch video", skip: "Skip the tour", frame: "Video", back: "Back to the tour", nextVideo: "Next video",
+    doneTitle: "You finished the tour", doneText: "Everything you saw has a video in the user guide, with more on every page, including:", goGuide: "Go to the user guide", later: "Later",
     here: "The guide is always here", hereText: "Open the user guide from the top of the page whenever you need it, or from the button in the bottom corner.", ok: "Got it", openGuide: "Open the guide",
-    inPage: (s) => `In ${s}:`, go: "Go to the page", return: "Back", previous: "Previous", next: "Next", end: "Finish the tour", close: "Close", tip: "About this step",
-    said: (t) => `Step done. Next: ${t}`, startSteps: "Start the steps", goOn: "Continue the steps", restart: "Do the steps again", progress: (a, b) => `${a} of ${b} done`,
-    steps: { preferences: "Choose activities", tour: "Start the tour", "add-tender": "Add a tender" },
-    fourth: { none: { id: "plans", go: "Choose a plan" }, smart: { id: "create-proposal", go: "Open generator" }, full: { id: "request", go: "Request a proposal", title: "Request your technical and financial proposal", text: "Send your request to the Trsyat team to prepare your proposal, and follow what is left of your quota." }, alerts: { id: "stages", go: "Move a tender" } },
-    tour: [["The dashboard sections", "Move from here between tender management, nominated tenders, proposals and results."], ["Your account summary", "Your numbers in one place. Select a card to open its page."], ["Your plan and what is left", "See what your plan covers and when it ends, and upgrade whenever you need."]]
+    inPage: (s) => `In ${s}:`, go: "Go to it", return: "Back", previous: "Previous", next: "Next", nextIs: (s) => `Next: ${s}`, end: "Finish the tour", close: "Close", tip: "About this step",
+    said: (t) => `Done. Next: ${t}`, startSteps: "Start the tour", goOn: "Continue the tour", restart: "Take the tour again", progress: (a, b) => `${a} of ${b} done`,
+    stops: {
+      home: ["Get to know the home page", "Home", "Your numbers and services in one place: suitable tenders, the ones you follow, your proposals and notifications. Select a card to open its page."],
+      nominated: ["Nominated tenders", "Nominated tenders", "Here we nominate the tenders that suit your company. Choose your activities, regions and keywords once, and every new tender reaches you."],
+      manage: ["Tender organizer", "Tender organizer", "Add a tender by its reference number, and move its card between the stages from review to award."],
+      writer: ["Smart proposal generator", "Smart generator", "Create your technical and financial proposals yourself in a chat, from the tender documents and your company details."],
+      team: ["Tender management by the Trsyat team", "The Trsyat team", "In the Trsyat Comprehensive Plan, our specialists prepare your proposals, advise you and follow up with you until delivery."],
+      profile: ["Complete your profile", "Your profile", "Add your company details, logo and commercial registration. They are used in your proposals and in suggesting what suits you."],
+      plans: ["Choose your plan", "Plans", "Compare the plans and choose what suits you, then upgrade your account to open its services."]
+    }
   } : {
-    guide: "دليل الاستخدام", title: "ابدأ مع ترسيات", lead: "أربع خطوات قصيرة لتجهيز حسابك.", minimise: "تصغير الدليل",
+    guide: "دليل الاستخدام", title: "ابدأ مع ترسيات", lead: "جولة قصيرة تنتقل معك من صفحة إلى أخرى.", minimise: "تصغير الدليل",
     count: (a, b) => `${a} من ${b}`, label: (a, b) => `دليل الاستخدام، أكملت ${a} من ${b}`, doneMark: " (مكتملة)",
-    again: "أعد الخطوة", watch: "شاهد الفيديو", skip: "تخطَّ الخطوات", frame: "فيديو", back: "العودة إلى الخطوات", nextVideo: "الفيديو التالي",
-    doneTitle: "أكملت الخطوات الأربع", doneText: "لتفهم بقية المنصة، انتقل إلى صفحة دليل الاستخدام. فيها فيديو لكل صفحة، ومنها:", goGuide: "انتقل إلى دليل الاستخدام", later: "لاحقًا",
+    again: "اعرضها مجددًا", start: "ابدأ الجولة", hideVideo: "إخفاء الفيديو", watch: "شاهد الفيديو", skip: "تخطَّ الجولة", frame: "فيديو", back: "العودة إلى الجولة", nextVideo: "الفيديو التالي",
+    doneTitle: "أكملت الجولة", doneText: "لكل ما شاهدته فيديو في صفحة دليل الاستخدام، ومعها بقية صفحات المنصة، ومنها:", goGuide: "انتقل إلى دليل الاستخدام", later: "لاحقًا",
     here: "الدليل هنا دائمًا", hereText: "افتح «دليل الاستخدام» من أعلى الصفحة متى احتجت، أو من الأيقونة أسفل اليسار.", ok: "فهمت", openGuide: "افتح الدليل",
-    inPage: (s) => `في صفحة «${s}»:`, go: "انتقل إلى الصفحة", return: "رجوع", previous: "السابق", next: "التالي", end: "إنهاء الجولة", close: "إغلاق", tip: "شرح الخطوة",
-    said: (t) => `اكتملت الخطوة. التالية: ${t}`, startSteps: "ابدأ الخطوات", goOn: "تابع الخطوات", restart: "أعد الخطوات", progress: (a, b) => `أكملت ${a} من ${b}`,
-    steps: { preferences: "اختر أنشطتك", tour: "ابدأ الجولة", "add-tender": "أضف مناقصة" },
-    fourth: { none: { id: "plans", go: "اختر باقتك" }, smart: { id: "create-proposal", go: "افتح الكاتب الذكي" }, full: { id: "request", go: "اطلب عرضك", title: "اطلب عرضك من فريق ترسيات", text: "أرسل طلبك إلى فريق ترسيات ليجهز عرضك، وتابع المتبقي من حصتك." }, alerts: { id: "stages", go: "انقل مناقصة" } },
-    tour: [["أقسام اللوحة", "من هنا تنتقل بين إدارة مناقصاتك والمناقصات المرشحة والعروض والنتائج."], ["ملخص حسابك", "أرقامك في مكان واحد. اضغط أي بطاقة لتفتح صفحتها."], ["باقتك والمتبقي منها", "تابع ما تشمله باقتك وتاريخ انتهائها، ورقِّ حسابك متى احتجت."]]
+    inPage: (s) => `في صفحة «${s}»:`, go: "انتقل إليها", return: "رجوع", previous: "السابق", next: "التالي", nextIs: (s) => `التالي: ${s}`, end: "إنهاء الجولة", close: "إغلاق", tip: "شرح الخطوة",
+    said: (t) => `اكتملت الخطوة. التالية: ${t}`, startSteps: "ابدأ الجولة", goOn: "تابع الجولة", restart: "أعد الجولة", progress: (a, b) => `أكملت ${a} من ${b}`,
+    stops: {
+      home: ["تعرّف على الرئيسية", "الرئيسية", "أرقامك وخدماتك في مكان واحد: المناقصات المناسبة، وما تتابعه، وعروضك وإشعاراتك. اضغط أي بطاقة لتفتح صفحتها."],
+      nominated: ["المناقصات المرشحة", "المناقصات المرشحة", "من هنا نرشّح لك المناقصات المناسبة لشركتك. اختر أنشطتك ومناطقك وكلماتك المفتاحية مرة واحدة، ويصلك كل جديد."],
+      manage: ["تنظيم المناقصات", "تنظيم المناقصات", "أضف المناقصة برقمها المرجعي، ثم انقل بطاقتها بين المراحل من المعاينة حتى الترسية."],
+      writer: ["كاتب العروض الذكي", "كاتب العروض الذكي", "أنشئ عرضك الفني والمالي بنفسك في محادثة، من مستندات المنافسة وبيانات شركتك."],
+      team: ["إدارة مناقصاتك بواسطة فريق ترسيات", "فريق ترسيات", "في باقة ترسيات الشاملة، يجهّز مختصو ترسيات عروضك ويقدّمون لك الاستشارة، ويتابعون معك حتى التسليم."],
+      profile: ["أكمل ملفك الشخصي", "ملفك الشخصي", "أضف بيانات شركتك وشعارها وسجلها التجاري، لنستخدمها في عروضك وفي ترشيح ما يناسبك."],
+      plans: ["اختر باقتك", "الباقات", "قارن بين الباقات وحدّد ما يناسبك، ثم رقِّ حسابك لتفتح خدماتها."]
+    }
   };
-  const TOUR = ["#tabsContainer", ".home-row", ".cd-quota-hero"].map((at, i) => ({ at, title: T.tour[i][0], text: T.tour[i][1] })).filter((t) => !isHome || $(t.at));
-  // where each step is done, once the customer is on its page
-  const PLACE = {
-    preferences: '.main-content [data-bs-target="#customerNotificationPreferencesModal"]',
-    "add-tender": '.main-content [data-bs-target="#addTenderModal"]',
-    "create-proposal": "#spgViewLanding .spg-path-card",
-    request: '.main-content [data-bs-target="#CreateModal"]',
-    stages: ".kanban-column .managed-tender-card, .kanban-column > .tender-card"
-  };
-  const MORE = { full: ["stages", "follow-up", "results"], smart: ["stages", "edit-proposal", "results"], alerts: ["nominated", "profile", "plans"], none: ["nominated", "create-proposal", "request"] };
+  // the video of each stop, and the part of the page it lights: the first one that shows. A locked page lights its introduction
+  const STOPS = [
+    ["home", "tour", ".home-row"],
+    ["nominated", "preferences", '.cn-prefs, .cn-empty-state, .main-content [data-bs-target="#customerNotificationPreferencesModal"]'],
+    ["manage", "add-tender", ".tm-add"],
+    ["writer", "create-proposal", "#spgViewLanding .spg-path-card"],
+    ["team", "request", '.main-content [data-bs-target="#CreateModal"]'],
+    ["profile", "profile", ".pf-main .pf-sec"],
+    ["plans", "plans", ".upg-pkgs, .upg-plans, .billing-hero"]
+  ];
+  const MORE = { full: ["stages", "follow-up", "results"], smart: ["stages", "edit-proposal", "results"], alerts: ["nominated", "profile", "plans"], none: ["nominated", "stages", "results"] };
 
   /* ---------- State ---------- */
   const KEY = "trsyat-first-steps", WATCHED = "trsyat-guide-watched";
@@ -64,18 +78,14 @@
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* kept until the page closes */ }
   }
-  let state = { done: [], small: false, seen: false, plan: "", ...read() };
+  let state = { done: [], small: false, seen: false, plan: "", going: "", ...read() };
   let open = false, expanded = null, playing = null;
   const plan = () => {
     const now = document.body.dataset.plan || home?.dataset.plan || state.plan;
-    return T.fourth[now] ? now : "full";
+    return MORE[now] ? now : "full";
   };
-  // without a subscription, choosing the plan comes first
-  const steps = () => (plan() === "none" ? [T.fourth.none, ...own()] : [...own(), T.fourth[plan()]]).map((s) => ({ ...video(s.id), ...s }));
-  const own = () => Object.entries(T.steps).map(([id, go]) => ({ id, go }));
-  // step 4 counts by its place, so the progress stays when the plan changes
-  const slot = (id) => (T.steps[id] || id === "plans" ? id : "fourth");
-  const isDone = (s) => state.done.includes(slot(s.id));
+  const steps = () => STOPS.map(([id, film, at]) => ({ ...video(film), id, film, at, title: T.stops[id][0], short: T.stops[id][1], text: T.stops[id][2] }));
+  const isDone = (s) => state.done.includes(s.id);
   const next = () => steps().find((s) => !isDone(s));
 
   /* ---------- Elements ---------- */
@@ -118,14 +128,14 @@
         return `<li class="gs-step${done ? " is-done" : ""}${s.id === up.id ? " is-next" : ""}${on ? " is-open" : ""}">
           <button type="button" data-gs-step="${s.id}" aria-expanded="${on}"><span class="gs-no ff-onest">${done ? svg(CHECK, 14) : i + 1}</span><span>${s.title}${done ? `<span class="visually-hidden">${T.doneMark}</span>` : ""}</span>${svg(DOWN, 18)}</button>
           ${on ? `<div class="gs-more"><p>${s.text}</p>
-            <div class="gs-actions"><button type="button" class="t-btn ${done ? "t-btn--secondary" : "t-btn--primary"} t-btn--sm" data-gs-go="${s.id}">${done ? T.again : s.go}</button>
-            <button type="button" class="t-btn t-btn--secondary t-btn--sm" data-gs-video="${s.id}">${svg(PLAY, 16)}${T.watch}</button></div></div>` : ""}</li>`;
+            <div class="gs-actions"><button type="button" class="t-btn ${done ? "t-btn--secondary" : "t-btn--primary"} t-btn--sm" data-gs-go="${s.id}">${done ? T.again : n || i ? T.go : T.start}</button>
+            <button type="button" class="t-btn t-btn--secondary t-btn--sm" data-gs-video="${s.film}">${svg(PLAY, 16)}${T.watch}</button></div></div>` : ""}</li>`;
       }).join("")}</ol>
       <footer class="gs-foot"><a class="t-btn t-btn--strong t-btn--sm" href="${page("user-guide")}">${svg(BOOK, 16)}${T.guide}</a><button type="button" class="t-btn t-btn--quiet t-btn--sm" data-gs-do="hide">${T.skip}</button></footer>`;
   }
   const thumb = (v) => `<span class="gs-thumb"><img src="${v.image}" alt="">${svg(PLAY, 16)}</span>`;
-  // the videos that follow each other: the four steps, or the ones offered after them
-  const playlist = () => (next() ? steps() : MORE[plan()].map(video));
+  // the videos that follow each other: the stops, or the ones offered after them
+  const playlist = () => (next() ? steps().map((s) => video(s.film)) : MORE[plan()].map(video));
   function player(v) {
     const list = playlist(), after = list[list.findIndex((x) => x.id === v.id) + 1];
     return `<header class="gs-head"><div class="gs-head-row"><h3>${T.title}</h3>
@@ -151,7 +161,7 @@
     document.getElementById("ugStartBar").style.width = `${(n / list.length) * 100}%`;
     document.getElementById("ugStartGo").lastElementChild.textContent = !up ? T.restart : n ? T.goOn : T.startSteps;
     box.innerHTML = list.map((s, i) => `<li><a class="ug-step${isDone(s) ? " is-watched" : ""}${up && s.id === up.id ? " is-next" : ""}" href="${s.page}" data-gs-go="${s.id}">
-      <span class="ug-step-no ff-onest">${isDone(s) ? svg(CHECK, 18) : i + 1}</span><span class="ug-step-text"><span class="ug-step-title">${s.title}</span><span class="ug-meta">${sections[s.section]}</span></span>${isDone(s) ? `<span class="visually-hidden">${T.doneMark}</span>` : ""}</a></li>`).join("");
+      <span class="ug-step-no ff-onest">${isDone(s) ? svg(CHECK, 18) : i + 1}</span><span class="ug-step-text"><span class="ug-step-title">${s.title}</span>${sections[s.section] === s.title ? "" : `<span class="ug-meta">${sections[s.section]}</span>`}</span>${isDone(s) ? `<span class="visually-hidden">${T.doneMark}</span>` : ""}</a></li>`).join("");
   }
 
   /* ---------- Spotlight ---------- */
@@ -160,14 +170,19 @@
     if (!spotAt) back = document.activeElement;
     spotAt = el || root;
     spotEnd = onClose;
-    spot.innerHTML = `<div class="gs-shade"></div><div class="gs-hole"></div><div class="gs-tip" role="dialog" aria-modal="true" aria-label="${T.tip}"><i class="gs-arrow" aria-hidden="true"></i><button type="button" class="gs-tip-x" data-gs-do="stop" aria-label="${T.close}">${svg(X, 18)}</button>${html}</div>`;
-    if (el?.offsetParent) el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+    spot.innerHTML = `<div class="gs-shade"></div><div class="gs-hole"></div><div class="gs-tip" tabindex="-1" role="dialog" aria-modal="true" aria-label="${T.tip}"><i class="gs-arrow" aria-hidden="true"></i><button type="button" class="gs-tip-x" data-gs-do="stop" aria-label="${T.close}">${svg(X, 18)}</button>${html}</div>`;
+    if (el?.offsetParent) { // near the top of the page, so the explanation has room under it
+      el.scrollIntoView({ block: "nearest", inline: "center", behavior: "instant" });
+      window.scrollBy({ top: el.getBoundingClientRect().top - (phone.matches ? 84 : 120), behavior: "instant" });
+    }
     place();
-    $(".gs-tip .t-btn--primary", spot).focus({ preventScroll: true });
+    $(".gs-tip", spot).focus({ preventScroll: true });
   }
   function place() {
     if (!spotAt) return;
-    const hole = $(".gs-hole", spot), tip = $(".gs-tip", spot), r = spotAt.getBoundingClientRect();
+    const hole = $(".gs-hole", spot), tip = $(".gs-tip", spot), shade = $(".gs-shade", spot).getBoundingClientRect(), box = spotAt.getBoundingClientRect();
+    // inside a frame, an Arabic page has its scrollbar on the left: measure from the shade, which starts where "left: 0" starts
+    const r = new DOMRect(box.left - shade.left, box.top - shade.top, box.width, box.height);
     const W = document.documentElement.clientWidth, H = innerHeight, w = tip.offsetWidth, h = tip.offsetHeight;
     if (!r.width || !r.height || r.right < 0 || r.left > W) { // inside a closed menu on phones
       Object.assign(hole.style, { left: `${W / 2}px`, top: `${H / 2}px`, width: 0, height: 0 });
@@ -177,6 +192,11 @@
     }
     const L = Math.max(4, r.left - 8), R = Math.min(W - 4, r.right + 8);
     Object.assign(hole.style, { left: `${L}px`, top: `${r.top - 8}px`, width: `${R - L}px`, height: `${r.height + 16}px` });
+    if (phone.matches) { // docked at the bottom, away from the lit part
+      Object.assign(tip.style, { left: `${(W - w) / 2}px`, top: `${H - h - 16}px` });
+      tip.dataset.side = "";
+      return;
+    }
     const below = r.bottom + 24 + h < H, y = below ? r.bottom + 24 : r.top - h - 24, top = Math.max(16, Math.min(y, H - h - 16));
     const middle = r.left + r.width / 2, left = Math.max(16, Math.min(middle - w / 2, W - w - 16));
     tip.style.top = `${top}px`;
@@ -195,6 +215,12 @@
     dark();
     end?.();
   }
+  // the page can still move after it opens: fonts, pictures, a scrollbar
+  (function follow(last) {
+    const now = spotAt ? Object.values(spotAt.getBoundingClientRect().toJSON()).join() : "";
+    if (now && now !== last) place();
+    requestAnimationFrame(() => follow(now));
+  })("");
   window.addEventListener("resize", place);
   window.addEventListener("scroll", place, true);
 
@@ -207,38 +233,43 @@
   }
   const reopen = () => toggle(true);
   const shown = (selector) => [...document.querySelectorAll(selector)].find((el) => el.offsetParent && !el.closest("[inert]"));
+  const here = (s) => (s.id === "home" ? isHome : location.pathname.endsWith(`/${s.page}`));
+  /** Opens a stop: on its page, or after moving to it. */
   function run(id) {
+    const s = steps().find((x) => x.id === id);
     toggle(false);
-    if (id === "tour") {
-      if (isHome) tour(0);
-      else location.href = `${page("index")}?step=tour`;
-      return;
-    }
-    const s = steps().find((x) => x.id === id), spotHere = shown(PLACE[id]) || (location.pathname.endsWith(`/${s.page}`) && $("#tabsContainer .active"));
-    const points = `<ul>${s.points.map((p) => `<li>${BADGE}<span>${p}</span></li>`).join("")}</ul>`;
-    // already on the page: show the control itself
-    if (spotHere) return light(spotHere, `<h3>${s.title}</h3>${points}<div class="gs-tip-foot"><button type="button" class="t-btn t-btn--primary t-btn--sm" data-gs-do="dark">${T.ok}</button></div>`);
-    light($(`#tabsContainer a[href="${s.page}"]`) || $(`.top-navbar a[href="${s.page}"]`), `<h3>${s.title}</h3><p>${T.inPage(sections[s.section])}</p>${points}
-      <div class="gs-tip-foot"><a class="t-btn t-btn--primary t-btn--sm" href="${s.page}">${T.go}</a><button type="button" class="t-btn t-btn--secondary t-btn--sm" data-gs-do="stop">${T.return}</button></div>`, reopen);
+    if (here(s)) return explain(s);
+    state.going = id;
+    save();
+    location.href = s.page;
   }
-  function tour(i) {
-    const t = TOUR[i], last = i === TOUR.length - 1;
-    light($(t.at), `<h3>${t.title}</h3><p>${t.text}</p><div class="gs-tip-foot is-tour">
-      <span class="gs-dots" role="img" aria-label="${T.count(i + 1, TOUR.length)}">${TOUR.map((_, n) => `<i${n === i ? ' class="is-on"' : ""}></i>`).join("")}</span>
-      ${i ? `<button type="button" class="t-btn t-btn--secondary t-btn--sm" data-gs-tour="${i - 1}">${T.previous}</button>` : ""}
-      <button type="button" class="t-btn t-btn--primary t-btn--sm" ${last ? 'data-gs-do="toured"' : `data-gs-tour="${i + 1}"`}>${last ? T.end : T.next}</button></div>`, reopen);
+  function explain(s, film = false) {
+    const list = steps(), i = list.findIndex((x) => x.id === s.id), after = list[i + 1];
+    const at = shown(".sv-page:not(.is-locked) .sv-hero, .sv-intro .sv-hero") || shown(s.at) || $("#tabsContainer .active");
+    light(at, `<p class="gs-tip-count">${T.count(i + 1, list.length)}</p><h3>${s.title}</h3>
+      ${film ? `<div class="gs-video"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(s.youtube)}?autoplay=1&rel=0&enablejsapi=1" title="${T.frame}: ${s.title}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>` : ""}<p>${s.text}</p>
+      <button type="button" class="gs-film" data-gs-film="${film ? "" : s.id}">${film ? svg(X, 16) : svg(PLAY, 16)}<span>${film ? T.hideVideo : T.watch}</span></button>
+      <div class="gs-tip-foot is-tour">${i ? `<button type="button" class="t-btn t-btn--secondary t-btn--sm" data-gs-go="${list[i - 1].id}">${T.previous}</button>` : ""}
+      <button type="button" class="t-btn t-btn--primary t-btn--sm" data-gs-next="${s.id}">${after ? T.nextIs(after.short) : T.end}</button></div>`, reopen);
+    playing = null;
+    if (film) playing = video(s.film);
+  }
+  /** "Next": this stop is finished, and the customer moves to the following page. */
+  function onward(id) {
+    const list = steps(), after = list[list.findIndex((x) => x.id === id) + 1];
+    if (!state.done.includes(id)) state.done.push(id);
+    expanded = null;
+    dark();
+    if (after) run(after.id);
+    else toggle(true);
   }
   /** Marks a step as finished and shows the next one. On phones, and after "skip", only the button changes. */
   function complete(id) {
-    // a request finishes step 4 only in the plan that asks for it, and so on
-    if (!steps().some((s) => s.id === id) || state.done.includes(slot(id))) {
-      if (id === "tour") reopen();
-      return;
-    }
-    state.done.push(slot(id));
+    if (!steps().some((s) => s.id === id) || state.done.includes(id)) return;
+    state.done.push(id);
     expanded = null;
     if (spotAt) dark();
-    if ((!phone.matches && !state.small) || id === "tour") toggle(true); else draw();
+    if (!phone.matches && !state.small) toggle(true); else draw();
     const up = next();
     say.textContent = up ? T.said(up.title) : T.doneTitle;
   }
@@ -254,11 +285,10 @@
     close: () => { toggle(false); launch.focus(); },
     steps: () => { toggle(true); $("[data-gs-step][aria-expanded=true], .gs-watch", panel)?.focus(); },
     guide: () => { state.small = true; save(); },
-    toured: () => { dark(); complete("tour"); },
     hide, stop, dark
   };
   document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-gs-step], [data-gs-go], [data-gs-video], [data-gs-tour], [data-gs-do], #ugStartGo");
+    const b = e.target.closest("[data-gs-step], [data-gs-go], [data-gs-video], [data-gs-film], [data-gs-next], [data-gs-do], #ugStartGo");
     if (!b) return;
     const d = b.dataset;
     if (d.gsStep) {
@@ -266,15 +296,19 @@
       draw();
       $(`[data-gs-step="${d.gsStep}"]`, panel).focus();
     } else if (d.gsVideo) {
-      playing = steps().find((s) => s.id === d.gsVideo) || video(d.gsVideo);
-      if (next()) expanded = playing.id;
+      playing = video(d.gsVideo);
+      if (next()) expanded = steps().find((s) => s.film === playing.id)?.id ?? expanded;
       draw();
       $(".gs-back", panel).focus();
     } else if (d.gsGo) {
       e.preventDefault();
+      if (spotAt) dark();
       run(d.gsGo);
-    } else if (d.gsTour) tour(+d.gsTour);
-    else if (b.id === "ugStartGo") {
+    } else if (d.gsNext) onward(d.gsNext);
+    else if ("gsFilm" in d) {
+      explain(steps().find((s) => (d.gsFilm ? s.id === d.gsFilm : s.film === playing?.id)), Boolean(d.gsFilm));
+      $(".gs-film", spot).focus({ preventScroll: true });
+    } else if (b.id === "ugStartGo") {
       e.preventDefault();
       run((next() || steps()[0]).id);
     } else DO[d.gsDo]();
@@ -301,13 +335,13 @@
   document.addEventListener("form:saved", (e) => {
     const form = e.target;
     if (form.id === "customerNotificationPreferencesForm") {
-      if (window.TrsyatPreferences?.state().groups.length) complete("preferences");
-    } else if (form.elements?.RequestedOrderType && !form.closest(".modal")?.querySelector("#proposalTypeChoices.d-none, #generalProposalTypeChoices.d-none")) complete("request");
+      if (window.TrsyatPreferences?.state().groups.length) complete("nominated");
+    } else if (form.elements?.RequestedOrderType && !form.closest(".modal")?.querySelector("#proposalTypeChoices.d-none, #generalProposalTypeChoices.d-none")) complete("team");
+    else if (form.closest(".pf")) complete("profile");
   });
-  document.addEventListener("tender:added", () => complete("add-tender"));
-  document.addEventListener("request:sent", (e) => { if (e.detail.kind === "proposal") complete("request"); });
-  document.addEventListener("spg:proposal-ready", () => complete("create-proposal"));
-  document.addEventListener("tender:moved", () => complete("stages"));
+  document.addEventListener("tender:added", () => complete("manage"));
+  document.addEventListener("request:sent", (e) => { if (e.detail.kind === "proposal") complete("team"); });
+  document.addEventListener("spg:proposal-ready", () => complete("writer"));
   document.addEventListener("upgrade:pay", () => complete("plans"));
   // YouTube tells the page when the video ends: it counts as watched in the guide
   root.addEventListener("load", (e) => e.target.matches("iframe") && e.target.contentWindow.postMessage('{"event":"listening"}', "https://www.youtube.com"), true);
@@ -347,10 +381,12 @@
   };
   // coming back with the browser's back button
   window.addEventListener("pageshow", (e) => { if (e.persisted) { state = { ...state, ...read() }; draw(); } });
-  // opens by itself once, on the customer's first visit, and not on phones
-  if (isHome && new URLSearchParams(location.search).get("step") === "tour") {
-    try { history.replaceState(null, "", location.pathname); } catch { /* previews may block it */ }
+  // the journey moved the customer here: explain this page. Otherwise it opens by itself once, on the first visit, and not on phones
+  const arrived = steps().find((s) => s.id === state.going && here(s));
+  state.going = "";
+  save();
+  if (arrived) {
     draw();
-    tour(0);
+    setTimeout(() => explain(arrived), 350); // after the page has drawn its own parts
   } else toggle(isHome && !state.seen && !state.small && Boolean(next()) && !phone.matches);
 })();

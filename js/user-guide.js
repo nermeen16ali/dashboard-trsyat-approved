@@ -1,5 +1,5 @@
 /* Guide: library page (#ugLibrary) and video page (#ugVideo). Videos come from js/user-guide-data.js.
-   "Start here" shows the first four steps and is drawn by js/guide-help.js.
+   "Start here" shows the stops of the guide journey and is drawn by js/guide-help.js.
    Watched videos are kept in this browser; when the backend stores them per account,
    replace read() and save(). Events on document: guide:watched { id, watched }. */
 (function () {

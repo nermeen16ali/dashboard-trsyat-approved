@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const TOTAL_STEPS = 4;
+  const TOTAL_STEPS = 5;
 
   function spgIsEn() {
     return (
@@ -18,6 +18,7 @@
     "مستندات المناقصة",
     "فريق العمل",
     "العقود السابقة",
+    "الشهادات والتراخيص",
   ];
 
   const STEP_HEADINGS_EN = [
@@ -25,6 +26,7 @@
     "Tender documents",
     "Team",
     "Past contracts",
+    "Certificates and licences",
   ];
 
   function spgStepHeadings() {
@@ -178,7 +180,7 @@
     if (view === "generating" && nextView === "ready") document.dispatchEvent(new CustomEvent("spg:proposal-ready"));
     view = nextView;
 
-    // landing → wizard (4 steps) → generating → ready
+    // landing → wizard (5 steps) → generating → ready
     [
       ["#spgViewLanding", "landing"],
       ["#spgViewWizard", "wizard"],
@@ -460,6 +462,12 @@
       document.querySelector(
         'input[name="spgHasContracts"]:checked'
       )?.value === "yes";
+
+    $("#spgCertsPanel")
+      ?.classList.toggle(
+        "d-none",
+        document.querySelector('input[name="spgHasCerts"]:checked')?.value !== "yes"
+      );
 
     $("#spgDocumentsPanel")
       ?.classList.toggle(
@@ -1938,6 +1946,105 @@
     saveContractFromForm();
   }
 
+  /*
+   * ==========================
+   * CERTIFICATES AND LICENCES (step 5, shown when the customer answers "yes")
+   * Backend: post the name and #spgCertDraftFile, then print each saved row in #spgCertsList with
+   * data-spg-entry-id, data-spg-name and data-spg-file-name.
+   * ==========================
+   */
+
+  function bindCertificates() {
+    const list = $("#spgCertsList"), box = $("#spgCertUploadBox"), input = $("#spgCertDraftFile"), name = $("#spgCertDraftName");
+    if (!list || !box || !input) return;
+    const en = spgIsEn();
+    let editing = null, fileName = "";
+
+    function showFile(value, current) {
+      fileName = value || "";
+      const info = $("#spgCertDraftFileInfo");
+      info.textContent = !fileName ? "" : (current ? (en ? "Current file: " : "الملف الحالي: ") : (en ? "Selected file: " : "تم اختيار الملف: ")) + fileName;
+      info.classList.toggle("d-none", !fileName);
+    }
+    function fileError(message) {
+      const el = $("#spgCertDraftFileError");
+      el.textContent = message || "";
+      el.classList.toggle("d-none", !message);
+    }
+    function reset(row = null) {
+      editing = row;
+      name.value = row?.dataset.spgName || "";
+      name.classList.remove("is-invalid");
+      input.value = "";
+      showFile(row?.dataset.spgFileName, true);
+      fileError("");
+      $("#spgCertFormPrimaryActions").classList.toggle("d-none", Boolean(row));
+      $("#spgCertFormPrimaryActions").classList.toggle("d-flex", !row);
+      $("#spgCertEditActions").classList.toggle("d-none", !row);
+      $("#spgCertEditActions").classList.toggle("d-flex", Boolean(row));
+      $("#spgCertFormCard").classList.toggle("spg-collection-form-editing", Boolean(row));
+    }
+    function take(file) {
+      fileError("");
+      if (!file) return;
+      if (file.size > 500 * 1024 * 1024) {
+        showFile("");
+        fileError(en ? "File size exceeds 500 MB" : "حجم الملف أكبر من 500 ميغابايت");
+        return;
+      }
+      showFile(file.name);
+    }
+    function rowHtml(title, file) {
+      const label = en ? ["File name", "File", "Actions", "Edit", "Delete"] : ["اسم الملف", "الملف", "الإجراءات", "تعديل", "حذف"];
+      return `<td data-label="${label[0]}"><span class="black-text fw-medium">${spgEscapeHtml(title)}</span></td>
+        <td data-label="${label[1]}"><div class="d-flex align-items-center"><span class="sm-logo"><img src="images/document-normal.svg" alt="${label[1]}"></span><span class="fz-12 black-text" dir="ltr">${spgEscapeHtml(file)}</span></div></td>
+        <td data-label="${label[2]}"><div class="d-flex align-items-center justify-content-center gap-12">
+          <button type="button" class="icon-container gray-outline-btn spg-cert-edit" aria-label="${label[3]}"><img src="images/edit-pen.svg" alt=""></button>
+          <button type="button" class="icon-container gray-outline-btn spg-cert-delete" aria-label="${label[4]}"><img src="images/trash.svg" alt=""></button></div></td>`;
+    }
+    function save() {
+      const title = name.value.trim();
+      if (!title) {
+        const message = en ? "Please enter the file name" : "يرجى إدخال اسم الملف";
+        if (!spgFieldError("#spgCertDraftName", message)) { name.classList.add("is-invalid"); name.focus(); }
+        return;
+      }
+      if (!fileName) return fileError(en ? "Please attach the file" : "يرجى إرفاق الملف");
+      const wasEditing = Boolean(editing), row = editing || document.createElement("tr");
+      Object.assign(row.dataset, { spgEntryId: row.dataset.spgEntryId || `cert-${Date.now()}`, spgName: title, spgFileName: fileName });
+      row.innerHTML = rowHtml(title, fileName);
+      if (!wasEditing) list.append(row);
+      reset();
+      if (wasEditing) spgAlertSaved(); else spgAlertAdded();
+    }
+
+    box.addEventListener("click", (e) => { if (e.target !== input) input.click(); });
+    input.addEventListener("click", (e) => e.stopPropagation());
+    input.addEventListener("change", () => take(input.files?.[0]));
+    box.addEventListener("dragover", (e) => { e.preventDefault(); box.classList.add("dragover"); });
+    box.addEventListener("dragleave", () => box.classList.remove("dragover"));
+    box.addEventListener("drop", (e) => {
+      e.preventDefault();
+      box.classList.remove("dragover");
+      if (e.dataTransfer.files?.length) input.files = e.dataTransfer.files;
+      take(e.dataTransfer.files?.[0]);
+    });
+    $("#spgAddCertBtn").addEventListener("click", save);
+    $("#spgCertEditSave").addEventListener("click", save);
+    $("#spgCertEditCancel").addEventListener("click", () => reset());
+    list.addEventListener("click", async (e) => {
+      const row = e.target.closest("tr");
+      if (e.target.closest(".spg-cert-edit")) {
+        reset(row);
+        scrollSpgCollectionFormIntoView($("#spgCertFormCard"), name);
+      } else if (e.target.closest(".spg-cert-delete") && (await spgConfirmDelete())) {
+        if (editing === row) reset();
+        row.remove();
+        spgAlertDeleted();
+      }
+    });
+  }
+
   const SPG_DESC_VIEW_MORE_MIN = 72;
 
   function spgDescriptionDataLabel() {
@@ -2628,7 +2735,7 @@
       );
 
     $$(
-      'input[name="spgHasDocs"], input[name="spgHasTeam"], input[name="spgHasContracts"]'
+      'input[name="spgHasDocs"], input[name="spgHasTeam"], input[name="spgHasContracts"], input[name="spgHasCerts"]'
     ).forEach(
       (input) => {
         input.addEventListener(
@@ -2642,6 +2749,7 @@
     bindDocumentUploadForm();
     bindTeamCvUploadForm();
     bindContractUploadForm();
+    bindCertificates();
     bindCollectionTableActions();
 
     /*
@@ -2723,7 +2831,7 @@
 
     setView(view);
 
-    // Opened from a tender card (إدارة المناقصات → "إنشاء عرض ذكي"):
+    // Opened from a tender card (تنظيم المناقصات → "إنشاء عرض ذكي"):
     // ?start=government&referenceNumber=…&tenderName=… skips the landing and prefills step 1.
     // The backend can also render these values directly in the inputs.
     const params = new URLSearchParams(window.location.search);

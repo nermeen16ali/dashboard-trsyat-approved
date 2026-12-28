@@ -2,9 +2,13 @@
    For production, delete this file and its <script> tags, and print the plan on <body data-plan>. */
 (function () {
   const KEY = "trsyat-plan", home = document.querySelector(".customer-dashboard[data-plan]");
-  const PLANS = [["none", "بدون اشتراك"], ["alerts", "باقة الإشعارات"], ["smart", "باقة ترسيات الذكية"], ["full", "باقة ترسيات الشاملة"]];
+  const ALL = [["none", "بدون اشتراك"], ["alerts", "باقة الإشعارات"], ["smart", "باقة ترسيات الذكية"], ["full", "باقة ترسيات الشاملة"]];
   let saved;
   try { saved = sessionStorage.getItem(KEY); } catch {}
+  // <body data-from-plan="alerts" data-service-page="…">: a page inside a service, so only the plans that open the service see it
+  const { fromPlan, servicePage } = document.body.dataset;
+  const PLANS = fromPlan ? ALL.slice(ALL.findIndex(([plan]) => plan === fromPlan)) : ALL;
+  if (servicePage && ALL.some(([plan]) => plan === saved) && !PLANS.some(([plan]) => plan === saved)) return location.replace(servicePage);
   const row = document.createElement("div");
   function show(plan) {
     document.body.dataset.plan = plan;

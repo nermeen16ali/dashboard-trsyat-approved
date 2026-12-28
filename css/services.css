@@ -28,12 +28,12 @@
   color: var(--primary-color);
 }
 
-.sv-tabs {
-  margin-bottom: 16px;
+/* one gap between the blocks of the upgrade pop-up */
+.modal#serviceUpgradeModal .modal-content .modal-body {
+  gap: 14px;
 }
 
-.sv-steps button,
-.sv-peek {
+.sv-steps button {
   white-space: normal;
   font-family: inherit;
 }
@@ -139,7 +139,6 @@ proposal-ways.is-bar {
 .sv-tender {
   display: grid;
   gap: 2px;
-  margin-bottom: 16px;
   font-size: 15px;
   line-height: 1.7;
   color: var(--primary-secondary);
@@ -169,6 +168,10 @@ proposal-ways.is-bar {
   border-radius: 16px;
   background: #f5f7f8;
   color: var(--primary-secondary);
+}
+
+.sv-offer > :last-child {
+  margin-bottom: 0;
 }
 
 .sv-offer-head {
@@ -221,66 +224,6 @@ proposal-ways.is-bar {
   background: #e4eff1;
 }
 
-.sv-peek {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  padding: 10px 14px;
-  border: 1px solid #dfe6e8;
-  border-radius: 14px;
-  background: #fff;
-  color: var(--primary-secondary);
-  text-align: start;
-}
-
-.sv-peek:hover {
-  border-color: var(--primary-base-color);
-}
-
-.sv-peek > span:nth-child(2) {
-  flex: 1;
-  display: grid;
-  line-height: 1.7;
-}
-
-.sv-peek b {
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.sv-peek small {
-  font-size: 13px;
-  color: var(--text-gray-color);
-}
-
-.sv-peek > svg {
-  flex: none;
-  color: var(--text-gray-color);
-}
-
-.sv-peek-docs {
-  flex: none;
-  position: relative;
-  width: 84px;
-  height: 52px;
-}
-
-.sv-peek-docs .pd {
-  position: absolute;
-  width: 66px;
-}
-
-.sv-peek-docs .pd:first-child {
-  top: 0;
-  inset-inline-end: 0;
-}
-
-.sv-peek-docs .pd:last-child {
-  bottom: 0;
-  inset-inline-start: 0;
-}
-
 .sv-offer-note,
 .sv-note {
   margin: 14px 0 0;
@@ -289,41 +232,10 @@ proposal-ways.is-bar {
   color: var(--text-gray-color);
 }
 
-/* ---------- 3. Sample proposal ---------- */
-.sv-sample {
-  background: #f5f7f8;
-}
-
-.sv-sheet {
-  width: 100%;
-}
-
-.modal .modal-content .sv-pager {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  gap: 16px;
-}
-
-.modal .modal-content .sv-pager > * {
-  order: 0;
-  flex: none;
-  width: auto;
-}
-
-.sv-pager span {
-  min-width: 108px;
-  font-size: 14px;
-  text-align: center;
-}
-
-.sv-pager .t-btn {
-  min-width: 96px;
-}
-
-/* a page of the proposal: all pages take the same space, so shorter ones end in white */
+/* ---------- 3. Proposal pages ---------- */
+/* a page of the proposal, always complete */
 .pd {
-  aspect-ratio: 1 / 0.587;
+  aspect-ratio: 1600 / 1131;
   min-width: 0;
   overflow: hidden;
   border-radius: 6px;
@@ -335,17 +247,6 @@ proposal-ways.is-bar {
   display: block;
   width: 100%;
   height: auto;
-}
-
-@media (max-width: 575.98px) {
-  /* the page keeps a readable size and moves sideways */
-  .sv-sheet {
-    overflow-x: auto;
-  }
-
-  .sv-sheet .pd {
-    width: 680px;
-  }
 }
 
 /* ---------- 4. The page of a service outside the plan ---------- */
@@ -424,8 +325,8 @@ proposal-ways.is-bar {
 
 .sv-demo {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-  gap: 24px 36px;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+  gap: 24px 32px;
   align-items: center;
 }
 
@@ -433,10 +334,10 @@ proposal-ways.is-bar {
   align-self: stretch;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
 .sv-steps {
-  flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -552,27 +453,98 @@ proposal-ways.is-bar {
   color: #46545d;
 }
 
-/* the clip and its controls are one navy frame, like the dashboard, and always fit in the window */
+/* beside the clip, only the playing step shows its text */
+@media (min-width: 992px) {
+  .sv-steps button > span:last-child {
+    display: grid;
+    grid-template-rows: auto 0fr;
+    transition: grid-template-rows 0.35s ease;
+  }
+
+  .sv-steps button[aria-current="true"] > span:last-child {
+    grid-template-rows: auto 1fr;
+  }
+
+  .sv-steps small {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+/* the clip is a framed screen on a calm panel, and always fits in the window */
 .sv-player {
   justify-self: end;
   width: 100%;
-  max-width: max(420px, calc((100vh - 220px) * 1.6));
-  overflow: hidden;
+  max-width: max(420px, calc((100vh - 240px) * 1.6));
+  padding: 20px 20px 12px;
   border-radius: 20px;
-  background: var(--primary-secondary);
+  background: #f6f6f6;
 }
 
 .sv-screen {
   position: relative;
   overflow: hidden;
+  border-radius: 14px;
+  background: #f3f7f8;
+  box-shadow: 0 0 0 1px rgba(12, 32, 48, 0.08), 0 14px 32px rgba(12, 32, 48, 0.14);
   cursor: pointer;
+}
+
+/* paused: one large button; at the end, watch again */
+.sv-big {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  color: #fff;
+}
+
+.is-paused .sv-big {
+  display: grid;
+}
+
+.is-end .sv-big {
+  background: rgba(12, 32, 48, 0.62);
+}
+
+.sv-big i {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--primary-secondary);
+  box-shadow: 0 8px 24px rgba(12, 32, 48, 0.24);
+  transition: transform 0.2s ease;
+}
+
+.sv-screen:hover .sv-big i {
+  transform: scale(1.06);
+}
+
+.sv-big b {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* the playing step: on phones and in the large view, where the steps are not beside the clip */
+.sv-now {
+  display: none;
+  margin: 14px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--primary-secondary);
 }
 
 .sv-controls {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 6px 12px 10px 20px;
+  padding-top: 12px;
 }
 
 .sv-controls button {
@@ -583,13 +555,30 @@ proposal-ways.is-bar {
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: 50%;
   background: none;
+  color: var(--primary-secondary);
+  transition: background-color 0.2s ease;
+}
+
+.sv-controls .sv-play {
+  background: var(--primary-secondary);
   color: #fff;
 }
 
-.sv-controls button:hover {
-  background: rgba(255, 255, 255, 0.1);
+.sv-controls .sv-play:hover {
+  background: #1b3547;
+}
+
+.sv-controls .sv-size:hover {
+  background: rgba(12, 32, 48, 0.08);
+}
+
+.sv-count {
+  flex: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #46545d;
 }
 
 /* one part for each step */
@@ -602,18 +591,40 @@ proposal-ways.is-bar {
 }
 
 .sv-track i {
-  height: 4px;
+  height: 5px;
   overflow: hidden;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  background: #dcdfe1;
 }
 
 .sv-track u {
   display: block;
   width: 0;
   height: 100%;
-  border-radius: 4px;
-  background: #fff;
+  border-radius: 5px;
+  background: var(--primary-color);
+}
+
+/* the large view */
+.sv-player.is-big {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  grid-template-columns: min(100%, calc((100vh - 190px) * 1.617));
+  max-width: none;
+  padding: 24px;
+  border-radius: 0;
+}
+
+.is-big .sv-now {
+  display: block;
+}
+
+.sv-big-open {
+  overflow: hidden;
 }
 
 .sv-track input {
@@ -633,8 +644,7 @@ proposal-ways.is-bar {
   border-radius: 6px;
 }
 
-.sv-intro button:focus-visible,
-.sv-peek:focus-visible {
+.sv-intro button:focus-visible {
   outline: 2px solid var(--primary-secondary);
   outline-offset: 2px;
 }
@@ -689,6 +699,10 @@ proposal-ways.is-bar {
     max-width: none;
   }
 
+  .sv-now {
+    display: block;
+  }
+
   .sv-steps {
     max-width: none;
   }
@@ -729,6 +743,19 @@ proposal-ways.is-bar {
     border-radius: 18px;
   }
 
+  .sv-player {
+    padding: 12px 12px 8px;
+    border-radius: 16px;
+  }
+
+  .sv-screen {
+    border-radius: 10px;
+  }
+
+  .sv-size {
+    display: none !important;
+  }
+
   .sv-list {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -741,7 +768,7 @@ proposal-ways.is-bar {
   top: 0;
   transform-origin: 0 0;
   overflow: hidden;
-  background: var(--primary-secondary);
+  background: #f3f7f8;
   color: var(--primary-secondary);
   font-size: 14px;
   line-height: 1.6;
@@ -804,6 +831,7 @@ proposal-ways.is-bar {
 
 /* the frame */
 .sx-app {
+  background: var(--primary-secondary);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -990,7 +1018,10 @@ proposal-ways.is-bar {
   transform: scale(var(--by));
 }
 
-.sx .sx-cam.on,
+.sx .sx-cam.on {
+  animation: sx-fade 0.35s ease-out;
+}
+
 .sx .sx-shot.on {
   animation: none;
 }
@@ -1349,101 +1380,82 @@ proposal-ways.is-bar {
   flex: 1;
 }
 
-/* the reader */
-.sx-docs {
-  flex: none;
-  display: flex;
-  gap: 6px;
-  padding: 10px 14px;
-  border-bottom: 1px solid #ecefef;
-}
-
-.sx-docs span {
-  padding: 6px 18px;
-  border-radius: 10px;
-  color: var(--text-gray-color);
-}
-
-.sx-docs .sel {
-  background: #eef5f6;
-  color: #2f6b73;
-  font-weight: 500;
-}
-
+/* the sheets: the open one in front, its neighbours behind it on both sides */
 .sx-read {
-  flex: 1;
   display: flex;
-  min-height: 0;
+  flex-direction: column;
+  height: 100%;
+  background: #eef3f4;
+  text-align: center;
 }
 
-.sx-rail {
-  flex: none;
-  width: 84px;
-  padding: 14px 0;
-}
-
-.sx-rail > div {
-  display: grid;
-  gap: 7px;
-}
-
-.sx-rail > div > span {
-  width: 56px;
-  margin-inline: auto;
-  border-radius: 3px;
-  opacity: 0.55;
-  transition: opacity 0.2s;
-}
-
-.sx-rail .sel {
-  opacity: 1;
-  outline: 2px solid var(--primary-base-color);
-  outline-offset: 2px;
-}
-
-.sx-rail .pd {
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px #dfe6e8;
-}
-
-.sx-view {
+.sx-deck {
+  --move: -1;
   flex: 1;
   position: relative;
-  min-width: 0;
+  min-height: 0;
   overflow: hidden;
-  background: #eef3f4;
 }
 
-.sx-view > div {
-  position: absolute;
-  inset: 0;
+[dir="ltr"] .sx-deck {
+  --move: 1;
 }
 
-.sx-view > div > div {
+.sx-deck > div {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 588px;
-  translate: -50% -50%;
+  width: 560px;
+  margin: -194px 0 0 -280px;
+  opacity: 0;
+  transform: translateX(calc(var(--move) * 420px)) scale(0.7);
+  transition: transform 0.7s cubic-bezier(0.3, 0, 0.1, 1), opacity 0.5s;
 }
 
-/* the whole page first, then closer to its main part */
-.sx-view .pd {
-  overflow: hidden;
+.sx-deck .pd {
+  box-shadow: 0 0 0 1px #dfe6e8, 0 14px 34px rgba(12, 32, 48, 0.16);
 }
 
-.sx-view img {
-  transform-origin: var(--at);
-  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+.sx-deck > .next {
+  opacity: 0.6;
+  transform: translateX(calc(var(--move) * 168px)) scale(0.74);
 }
 
-.sx-view .zoom img {
-  transform: scale(1.5);
+.sx-deck > .now {
+  z-index: 1;
+  opacity: 1;
+  transform: none;
+}
+
+.sx-deck > .prev {
+  opacity: 0.6;
+  transform: translateX(calc(var(--move) * -168px)) scale(0.74);
+}
+
+.sx-deck > .past {
+  transform: translateX(calc(var(--move) * -420px)) scale(0.7);
+}
+
+.sx-read p {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 46px;
+  margin: 0;
+  padding-bottom: 10px;
+}
+
+.sx-read p span {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid #cbd6d9;
+  color: var(--text-gray-color);
 }
 
 /* the last picture: both proposals, complete */
 .sx-final {
-  flex: 1;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1454,11 +1466,11 @@ proposal-ways.is-bar {
 
 .sx-final > div {
   display: flex;
-  gap: 32px;
+  gap: 24px;
 }
 
 .sx-final figure {
-  width: 320px;
+  width: 340px;
   margin: 0;
 }
 
@@ -1577,20 +1589,27 @@ proposal-ways.is-bar {
   gap: 8px;
 }
 
-.is-narrow .sx-rail {
-  display: none;
+/* on a phone the neighbours are above and below, so the open page keeps the full width */
+.is-narrow .sx-deck > div {
+  width: 372px;
+  margin: -131px 0 0 -186px;
+  transform: translateY(260px) scale(0.8);
 }
 
-.is-narrow .sx-view > div > div {
-  width: 356px;
+.is-narrow .sx-deck > .next {
+  transform: translateY(112px) scale(0.86);
 }
 
-.is-narrow .sx-view .pd {
-  aspect-ratio: 1 / 1;
+.is-narrow .sx-deck > .now {
+  transform: none;
 }
 
-.is-narrow .sx-view .zoom img {
-  transform: scale(2);
+.is-narrow .sx-deck > .prev {
+  transform: translateY(-112px) scale(0.86);
+}
+
+.is-narrow .sx-deck > .past {
+  transform: translateY(-260px) scale(0.8);
 }
 
 .is-narrow .sx-final > div {
@@ -1599,7 +1618,7 @@ proposal-ways.is-bar {
 }
 
 .is-narrow .sx-final figure {
-  width: 236px;
+  width: 250px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1612,7 +1631,7 @@ proposal-ways.is-bar {
   .sx-cur,
   .sx-bars u,
   .sx-cam > div,
-  .sx-view img {
+  .sx-deck > div {
     transition: none;
   }
 }

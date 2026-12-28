@@ -2,9 +2,9 @@
 (function () {
   const STATES = [
     ["عميل جديد", { done: [], small: false, open: true }],
-    ["بعد خطوتين", { done: ["tour", "preferences"], small: false, open: true }],
-    ["الأيقونة مغلقة", { done: ["tour", "preferences"], small: false, open: false }],
-    ["اكتملت الخطوات", { done: ["tour", "preferences", "add-tender", "fourth"], small: false, open: true }]
+    ["بعد خطوتين", { done: ["home", "nominated"], small: false, open: true }],
+    ["الأيقونة مغلقة", { done: ["home", "nominated"], small: false, open: false }],
+    ["اكتملت الخطوات", { done: ["home", "nominated", "manage", "writer", "team", "profile", "plans"], small: false, open: true }]
   ];
   const row = document.createElement("div");
   row.className = "add-tender-samples mb-4";

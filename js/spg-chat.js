@@ -1,4 +1,4 @@
-/* Smart proposal generator: chat page. The answers come from the backend.
+/* Smart proposal generator: chat page. A conversation with the assistant; the answers come from the backend.
  *
  * EVENTS (on #spgViewReady, they bubble to document)
  *   spg:chat-send      { message, files: File[], replacesFrom }  replacesFrom = index of the edited message, or null

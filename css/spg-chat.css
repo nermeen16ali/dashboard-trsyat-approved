@@ -1,5 +1,5 @@
 /* =====================================================================
-   Smart proposal generator: chat page (dashboard colours)
+   Smart proposal generator: chat page (a conversation with the assistant, dashboard colours)
    Markup: #spgViewReady in smart-proposal-generator(-ltr).html
    Script: js/spg-chat.js
    ===================================================================== */
@@ -160,10 +160,6 @@ body.spc-open .spg-root {
   flex: none;
 }
 
-.spc-side-usage-icon {
-  color: #9fd0d6;
-}
-
 .spc-side-usage-text {
   flex: 1;
   min-width: 0;
@@ -177,24 +173,8 @@ body.spc-open .spg-root {
   line-height: 1.5;
 }
 
-.spc-side-usage-val {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #b9c8d0;
-}
-
-.spc-side-usage-val .ff-inter {
-  font-weight: 600;
-  color: var(--white-color);
-}
-
 .spc-side-usage-go {
-  color: #9fb1bb;
   transition: transform 0.15s ease;
-}
-
-[dir="rtl"] .spc-side-usage-go {
-  transform: scaleX(-1);
 }
 
 [dir="ltr"] .spc-side-usage:hover .spc-side-usage-go {
@@ -202,7 +182,7 @@ body.spc-open .spg-root {
 }
 
 [dir="rtl"] .spc-side-usage:hover .spc-side-usage-go {
-  transform: translateX(-3px) scaleX(-1);
+  transform: translateX(-3px);
 }
 
 .spg-root .spg-projects-dropdown-panel .spg-project-list {

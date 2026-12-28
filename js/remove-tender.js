@@ -8,8 +8,8 @@
   const note = document.getElementById("removeTenderNote");
   const feedback = window.TrsyatFeedback;
   const T = document.documentElement.lang.startsWith("en")
-    ? { done: "Tender removed from tender management.", failed: "The tender was not removed", retry: "Check your connection, then press remove again." }
-    : { done: "أُزيلت المنافسة من إدارة المنافسات.", failed: "لم تُزل المنافسة", retry: "تحقق من اتصالك ثم اضغط إزالة مرة أخرى." };
+    ? { done: "Tender removed from the tender organizer.", failed: "The tender was not removed", retry: "Check your connection, then press remove again." }
+    : { done: "أُزيلت المنافسة من تنظيم المناقصات.", failed: "لم تُزل المنافسة", retry: "تحقق من اتصالك ثم اضغط إزالة مرة أخرى." };
   let card = null;
 
   function busy(on) {

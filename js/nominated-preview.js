@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return el;
   }
   function mark(button, on) {
-    const label = on ? "إزالة من إدارة المناقصات" : "إضافة إلى إدارة المناقصات";
+    const label = on ? "إزالة من تنظيم المناقصات" : "إضافة إلى تنظيم المناقصات";
     button.classList.toggle("is-favorited", on);
     button.setAttribute("aria-pressed", String(on));
     button.setAttribute("aria-label", label);
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const { reference } = JSON.parse(button.closest("[data-tender]").dataset.tender), on = !managed.has(reference);
     managed.set(reference, on);
     setTimeout(() => mark(button, on)); // after js/main.js has played the heart
-    window.TrsyatFeedback.toast(on ? "أُضيفت المنافسة إلى إدارة المناقصات." : "أُزيلت المنافسة من إدارة المناقصات.");
+    window.TrsyatFeedback.toast(on ? "أُضيفت المنافسة إلى تنظيم المناقصات." : "أُزيلت المنافسة من تنظيم المناقصات.");
   });
 
   /* The page starts with no activity chosen; what is saved stays while the prototype is open */

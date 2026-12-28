@@ -6,7 +6,7 @@
   "use strict";
   const page = document.querySelector(".sv-page[data-service]");
   if (!page) return;
-  const { current, has, PLANS, SERVICES, price } = window.TrsyatPlan, { ICON, paper } = window.TrsyatServices;
+  const { current, has, PLANS, SERVICES, price } = window.TrsyatPlan, { ICON, DOCS, paper } = window.TrsyatServices;
   const service = page.dataset.service, plan = SERVICES[service];
 
   /* ---------- Clips ----------
@@ -20,26 +20,35 @@
   const win = (title, body, side = "") => app(`<div class="sx-tabs">${TABS}</div><div class="sx-title"><b>${title}</b>${side ? `<span>${side}</span>` : ""}</div><div class="sx-in">${body}</div>`);
   const button = (text, cls, press, extra = "") => `<span class="sx-btn ${cls}" data-cls="press@${press}-${press + 0.25}${extra}">${text}</span>`;
   const file = (name, note, at, side = "") => `<div class="sx-file"${at === undefined ? "" : ` data-in="${at}"`}><i>PDF</i><span><b>${name}</b><small>${note}</small></span>${side}</div>`;
-  // the document reader: the page list beside the open page, which moves up so that all of it is seen
-  const READ = [["tech", 0, 1.8, 4.5], ["tech", 1, 4.5, 6.900], ["tech", 2, 6.900, 9.300], ["tech", 3, 9.300, 11.700], ["tech", 4, 11.700, 14.100], ["fin", 0, 14.100, 17.200]];
-  const rail = (doc, a, z) => `<div data-in="${a}" data-out="${z}">${READ.filter((p) => p[0] === doc).map(([d, i, from, to]) => `<span data-cls="sel@${from}-${to}">${paper(d, i)}</span>`).join("")}</div>`;
-  const review = (name) => ({ name, text: "عرض فني بخطة تنفيذ وفريق ومطابقة للاشتراطات، وعرض مالي بالأسعار والضريبة.", len: 20.5,
-    aim: [[0, ".sx-top"], [0.5, ".a1"], [2, ".sx-top"]],
-    html: `<div class="sx-fill" data-in="0" data-out="1.8">${win("الملفات النهائية", file("العرض الفني", "ملف PDF", undefined, button("استعراض", "a1", 1.3)) + file("العرض المالي", "ملف PDF", undefined, '<span class="sx-btn is-line">استعراض</span>'))}</div>
-      <div class="sx-fill" data-in="1.8" data-out="17.2">${app(`<div class="sx-docs"><span data-cls="sel@1.8-14.1">العرض الفني</span><span data-cls="sel@14.1">العرض المالي</span></div>
-        <div class="sx-read"><div class="sx-rail">${rail("tech", 1.8, 14.1)}${rail("fin", 14.1, 17.2)}</div><div class="sx-view">${READ.map(([d, i, a, z]) => `<div data-in="${a}" data-out="${z}"><div data-cls="zoom@${a + 0.9}">${paper(d, i)}</div></div>`).join("")}</div></div>`, "is-flush")}</div>
-      <div class="sx-fill" data-in="17.2">${app(`<div class="sx-final"><div><figure>${paper("tech", 0)}<figcaption>العرض الفني</figcaption></figure><figure>${paper("fin", 0)}<figcaption>العرض المالي</figcaption></figure></div><p data-in="17.9">${ICON.check}العرضان جاهزان للتقديم</p></div>`, "is-flush")}</div>` });
+  // sheets of different proposals: one comes forward, complete, with the one before it and the one after it behind
+  const SHOW = {
+    writer: { each: 2, pages: ["tech-1", "tech-19", "tech-9", "tech-18", "tech-11", "tech-13", "fin-6", "tech-24", "tech-87", "tech-25", "tech-88", "tech-4", "tech-16", "tech-113", "tech-89", "fin-5", "tech-110", "tech-89b", "tech-3", "tech-3b"] },
+    team: { each: 2, pages: ["fin-1", "tech-10", "tech-45", "tech-24", "tech-17", "fin-32", "tech-44", "tech-15", "tech-49", "tech-7", "fin-4", "tech-22", "tech-27", "tech-39", "tech-5", "tech-3", "tech-4"] }
+  };
+  const review = (name, kind) => {
+    const start = 1.8, each = SHOW[kind].each, order = SHOW[kind].pages.map((x) => {
+      const [doc, n] = x.split("-");
+      return [doc, DOCS[kind][doc].pages.findIndex((p) => String(p.n) === n)];
+    }), at = (k) => +(start + k * each).toFixed(1), end = at(order.length);
+    const sheets = order.map(([doc, i], k) => `<div data-cls="next@${at(k - 1)}-${at(k)},now@${at(k)}-${at(k + 1)},prev@${at(k + 1)}-${at(k + 2)},past@${at(k + 2)}${k ? "" : `-${at(order.length - 1)},next@${at(order.length - 1)}`}${k === order.length - 1 ? `,prev@${start}-${at(1)}` : ""}">${paper(kind, doc, i)}</div>`).join("");
+    const names = order.map(([doc, i], k) => `<p data-in="${at(k)}" data-out="${at(k + 1)}"><b>${DOCS[kind][doc].pages[i].name}</b><span>${DOCS[kind][doc].name}</span></p>`).join("");
+    return { name, text: "عرض فني بخطة تنفيذ وفريق ومطابقة للاشتراطات، وعرض مالي بالأسعار والضريبة.", len: end + 3.3,
+      aim: [[0, ".sx-top"], [0.5, ".a1"], [2, ".sx-top"]],
+      html: `<div class="sx-fill" data-in="0" data-out="${start}">${win("الملفات النهائية", file("العرض الفني", "ملف PDF", undefined, button("استعراض", "a1", 1.3)) + file("العرض المالي", "ملف PDF", undefined, '<span class="sx-btn is-line">استعراض</span>'))}</div>
+      <div class="sx-fill" data-in="${start}" data-out="${end}"><div class="sx-read"><div class="sx-deck">${sheets}</div>${names}</div></div>
+      <div class="sx-fill" data-in="${end}"><div class="sx-final"><div><figure>${paper(kind, "tech", 0)}<figcaption>العرض الفني</figcaption></figure><figure>${paper(kind, "fin", 0)}<figcaption>العرض المالي</figcaption></figure></div><p data-in="${end + 0.7}">${ICON.check}العرضان جاهزان للتقديم</p></div></div>` };
+  };
 
   /* The steps are captures of the platform itself, in images/clip (name-w: wide, name-n: phone).
      When one of these screens changes, capture it again at the same size (1366 x 845 and 400 x 520).
      POINT: where the pointer presses, in % of the picture: wide x, y, then phone x, y. */
-  const POINT = {"m-start": [9.7, 17.5, 50.0, 46.5], "m-add0": [50.0, 48.0, 50.0, 66.7], "m-add1": [32.0, 48.0, 9.0, 66.7], "m-add2": [60.0, 87.8, 73.8, 92.7], "m-board1": [76.7, 27.9, 14.0, 50.1], "m-board2": [52.4, 31.4, 73.8, 92.7], "m-board4": [28.0, 31.4, 73.8, 92.7], "m-open": [36.1, 71.7, 50.0, 51.9], "m-page": [79.2, 12.8, 40.4, 18.2], "w-start": [38.4, 49.3, 50.0, 73.7], "w-data0": [38.4, 52.5, 50.0, 69.5], "w-data1": [38.4, 62.8, 50.0, 86.2], "w-data2": [10.1, 72.5, 39.2, 75.7], "w-docs0": [38.4, 62.3, 50.0, 50.1], "w-docs1": [10.1, 77.7], "w-team0": [17.7, 43.1, 76.2, 61.3], "w-contracts": [11.5, 93.8, 39.2, 90.1], "w-chat1": [14.6, 80.6, 17.0, 93.4], "t-list": [8.4, 36.1, 80.0, 26.8], "t-new1": [32.0, 56.2, 9.0, 54.6], "t-new2": [40.3, 83.5, 83.8, 54.7], "t-new3": [60.0, 92.2, 73.8, 92.7], "t-team0": [9.3, 50.7, 50.0, 36.9], "t-team1": [60.0, 88.6, 73.8, 92.7], "t-cont0": [8.7, 50.7, 50.0, 31.5], "t-cont1": [60.0, 88.6, 73.8, 92.7], "n-edit": [10.4, 41.8, 50.0, 45.3], "n-fav0": [53.1, 14.4, 10.8, 20.9], "n-mail0": [24.2, 22.4, 10.0, 45.7], "n-pref0": [50.0, 33.9, 50.0, 67.8], "n-pref2": [64.0, 92.2, 73.8, 92.7], "n-start": [50.0, 90.3, 50.0, 84.2], "r-detail": [38.4, 57.3, 50.0, 49.9], "r-form0": [38.4, 38.1, 50.0, 60.2], "r-form1": [11.5, 46.2, 19.4, 73.3], "r-list1": [53.8, 50.4, 50.0, 58.1], "r-start": [60.2, 44.8, 50.0, 54.8]};
+  const POINT = {"m-start": [9.7, 17.5, 50.0, 46.5], "m-add0": [50.0, 48.0, 50.0, 66.7], "m-add1": [32.0, 48.0, 9.0, 66.7], "m-add2": [60.0, 87.8, 73.8, 92.7], "m-board1": [76.7, 27.9, 14.0, 50.1], "m-board2": [52.4, 31.4, 73.8, 92.7], "m-board4": [28.0, 31.4, 73.8, 92.7], "m-open": [36.1, 71.7, 50.0, 51.9], "m-page": [79.2, 12.8, 40.4, 18.2], "w-start": [38.4, 49.3, 50.0, 73.7], "w-data0": [38.4, 52.9, 50.0, 70.1], "w-data1": [38.4, 63.2, 50.0, 86.8], "w-data2": [10.1, 72.9, 39.2, 75.7], "w-docs0": [38.4, 62.3, 50.0, 50.1], "w-docs1": [10.1, 77.7], "w-team0": [17.7, 43.1, 76.2, 61.3], "w-contracts": [10.1, 93.8, 39.2, 90.1], "w-chat1": [14.6, 80.6, 17.0, 93.4], "t-list": [8.4, 36.1, 80.0, 26.6], "t-new1": [32.0, 56.2, 9.0, 54.6], "t-new2": [40.3, 83.5, 83.8, 54.7], "t-new3": [60.0, 92.2, 73.8, 92.7], "t-team0": [9.3, 50.7, 50.0, 36.9], "t-team1": [60.0, 88.6, 73.8, 92.7], "t-cont0": [8.7, 50.7, 50.0, 31.5], "t-cont1": [60.0, 88.6, 73.8, 92.7], "n-edit": [10.4, 41.9, 50.0, 45.3], "n-fav0": [53.1, 14.4, 10.8, 20.9], "n-mail0": [24.2, 22.4, 10.0, 45.7], "n-pref0": [50.0, 33.9, 50.0, 67.8], "n-pref2": [64.0, 92.2, 73.8, 92.7], "n-start": [50.0, 90.3, 50.0, 84.2], "r-detail": [38.4, 57.3, 50.0, 49.9], "r-form0": [38.4, 38.1, 50.0, 60.2], "r-form1": [11.5, 46.2, 19.4, 73.3], "r-list1": [53.8, 50.1, 50.0, 56.1], "r-start": [60.2, 44.8, 50.0, 54.8], "w-certs0": [38.4, 47.2, 50.0, 82.6], "w-certs1": [11.5, 93.8, 39.2, 90.1]};
   // parts: [closer to x%, y%, times, [[picture, from, to], ...]]
   const film = (name, text, len, parts) => ({ name, text, len,
     aim: parts.flatMap(([, , , shots]) => shots.map(([k, a]) => [a, POINT[k] ? `.at-${k}` : ".sx-top"])),
-    html: parts.map(([x, y, by, shots], i) => `<div class="sx-cam" data-in="${shots[0][1]}" data-out="${shots.at(-1)[2]}"><div style="--at:${x}% ${y}%;--by:${by}" data-cls="near@${shots[0][1] + (i ? 0 : 0.6)}">${shots.map(([k, from, to]) => {
+    html: parts.map(([x, y, by, shots], i) => `<div class="sx-cam" data-in="${shots[0][1]}" data-out="${shots.at(-1)[2] < len ? shots.at(-1)[2] : 999}"><div style="--at:${x}% ${y}%;--by:${by}" data-cls="near@${shots[0][1] + (i ? 0.35 : 0.6)}">${shots.map(([k, from, to]) => {
       const p = POINT[k];
-      return `<div class="sx-shot" data-in="${from}" data-out="${to}"><img alt="" data-shot="${k}">${p ? `<i class="at-${k}" style="--x:${p[0]}%;--y:${p[1]}%;--nx:${p[2] ?? -20}%;--ny:${p[3] ?? -20}%" data-cls="press@${(to - 0.4).toFixed(2)}-${(to - 0.1).toFixed(2)}"></i>` : ""}</div>`;
+      return `<div class="sx-shot" data-in="${from}" data-out="${to < len ? to : 999}"><img alt="" data-shot="${k}">${p ? `<i class="at-${k}" style="--x:${p[0]}%;--y:${p[1]}%;--nx:${p[2] ?? -20}%;--ny:${p[3] ?? -20}%" data-cls="press@${(to - 0.4).toFixed(2)}-${(to - 0.1).toFixed(2)}"></i>` : ""}</div>`;
     }).join("")}</div></div>`).join("") });
 
   const CLIPS = {
@@ -52,7 +61,7 @@
         [100, 10, 1.3, [["n-list0", 0, 4.4]]], [100, 90, 1.2, [["n-list1", 4.4, 8]]]]),
       film("يصلك بريد بالجديد", "تفعّل إشعارات البريد من تفضيلاتك، فتصلك المناقصات الجديدة المناسبة على بريدك.", 8.5, [
         [0, 25, 1.35, [["n-edit", 0, 2.2]]], [50, 12, 1.5, [["n-mail0", 2.2, 4.2], ["n-mail1", 4.2, 8.5]]]]),
-      film("تابع ما يهمك منها", "تضيف المناقصة إلى إدارة المناقصات بضغطة، وتكمل متابعتها هناك.", 10, [
+      film("تابع ما يهمك منها", "تضيف المناقصة إلى تنظيم المناقصات بضغطة، وتكمل متابعتها هناك.", 10, [
         [90, 15, 1.35, [["n-fav0", 0, 2.4]]], [55, 80, 1.1, [["n-fav1", 2.4, 5.4]]], [100, 15, 1.3, [["n-board", 5.4, 10]]]])
     ],
     manage: [
@@ -79,12 +88,12 @@
         [5, 50, 1.3, [["w-start", 0, 2]]],
         [5, 35, 1.35, [["w-data0", 2, 2.9], ["w-data1", 2.9, 4.2], ["w-data2", 4.2, 5.8]]],
         [5, 45, 1.35, [["w-docs0", 5.8, 8.2]]], [5, 60, 1.35, [["w-docs1", 8.2, 11]]]]),
-      film("أضف فريقك وعقودك", "تضيف أعضاء الفريق وعقودك السابقة لتظهر في العرض، ثم تضغط إنشاء العرض.", 10.5, [
-        [5, 30, 1.35, [["w-team0", 0, 1.8]]], [5, 40, 1.35, [["w-team1", 1.8, 4.6]]], [5, 60, 1.35, [["w-team2", 4.6, 7.2]]], [5, 95, 1.35, [["w-contracts", 7.2, 10.5]]]]),
+      film("أضف فريقك وعقودك وشهاداتك", "تضيف أعضاء الفريق والعقود السابقة، ثم شهادات شركتك وتراخيصها، وتضغط إنشاء العرض.", 14, [
+        [5, 30, 1.35, [["w-team0", 0, 1.8]]], [5, 40, 1.35, [["w-team1", 1.8, 4.6]]], [5, 60, 1.35, [["w-team2", 4.6, 7.2]]], [5, 95, 1.35, [["w-contracts", 7.2, 9.4]]], [5, 35, 1.35, [["w-certs0", 9.4, 11.4]]], [5, 95, 1.35, [["w-certs1", 11.4, 14]]]]),
       film("استلم عرضك وعدّله في المحادثة", "يجهّز الكاتب عرضك على مراحل، ثم تطلب أي تعديل ويصلك إصدار جديد من الملف.", 13, [
         [50, 40, 1.1, [["w-make", 0, 3.2]]],
         [8, 58, 1.4, [["w-chat0", 3.2, 5.6], ["w-chat1", 5.6, 7.8], ["w-chat2", 7.8, 9.2], ["w-chat3", 9.2, 13]]]]),
-      review("راجع العرض قبل التقديم")
+      review("راجع العرض قبل التقديم", "writer")
     ],
     team: [
       film("اطلب العرض", "تكتب الرقم المرجعي، وتتأكد من بيانات المناقصة، ثم ترسل الطلب.", 13, [
@@ -97,7 +106,7 @@
       film("أضف فريقك وعقودك", "تضيفهم من تفاصيل الطلب، ليظهروا في العرض ويثبتوا خبرتك.", 11, [
         [0, 45, 1.25, [["t-team0", 0, 2]]], [50, 50, 1.15, [["t-team1", 2, 5.4]]],
         [0, 45, 1.25, [["t-cont0", 5.4, 7.2]]], [50, 50, 1.15, [["t-cont1", 7.2, 11]]]]),
-      review("استلم العرضين وراجعهما")
+      review("استلم العرضين وراجعهما", "team")
     ]
   };
 
@@ -111,8 +120,8 @@
   };
   // what each plan includes; the service of this page comes first
   const INCLUDES = {
-    alerts: [["nominated", "مناقصات مرشحة لنشاطك", "من منصة اعتماد حسب نشاطك ومنطقتك"], ["manage", "إدارة المناقصات", "لوحة تتابع كل مناقصة من المعاينة حتى الترسية"], ["", "إشعارات بالبريد", "بكل مناقصة جديدة تناسبك"], ["", "تقارير الإشعارات", "تقارير دورية عن المنافسات المتاحة"]],
-    smart: [["writer", "كاتب العروض الذكي", "تنشئ عرضك وتعدّله في محادثة"], ["writer", "عرض فني وعرض مالي", "بصيغة PDF، من مستندات المنافسة وبيانات شركتك"], ["results", "نتائج المنافسات السابقة", "المتقدمون وأسعارهم وقيمة الترسية"], ["", "استشارات في المحادثة", "تسأل عن أي منافسة قبل التقديم"], ["", "كل ما في باقة الإشعارات", "الترشيحات والإشعارات وإدارة المناقصات"]],
+    alerts: [["nominated", "مناقصات مرشحة لنشاطك", "من منصة اعتماد حسب نشاطك ومنطقتك"], ["manage", "تنظيم المناقصات", "لوحة تتابع كل مناقصة من المعاينة حتى الترسية"], ["", "إشعارات بالبريد", "بكل مناقصة جديدة تناسبك"], ["", "تقارير الإشعارات", "تقارير دورية عن المنافسات المتاحة"]],
+    smart: [["writer", "كاتب العروض الذكي", "تنشئ عرضك وتعدّله في محادثة"], ["writer", "عرض فني وعرض مالي", "بصيغة PDF، من مستندات المنافسة وبيانات شركتك"], ["results", "نتائج المنافسات السابقة", "المتقدمون وأسعارهم وقيمة الترسية"], ["", "استشارات في المحادثة", "تسأل عن أي منافسة قبل التقديم"], ["", "كل ما في باقة الإشعارات", "الترشيحات والإشعارات وتنظيم المناقصات"]],
     full: [["team", "عرض فني وعرض مالي", "يعدّهما فريق ترسيات ويدققهما"], ["team", "مطابقة اشتراطات الكراسة", "لرفع فرص القبول الفني قبل التقديم"], ["team", "محادثة واجتماع مع المختص", "محادثة خاصة لكل مناقصة، وأنت تختار الموعد"], ["", "استشارة قبل شراء الكراسة", "نراجعها ونوضح مدى مناسبتها لك"], ["", "مدير حساب مخصص", "يتابع طلباتك وحسابك في منصة اعتماد"], ["", "كل ما في باقة ترسيات الذكية", "الكاتب الذكي والنتائج والترشيحات"]]
   };
 
@@ -130,8 +139,9 @@
     <div class="sv-body">
       <div class="sv-card sv-demo">
         <div class="sv-side"><h4>كيف تعمل الخدمة</h4><ol class="sv-steps">${clips.map((s, i) => `<li><button type="button" data-clip="${i}"><span class="sv-no ff-onest"><i>${i + 1}</i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></span><span><b>${s.name}</b><small>${s.text}</small></span></button></li>`).join("")}</ol></div>
-        <div class="sv-player"><div class="sv-screen"><div class="sv-stage" aria-hidden="true">${clips.map((s) => `<div class="sx">${s.html}</div>`).join("")}<span class="sx-cur"><i></i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="#fff" stroke-width="1.500"><path d="M5 2.500 19.500 13l-6.300 1 3.300 6.200-3 1.500-3.200-6.300L5 20Z"/></svg></span></div></div>
-          <div class="sv-controls"><button type="button" data-clip-play></button><div class="sv-track">${clips.map((s) => `<i style="flex:${s.len}"><u></u></i>`).join("")}<input type="range" min="0" step="0.1" value="0" aria-label="موضع الشرح"></div></div></div>
+        <div class="sv-player"><div class="sv-screen"><div class="sv-stage" aria-hidden="true">${clips.map((s) => `<div class="sx">${s.html}</div>`).join("")}<span class="sx-cur"><i></i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="#fff" stroke-width="1.500"><path d="M5 2.500 19.500 13l-6.300 1 3.300 6.200-3 1.500-3.200-6.300L5 20Z"/></svg></span></div><span class="sv-big" aria-hidden="true"></span></div>
+          <p class="sv-now" aria-hidden="true"></p>
+          <div class="sv-controls"><button type="button" class="sv-play" data-clip-play></button><div class="sv-track">${clips.map((s) => `<i style="flex:${s.len}"><u></u></i>`).join("")}<input type="range" min="0" step="0.1" value="0" aria-label="موضع الشرح"></div><span class="sv-count ff-onest" dir="ltr" aria-hidden="true"></span><button type="button" class="sv-size" data-clip-size></button></div></div>
       </div>
       <div class="sv-card"><h4>ما تشمله ${p.name}</h4><ul class="sv-list" style="--n:${list.length === 6 ? 3 : list.length}">${list.map(([k, n, t]) => `<li${k === service ? ' class="is-this"' : ""}>${ICON.check}<span><b>${n}</b><small>${t}</small></span></li>`).join("")}</ul>${service === "team" ? '<p class="sv-note">يحتاج الفريق 72 ساعة على الأقل قبل موعد التقديم.</p>' : ""}</div>
     </div>`;
@@ -140,7 +150,8 @@
   const $ = (s, r = intro) => r.querySelector(s), $$ = (s, r = intro) => [...r.querySelectorAll(s)];
   let at = 0;
   for (const s of clips) { s.at = at; at += s.len; }
-  const TOTAL = at, stage = $(".sv-stage"), cursor = $(".sx-cur"), scenes = $$(".sx"), seek = $("[type=range]"), playButton = $("[data-clip-play]"), bars = $$(".sv-track u");
+  const TOTAL = at, stage = $(".sv-stage"), cursor = $(".sx-cur"), scenes = $$(".sx"), seek = $("[type=range]"), playButton = $("[data-clip-play]"), bars = $$(".sv-track u"),
+    player = $(".sv-player"), big = $(".sv-big"), title = $(".sv-now"), count = $(".sv-count"), sizeButton = $("[data-clip-size]");
   $$("[data-type]").forEach((e) => (e.dataset.full = e.textContent));
   seek.max = TOTAL;
   let t = 0, playing = false, last = 0, scale = 1, used = false;
@@ -154,9 +165,13 @@
       const [a, d] = e.dataset.type.split(",").map(Number), full = e.dataset.full;
       e.textContent = full.slice(0, Math.round(full.length * Math.min(1, Math.max(0, (now - a) / d)))) || "\u00a0";
     }
-    for (const e of $$("[data-cls]", scene)) for (const rule of e.dataset.cls.split(",")) {
-      const [name, when] = rule.split("@"), [a, b = 999] = when.split("-").map(Number);
-      e.classList.toggle(name, now >= a && now < b);
+    for (const e of $$("[data-cls]", scene)) {
+      const on = {};   // a state can have more than one time
+      for (const rule of e.dataset.cls.split(",")) {
+        const [name, when] = rule.split("@"), [a, b = 999] = when.split("-").map(Number);
+        on[name] = on[name] || (now >= a && now < b);
+      }
+      for (const name in on) e.classList.toggle(name, on[name]);
     }
     const aim = s.aim.filter(([a]) => now >= a).pop(), target = aim && $(aim[1], scene), box = stage.getBoundingClientRect();
     cursor.classList.toggle("tap", Boolean($(".press", scene)?.offsetParent));
@@ -170,13 +185,19 @@
       b.classList.toggle("is-done", i < k || t >= TOTAL);
       b.style.setProperty("--done", i < k ? 1 : i > k ? 0 : now / s.len);
     });
+    if (title.textContent !== s.name) title.textContent = s.name;
+    count.textContent = `${k + 1} / ${clips.length}`;
     seek.value = t;
     bars.forEach((u, i) => (u.style.width = `${(i < k ? 1 : i > k ? 0 : Math.min(1, now / s.len)) * 100}%`));
     seek.setAttribute("aria-valuetext", s.name);
   }
   function drawButton() {
     const end = t >= TOTAL;
-    playButton.innerHTML = playing ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8.500 6v12M15.500 6v12"/></svg>' : ICON.play(18);
+    const again = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500L4.500 8.700"/><path d="M4.500 4v4.700h4.700"/></svg>';
+    player.classList.toggle("is-paused", !playing);
+    player.classList.toggle("is-end", end && !playing);
+    big.innerHTML = `<i>${end ? again : ICON.play(28)}</i>${end ? "<b>إعادة الشرح</b>" : ""}`;
+    playButton.innerHTML = playing ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8.500 6v12M15.500 6v12"/></svg>' : end ? again : ICON.play(18);
     playButton.setAttribute("aria-label", playing ? "إيقاف مؤقت" : end ? "إعادة الشرح" : "تشغيل الشرح");
   }
   function tick(now) {
@@ -199,6 +220,17 @@
     if (step) { used = true; t = clips[step.dataset.clip].at + 0.01; render(); play(true); }
     else if (e.target.closest("[data-clip-play], .sv-screen")) { used = true; play(!playing); }
   });
+  // larger view: the player covers the window, Escape brings it back
+  function size(on) {
+    player.classList.toggle("is-big", on);
+    document.documentElement.classList.toggle("sv-big-open", on);
+    sizeButton.setAttribute("aria-label", on ? "تصغير الشرح" : "تكبير الشرح");
+    sizeButton.title = on ? "تصغير الشرح" : "تكبير الشرح";
+    sizeButton.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${on ? "M20 9.500h-5.500V4M4 14.500h5.500V20" : "M14.500 4H20v5.500M9.500 20H4v-5.500"}"/><path opacity="0.5" d="${on ? "m14.500 9.500 6-6M9.500 14.500l-6 6" : "m20 4-6.500 6.500M4 20l6.500-6.500"}"/></svg>`;
+  }
+  sizeButton.addEventListener("click", () => size(!player.classList.contains("is-big")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && player.classList.contains("is-big")) { size(false); sizeButton.focus(); } });
+  size(false);
   seek.addEventListener("input", () => { used = true; t = +seek.value; render(); drawButton(); });
   new ResizeObserver(([e]) => {
     const w = e.contentRect.width;
@@ -226,7 +258,7 @@
       $("[data-sv-cta]").textContent = current() === "none" ? "اشترك في الباقة" : "ترقية الباقة";
       if (!intro.isConnected) page.before(intro);
       drawButton();
-    } else { play(false); intro.remove(); }
+    } else { play(false); size(false); intro.remove(); }
   }
   document.addEventListener("plan:changed", lock);
   lock();

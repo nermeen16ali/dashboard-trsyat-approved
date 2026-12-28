@@ -1,4 +1,4 @@
-/* Services by plan: what each plan opens, the three proposal buttons of a tender, the upgrade pop-up and the sample proposal.
+/* Services by plan: what each plan opens, the three proposal buttons of a tender, the upgrade pop-up and the proposal pages shown in the clips.
    Styles: css/services.css. The page of a service outside the plan is drawn by js/service-intro.js.
 
    Backend
@@ -38,25 +38,65 @@
   };
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  /* ---------- Sample proposal ----------
-     Pages of real Trsyat proposals, in images/proposals. The customer's name, logo, footer and tender details are cut out of each picture.
-     To add a page: cut the same details out, save it there and add a line here. "at" is the part the clip zooms into. */
+  /* ---------- Sample proposals ----------
+     Whole pages of real Trsyat proposals, in images/proposals: <service>-<document>-<page number>.webp (1600 x 1131).
+     The smart writer and the Trsyat team each show their own proposals. Blur every name, logo, tender detail and total
+     in the picture itself before it is saved there. n: the page number in its footer; a letter after it keeps two proposals apart. */
   const TENDER = "Maintenance and operation of alarm and firefighting systems";
   const DOCS = {
-    tech: { name: "Technical proposal", pages: [
-      { file: "schedule", name: "Detailed schedule", at: "100% 0%" },
-      { file: "wbs", name: "Work breakdown structure", at: "100% 0%" },
-      { file: "s-curve", name: "Planned progress curve", at: "100% 0%" },
-      { file: "integration", name: "Compatibility and integration", at: "100% 0%" },
-      { file: "compliance", name: "Compliance matrix for the tender requirements", at: "100% 0%" }
-    ] },
-    fin: { name: "Financial proposal", pages: [
-      { file: "prices", name: "Bill of quantities and prices", at: "100% 0%" }
-    ] }
+    writer: {
+      tech: { name: "Technical proposal", pages: [
+        { n: 19, name: "Detailed Gantt chart" },
+        { n: 1, name: "Proposal cover" },
+        { n: 9, name: "Executive summary" },
+        { n: 18, name: "Implementation schedule" },
+        { n: 11, name: "Work methodology" },
+        { n: 13, name: "Work breakdown structure" },
+        { n: 25, name: "Compliance matrix for the tender requirements" },
+        { n: 24, name: "Daily schedule" },
+        { n: 87, name: "Risk management plan" },
+        { n: 16, name: "Compatibility and integration" },
+        { n: 88, name: "Risk register" },
+        { n: 4, name: "Evaluation criteria matrix" },
+        { n: 113, name: "Quality management plan" },
+        { n: 89, name: "Penalty risk matrix" },
+        { n: 3, name: "Table of contents" },
+        { n: 110, name: "Communication plan" },
+        { n: "89b", name: "Compliance controls" },
+        { n: "3b", name: "Contents" }
+      ] },
+      fin: { name: "Financial proposal", pages: [
+        { n: 6, name: "Bill of quantities and prices" },
+        { n: 5, name: "Price submission letter" }
+      ] }
+    },
+    team: {
+      tech: { name: "Technical proposal", pages: [
+        { n: 45, name: "Detailed schedule" },
+        { n: 3, name: "Table of contents" },
+        { n: 4, name: "Technical proposal letter" },
+        { n: 17, name: "Work breakdown structure" },
+        { n: 49, name: "Planned progress curve" },
+        { n: 10, name: "Exterior facades" },
+        { n: 24, name: "Probability and impact matrix" },
+        { n: 44, name: "Phases and milestones" },
+        { n: 15, name: "Project management framework" },
+        { n: 7, name: "Our services and strengths" },
+        { n: 22, name: "Responsibility matrix (RACI)" },
+        { n: 27, name: "Execution methodology" },
+        { n: 39, name: "Quality control" },
+        { n: 5, name: "Compliance matrix" }
+      ] },
+      fin: { name: "Financial proposal", pages: [
+        { n: 1, name: "Financial proposal cover" },
+        { n: 4, name: "Financial proposal letter" },
+        { n: 32, name: "Bill of quantities and prices" }
+      ] }
+    }
   };
-  function paper(doc, i) {
-    const p = DOCS[doc].pages[i];
-    return `<div class="pd" style="--at:${p.at}"><img src="images/proposals/${p.file}.webp" alt="${DOCS[doc].name}: ${p.name}"></div>`;
+  function paper(kind, doc, i) {
+    const d = DOCS[kind][doc], p = d.pages[i];
+    return `<div class="pd"><img src="images/proposals/${kind}-${doc}-${p.n}.webp" width="1600" height="1131" alt="${d.name}: ${p.name}"></div>`;
   }
 
   /* ---------- Pop-ups ---------- */
@@ -85,20 +125,11 @@
     bootstrap.Modal.getInstance(now).hide();
   }
 
-  function sample(doc = "tech", i = 0) {
-    const el = modal("sampleProposalModal", "modal-lg"), pages = DOCS[doc].pages;
-    el.querySelector(".modal-content").innerHTML = `${head(el.id, "Proposal sample")}
-      <div class="modal-body sv-sample">${tabs([["tech", "Technical proposal"], ["fin", "Financial proposal"]], doc, "data-sv-doc")}<div class="sv-sheet">${paper(doc, i)}</div></div>
-      <div class="modal-footer sv-pager"><button type="button" class="t-btn t-btn--secondary t-btn--sm" data-sv-page="${i - 1}" ${i ? "" : "disabled"}>Previous</button><span role="status">Page ${i + 1} of ${pages.length}</span><button type="button" class="t-btn t-btn--secondary t-btn--sm" data-sv-page="${i + 1}" ${i < pages.length - 1 ? "" : "disabled"}>Next</button></div>`;
-    Object.assign(el.dataset, { doc, page: i });
-    if (!el.classList.contains("show")) open(el);
-  }
-
   const WAYS = {
     writer: { name: "Create a proposal with the smart generator", tab: "With the smart generator", page: "smart-proposal-generator-ltr.html",
       text: "You create your proposal yourself in a chat, and change it whenever you want.",
       points: ["Technical and financial proposals in PDF", "Built from the tender documents and your company details", "Ask for any change in the chat", "See past tender results and prices"] },
-    team: { name: "Proposals by the Trsyat team", tab: "By the Trsyat team", page: "proposals-consultations-ltr.html",
+    team: { name: "Tender Management by the Trsyat Team", tab: "By the Trsyat team", page: "proposals-consultations-ltr.html",
       text: "You send the tender, and Trsyat specialists create your proposal and follow up with you until delivery.",
       points: ["Technical and financial proposals prepared and checked by the team", "Proposal checked against the tender requirements", "A chat and a meeting with the specialist", "Consultation before buying the tender documents"],
       note: "The team needs at least 72 hours before the submission deadline." }
@@ -116,7 +147,6 @@
           <div class="sv-offer-head"><span class="sv-mark">${ICON[kind](24)}</span><div><h3>${w.name}</h3><p>${plan.name} <i></i> ${price(SERVICES[kind])}</p></div></div>
           <p class="sv-offer-text">${w.text}</p>
           <ul class="sv-points">${w.points.map((p) => `<li>${ICON.check}<span>${p}</span></li>`).join("")}</ul>
-          <button type="button" class="sv-peek" data-sv-sample><span class="sv-peek-docs">${paper("fin", 0)}${paper("tech", 0)}</span><span><b>Proposal sample</b><small>Browse the technical and financial proposals</small></span>${ICON.go(20)}</button>
           ${w.note ? `<p class="sv-offer-note">${w.note}</p>` : ""}
         </div>
       </div>
@@ -149,7 +179,7 @@
   customElements.define("proposal-ways", ProposalWays);
 
   document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-sv-up], [data-sv-way], [data-sv-write], [data-sv-sample], [data-sv-doc], [data-sv-page]");
+    const b = e.target.closest("[data-sv-up], [data-sv-way], [data-sv-write]");
     if (!b) return;
     const d = b.dataset;
     if (d.svUp) upgrade(d.svUp, tenderOf(b));
@@ -158,15 +188,9 @@
       const t = tenderOf(b);
       e.preventDefault();
       location.href = `${WAYS.writer.page}?${new URLSearchParams({ start: "government", referenceNumber: t.reference || "", tenderName: t.title || "" })}`;
-    } else if ("svSample" in d) sample();
-    else if (d.svDoc) sample(d.svDoc);
-    else {
-      const el = document.getElementById("sampleProposalModal"), to = Number(d.svPage), next = to > Number(el.dataset.page) ? 1 : -1;
-      sample(el.dataset.doc, to);
-      (el.querySelector(`[data-sv-page="${to + next}"]:not(:disabled)`) || el.querySelector("[data-sv-page]:not(:disabled)")).focus();
     }
   });
 
   window.TrsyatPlan = { current, has, PLANS, SERVICES, price };
-  window.TrsyatServices = { ICON, DOCS, paper, sample, upgrade, TENDER };
+  window.TrsyatServices = { ICON, DOCS, paper, upgrade, TENDER };
 })();

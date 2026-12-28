@@ -1,4 +1,4 @@
-/* Services by plan: what each plan opens, the three proposal buttons of a tender, the upgrade pop-up and the sample proposal.
+/* Services by plan: what each plan opens, the three proposal buttons of a tender, the upgrade pop-up and the proposal pages shown in the clips.
    Styles: css/services.css. The page of a service outside the plan is drawn by js/service-intro.js.
 
    Backend
@@ -38,25 +38,65 @@
   };
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-  /* ---------- Sample proposal ----------
-     Pages of real Trsyat proposals, in images/proposals. The customer's name, logo, footer and tender details are cut out of each picture.
-     To add a page: cut the same details out, save it there and add a line here. "at" is the part the clip zooms into. */
+  /* ---------- Sample proposals ----------
+     Whole pages of real Trsyat proposals, in images/proposals: <service>-<document>-<page number>.webp (1600 x 1131).
+     The smart writer and the Trsyat team each show their own proposals. Blur every name, logo, tender detail and total
+     in the picture itself before it is saved there. n: the page number in its footer; a letter after it keeps two proposals apart. */
   const TENDER = "صيانة وتشغيل أنظمة الإنذار ومكافحة الحريق";
   const DOCS = {
-    tech: { name: "العرض الفني", pages: [
-      { file: "schedule", name: "البرنامج الزمني التفصيلي", at: "100% 0%" },
-      { file: "wbs", name: "هيكل تجزئة العمل", at: "100% 0%" },
-      { file: "s-curve", name: "منحنى الإنجاز المخطط", at: "100% 0%" },
-      { file: "integration", name: "التوافق والربط والتكامل", at: "100% 0%" },
-      { file: "compliance", name: "مصفوفة الامتثال لمتطلبات الكراسة", at: "100% 0%" }
-    ] },
-    fin: { name: "العرض المالي", pages: [
-      { file: "prices", name: "جدول الكميات والأسعار", at: "100% 0%" }
-    ] }
+    writer: {
+      tech: { name: "العرض الفني", pages: [
+        { n: 19, name: "مخطط جانت التفصيلي" },
+        { n: 1, name: "غلاف العرض" },
+        { n: 9, name: "الملخص التنفيذي" },
+        { n: 18, name: "الجدول الزمني للتنفيذ" },
+        { n: 11, name: "منهجية إنجاز الأعمال" },
+        { n: 13, name: "هيكل تجزئة العمل" },
+        { n: 25, name: "مصفوفة الامتثال لمتطلبات الكراسة" },
+        { n: 24, name: "الخطة الزمنية اليومية" },
+        { n: 87, name: "خطة إدارة المخاطر" },
+        { n: 16, name: "التوافق والربط والتكامل" },
+        { n: 88, name: "سجل المخاطر" },
+        { n: 4, name: "مصفوفة الالتزام بمعايير التقييم" },
+        { n: 113, name: "خطة إدارة الجودة" },
+        { n: 89, name: "مصفوفة مخاطر الغرامات" },
+        { n: 3, name: "الفهرس" },
+        { n: 110, name: "خطة إدارة التواصل" },
+        { n: "89b", name: "ضوابط الامتثال" },
+        { n: "3b", name: "فهرس المحتويات" }
+      ] },
+      fin: { name: "العرض المالي", pages: [
+        { n: 6, name: "جدول الكميات والأسعار" },
+        { n: 5, name: "خطاب تقديم السعر" }
+      ] }
+    },
+    team: {
+      tech: { name: "العرض الفني", pages: [
+        { n: 45, name: "البرنامج الزمني التفصيلي" },
+        { n: 3, name: "الفهرس" },
+        { n: 4, name: "خطاب تقديم العرض الفني" },
+        { n: 17, name: "هيكل تجزئة العمل" },
+        { n: 49, name: "منحنى الإنجاز المخطط" },
+        { n: 10, name: "الواجهات الخارجية" },
+        { n: 24, name: "مصفوفة الاحتمال والأثر" },
+        { n: 44, name: "ملخص المراحل والمعالم" },
+        { n: 15, name: "إطار إدارة المشروع" },
+        { n: 7, name: "خدماتنا وما يميز تنفيذنا" },
+        { n: 22, name: "مصفوفة توزيع المسؤوليات" },
+        { n: 27, name: "منهجية التنفيذ" },
+        { n: 39, name: "ضبط الجودة" },
+        { n: 5, name: "مصفوفة الامتثال" }
+      ] },
+      fin: { name: "العرض المالي", pages: [
+        { n: 1, name: "غلاف العرض المالي" },
+        { n: 4, name: "خطاب تقديم العرض المالي" },
+        { n: 32, name: "جدول الكميات والأسعار" }
+      ] }
+    }
   };
-  function paper(doc, i) {
-    const p = DOCS[doc].pages[i];
-    return `<div class="pd" style="--at:${p.at}"><img src="images/proposals/${p.file}.webp" alt="${DOCS[doc].name}: ${p.name}"></div>`;
+  function paper(kind, doc, i) {
+    const d = DOCS[kind][doc], p = d.pages[i];
+    return `<div class="pd"><img src="images/proposals/${kind}-${doc}-${p.n}.webp" width="1600" height="1131" alt="${d.name}: ${p.name}"></div>`;
   }
 
   /* ---------- Pop-ups ---------- */
@@ -85,20 +125,11 @@
     bootstrap.Modal.getInstance(now).hide();
   }
 
-  function sample(doc = "tech", i = 0) {
-    const el = modal("sampleProposalModal", "modal-lg"), pages = DOCS[doc].pages;
-    el.querySelector(".modal-content").innerHTML = `${head(el.id, "نموذج من العرض")}
-      <div class="modal-body sv-sample">${tabs([["tech", "العرض الفني"], ["fin", "العرض المالي"]], doc, "data-sv-doc")}<div class="sv-sheet">${paper(doc, i)}</div></div>
-      <div class="modal-footer sv-pager"><button type="button" class="t-btn t-btn--secondary t-btn--sm" data-sv-page="${i - 1}" ${i ? "" : "disabled"}>السابقة</button><span role="status">صفحة ${i + 1} من ${pages.length}</span><button type="button" class="t-btn t-btn--secondary t-btn--sm" data-sv-page="${i + 1}" ${i < pages.length - 1 ? "" : "disabled"}>التالية</button></div>`;
-    Object.assign(el.dataset, { doc, page: i });
-    if (!el.classList.contains("show")) open(el);
-  }
-
   const WAYS = {
     writer: { name: "إنشاء العرض بالكاتب الذكي", tab: "بالكاتب الذكي", page: "smart-proposal-generator.html",
       text: "تنشئ عرضك بنفسك في محادثة، وتعدّله متى أردت.",
       points: ["عرض فني وعرض مالي بصيغة PDF", "يُبنى من كراسة المنافسة وبيانات شركتك", "تطلب أي تعديل في المحادثة", "تطّلع على نتائج المنافسات السابقة وأسعارها"] },
-    team: { name: "إنشاء العرض بواسطة فريق ترسيات", tab: "بواسطة فريق ترسيات", page: "proposals-consultations.html",
+    team: { name: "إدارة مناقصاتك بواسطة فريق ترسيات", tab: "بواسطة فريق ترسيات", page: "proposals-consultations.html",
       text: "ترسل المناقصة، ومختصو ترسيات ينشئون عرضك ويتابعون معك حتى التسليم.",
       points: ["عرض فني وعرض مالي يعدّهما الفريق ويدققهما", "مطابقة العرض مع اشتراطات الكراسة", "محادثة واجتماع مع المختص", "استشارة قبل شراء الكراسة"],
       note: "يحتاج الفريق 72 ساعة على الأقل قبل موعد التقديم." }
@@ -116,7 +147,6 @@
           <div class="sv-offer-head"><span class="sv-mark">${ICON[kind](24)}</span><div><h3>${w.name}</h3><p>${plan.name} <i></i> ${price(SERVICES[kind])}</p></div></div>
           <p class="sv-offer-text">${w.text}</p>
           <ul class="sv-points">${w.points.map((p) => `<li>${ICON.check}<span>${p}</span></li>`).join("")}</ul>
-          <button type="button" class="sv-peek" data-sv-sample><span class="sv-peek-docs">${paper("fin", 0)}${paper("tech", 0)}</span><span><b>نموذج من العرض</b><small>تصفّح العرض الفني والعرض المالي</small></span>${ICON.go(20)}</button>
           ${w.note ? `<p class="sv-offer-note">${w.note}</p>` : ""}
         </div>
       </div>
@@ -149,7 +179,7 @@
   customElements.define("proposal-ways", ProposalWays);
 
   document.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-sv-up], [data-sv-way], [data-sv-write], [data-sv-sample], [data-sv-doc], [data-sv-page]");
+    const b = e.target.closest("[data-sv-up], [data-sv-way], [data-sv-write]");
     if (!b) return;
     const d = b.dataset;
     if (d.svUp) upgrade(d.svUp, tenderOf(b));
@@ -158,15 +188,9 @@
       const t = tenderOf(b);
       e.preventDefault();
       location.href = `${WAYS.writer.page}?${new URLSearchParams({ start: "government", referenceNumber: t.reference || "", tenderName: t.title || "" })}`;
-    } else if ("svSample" in d) sample();
-    else if (d.svDoc) sample(d.svDoc);
-    else {
-      const el = document.getElementById("sampleProposalModal"), to = Number(d.svPage), next = to > Number(el.dataset.page) ? 1 : -1;
-      sample(el.dataset.doc, to);
-      (el.querySelector(`[data-sv-page="${to + next}"]:not(:disabled)`) || el.querySelector("[data-sv-page]:not(:disabled)")).focus();
     }
   });
 
   window.TrsyatPlan = { current, has, PLANS, SERVICES, price };
-  window.TrsyatServices = { ICON, DOCS, paper, sample, upgrade, TENDER };
+  window.TrsyatServices = { ICON, DOCS, paper, upgrade, TENDER };
 })();
