@@ -17,7 +17,7 @@
 
     function name(i) {
       modal.querySelector(".modal-title").textContent = T.titles[i];
-      submit.textContent = T.send[i];
+      submit.lastChild.textContent = T.send[i]; // after the icon
     }
     modes.forEach((button, i) => button.addEventListener("click", () => name(i)));
 

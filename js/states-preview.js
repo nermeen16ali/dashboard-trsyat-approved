@@ -44,9 +44,6 @@ window.addEventListener("load", () => {
         ["البداية", [
           ["الوضع الطبيعي", () => R.show("tr-welcome")],
           ["لا توجد طلبات سابقة", () => (R.show("tr-welcome"), wait(80).then(() => R.history("empty")))],
-          ["تعذر تحميل السجل", () => (R.show("tr-welcome"), wait(80).then(() => R.history("error")))],
-          ["الخدمة غير متاحة في الباقة", () => (R.show("tr-welcome"), R.notice("الخدمة غير متاحة في اشتراكك الساري. جدد الاشتراك أو اختر باقة تشمل نتائج المناقصات.", { action: { label: "عرض الباقات", href: "upgrade.html" } }))],
-          ["انتهت الجلسة", () => (R.show("tr-welcome"), R.notice("انتهت الجلسة أو لم يعد اشتراكك يتيح الخدمة. حدّث الصفحة وسجّل الدخول.", { action: { label: "تسجيل الدخول", href: "login.html" } }))],
         ]],
         ["البحث المباشر", [
           ["نموذج البحث", () => form("tr-search")],

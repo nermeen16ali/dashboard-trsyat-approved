@@ -17,7 +17,9 @@
   const home = $(".customer-dashboard[data-plan]"), isHome = Boolean($(".home-row"));
   const phone = matchMedia("(max-width: 600px)");
   const svg = (p, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${p}</svg>`;
-  const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>', DOWN = '<path d="m6 9 6 6 6-6"/>', X = '<path d="m6 6 12 12M18 6 6 18"/>', PLAY = '<path d="M8 5.500v13l10.500-6.500L8 5.500Z" fill="currentColor"/>', BACK = '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  const CHECK = '<path d="m5 12.5 4.5 4.5L19 7.5"/>', DOWN = '<path d="m6 9 6 6 6-6"/>', RETRY = '<path d="M20.500 12a8.500 8.500 0 1 1-2.500-6l2.500 2.500"/><path d="M20.500 3.500v5h-5"/>', LATER = '<circle cx="12" cy="12" r="9" opacity=".5"/><path d="M12 7.500V12l3 2"/>', X = '<path d="m6 6 12 12M18 6 6 18"/>', PLAY = '<path d="M8 5.500v13l10.500-6.500L8 5.500Z" fill="currentColor"/>', BACK = '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    // these two follow the reading direction
+    LEFTWARD = '<path d="M19 12H5M11 6l-6 6 6 6"/>', LTR = document.documentElement.dir === "ltr", FORWARD = LTR ? BACK : LEFTWARD, PREVIOUS = LTR ? LEFTWARD : BACK,
     BOOK = '<path d="M12 6.5C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500V20" opacity=".5"/>';
 
   // same check as the plan features in upgrade.html
@@ -128,10 +130,10 @@
         return `<li class="gs-step${done ? " is-done" : ""}${s.id === up.id ? " is-next" : ""}${on ? " is-open" : ""}">
           <button type="button" data-gs-step="${s.id}" aria-expanded="${on}"><span class="gs-no ff-onest">${done ? svg(CHECK, 14) : i + 1}</span><span>${s.title}${done ? `<span class="visually-hidden">${T.doneMark}</span>` : ""}</span>${svg(DOWN, 18)}</button>
           ${on ? `<div class="gs-more"><p>${s.text}</p>
-            <div class="gs-actions"><button type="button" class="t-btn ${done ? "t-btn--secondary" : "t-btn--primary"} t-btn--sm" data-gs-go="${s.id}">${done ? T.again : n || i ? T.go : T.start}</button>
+            <div class="gs-actions"><button type="button" class="t-btn ${done ? "t-btn--secondary" : "t-btn--primary"} t-btn--sm" data-gs-go="${s.id}">${done ? svg(RETRY, 16) + T.again : (n || i ? T.go : T.start) + svg(FORWARD, 16)}</button>
             <button type="button" class="t-btn t-btn--secondary t-btn--sm" data-gs-video="${s.film}">${svg(PLAY, 16)}${T.watch}</button></div></div>` : ""}</li>`;
       }).join("")}</ol>
-      <footer class="gs-foot"><a class="t-btn t-btn--strong t-btn--sm" href="${page("user-guide")}">${svg(BOOK, 16)}${T.guide}</a><button type="button" class="t-btn t-btn--quiet t-btn--sm" data-gs-do="hide">${T.skip}</button></footer>`;
+      <footer class="gs-foot"><a class="t-btn t-btn--strong t-btn--sm" href="${page("user-guide")}">${svg(BOOK, 16)}${T.guide}</a><button type="button" class="t-btn t-btn--quiet t-btn--sm" data-gs-do="hide">${svg(X, 16)}${T.skip}</button></footer>`;
   }
   const thumb = (v) => `<span class="gs-thumb"><img src="${v.image}" alt="">${svg(PLAY, 16)}</span>`;
   // the videos that follow each other: the stops, or the ones offered after them
@@ -144,14 +146,14 @@
         <div class="gs-video"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(v.youtube)}?autoplay=1&rel=0&enablejsapi=1" title="${T.frame}: ${v.title}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
         <h3>${v.title}</h3><p>${v.text}</p>
         ${after ? `<button type="button" class="gs-watch gs-watch--next" data-gs-video="${after.id}">${thumb(after)}<span><small>${T.nextVideo}</small>${after.title}</span></button>` : ""}
-        <a class="t-btn t-btn--primary t-btn--block" href="${page("user-guide")}">${T.goGuide}</a></div>`;
+        <a class="t-btn t-btn--primary t-btn--block" href="${page("user-guide")}">${svg(BOOK, 16)}${T.goGuide}</a></div>`;
   }
   function finished() {
     return `<div class="gs-body"><div class="gs-done">
       <span class="gs-done-mark">${svg(CHECK, 28)}</span><h3>${T.doneTitle}</h3><p>${T.doneText}</p>
       <ul class="gs-topics">${MORE[plan()].map(video).map((v) => `<li><button type="button" class="gs-watch" data-gs-video="${v.id}">${thumb(v)}<span>${v.title}</span></button></li>`).join("")}</ul>
-      <a class="t-btn t-btn--primary" href="${page("user-guide")}" data-gs-do="guide">${T.goGuide}</a>
-      <button type="button" class="t-btn t-btn--quiet" data-gs-do="hide">${T.later}</button></div></div>`;
+      <a class="t-btn t-btn--primary" href="${page("user-guide")}" data-gs-do="guide">${svg(BOOK, 16)}${T.goGuide}</a>
+      <button type="button" class="t-btn t-btn--quiet" data-gs-do="hide">${svg(LATER, 16)}${T.later}</button></div></div>`;
   }
   // "Start here" on the guide page shows the same progress
   function drawGuidePage(list, n, up) {
@@ -249,8 +251,8 @@
     light(at, `<p class="gs-tip-count">${T.count(i + 1, list.length)}</p><h3>${s.title}</h3>
       ${film ? `<div class="gs-video"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(s.youtube)}?autoplay=1&rel=0&enablejsapi=1" title="${T.frame}: ${s.title}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>` : ""}<p>${s.text}</p>
       <button type="button" class="gs-film" data-gs-film="${film ? "" : s.id}">${film ? svg(X, 16) : svg(PLAY, 16)}<span>${film ? T.hideVideo : T.watch}</span></button>
-      <div class="gs-tip-foot is-tour">${i ? `<button type="button" class="t-btn t-btn--secondary t-btn--sm" data-gs-go="${list[i - 1].id}">${T.previous}</button>` : ""}
-      <button type="button" class="t-btn t-btn--primary t-btn--sm" data-gs-next="${s.id}">${after ? T.nextIs(after.short) : T.end}</button></div>`, reopen);
+      <div class="gs-tip-foot is-tour">${i ? `<button type="button" class="t-btn t-btn--secondary t-btn--sm" data-gs-go="${list[i - 1].id}">${svg(PREVIOUS, 16)}${T.previous}</button>` : ""}
+      <button type="button" class="t-btn t-btn--primary t-btn--sm" data-gs-next="${s.id}">${after ? T.nextIs(after.short) + svg(FORWARD, 16) : svg(CHECK, 16) + T.end}</button></div>`, reopen);
     playing = null;
     if (film) playing = video(s.film);
   }
@@ -278,7 +280,7 @@
     state.small = true;
     toggle(false);
     light($(`.top-navbar a[href="${page("user-guide")}"]`), `<h3>${T.here}</h3><p>${T.hereText}</p>
-      <div class="gs-tip-foot"><button type="button" class="t-btn t-btn--primary t-btn--sm" data-gs-do="dark">${T.ok}</button><a class="t-btn t-btn--secondary t-btn--sm" href="${page("user-guide")}">${T.openGuide}</a></div>`);
+      <div class="gs-tip-foot"><button type="button" class="t-btn t-btn--primary t-btn--sm" data-gs-do="dark">${svg(CHECK, 16)}${T.ok}</button><a class="t-btn t-btn--secondary t-btn--sm" href="${page("user-guide")}">${svg(BOOK, 16)}${T.openGuide}</a></div>`);
   }
 
   const DO = {

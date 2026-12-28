@@ -32,7 +32,7 @@
     const row = values[0].closest(".cn-pref"), none = !groups.length;
     row.classList.toggle("cn-pref--missing", none);
     values[0].textContent = none ? "Not specified" : groups.map((g) => g.main).join(", ");
-    row.querySelector(".cn-pref-fix").textContent = none ? "Set now" : "Edit";
+    row.querySelector(".cn-pref-fix span").textContent = none ? "Set now" : "Edit";
     if (none && warning) values[0].prepend(warning, " ");
     values[1].textContent = document.querySelector('[name="RecommendationMode"]:checked').closest("label").querySelector("strong").textContent;
     values[2].textContent = document.querySelector('[type="checkbox"][name="EmailNotificationsEnabled"]').checked ? "On" : "Paused";

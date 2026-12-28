@@ -512,17 +512,22 @@ proposal-ways.is-bar {
 .sv-big i {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
+  width: 48px;
+  height: 48px;
+  border: 3px solid #fff;
   border-radius: 50%;
-  background: #fff;
-  color: var(--primary-secondary);
-  box-shadow: 0 8px 24px rgba(12, 32, 48, 0.24);
-  transition: transform 0.2s ease;
+  background: var(--primary-base-color);
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+.sv-big i svg {
+  width: 20px;
+  height: 20px;
 }
 
 .sv-screen:hover .sv-big i {
-  transform: scale(1.06);
+  background: var(--primary-color);
 }
 
 .sv-big b {
@@ -1634,4 +1639,144 @@ proposal-ways.is-bar {
   .sx-deck > div {
     transition: none;
   }
+}
+
+/* ---------- 6. Loading screen on the way to the smart writer ---------- */
+.sv-moving {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #e9f3f4; /* same as the smart writer button */
+  animation: sv-moving-in 0.2s ease both;
+}
+
+.sv-moving-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.sv-moving-page {
+  position: relative;
+  margin-bottom: 28px;
+  color: var(--primary-base-color);
+}
+
+.sv-moving-page .is-sheet {
+  fill: #fff;
+  stroke: #c3dadd;
+}
+
+.sv-moving-page .is-sheet + .is-sheet {
+  fill: #dbebed;
+  stroke: #c3dadd;
+}
+
+.sv-moving-page .is-line {
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  animation: sv-moving-write 1.6s ease-in-out infinite both;
+}
+
+[dir="ltr"] .sv-moving-page .is-line {
+  animation-name: sv-moving-write-ltr;
+}
+
+.sv-moving-page .is-line:nth-of-type(4) {
+  animation-delay: 0.25s;
+}
+
+.sv-moving-page .is-line:nth-of-type(5) {
+  animation-delay: 0.5s;
+}
+
+.sv-moving-page > i {
+  position: absolute;
+  inset-block-end: -10px;
+  inset-inline-end: -14px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 3px solid #e9f3f4;
+  border-radius: 14px;
+  background: var(--primary-base-color);
+  color: #fff;
+}
+
+.sv-moving h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--primary-secondary);
+}
+
+.sv-moving p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-gray-color);
+}
+
+.sv-moving b {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--primary-secondary);
+}
+
+.sv-moving-bar {
+  width: 200px;
+  height: 4px;
+  margin-top: 24px;
+  border-radius: 4px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.sv-moving-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary-base-color);
+  animation: sv-moving-bar 1.6s ease-out both;
+}
+
+@keyframes sv-moving-in {
+  from { opacity: 0; }
+}
+
+@keyframes sv-moving-write {
+  0% { stroke-dashoffset: 1; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes sv-moving-write-ltr {
+  0% { stroke-dashoffset: -1; }
+  55%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes sv-moving-bar {
+  from { width: 0; }
+  to { width: 92%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-moving,
+  .sv-moving-page .is-line {
+    animation: none;
+  }
+}
+
+/* the smart writer opened from a tender */
+.spg-direct #spgViewLanding {
+  display: none;
 }

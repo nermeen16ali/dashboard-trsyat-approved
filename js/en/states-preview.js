@@ -44,9 +44,6 @@ window.addEventListener("load", () => {
         ["Start", [
           ["Normal state", () => R.show("tr-welcome")],
           ["No recent searches", () => (R.show("tr-welcome"), wait(80).then(() => R.history("empty")))],
-          ["History did not load", () => (R.show("tr-welcome"), wait(80).then(() => R.history("error")))],
-          ["Not in the plan", () => (R.show("tr-welcome"), R.notice("This service is not in your active subscription. Renew it, or choose a plan that includes tender results.", { action: { label: "View plans", href: "upgrade-ltr.html" } }))],
-          ["Session ended", () => (R.show("tr-welcome"), R.notice("Your session ended, or your subscription no longer includes this service. Refresh the page and log in.", { action: { label: "Log in", href: "login-ltr.html" } }))],
         ]],
         ["Direct search", [
           ["Search form", () => form("tr-search")],

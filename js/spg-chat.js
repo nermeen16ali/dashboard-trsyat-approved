@@ -1,4 +1,4 @@
-/* Smart proposal generator: chat page. A conversation with the assistant; the answers come from the backend.
+/* Smart proposal generator: chat page. The answers come from the backend.
  *
  * EVENTS (on #spgViewReady, they bubble to document)
  *   spg:chat-send      { message, files: File[], replacesFrom }  replacesFrom = index of the edited message, or null
@@ -53,6 +53,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const small = window.matchMedia("(max-width: 991.98px)");
   const visible = () => !root.classList.contains("d-none");
   const emit = (name, detail = {}) => root.dispatchEvent(new CustomEvent("spg:chat-" + name, { bubbles: true, detail }));
+  // icons of the notice above the message box
+  const SEND = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.500 3.500 14 20.500l-3.800-6.700L3.500 10l17-6.500Z"/><path opacity="0.5" d="m10.200 13.800 4-4"/></svg>';
+  const CHART = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.500 14.500A9 9 0 1 1 9.500 3.500"/><path d="M13.500 3a7.500 7.500 0 0 1 7.500 7.500h-7.500V3Z"/></svg>', MORE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3.500 7 1.500 1.500L8 5.500M3.500 16.500 5 18l3-3"/><path opacity="0.5" d="M12 7h8.500M12 16.500h8.500"/></svg>';
   const make = (tag, props = {}, ...children) => {
     const el = Object.assign(document.createElement(tag), props);
     el.append(...children);
@@ -528,8 +531,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (busy || msg.querySelector(".spc-edit")) return;
     const bubble = msg.querySelector(".spc-bubble"), acts = msg.querySelector(".spc-acts");
     const area = make("textarea", { value: bubble.textContent, rows: 1 });
-    const cancel = make("button", { type: "button", className: "t-btn t-btn--secondary t-btn--sm", textContent: T.cancel });
-    const save = make("button", { type: "button", className: "t-btn t-btn--primary t-btn--sm", textContent: T.send });
+    const cancel = make("button", { type: "button", className: "t-btn t-btn--secondary t-btn--sm", innerHTML: X });
+    cancel.append(T.cancel);
+    const save = make("button", { type: "button", className: "t-btn t-btn--primary t-btn--sm", innerHTML: SEND });
+    save.append(T.send);
     const box = make("div", { className: "spc-edit" }, area, make("div", {}, cancel, save));
     const close = () => {
       box.remove();
@@ -603,7 +608,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const parts = [line];
     if (action) {
-      const button = make("button", { type: "button", className: "spc-link", textContent: action });
+      const button = make("button", { type: "button", className: "spc-link", innerHTML: action === T.seeUsage ? CHART : MORE });
+      button.append(action);
       button.addEventListener("click", onAction);
       parts.push(button);
     }

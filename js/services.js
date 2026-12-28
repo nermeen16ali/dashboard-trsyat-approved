@@ -186,10 +186,31 @@
     else if (d.svWay) upgrade(d.svWay);
     else if ("svWrite" in d) { // the generator opens with this tender filled in
       const t = tenderOf(b);
+      const url = `${WAYS.writer.page}?${new URLSearchParams({ start: "government", referenceNumber: t.reference || "", tenderName: t.title || "" })}`;
+      if (e.ctrlKey || e.metaKey || e.shiftKey) { b.href = url; return; } // a new tab needs no loading screen
       e.preventDefault();
-      location.href = `${WAYS.writer.page}?${new URLSearchParams({ start: "government", referenceNumber: t.reference || "", tenderName: t.title || "" })}`;
+      moving(t);
+      setTimeout(() => { location.href = url; }, 1600);
     }
   });
+
+  /* ---------- Loading screen on the way to the smart writer ---------- */
+  function moving(tender) {
+    if (document.querySelector(".sv-moving")) return;
+    const el = document.createElement("div");
+    el.className = "sv-moving";
+    el.setAttribute("role", "status");
+    document.body.append(el);
+    el.innerHTML = `<div class="sv-moving-box">
+        <span class="sv-moving-page"><svg width="72" height="84" viewBox="0 0 72 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="is-sheet" d="M12 2h34l24 24v46a10 10 0 0 1-10 10H12A10 10 0 0 1 2 72V12A10 10 0 0 1 12 2Z"/><path class="is-sheet" d="M46 2v14a10 10 0 0 0 10 10h14"/><path class="is-line" pathLength="1" d="M56 40H16"/><path class="is-line" pathLength="1" d="M56 52H16"/><path class="is-line" pathLength="1" d="M56 64H32"/></svg><i>${ICON.writer(22)}</i></span>
+        <h2>ننقلك إلى كاتب العروض الذكي</h2>
+        <p>نجهّز لك بيانات المناقصة لتبدأ عرضك مباشرة.</p>
+        ${tender.title ? `<b>${esc(tender.title)}</b>` : ""}
+        <span class="sv-moving-bar" aria-hidden="true"><i></i></span>
+      </div>`;
+  }
+  // coming back with the browser's back button must not show the loading screen again
+  window.addEventListener("pageshow", (e) => { if (e.persisted) document.querySelector(".sv-moving")?.remove(); });
 
   window.TrsyatPlan = { current, has, PLANS, SERVICES, price };
   window.TrsyatServices = { ICON, DOCS, paper, upgrade, TENDER };

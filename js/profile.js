@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const src = picked || (removed.checked ? "" : photo);
     img.hidden = !src;
     if (src) img.src = src;
-    remove.textContent = removed.checked ? remove.dataset.restore : REMOVE;
+    remove.lastChild.textContent = removed.checked ? remove.dataset.restore : REMOVE;
     remove.hidden = !src && !removed.checked;
   }
   file.addEventListener("change", () => {

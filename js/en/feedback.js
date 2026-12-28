@@ -103,6 +103,7 @@
       button.className = `t-btn t-btn--${upgrade ? "upgrade" : "secondary"} t-btn--sm`;
       button.textContent = action.label;
       if (upgrade) button.insertAdjacentHTML("afterbegin", UPGRADE);
+      if (/login/.test(action.href || "")) button.insertAdjacentHTML("afterbegin", '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.41667 6.3C7.675 3.3 9.21667 2.075 12.5917 2.075H12.7C16.425 2.075 17.9167 3.56667 17.9167 7.29167V12.725C17.9167 16.45 16.425 17.9417 12.7 17.9417H12.5917C9.24167 17.9417 7.7 16.7333 7.425 13.7833" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M1.66667 10H12.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5417 7.20833L13.3333 10L10.5417 12.7917" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
       if (action.retry) button.insertAdjacentHTML("afterbegin", RELOAD);
       if (action.onClick) button.addEventListener("click", action.onClick);
       el.append(button);

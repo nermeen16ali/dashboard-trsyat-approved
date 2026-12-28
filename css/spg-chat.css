@@ -1,5 +1,5 @@
 /* =====================================================================
-   Smart proposal generator: chat page (a conversation with the assistant, dashboard colours)
+   Smart proposal generator: chat page (dashboard colours)
    Markup: #spgViewReady in smart-proposal-generator(-ltr).html
    Script: js/spg-chat.js
    ===================================================================== */
@@ -792,6 +792,9 @@ body.spc-open .spg-root {
 
 .spc-link {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 4px 0;
   border: 0;
   background: transparent;

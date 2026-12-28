@@ -154,8 +154,8 @@
         : "سيتم حذف هذا العنصر ولا يمكن التراجع عن هذه العملية.",
       iconHtml: SPG_SWAL_DELETE_ICON_HTML,
       showCancelButton: true,
-      confirmButtonText: spgIsEn() ? "Delete" : "حذف",
-      cancelButtonText: spgIsEn() ? "Cancel" : "إلغاء",
+      confirmButtonText: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.500 9.500l.6 8.700C6.200 19.900 6.900 21 9 21h6c2.100 0 2.800-1.100 2.900-2.800l.6-8.700" fill="currentColor" fill-opacity="0.14"/><path d="M4 6.500c5.300-.6 10.700-.6 16 0M9 6l.3-1.600C9.500 3.500 9.900 3 11 3h2c1.100 0 1.500.5 1.700 1.400L15 6"/><path d="M9.700 12.500h4.600M10.500 16.500h3" opacity="0.55"/></svg>${spgIsEn() ? "Delete" : "حذف"}`,
+      cancelButtonText: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>${spgIsEn() ? "Cancel" : "إلغاء"}`,
       focusCancel: true,
       reverseButtons: !spgIsEn(),
       dir: spgUiDir(),
@@ -199,6 +199,7 @@
   }
 
   function startWizard(proposalType) {
+    document.documentElement.classList.remove("spg-direct");
     wizardStep = 1;
     setView("wizard");
 
@@ -288,21 +289,7 @@
         stroke-linecap="round"
         stroke-linejoin="round"></path>
     </svg>`
-      : `<svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none">
-      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165"
-        stroke="#fff"
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"></path>
-      <path opacity="0.4"
-        d="M17.583 10.5H3.55801"
-        stroke="#fff"
-        stroke-width="1.5"
-        stroke-miterlimit="10"
-        stroke-linecap="round"
-        stroke-linejoin="round"></path>
-    </svg>`;
+      : `<svg width="21" height="21" viewBox="0 0 20 20" fill="none" aria-hidden="true" style="color:#fff"><path d="M8.5 15.6 3.4 10.5l5.1-5.1M17.6 10.5h-14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
     if (nextBtn) {
       const label =
@@ -2847,6 +2834,10 @@
 
       if (numberInput && params.get("referenceNumber") && !numberInput.value) {
         numberInput.value = params.get("referenceNumber");
+      }
+      if (params.get("referenceNumber")) { // the line above the fields says they are already filled
+        document.querySelector("[data-spg-by-hand]").classList.add("d-none");
+        document.querySelector("[data-spg-filled]").classList.remove("d-none");
       }
 
       startWizard(startType);

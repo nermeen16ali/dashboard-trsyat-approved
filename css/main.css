@@ -11259,6 +11259,9 @@ html[dir="rtl"] .cd-quota-action:hover svg {
 }
 
 .cn-pref-fix {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 13px;
   font-weight: 500;
   color: var(--primary-color);
@@ -15011,6 +15014,7 @@ html[dir="ltr"] .upg-terms ul { padding: 0 20px 18px 40px; }
 .upg-coupon label { font-size: 13px; color: #b4c4cb; margin-bottom: 8px; display: block; }
 .upg-coupon-row { display: flex; gap: 8px; }
 .upg-coupon-row input { flex: 1; min-width: 0; height: 44px; border-radius: 12px; border: 1px solid #4b626e; background: transparent; color: #fff; padding: 0 14px; font-size: 14px; }
+.upg-coupon-row button, [data-coupon-remove] { display: inline-flex; align-items: center; gap: 6px; }
 .upg-coupon-row button { height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid #7f959f; background: transparent; color: #fff; font-size: 14px; }
 .upg-coupon-row button:hover { background: #1b3444; }
 .upg-coupon-err { font-size: 13px; color: #ffb4a8; margin-top: 8px; line-height: 1.6; }
@@ -17334,7 +17338,17 @@ html[dir="ltr"] .form-select.form-control {
   color: #ffb4a8;
 }
 
+.customer-inbox-read-all,
+#cancel-voice-recording {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .pf-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 44px;
   padding: 0;
   border: 0;
