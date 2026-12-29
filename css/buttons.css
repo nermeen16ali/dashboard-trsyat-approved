@@ -392,3 +392,48 @@ a.icon-container.gray-outline-btn:focus-visible {
   height: 22px;
   object-fit: contain;
 }
+
+/* ---------- Phones: buttons that sit alone on a line go to the end side (left in Arabic, right in English) ---------- */
+@media (max-width: 767.98px) {
+  .cd-quota-hero-actions,
+  .cn-search-form.search-filter-bar,
+  .d-flex:has(> .customer-inbox-read-all) {
+    justify-content: flex-end !important;
+  }
+
+  .cd-quota-hero > .cd-quota-hero-actions {
+    width: 100%;
+  }
+
+  /* this row is reversed on phones, so its start is the end side */
+  .pf-hero .pf-photo {
+    justify-content: flex-start;
+  }
+
+  .ug-help > .t-btn,
+  .d-flex > .form-select + .t-btn {
+    margin-inline-start: auto;
+  }
+
+  nav.d-md-flex > .t-btn {
+    display: flex;
+    width: fit-content;
+    margin-inline-start: auto;
+  }
+
+  .gs-tip > p:has(> .t-btn) {
+    text-align: end;
+  }
+
+  /* a status badge beside the Etimad link: both go to the end side together */
+  .d-flex:has(> .tender-status, > .request-status-badge, > .sm-ele):has(> .t-btn--etimad, > .etimad-badge),
+  .d-flex:has(> .tender-status):has(> .nominated-actions) {
+    width: 100%;
+    justify-content: flex-end !important;
+  }
+
+  .nominated-actions.nominated-actions:has(> .t-btn--etimad:only-child) {
+    display: flex !important;
+    width: auto;
+  }
+}

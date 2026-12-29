@@ -1,7 +1,7 @@
 /* ============================
    Onest Font
    ============================ */
-@import url("https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap");
+@import url("onest.css");
 
 /* ============================
    Expo Arabic Custom Font
@@ -18182,4 +18182,47 @@ html[dir="ltr"] .sign-right .branding-icon-con {
 
 .gs-tip-foot.is-tour .t-btn {
   max-width: 100%;
+}
+
+/* ---------- Table cards on phones ---------- */
+@media (max-width: 767.98px) {
+  /* "View more" goes under the description, at the end side, inside the white box */
+  .competition-table.competition-table tr > td > .d-flex:has(> .ellipse-text + a) {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .competition-table.competition-table tr > td > .d-flex > .ellipse-text:has(+ a) {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .competition-table.competition-table tr > td > .d-flex > .ellipse-text + a {
+    align-self: flex-end;
+    margin: 0;
+  }
+
+  /* text beside an icon wraps inside its own column */
+  .competition-table.competition-table tr > td:not(:first-of-type, :last-of-type) .d-flex > span:not(.sm-logo) {
+    white-space: normal;
+  }
+
+  /* requests: the type and the status share one line, each in its own column */
+  .competition-table.competition-table.competition-table.competition-table tr > td:is([data-label="نوع الطلب"], [data-label="Request type"]) {
+    grid-area: 5 / 1 / auto / 2 !important;
+  }
+
+  .competition-table.competition-table.competition-table.competition-table tr > td:is([data-label="حالة الطلب"], [data-label="Request status"]) {
+    grid-area: 5 / 2 / auto / -1 !important;
+    justify-content: flex-start;
+  }
+}
+
+/* the three buttons of a file card stay inside it on the narrowest phones */
+@media (max-width: 359.98px) {
+  #spgDocumentsTableBody .gap-12 {
+    gap: 4px !important;
+  }
 }

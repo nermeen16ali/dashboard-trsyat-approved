@@ -9,7 +9,7 @@
  */
 document.addEventListener("DOMContentLoaded", () => {
   const en = document.documentElement.lang.startsWith("en");
-  const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/";
+  const PDFJS = "assets/vendor/pdfjs-dist-3.11.174/build/";
   const T = en
     ? { close: "Close", download: "Download", loading: "Opening the file…", pages: (n) => `${n} ${n === 1 ? "page" : "pages"}`, page: (i, n) => `Page ${i} of ${n}`,
         type: "This file type cannot be shown here", typeText: "Download it to open it on your device.", failed: "The file could not be opened", failedText: "Download it to open it on your device, or upload it again." }

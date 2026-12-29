@@ -735,6 +735,32 @@
     height: 36px;
   }
 
+  /* the working hours take the full line, below the name and its status */
+  .sup-reach .pf-card:first-child .pf-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 2px 8px;
+    width: 100%;
+  }
+
+  .sup-reach .pf-card:first-child .pf-head > div {
+    display: contents;
+  }
+
+  .sup-reach .pf-card:first-child .pf-icon {
+    grid-row: 1 / span 2;
+  }
+
+  .sup-reach .pf-card:first-child p {
+    grid-area: 2 / 2 / auto / -1;
+  }
+
+  .sup-reach .pf-card:first-child .request-status-badge {
+    grid-area: 1 / 3;
+    align-self: center;
+    white-space: nowrap;
+  }
+
   .sup-reach a {
     font-size: 14px;
   }
@@ -786,5 +812,12 @@
   .sup-faq,
   .sup-faq summary > svg {
     transition: none;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .sup-reach .pf-card:first-child .request-status-badge {
+    padding-inline: 8px;
+    font-size: 11px;
   }
 }
