@@ -32,7 +32,7 @@
     }), at = (k) => +(start + k * each).toFixed(1), end = at(order.length);
     const sheets = order.map(([doc, i], k) => `<div data-cls="next@${at(k - 1)}-${at(k)},now@${at(k)}-${at(k + 1)},prev@${at(k + 1)}-${at(k + 2)},past@${at(k + 2)}${k ? "" : `-${at(order.length - 1)},next@${at(order.length - 1)}`}${k === order.length - 1 ? `,prev@${start}-${at(1)}` : ""}">${paper(kind, doc, i)}</div>`).join("");
     const names = order.map(([doc, i], k) => `<p data-in="${at(k)}" data-out="${at(k + 1)}"><b>${DOCS[kind][doc].pages[i].name}</b><span>${DOCS[kind][doc].name}</span></p>`).join("");
-    return { name, text: "A technical proposal with the execution plan, team and compliance, and a financial proposal with prices and tax.", len: end + 3.3,
+    return { name, text: "Check the execution plan, the team and the compliance in the technical proposal, and the prices and tax in the financial proposal.", len: end + 3.3,
       aim: [[0, ".sx-top"], [0.5, ".a1"], [2, ".sx-top"]],
       html: `<div class="sx-fill" data-in="0" data-out="${start}">${win("Final Files", file("Technical proposal", "PDF file", undefined, button("Preview", "a1", 1.3)) + file("Financial proposal", "PDF file", undefined, '<span class="sx-btn is-line">Preview</span>'))}</div>
       <div class="sx-fill" data-in="${start}" data-out="${end}"><div class="sx-read"><div class="sx-deck">${sheets}</div>${names}</div></div>
@@ -53,15 +53,15 @@
 
   const CLIPS = {
     nominated: [
-      film("Set your company’s activity", "Choose your activities, regions and keywords once, and change them whenever you want.", 11.5, [
+      film("Set your establishment’s activities", "Set your establishment’s activities, regions and keywords once, and change them whenever you want.", 11.5, [
         [50, 95, 1.25, [["n-start", 0, 2]]],
         [50, 25, 1.45, [["n-pref0", 2, 3.8], ["n-pref1", 3.8, 5.8]]], [50, 100, 1.3, [["n-pref2", 5.8, 8.4]]],
         [70, 60, 1.1, [["n-saved", 8.4, 11.5]]]]),
-      film("Suitable tenders reach you", "We nominate tenders from Etimad that match your activity, with the time left to submit.", 8, [
+      film("Tenders nominated for your establishment reach you", "We nominate tenders from Etimad that match your preferences, with the time left to submit.", 8, [
         [100, 10, 1.3, [["n-list0", 0, 4.4]]], [100, 90, 1.2, [["n-list1", 4.4, 8]]]]),
-      film("Get new tenders by email", "Turn on email notifications in your preferences, and new tenders that suit you reach your inbox.", 8.5, [
+      film("Get notified of new tenders", "Turn on email notifications in your preferences, and new tenders that suit you reach your inbox.", 8.5, [
         [0, 25, 1.35, [["n-edit", 0, 2.2]]], [50, 12, 1.5, [["n-mail0", 2.2, 4.2], ["n-mail1", 4.2, 8.5]]]]),
-      film("Follow the ones that matter to you", "Add the tender to the tender organizer with one tap, and follow it there.", 10, [
+      film("Follow the tenders that matter to you", "Add the tenders that matter to you to your follow-up list, and follow their stages with ease.", 10, [
         [90, 15, 1.35, [["n-fav0", 0, 2.4]]], [55, 80, 1.1, [["n-fav1", 2.4, 5.4]]], [100, 15, 1.3, [["n-board", 5.4, 10]]]])
     ],
     manage: [
@@ -78,9 +78,9 @@
       film("Search past tenders", "Search by tender name, entity or activity, and see the value of each award.", 11.5, [
         [25, 45, 1.3, [["r-start", 0, 2]]], [10, 25, 1.4, [["r-form0", 2, 3.4], ["r-form1", 3.4, 5.6]]],
         [10, 100, 1.3, [["r-list0", 5.6, 11.5]]]]),
-      film("See who bid, and for how much", "Names and prices of the bidders, and who won the award.", 11, [
+      film("See the bidders, the value of their proposals and the winning establishment", "You find this data on the tender details page.", 11, [
         [15, 60, 1.25, [["r-list1", 0, 2.2]]], [10, 25, 1.35, [["r-detail", 2.2, 5]]], [10, 60, 1.4, [["r-bids", 5, 11]]]]),
-      film("Price your proposal with confidence", "Compare the average value, the bidders’ prices and the award value before you set yours.", 10, [
+      film("Set your prices with more clarity", "Compare past proposal prices and award values before you set the value of your proposal.", 10, [
         [10, 50, 1.4, [["r-stats", 0, 4.6]]], [10, 45, 1.35, [["r-awards", 4.6, 10]]]])
     ],
     writer: [
@@ -88,12 +88,12 @@
         [5, 50, 1.3, [["w-start", 0, 2]]],
         [5, 35, 1.35, [["w-data0", 2, 2.9], ["w-data1", 2.9, 4.2], ["w-data2", 4.2, 5.8]]],
         [5, 45, 1.35, [["w-docs0", 5.8, 8.2]]], [5, 60, 1.35, [["w-docs1", 8.2, 11]]]]),
-      film("Add your team, contracts and certificates", "Add team members and past contracts, then your company certificates and licences, and select Generate proposal.", 14, [
+      film("Add your team, contracts and certificates", "Add team members and past contracts, then your establishment’s certificates and licences, and select Generate proposal.", 14, [
         [5, 30, 1.35, [["w-team0", 0, 1.8]]], [5, 40, 1.35, [["w-team1", 1.8, 4.6]]], [5, 60, 1.35, [["w-team2", 4.6, 7.2]]], [5, 95, 1.35, [["w-contracts", 7.2, 9.4]]], [5, 35, 1.35, [["w-certs0", 9.4, 11.4]]], [5, 95, 1.35, [["w-certs1", 11.4, 14]]]]),
-      film("Receive your proposal and edit it in chat", "The generator prepares your proposal in stages. Then you ask for any change and get a new version of the file.", 13, [
+      film("Receive your proposal and edit it in chat", "The Smart Proposal Generator prepares your proposal in stages. Ask for the changes you need, and receive an updated version of the file.", 13, [
         [50, 40, 1.1, [["w-make", 0, 3.2]]],
         [8, 58, 1.4, [["w-chat0", 3.2, 5.6], ["w-chat1", 5.6, 7.8], ["w-chat2", 7.8, 9.2], ["w-chat3", 9.2, 13]]]]),
-      review("Review the proposal before you submit", "writer")
+      review("Review your proposal before you submit it", "writer")
     ],
     team: [
       film("Request the proposal", "Enter the reference number, check the tender details, then send the request.", 13, [
@@ -112,17 +112,21 @@
 
   /* ---------- Words ---------- */
   const COPY = {
-    nominated: { title: "Tenders that suit your activity, as soon as they come out", text: "Set your activity once. We nominate matching tenders from Etimad and notify you about new ones." },
+    nominated: { title: "Tenders nominated for your establishment, as soon as they come out", text: "Set your establishment’s activities, and get notified of tenders published on Etimad that match your interests." },
     manage: { title: "All your tenders on one board", text: "Add the tender by its reference number and follow it from review to award." },
-    results: { title: "Know past tender prices before you submit your proposal", text: "Search the results and see the bidders, their prices and the award value." },
-    writer: { title: "Create your technical and financial proposal yourself", text: "Enter the tender number and upload its documents. The smart generator prepares your proposal for you to review and edit in a chat." },
-    team: { title: "The Trsyat team creates your technical and financial proposal", text: "You send the tender, and Trsyat specialists create your proposal and follow up with you until delivery." }
+    results: { title: "See past tender prices before you submit your proposal", text: "See competitors’ proposals and past award values to make more competitive decisions." },
+    writer: { title: "Prepare your technical and financial proposal yourself", text: "Enter the tender reference number and upload its documents. The Smart Proposal Generator prepares your proposal, then you review it and edit it in the chat." },
+    team: { title: "The Trsyat team prepares your technical and financial proposal", text: "A specialized team prepares your technical and financial proposals and gives you consultations." }
+  };
+    const OFFER = {
+    nominated: "Available from the Notifications Plan", manage: "Available from the Notifications Plan", results: "Available from the Trsyat Smart Plan",
+    writer: "Available in the Trsyat Smart Plan", team: "Available in the Trsyat Comprehensive Plan"
   };
   // what each plan includes; the service of this page comes first
   const INCLUDES = {
-    alerts: [["nominated", "Tenders nominated for your activity", "From Etimad, by your activity and region"], ["manage", "Tender Organizer", "A board that follows each tender from review to award"], ["", "Email notifications", "For every new tender that suits you"], ["", "Notification reports", "Regular reports on available tenders"]],
-    smart: [["writer", "Smart Proposal Generator", "Create your proposal and edit it in a chat"], ["writer", "Technical and financial proposals", "In PDF, from the tender documents and your company details"], ["results", "Past tender results", "Bidders, their prices and the award value"], ["", "Consultations in chat", "Ask about any tender before you submit"], ["", "Everything in the Notifications Plan", "Nominations, notifications and the tender organizer"]],
-    full: [["team", "Technical and financial proposals", "Prepared and checked by the Trsyat team"], ["team", "Checked against the tender requirements", "To raise the chance of technical acceptance before you submit"], ["team", "A chat and a meeting with the specialist", "A private chat for each tender, at the time you choose"], ["", "Consultation before buying the tender documents", "We review it and explain how well it suits you"], ["", "A dedicated account manager", "Follows your requests and your Etimad account"], ["", "Tender results and everything in the Notifications Plan", "Bidders' prices and award values, nominations and the tender organizer"]]
+    alerts: [["nominated", "Nominated Tenders", "Nominations from Etimad by your establishment’s activities and preferences."], ["manage", "Tender Organizer", "Follow the stages of your tenders from review to award."], ["", "Email notifications", "Notifications of new tenders that suit your activity."], ["", "Tender reports", "Regular reports on available tenders."]],
+    smart: [["writer", "Smart Proposal Generator", "Prepare your proposal yourself with Trsyat’s smart tools."], ["writer", "Technical and financial proposal preparation", "In PDF, based on the tender documents and your establishment’s details."], ["results", "Past tender results", "See the bidders, the value of their proposals and the award values."], ["", "Smart consultations", "Ask about the tender and its requirements before you submit."], ["", "All the features of the Notifications Plan", "Nominations, notifications and the tender organizer"]],
+    full: [["team", "Technical and financial proposals", "Prepared and checked by the Trsyat team"], ["team", "Checked against the tender requirements", "To raise the chance of technical acceptance before you submit"], ["team", "A chat and a meeting with the specialist", "A private chat for each tender, at the time you choose"], ["", "Consultation before buying the tender documents", "We review it and explain how well it suits you"], ["", "A dedicated account manager", "Follows your requests and your Etimad account"], ["", "Tender results and all the features of the Notifications Plan", "Bidders' prices and award values, nominations and the tender organizer"]]
   };
 
   /* ---------- Page ---------- */
@@ -133,17 +137,17 @@
   intro.setAttribute("aria-labelledby", "svTitle");
   intro.innerHTML = `
     <header class="cd-quota-hero sv-hero">
-      <div class="sv-hero-text"><p class="sv-plan"><b>In the ${p.name}</b><span>${price(plan)}</span></p><h3 class="cd-quota-title" id="svTitle">${c.title}</h3><p class="cd-quota-sub">${c.text}</p></div>
-      <div class="cd-quota-hero-actions"><a href="upgrade-ltr.html" class="t-btn t-btn--on-dark"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="3.333" width="6.250" height="13.333" rx="2"/><g opacity=".5"><rect x="11.250" y="3.333" width="6.250" height="13.333" rx="2"/></g><path d="M4.800 7h1.650M4.800 10h1.650"/><path opacity=".5" d="M13.550 7h1.650M13.550 10h1.650M13.550 13h1.650"/></svg>Compare plans</a><a href="${p.link}" class="t-btn t-btn--upgrade">${ICON.upgrade(20)}<span data-sv-cta></span></a></div>
+      <div class="sv-hero-text"><p class="sv-plan"><b>${OFFER[service]}</b><span${service === "writer" ? ' data-plans="none alerts smart"' : ""}>${service === "writer" ? price(plan, true) : price(plan)}</span></p><h3 class="cd-quota-title" id="svTitle">${c.title}</h3><p class="cd-quota-sub">${c.text}</p></div>
+      <div class="cd-quota-hero-actions"><a href="upgrade-ltr.html" class="t-btn t-btn--on-dark"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="3.333" width="6.250" height="13.333" rx="2"/><g opacity=".5"><rect x="11.250" y="3.333" width="6.250" height="13.333" rx="2"/></g><path d="M4.800 7h1.650M4.800 10h1.650"/><path opacity=".5" d="M13.550 7h1.650M13.550 10h1.650M13.550 13h1.650"/></svg>Compare plans</a><a href="${p.link}" class="t-btn t-btn--upgrade"${service === "writer" ? ' data-plans="none alerts smart"' : ""}>${ICON.upgrade(20)}<span data-sv-cta></span></a></div>
     </header>
     <div class="sv-body">
       <div class="sv-card sv-demo">
-        <div class="sv-side"><h4>How the service works</h4><ol class="sv-steps">${clips.map((s, i) => `<li><button type="button" data-clip="${i}"><span class="sv-no ff-onest"><i>${i + 1}</i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></span><span><b>${s.name}</b><small>${s.text}</small></span></button></li>`).join("")}</ol></div>
+        <div class="sv-side"><h4>How does the service work?</h4><ol class="sv-steps">${clips.map((s, i) => `<li><button type="button" data-clip="${i}"><span class="sv-no ff-onest"><i>${i + 1}</i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></span><span><b>${s.name}</b><small>${s.text}</small></span></button></li>`).join("")}</ol></div>
         <div class="sv-player"><div class="sv-screen"><div class="sv-stage" aria-hidden="true">${clips.map((s) => `<div class="sx">${s.html}</div>`).join("")}<span class="sx-cur"><i></i><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="#fff" stroke-width="1.500"><path d="M5 2.500 19.500 13l-6.300 1 3.300 6.200-3 1.500-3.200-6.300L5 20Z"/></svg></span></div><span class="sv-big" aria-hidden="true"></span></div>
           <p class="sv-now" aria-hidden="true"></p>
           <div class="sv-controls"><button type="button" class="sv-play" data-clip-play></button><div class="sv-track">${clips.map((s) => `<i style="flex:${s.len}"><u></u></i>`).join("")}<input type="range" min="0" step="0.1" value="0" aria-label="Position in the video"></div><span class="sv-count ff-onest" dir="ltr" aria-hidden="true"></span><button type="button" class="sv-size" data-clip-size></button></div></div>
       </div>
-      <div class="sv-card"><h4>Included in the ${p.name}</h4><ul class="sv-list" style="--n:${list.length === 6 ? 3 : list.length}">${list.map(([k, n, t]) => `<li${k === service ? ' class="is-this"' : ""}>${ICON.check}<span><b>${n}</b><small>${t}</small></span></li>`).join("")}</ul>${service === "team" ? '<p class="sv-note">The team needs at least 72 hours before the submission deadline.</p>' : ""}</div>
+      <div class="sv-card"><h4>Features of the ${p.name}</h4><ul class="sv-list" style="--n:${list.length === 6 ? 3 : list.length}">${list.map(([k, n, t]) => `<li${k === service ? ' class="is-this"' : ""}>${ICON.check}<span><b>${n}</b><small>${t}</small></span></li>`).join("")}</ul>${service === "team" ? '<p class="sv-note">To send a new request, at least 72 hours must be left before the tender closes.</p>' : service === "writer" ? `<p class="sv-note" data-plans="none alerts smart">Would you rather have a specialized team prepare your proposals? <a class="colored fw-medium" href="${PLANS.full.link}">Discover the Trsyat Comprehensive Plan.</a></p>` : ""}</div>
     </div>`;
 
   /* ---------- Player ---------- */

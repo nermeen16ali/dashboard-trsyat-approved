@@ -12,9 +12,10 @@
   const RANK = { none: 0, alerts: 1, smart: 2, full: 3 };
   const PLANS = {
     alerts: { name: "باقة الإشعارات", from: "125", link: "upgrade.html?package=notif" },
-    smart: { name: "باقة ترسيات الذكية", from: "708", link: "upgrade.html?package=smart" },
+    smart: { name: "باقة ترسيات الذكية", from: "708", yearly: "8,490", link: "upgrade.html?package=smart" },
     full: { name: "باقة ترسيات الشاملة", from: "", link: "upgrade.html?package=shamel" }
   };
+    // from: the price for each month of the yearly subscription; yearly: its one payment
   // the plan that sells each service
   const SERVICES = { nominated: "alerts", manage: "alerts", results: "smart", writer: "smart", team: "full" };
   // the services each plan opens. The smart writer is in the smart plan only; the comprehensive plan does not include it
@@ -25,8 +26,8 @@
   };
   const has = (service) => OPENS[current()].includes(service);
   // the button that leads to the plan of a locked service: moving from the comprehensive plan to the smart one is not an upgrade
-  const cta = (service) => (current() === "none" ? "اشترك في الباقة" : RANK[current()] > RANK[SERVICES[service]] ? "عرض الباقة الذكية" : "ترقية الباقة");
-  const price = (plan) => (PLANS[plan].from ? `تبدأ من <bdi class="ff-inter">${PLANS[plan].from}</bdi> ريال شهريًا` : "السعر حسب احتياج شركتك");
+  const cta = (service) => (current() === "none" ? "اشترك في الباقة" : RANK[current()] > RANK[SERVICES[service]] ? "عرض باقة ترسيات الذكية" : "ترقية الباقة");
+  const price = (plan, yearly = false) => (PLANS[plan].from ? `ابتداءً من <bdi class="ff-inter">${PLANS[plan].from}</bdi> ⃁ شهريًا${yearly && PLANS[plan].yearly ? ` عند الاشتراك السنوي، بدفعة واحدة قدرها <bdi class="ff-inter">${PLANS[plan].yearly}</bdi> ⃁.` : ""}` : "السعر حسب احتياج منشأتك");
 
   /* ---------- Icons ---------- */
   const line = (paths, size = 22, box = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 ${box} ${box}" fill="none" stroke="currentColor" stroke-width="${box === 24 ? 1.6 : 1.4}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
@@ -131,22 +132,23 @@
   }
 
   const WAYS = {
-    writer: { name: "إنشاء العرض بالكاتب الذكي", tab: "بالكاتب الذكي", page: "smart-proposal-generator.html",
-      text: "تنشئ عرضك بنفسك في محادثة، وتعدّله متى أردت.",
-      points: ["عرض فني وعرض مالي بصيغة PDF", "يُبنى من كراسة المنافسة وبيانات شركتك", "تطلب أي تعديل في المحادثة", "تطّلع على نتائج المنافسات السابقة وأسعارها"] },
+    writer: { name: "إعداد العرض باستخدام كاتب العروض الذكي", tab: "باستخدام كاتب العروض الذكي", page: "smart-proposal-generator.html",
+      text: "أعدّ عرضك بنفسك باستخدام أدوات ترسيات الذكية.",
+      points: ["عرض فني وعرض مالي بصيغة PDF", "بناءً على مستندات المناقصة وبيانات منشأتك", "اطلب تعديل عرضك عبر المحادثة، واستلم إصدارًا محدّثًا منه", "نتائج المناقصات السابقة وأسعارها"] },
     team: { name: "إدارة مناقصاتك بواسطة فريق ترسيات", tab: "بواسطة فريق ترسيات", page: "proposals-consultations.html",
-      text: "ترسل المناقصة، ومختصو ترسيات ينشئون عرضك ويتابعون معك حتى التسليم.",
+      text: "فريق متخصص يتولى إعداد عروضك الفنية والمالية ويقدّم لك الاستشارات.",
       points: ["عرض فني وعرض مالي يعدّهما الفريق ويدققهما", "مطابقة العرض مع اشتراطات الكراسة", "محادثة واجتماع مع المختص", "استشارة قبل شراء الكراسة"],
-      note: "يحتاج الفريق 72 ساعة على الأقل قبل موعد التقديم." }
+      note: "لتقديم طلب جديد، يجب أن يكون الوقت المتبقي على إغلاق المناقصة 72 ساعة على الأقل." }
   };
   let asked = {};
   function upgrade(kind, tender = asked.tender) {
     asked = { kind, tender };
     const el = modal("serviceUpgradeModal", ""), w = WAYS[kind], plan = PLANS[SERVICES[kind]];
     const days = tender?.deadline ? Math.ceil((new Date(tender.deadline) - Date.now()) / 864e5) : 0;
-    el.querySelector(".modal-content").innerHTML = `${head(el.id, "إنشاء العرض")}
+    el.querySelector(".modal-content").innerHTML = `${head(el.id, "إعداد العرض")}
+
       <div class="modal-body">
-        ${tender?.title ? `<div class="sv-tender"><b>${esc(tender.title)}</b><span>${esc(tender.agency)}${days > 0 ? ` <i></i> متبقٍّ ${days} ${days > 10 ? "يومًا" : "أيام"}` : ""}</span></div>` : ""}
+        ${tender?.title ? `<div class="sv-tender"><b>${esc(tender.title)}</b><span>${esc(tender.agency)}${days > 0 ? ` <i></i> المتبقي: ${days === 1 ? "يوم واحد" : days === 2 ? "يومان" : `${days} ${days % 100 > 10 || days % 100 < 3 ? "يومًا" : "أيام"}`}` : ""}</span></div>` : ""}
         ${has("writer") || has("team") ? "" : tabs(Object.entries(WAYS).map(([k, x]) => [k, x.tab]), kind, "data-sv-way")}
         <div class="sv-offer">
           <div class="sv-offer-head"><span class="sv-mark">${ICON[kind](24)}</span><div><h3>${w.name}</h3><p>${plan.name} <i></i> ${price(SERVICES[kind])}</p></div></div>
@@ -171,19 +173,20 @@
     // one box with a row for each way. The way that the plan opens comes first, and a locked one opens the upgrade pop-up
     draw() {
       const { writerLeft, teamLeft, teamTotal } = document.body.dataset;
-      const NAME = { writer: "إنشاء العرض بالكاتب الذكي", team: "إنشاء العرض بواسطة فريق ترسيات" };
+      const NAME = { writer: "إعداد العرض باستخدام كاتب العروض الذكي", team: "إعداد العرض بواسطة فريق ترسيات" };
       const note = (kind) => {
-        if (!has(kind)) return `ضمن ${PLANS[SERVICES[kind]].name}`;
+        if (!has(kind)) return `${kind === "writer" ? "متاح" : "متاحة"} ضمن ${PLANS[SERVICES[kind]].name}`;
         const left = kind === "writer" ? writerLeft : teamLeft, total = teamTotal;
         if (!left || (kind === "team" && !total)) return "ضمن باقتك";
-        return kind === "writer" ? `متبقٍّ ${left}% من رصيدك` : `متبقٍّ ${left} من ${total} عروض`;
+        return kind === "writer" ? `المتبقي من رصيدك: ${left}%` : `الطلبات المتبقية: ${left} من ${total}`;
       };
       const inside = (kind, end) => `<span class="pw-icon">${ICON[kind](22)}</span><span class="pw-text"><b>${NAME[kind]}</b><small>${note(kind)}</small></span>${end}`;
       const row = (kind) => {
         if (!has(kind)) return `<button type="button" class="pw-row is-locked" data-sv-up="${kind}">${inside(kind, `<span class="pw-end">${ICON.lock(20)}</span><span class="visually-hidden">خارج باقتك الحالية</span>`)}</button>`;
         if (kind === "writer") return `<a class="pw-row" href="${WAYS.writer.page}?start=government" data-sv-write>${inside(kind, `<span class="pw-end">${ICON.go(20)}</span>`)}</a>`;
         const ask = (type, look, text) => `<button type="button" class="t-btn t-btn--sm ${look}" data-bs-toggle="modal" data-bs-target="${this.dataset.request}" data-proposal-type="${type}">${text}</button>`;
-        return `<div class="pw-team"><div class="pw-row is-team">${inside(kind, "")}</div><div class="pw-actions">${ask("proposal", "t-btn--strong", "إنشاء العرض")}${ask("consultation", "t-btn--secondary", "استشارة فريقنا")}</div></div>`;
+        return `<div class="pw-team"><div class="pw-row is-team">${inside(kind, "")}</div><div class="pw-actions">${ask("proposal", "t-btn--strong", "طلب إعداد عرض")}
+${ask("consultation", "t-btn--secondary", "طلب استشارة")}</div></div>`;
       };
       const kinds = has("team") ? ["team", "writer"] : ["writer", "team"];
       this.innerHTML = `<p class="pw-title">إعداد العرض</p><div class="pw-box">${kinds.map(row).join("")}</div>`;

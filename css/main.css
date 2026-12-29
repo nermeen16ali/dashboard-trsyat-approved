@@ -34,6 +34,13 @@
   font-style: normal;
 }
 
+/* The Saudi riyal symbol (U+20C1). It has one glyph, so all other text keeps its own font. */
+@font-face {
+  font-family: "Riyal";
+  src: url("../font/riyal.woff2") format("woff2");
+  unicode-range: U+20C1;
+}
+
 *,
 h1,
 h2,
@@ -65,7 +72,7 @@ ol {
   --text-color: #121212;
   --primary-color: #397d86;
   --primary-base-color: #6bafb8;
-  --font-secondary: "Onest", sans-serif;
+  --font-secondary: "Riyal", "Onest", sans-serif;
 }
 
 /* Default global usage */
@@ -82,12 +89,12 @@ body:not(.sign-page) {
 
 html[dir="rtl"] body {
   direction: rtl;
-  font-family: "Expo Arabic", "Cairo", sans-serif;
+  font-family: "Riyal", "Expo Arabic", "Cairo", sans-serif;
 }
 
 html[dir="ltr"] body {
   direction: ltr;
-  font-family: "Onest", sans-serif;
+  font-family: "Riyal", "Onest", sans-serif;
 }
 
 button {
@@ -1719,11 +1726,11 @@ button:focus:not(:focus-visible) {
 }
 
 .ff-onest {
-  font-family: "Onest", sans-serif;
+  font-family: "Riyal", "Onest", sans-serif;
 }
 
 .ff-inter {
-  font-family: "Inter", sans-serif;
+  font-family: "Riyal", "Inter", sans-serif;
 }
 
 .black-text {
@@ -2399,7 +2406,7 @@ span.flatpickr-weekday {
 
 /* Font override for charts if needed */
 .card-title {
-  font-family: "Tajawal", sans-serif;
+  font-family: "Riyal", "Tajawal", sans-serif;
   font-weight: 700;
   color: #333;
 }
@@ -6065,7 +6072,7 @@ html[dir="rtl"] .wrapped-dropdown .dropdown .dropdown-menu {
 }
 
 html[dir="rtl"] .coming-soon-text {
-  font-family: "Expo Arabic", sans-serif;
+  font-family: "Riyal", "Expo Arabic", sans-serif;
 }
 
 /* Video Guide Popup */
@@ -14772,7 +14779,7 @@ a.summary-card.cd-stat-card:hover::after {
 /* ===== Usage balance: design fixes ===== */
 .tkn-btn-strong { background-color: var(--primary-color); color: var(--white-color); }
 .tkn-btn-strong:hover { background-color: #2f6b73; color: var(--white-color); }
-.tkn-btn-price { font-family: Inter, sans-serif; opacity: .8; padding-inline-start: 8px; margin-inline-start: 2px; border-inline-start: 1px solid currentColor; line-height: 1; }
+.tkn-btn-price { font-family: "Riyal", Inter, sans-serif; opacity: .8; padding-inline-start: 8px; margin-inline-start: 2px; border-inline-start: 1px solid currentColor; line-height: 1; }
 .tkn-extra-foot .t-btn { width: 100%; justify-content: center; }
 
 .tkn-wait {
@@ -15838,7 +15845,7 @@ p[data-tr-date-error]::before,
   border: 0;
   background: none;
   color: #b3261e;
-  font-family: "Expo Arabic", sans-serif;
+  font-family: "Riyal", "Expo Arabic", sans-serif;
   font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -17981,4 +17988,193 @@ html[dir="ltr"] .sign-right .branding-icon-con {
   .navbar .t-btn--upgrade {
     flex: none;
   }
+}
+
+/*============================================ Content audit (December 2026) =============================================*/
+/* Nominations: the setup is not complete yet */
+.cn-status:not(.cn-status--on) {
+  color: #9a5c00;
+  background: #f79e1b0f;
+  border: 1px solid #f79e1b2e;
+}
+
+.cd-pref-missing {
+  color: #9a5c00;
+}
+
+.cd-locked-offer {
+  display: block;
+  margin-top: 6px;
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+/* Days left: the words go under the number, inside the circle */
+.progress-svg + div > div + div {
+  max-width: 56px;
+  margin-inline: auto;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+/* Search button with a word in it: "Check" */
+.add-tender-search button.icon-box.icon-box--text {
+  width: auto;
+  padding-inline: 12px;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.add-tender-search:has(.icon-box--text) .form-control {
+  padding-inline-end: 110px;
+}
+
+/* Tender results: how close the result is to the search */
+.badge-similar {
+  border: 1px solid #1f5fbf2e;
+  background: #1f5fbf0f;
+  color: #1f5fbf;
+}
+
+.tr-sort-select {
+  width: auto;
+  min-width: 200px;
+}
+
+.date-field {
+  text-align: start;
+}
+
+[dir="rtl"] .date-field {
+  text-align: right;
+}
+
+.filter-btns [data-count] {
+  margin-inline-start: 4px;
+}
+
+.cd-quota-main .cd-quota-words {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+#send-why:empty {
+  display: none;
+}
+
+#CreateModal .modal-footer .t-btn--block {
+  flex: 1 1 0;
+  width: auto;
+}
+
+/* Subscription: what the customer agrees to before the payment */
+.upg-ack {
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid #f79e1b2e;
+  background: #f79e1b0f;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #37464f;
+}
+
+.upg-ack[hidden] {
+  display: none;
+}
+
+.upg-ack-t {
+  margin: 0 0 6px;
+  font-weight: 500;
+  color: var(--primary-secondary);
+}
+
+.upg-ack ul {
+  margin: 0 0 12px;
+  padding-inline-start: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.upg-ack b {
+  font-weight: 500;
+  color: var(--primary-secondary);
+}
+
+.upg-ack-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--primary-secondary);
+  cursor: pointer;
+}
+
+.upg-ack-check input {
+  flex: none;
+  margin-top: 4px;
+}
+
+.upg-ack-check a {
+  color: var(--primary-color);
+  text-decoration: underline;
+}
+
+.upg-ack-e {
+  margin: 8px 0 0;
+  color: var(--Red-base);
+}
+
+.upg-note {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #f79e1b2e;
+  border-radius: 12px;
+  background: #f79e1b0f;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #37464f;
+}
+
+.upg-note b {
+  display: block;
+  font-weight: 500;
+  color: var(--primary-secondary);
+}
+
+.billing-renewal-off {
+  color: #9a5c00;
+}
+
+[data-renewal="on"] .billing-renewal-off {
+  display: none;
+}
+
+.upg-dur-save > span:not(.upg-meter) {
+  white-space: normal;
+}
+
+/* Required mark beside a field name */
+.req {
+  color: #d92d20;
+}
+
+/* Guide steps: the plan that opens this service */
+.gs-from {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-color);
+}
+
+.gs-tip > p:has(> .t-btn) {
+  margin-top: 12px;
+}
+
+/* Long step names: "Next" goes on its own line instead of leaving the box */
+.gs-tip-foot.is-tour {
+  flex-wrap: wrap;
+}
+
+.gs-tip-foot.is-tour .t-btn {
+  max-width: 100%;
 }

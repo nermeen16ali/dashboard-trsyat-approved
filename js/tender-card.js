@@ -4,8 +4,8 @@
  * [data-mt-ring], [data-mt-days], [data-mt-days-label]   days left circle, from publishedOn and deadline ("YYYY-MM-DD") */
 (function () {
   const en = document.documentElement.lang.startsWith("en");
-  const label = en ? (n) => (n === 1 ? "Day" : "Days") : (n) => (n >= 3 && n <= 10 ? "أيام" : "يوم");
-  const date = (iso) => (iso ? iso.slice(0, 10).split("-").reverse().join("-") : "");
+  const label = en ? (n) => (n === 1 ? "Day left" : "Days left") : () => "الأيام المتبقية";
+  const date = (iso) => (iso ? iso.slice(0, 10).split("-").reverse().join("/") : "");
   const DAY = 86400000;
 
   function fill(card, tender) {

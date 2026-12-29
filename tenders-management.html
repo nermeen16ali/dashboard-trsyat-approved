@@ -32,22 +32,22 @@
           <input type="hidden" id="generalOrderReferenceNumber" name="ReferenceNumber" />
           <input type="hidden" name="ReturnUrl" />
           <div class="modal-header brd-btm">
-            <h6 class="modal-title" id="GeneralTenderOrderModalLabel">إنشاء عرض</h6>
+            <h6 class="modal-title" id="GeneralTenderOrderModalLabel">طلب إعداد عرض</h6>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
           </div>
           <div class="modal-body gap-4">
             <div class="tender-card p-12">
               <div class="mb-4">
                 <h6 class="black-text mb-10">اختر نوع الطلب</h6>
-                <p class="fz-12 text-gray mb-0">يجب أن يتبقى 72 ساعة على الأقل قبل آخر موعد للتقديم. يُحجز طلب واحد من رصيد الخدمة عند الإرسال.</p>
+                <p class="fz-12 text-gray mb-0">لتقديم طلب جديد، يجب أن يكون الوقت المتبقي على إغلاق المناقصة 72 ساعة على الأقل. يُحجز طلب واحد من رصيدك مؤقتًا إلى حين اتخاذ قرار بشأنه.</p>
               </div>
               <div class="d-none mb-20" data-request-note></div>
               <div class="modal-nav-tabs mb-20">
-                <button type="button" class="w-100 js-general-order-mode active">عرض جديد</button>
-                <button type="button" class="w-100 js-general-order-mode">استشارة</button>
+                <button type="button" class="w-100 js-general-order-mode active">طلب إعداد عرض</button>
+                <button type="button" class="w-100 js-general-order-mode">طلب استشارة</button>
               </div>
               <div id="generalProposalTypeChoices">
-                <span class="fz-14 fw-medium black-text d-block mb-3">حدد نوع العرض</span>
+                <span class="fz-14 fw-medium black-text d-block mb-3">نوع العرض</span>
                 <div class="p-3 bg-white rounded-4 d-flex flex-column gap-2 flex-md-row align-items-md-center justify-content-md-between mb-4">
                   <div class="form-check">
                     <input class="form-check-input" type="radio" name="RequestedOrderType" id="generalProposalFinancial" value="Financial" />
@@ -59,7 +59,7 @@
                   </div>
                   <div class="form-check">
                     <input class="form-check-input" type="radio" name="RequestedOrderType" id="generalProposalBoth" value="Both" checked />
-                    <label class="form-check-label fz-12 black-text" for="generalProposalBoth">عرض مالي وفني</label>
+                    <label class="form-check-label fz-12 black-text" for="generalProposalBoth">عرض فني ومالي</label>
                   </div>
                 </div>
               </div>
@@ -83,7 +83,7 @@
                     </div>
                     <h6 class="tender-title mb-3" data-mt="title"></h6>
                     <div class="tender-price" data-mt-row>
-                      <span class="fz-10 d-block mb-2 gray-text">سعر الوثائق</span>
+                      <span class="fz-10 d-block mb-2 gray-text">قيمة الكراسة</span>
                       <span class="fs-6 black-text fw-medium"><span data-mt="documentPrice"></span> <img src="images/ryall.svg" alt="ريال"></span>
                     </div>
                   </div>
@@ -102,7 +102,7 @@
                 </div>
                 <div class="tender-section position-relative">
                   <div class="row gy-3">
-                  <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">الجهة المعلنة</span><div class="fz-14 black-text" data-mt="agency"></div></div>
+                  <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">الجهة الطارحة</span><div class="fz-14 black-text" data-mt="agency"></div></div>
                   <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">النشاط الأساسي</span><div class="fz-14 black-text" data-mt="activity"></div></div>
                   </div>
                 </div>
@@ -111,11 +111,11 @@
                   <div class="col-12"><div class="d-flex align-items-center" data-mt-row>
                     <div class="sm-logo flex-shrink-0"><img src="images/clock.svg" alt=""></div>
                     <div>
-                      <span class="fz-10 gray-text">الموعد النهائي لتقديم العروض</span>
+                      <span class="fz-10 gray-text">آخر موعد لتقديم العروض</span>
                       <div class="black-text fz-12 fw-medium" data-mt="deadline"></div>
                     </div>
                   </div></div>
-                  <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">نوع المنافسة</span><div class="fz-14 black-text" data-mt="type"></div></div>
+                  <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">نوع المناقصة</span><div class="fz-14 black-text" data-mt="type"></div></div>
                   <div class="col-sm-6" data-mt-row><span class="fz-12 gray-text">المنطقة</span><div class="fz-14 black-text" data-mt="region"></div></div>
                   </div>
                 </div>
@@ -123,14 +123,14 @@
               </div>
               
               <div class="mt-3">
-                <label class="form-label" for="generalOrderCustomerNotes">ملاحظات للطلب <span class="text-gray">(اختياري)</span></label>
-                <textarea class="form-control" id="generalOrderCustomerNotes" name="CustomerNotes" rows="3" placeholder="أضف أي تفاصيل يحتاجها فريق التشغيل"></textarea>
+                <label class="form-label" for="generalOrderCustomerNotes" data-notes-label>ملاحظات على الطلب <span class="text-gray">(اختياري)</span></label>
+                <textarea class="form-control" id="generalOrderCustomerNotes" name="CustomerNotes" rows="3" placeholder="أضف أي تفاصيل يحتاجها فريق ترسيات"></textarea>
               </div>
             </div>
           </div>
           <div class="modal-footer gap-3 flex-nowrap">
             <button type="submit" class="t-btn t-btn--primary t-btn--block" id="submitGeneralTenderOrderButton"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.500 3.500 14 20.500l-3.800-6.700L3.500 10l17-6.500Z"/><path opacity="0.5" d="m10.200 13.800 4-4"/></svg>إرسال طلب العرض</button>
-            <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>تراجع</button>
+            <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>إلغاء</button>
           </div>
         </form>
       </div>
@@ -146,7 +146,7 @@
             <h4 class="modal-title fz-20" id="centeredModalLabel8">
               الإشعارات
             </h4>
-            <p class="text-gray fz-14">ابقي علي الأطلاع بالإشعارات</p>
+            <p class="text-gray fz-14">ابقَ على اطّلاع بآخر الإشعارات</p>
           </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
@@ -154,7 +154,7 @@
           <div class="notification-tabs fw-medium">
             <button class="notification-tab active">الكل</button>
             <button class="notification-tab">غير مقروءة (12)</button>
-            <a href="notifications.html" class="ms-auto colored d-inline-flex align-items-center gap-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2.500 12.500 4 4 8-9"/><path opacity="0.5" d="m11.500 15.500 1 1 8.500-9"/></svg>قراءة الكل</a>
+            <a href="notifications.html" class="ms-auto colored d-inline-flex align-items-center gap-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2.500 12.500 4 4 8-9"/><path opacity="0.5" d="m11.500 15.500 1 1 8.500-9"/></svg>تحديد الكل كمقروء</a>
           </div>
           <div class="notification-list">
             <!-- Today -->
@@ -164,7 +164,7 @@
               </div>
               <div class="notification-content">
                 <h6 class="fz-14 fw-medium mb-10 black-text">تم استلام طلبك</h6>
-                <p class="fz-12 text-gray">تم استلام طلب المنافسة بنجاح، وجار مراجعته من قبل الإدارة.</p>
+                <p class="fz-12 text-gray">استلمنا طلبك بنجاح، وسيتولى الفريق المختص مراجعته.</p>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
@@ -180,7 +180,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">طلبك قيد المراجعة</div>
-                <div class="fz-12 text-gray">يتم حاليا مراجعة طلب المنافسة، وسيتم إشعارك فور اتخاذ إجراء.
+                <div class="fz-12 text-gray">يعمل فريق ترسيات على مراجعة طلبك، وسيتم إشعارك فور توفر أي مستجدات.
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
@@ -196,9 +196,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M9.2 14.8l5.6-5.6M14.8 14.8L9.2 9.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">تم رفض الطلب</div>
-                <div class="fz-12 text-gray">نأسف لإبلاغك بأنه تم رفض طلب المنافسة. يمكنك مراجعة التفاصيل
-                  لمعرفة السبب.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">لم يُقبل طلبك</div>
+                <div class="fz-12 text-gray">نعتذر عن عدم قبول طلبك. اطّلع على التفاصيل لمعرفة السبب.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
@@ -214,7 +213,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">مطلوب تعديل على الطلب</div>
-                <div class="fz-12 text-gray">يرجى إجراء التعديلات المطلوبة على طلب المنافسة لاستكمال المراجعة.
+                <div class="fz-12 text-gray">يرجى إجراء التعديلات المطلوبة على طلب المناقصة لاستكمال المراجعة.
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
@@ -234,10 +233,10 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">مناقصة على وشك الإغلاق</div>
-                <div class="fz-12 text-gray">تبقى وقت قليل على انتهاء موعد التقديم لهذه المناقصة.</div>
+                <div class="fz-12 text-gray">اقترب آخر موعد لتقديم العروض في هذه المناقصة.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">21/12/2026</span>11:30 مساءً</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -250,11 +249,11 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">تم إعلان الترسية</div>
-                <div class="fz-12 text-gray">تم إعلان نتيجة الترسية لهذه المناقصة. يمكنك الاطلاع على التفاصيل.
+                <div class="fz-12 text-gray">أُعلنت نتيجة الترسية لهذه المناقصة. يمكنك الاطّلاع على التفاصيل.
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">21/12/2026</span>11:30 مساءً</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -262,7 +261,7 @@
             </div>
 
             <!-- Older -->
-            <div class="black-text fw-medium mb-3">5 نوفمبر 2025</div>
+            <div class="black-text fw-medium mb-3"><span dir="ltr">05/11/2025</span></div>
 
             <div class="notification-item">
               <div class="notification-icon success">
@@ -273,7 +272,7 @@
                 <div class="fz-12 text-gray">تم إرسال العرض المالي الخاص بك بنجاح.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">05/11/2025</span>11:30 مساءً</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -286,10 +285,10 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">رد من الإدارة</div>
-                <div class="fz-12 text-gray">قامت الإدارة بإضافة ملاحظة على طلبك. يرجى الاطلاع عليها.</div>
+                <div class="fz-12 text-gray">أضافت الإدارة ملاحظة على طلبك. يُرجى الاطّلاع عليها.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 مساءً</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">05/11/2025</span>11:30 مساءً</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -307,7 +306,7 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content w-620">
         <div class="modal-header brd-btm">
-          <h6 class="modal-title" id="addTenderModalTitle">إضافة المنافسة إلى تنظيم المناقصات</h6>
+          <h6 class="modal-title" id="addTenderModalTitle">إضافة مناقصة إلى تنظيم المناقصات</h6>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
         </div>
         <div class="modal-body">
@@ -316,9 +315,9 @@
               <label class="form-label" for="managedTenderReference">الرقم المرجعي</label>
               <div class="search-wrapper position-relative">
                 <button type="submit" class="icon-box" aria-label="بحث"><img src="images/search-normal.svg" alt=""></button>
-                <input type="search" inputmode="numeric" autocomplete="off" id="managedTenderReference" placeholder="ادخل الرقم المرجعي" class="form-control h-44">
+                <input type="search" inputmode="numeric" autocomplete="off" id="managedTenderReference" placeholder="أدخل الرقم المرجعي" class="form-control h-44">
               </div>
-              <small class="d-block mt-2 text-gray" id="managedTenderLookupMessage" role="status">ستجد الرقم المرجعي في صفحة المنافسة على منصة اعتماد. اكتبه هنا للبحث عنها قبل إضافتها.</small>
+              <small class="d-block mt-2 text-gray" id="managedTenderLookupMessage" role="status">ستجد الرقم المرجعي في صفحة المناقصة على منصة اعتماد. اكتبه هنا للبحث عنها قبل إضافتها.</small>
             </form>
             <div class="d-none" id="managedTenderLookupNote"></div>
           </div>
@@ -343,7 +342,7 @@
                     </div>
                     <h6 class="tender-title" data-mt="title"></h6>
                     <div class="tender-price" data-mt-row>
-                      <span class="fz-10 d-block mb-2 gray-text">سعر الوثائق</span>
+                      <span class="fz-10 d-block mb-2 gray-text">قيمة الكراسة</span>
                       <span class="fs-6 black-text fw-medium"><span class="ff-onest" data-mt="documentPrice"></span> <img src="images/ryall.svg" alt="ريال"></span>
                     </div>
                   </div>
@@ -364,7 +363,7 @@
                   <div class="d-flex align-items-center" data-mt-row>
                     <div class="sm-logo"><img src="images/folder-open.svg" alt=""></div>
                     <div>
-                      <span class="fz-10 gray-text">الجهة المعلنة</span>
+                      <span class="fz-10 gray-text">الجهة الطارحة</span>
                       <div class="fz-14 black-text" data-mt="agency"></div>
                     </div>
                   </div>
@@ -377,14 +376,14 @@
                   <div class="d-flex align-items-center" data-mt-row>
                     <div class="sm-logo"><img src="images/clock.svg" alt=""></div>
                     <div>
-                      <span class="fz-10 gray-text">الموعد النهائي لتقديم العروض</span>
+                      <span class="fz-10 gray-text">آخر موعد لتقديم العروض</span>
                       <div class="black-text fz-12 fw-medium ff-onest" data-mt="deadline"></div>
                     </div>
                   </div>
                   <div class="d-flex align-items-center" data-mt-row>
                     <div class="sm-logo"><img src="images/clock.svg" alt=""></div>
                     <div>
-                      <span class="fz-10 gray-text">تاريخ الاعلان عن النتائج</span>
+                      <span class="fz-10 gray-text">تاريخ الإعلان عن النتائج</span>
                       <div class="black-text fz-12 fw-medium ff-onest" data-mt="resultsOn"></div>
                     </div>
                   </div>
@@ -394,7 +393,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="t-btn t-btn--primary t-btn--block" id="confirmAddManagedTender" disabled aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" opacity="0.5"/><path d="m8 12.300 2.800 2.800L16 9.700"/></svg>تأكيد الإضافة</button>
-          <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>تراجع</button>
+          <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>إلغاء</button>
         </div>
       </div>
     </div>
@@ -409,7 +408,7 @@
         <div class="modal-body text-center">
           <span class="mdl-icon mdl-icon--danger"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.500 9.500l.6 8.700C6.200 19.900 6.900 21 9 21h6c2.100 0 2.800-1.100 2.900-2.800l.6-8.700" fill="currentColor" fill-opacity="0.14"/><path d="M4 6.500c5.300-.6 10.700-.6 16 0M9 6l.3-1.600C9.500 3.500 9.900 3 11 3h2c1.100 0 1.500.5 1.700 1.400L15 6"/><path d="M9.700 12.500h4.600M10.500 16.500h3" opacity="0.55"/></svg></span>
           <div>
-            <h4 class="black-text fz-20 mb-3" id="removeTenderTitle">هل تريد إزالة هذه المنافسة؟</h4>
+            <h4 class="black-text fz-20 mb-3" id="removeTenderTitle">هل تريد إزالة هذه المناقصة؟</h4>
             <p class="fz-14 black-text fw-medium" id="removeTenderName"></p>
             <p class="fz-14 text-gray">ستُزال من تنظيم المناقصات فقط، ويمكنك إضافتها مرة أخرى بالرقم المرجعي.</p>
           </div>
@@ -417,7 +416,7 @@
         </div>
         <div class="modal-footer">
           <button type="button" class="t-btn t-btn--danger t-btn--block" id="confirmRemoveTender"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.500 9.500l.6 8.700C6.200 19.900 6.900 21 9 21h6c2.100 0 2.800-1.100 2.900-2.800l.6-8.700" fill="currentColor" fill-opacity="0.14"/><path d="M4 6.500c5.300-.6 10.700-.6 16 0M9 6l.3-1.600C9.500 3.500 9.900 3 11 3h2c1.100 0 1.500.5 1.700 1.400L15 6"/><path d="M9.700 12.500h4.600M10.500 16.500h3" opacity="0.55"/></svg>إزالة</button>
-          <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>تراجع</button>
+          <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>إلغاء</button>
         </div>
       </div>
     </div>
@@ -427,7 +426,7 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header brd-btm">
-          <h5 class="modal-title" id="moveModalLabel">إدارة المنافسة</h5>
+          <h5 class="modal-title" id="moveModalLabel">إدارة المناقصة</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
@@ -436,7 +435,7 @@
             <div class="tender-sections p-12 rounded-12 bg-white" id="moveColumnOptions">
               <div class="move-column-item">
                 <label class="d-flex align-items-center justify-content-between w-100 mb-0 cursor-pointer">
-                  <span class="fz-14 black-text">للمعاينة <small
+                  <span class="fz-14 black-text">للاطّلاع <small
                       class="text-gray current-label d-none">(الحالية)</small></span>
                   <input type="radio" name="moveTarget" value="0" class="form-check-input">
                 </label>
@@ -450,7 +449,7 @@
               </div>
               <div class="move-column-item">
                 <label class="d-flex align-items-center justify-content-between w-100 mb-0 cursor-pointer">
-                  <span class="fz-14 black-text">جاري تحضير العروض <small
+                  <span class="fz-14 black-text">قيد إعداد العرض <small
                       class="text-gray current-label d-none">(الحالية)</small></span>
                   <input type="radio" name="moveTarget" value="2" class="form-check-input">
                 </label>
@@ -464,14 +463,14 @@
               </div>
               <div class="move-column-item">
                 <label class="d-flex align-items-center justify-content-between w-100 mb-0 cursor-pointer">
-                  <span class="fz-14 black-text">تم الترسية <small
+                  <span class="fz-14 black-text">تمت الترسية على منشأتك <small
                       class="text-gray current-label d-none">(الحالية)</small></span>
                   <input type="radio" name="moveTarget" value="4" class="form-check-input">
                 </label>
               </div>
               <div class="move-column-item">
                 <label class="d-flex align-items-center justify-content-between w-100 mb-0 cursor-pointer">
-                  <span class="fz-14 black-text">لم تتم الترسية <small
+                  <span class="fz-14 black-text">لم تتم الترسية على منشأتك <small
                       class="text-gray current-label d-none">(الحالية)</small></span>
                   <input type="radio" name="moveTarget" value="5" class="form-check-input">
                 </label>
@@ -488,7 +487,7 @@
         </div>
         <div class="modal-footer pt-0 gap-3 flex-nowrap">
           <button class="t-btn t-btn--primary t-btn--block" id="confirmMoveBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h15l-3.500-3.500"/><path opacity="0.5" d="M20 16H5l3.500 3.500"/></svg>تأكيد النقل</button>
-          <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>تراجع</button>
+          <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>إلغاء</button>
         </div>
       </div>
     </div>
@@ -639,7 +638,7 @@
 
             <span>الدعم الفني</span>
           </a>
-          <a href="upgrade.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ترقية الحساب</a>
+          <a href="upgrade.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-plans="none">استعراض الباقات</span><span data-plans="alerts smart">ترقية الباقة</span><span data-plans="full">باقات ترسيات والتجديد</span></a>
         </div>
       </div>
     </div>
@@ -724,8 +723,8 @@
           <h2 class="active">تنظيم المناقصات</h2>
         </div>
         <button data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
-          <span>فيديو شرح</span>
-          <img src="images/play-cricle.svg" alt="فيديو شرح">
+          <span>فيديو توضيحي</span>
+          <img src="images/play-cricle.svg" alt="فيديو توضيحي">
         </button>
       </div>
     </div>
@@ -735,18 +734,18 @@
     <section class="tm-add" aria-labelledby="tmAddTitle">
       <img class="tm-add-mark" src="images/etimad-mark.png" alt="" width="48" height="48">
       <div class="tm-add-text">
-        <h3 id="tmAddTitle">أضف منافساتك من منصة اعتماد</h3>
-        <p>انسخ الرقم المرجعي للمنافسة من منصة اعتماد، ثم أضفها هنا لتتابعها من المعاينة حتى الترسية. <a href="https://tenders.etimad.sa" target="_blank" rel="noopener">فتح منصة اعتماد<span class="visually-hidden"> (يفتح في نافذة جديدة)</span></a></p>
+        <h3 id="tmAddTitle">أضف مناقصاتك من منصة اعتماد</h3>
+        <p>انسخ الرقم المرجعي للمناقصة من منصة اعتماد، وأضفها هنا لمتابعة مراحلها من الاطّلاع حتى الترسية. <a href="https://tenders.etimad.sa" target="_blank" rel="noopener">فتح منصة اعتماد<span class="visually-hidden"> (يفتح في نافذة جديدة)</span></a></p>
       </div>
-      <button type="button" class="t-btn t-btn--strong" data-bs-toggle="modal" data-bs-target="#addTenderModal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>إضافة منافسة</button>
+      <button type="button" class="t-btn t-btn--strong" data-bs-toggle="modal" data-bs-target="#addTenderModal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>إضافة مناقصة</button>
     </section>
 
     <!-- Shown only when the current plan does not include the smart proposal generator -->
     <div data-plans="alerts" class="decleration-row tm-upsell-row alert alert-dismissible fade show mb-4" role="region" aria-label="كاتب العروض الذكي">
       <span class="tm-upsell-row-icon"><svg width="24" height="24" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8.33333 3.33333L9.42083 6.27167C9.65 6.89 9.765 7.19917 9.98333 7.4175C10.2017 7.63583 10.5108 7.75083 11.1292 7.98L14.1667 9.16667L11.1292 10.2875C10.5108 10.5167 10.2017 10.6317 9.98333 10.85C9.765 11.0683 9.65 11.3775 9.42083 11.9958L8.33333 15L7.24583 11.9958C7.01667 11.3775 6.90167 11.0683 6.68333 10.85C6.465 10.6317 6.15583 10.5167 5.5375 10.2875L2.5 9.16667L5.5375 7.98C6.15583 7.75083 6.465 7.63583 6.68333 7.4175C6.90167 7.19917 7.01667 6.89 7.24583 6.27167L8.33333 3.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path opacity="0.5" d="M15 1.66667V5M16.6667 3.33333H13.3333M15.8333 13.3333V16.6667M17.5 15H14.1667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-      <p class="tm-upsell-row-text mb-0"><span class="fw-medium">أنشئ عروضك بنفسك خلال دقائق مع كاتب العروض الذكي.</span> متاح في باقة ترسيات الذكية.</p>
+      <p class="tm-upsell-row-text mb-0"><span class="fw-medium">أعدّ عرضك بنفسك باستخدام أدوات ترسيات الذكية.</span> متاح ضمن باقة ترسيات الذكية.</p>
       <div class="tm-upsell-row-actions">
-        <a href="smart-proposal-generator.html" class="t-btn t-btn--secondary"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 6.66667V10.8333M9.99542 13.3333H10.0029" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>اعرف المزيد</a>
+        <a href="smart-proposal-generator.html" class="t-btn t-btn--secondary"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 6.66667V10.8333M9.99542 13.3333H10.0029" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>اكتشف المزايا</a>
         <a href="upgrade.html?package=smart" class="t-btn t-btn--upgrade"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ترقية الباقة</a>
       </div>
       <button type="button" class="btn-close tm-upsell-row-close" data-bs-dismiss="alert" aria-label="إخفاء"></button>
@@ -755,7 +754,7 @@
     <div class="dash-widget sm-0 p-lg-3">
       <!-- Search and Filter Bar -->
       <div class="search-box w-100 position-relative mb-4">
-        <input type="search" class="form-control table-search" id="managedTenderSearch" placeholder="البحث في المسابقات" aria-label="البحث في المسابقات" />
+        <input type="search" class="form-control table-search" id="managedTenderSearch" placeholder="البحث في المناقصات" aria-label="البحث في المناقصات" />
         <span class="search-icon position-absolute">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
             <path
@@ -778,7 +777,7 @@
           <div class="row Kanban-row flex-nowrap" id="kanbanHeaderRow">
             <div class="col-lg-3">
               <div class="kanban-header prim-kanban active" data-column="0">
-                <h6>للمعاينة</h6>
+                <h6>للاطّلاع</h6>
                 <span class="sm-logo">1</span>
               </div>
             </div>
@@ -790,7 +789,7 @@
             </div>
             <div class="col-lg-3">
               <div class="kanban-header yellow-kanban" data-column="2">
-                <h6>جاري تحضير العروض</h6>
+                <h6>قيد إعداد العرض</h6>
                 <span class="sm-logo">0</span>
               </div>
             </div>
@@ -802,13 +801,13 @@
             </div>
             <div class="col-lg-3">
               <div class="kanban-header green-kanban" data-column="4">
-                <h6>تم الترسية</h6>
+                <h6>تمت الترسية على منشأتك</h6>
                 <span class="sm-logo">0</span>
               </div>
             </div>
             <div class="col-lg-3">
               <div class="kanban-header red-kanban" data-column="5">
-                <h6>لم تتم الترسية</h6>
+                <h6>لم تتم الترسية على منشأتك</h6>
                 <span class="sm-logo">0</span>
               </div>
             </div>
@@ -833,7 +832,7 @@
               <div class="tender-card p-3 bg-white managed-tender-card" data-reference="261239004117">
                 <div class="tender-header d-flex align-items-center justify-content-between mb-3">
                   <div class="d-flex flex-column gap-10">
-                    <span class="text-gray fz-12">رقم/رمز المناقصة </span>
+                    <span class="text-gray fz-12">الرقم المرجعي للمناقصة </span>
                     <span class="ff-onest fz-14 black-text fw-medium">261239004117</span>
                   </div>
                   <div class="tender-actions d-flex align-items-center gap-2">
@@ -853,14 +852,14 @@
                   </div>
                 </div>
                 <div class="d-flex align-items-center gap-3">
-                  <span class="tender-status prim-status managed-stage-badge">للمعاينة</span>
+                  <span class="tender-status prim-status managed-stage-badge">للاطّلاع</span>
                   <span class="etimad-badge">منصة اعتماد</span>
                 </div>
                 <div class="tender-section d-flex align-items-center justify-content-between position-relative">
                   <div>
                     <div>
                       <span class="fz-10 gray-text">تاريخ النشر</span>
-                      <span class="fz-14 black-text fw-medium">17-12-2026</span>
+                      <span class="fz-14 black-text fw-medium">17/12/2026</span>
                     </div>
                     <h6 class="tender-title">توريد وتركيب بكرة صندوق خراطيم إطفاء حريق</h6>
                     <div class="tender-subtitle">وزارة الموارد البشرية والتنمية الاجتماعية</div>
@@ -877,7 +876,7 @@
 
                       <div class="position-absolute top-50 start-50 translate-middle text-center">
                         <div>2</div>
-                        <div>يوم</div>
+                        <div>الأيام المتبقية</div>
                       </div>
                     </div>
                   </div>
@@ -885,8 +884,8 @@
                 <div class="d-flex align-items-center mb-3">
                   <div class="sm-logo"><img src="images/clock.svg" alt=""></div>
                   <div>
-                    <span class="fz-12 gray-text d-block">الموعد النهائي لتقديم العروض</span>
-                    <span class="black-text fz-12 fw-medium">21-12-2026</span>
+                    <span class="fz-12 gray-text d-block">آخر موعد لتقديم العروض</span>
+                    <span class="black-text fz-12 fw-medium">21/12/2026</span>
                   </div>
                 </div>
                 <div class="row gy-3">
@@ -895,52 +894,52 @@
                     <span class="black-text fz-12 fw-medium">أنشطة الأمن و السلامة</span>
                   </div>
                   <div class="col-6">
-                    <span class="fz-12 gray-text d-block">سعر الوثائق</span>
+                    <span class="fz-12 gray-text d-block">قيمة الكراسة</span>
                     <span class="black-text fz-12 fw-medium">200.00 <img src="images/ryall.svg" alt="ريال"></span>
                   </div>
                 </div>
-                <a href="tender-management-details.html?referenceNumber=261239004117" class="t-btn t-btn--primary t-btn--block mt-3"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path opacity="0.5" d="M12.9833 10C12.9833 11.65 11.65 12.9833 10 12.9833C8.35 12.9833 7.01667 11.65 7.01667 10C7.01667 8.35 8.35 7.01667 10 7.01667C11.65 7.01667 12.9833 8.35 12.9833 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16.8917C12.9417 16.8917 15.6833 15.1583 17.5917 12.1583C18.3417 10.9833 18.3417 9.00833 17.5917 7.83333C15.6833 4.83333 12.9417 3.1 10 3.1C7.05833 3.1 4.31667 4.83333 2.40833 7.83333C1.65833 9.00833 1.65833 10.9833 2.40833 12.1583C4.31667 15.1583 7.05833 16.8917 10 16.8917Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>التفاصيل</a>
+                <a href="tender-management-details.html?referenceNumber=261239004117" class="t-btn t-btn--primary t-btn--block mt-3"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path opacity="0.5" d="M12.9833 10C12.9833 11.65 11.65 12.9833 10 12.9833C8.35 12.9833 7.01667 11.65 7.01667 10C7.01667 8.35 8.35 7.01667 10 7.01667C11.65 7.01667 12.9833 8.35 12.9833 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16.8917C12.9417 16.8917 15.6833 15.1583 17.5917 12.1583C18.3417 10.9833 18.3417 9.00833 17.5917 7.83333C15.6833 4.83333 12.9417 3.1 10 3.1C7.05833 3.1 4.31667 4.83333 2.40833 7.83333C1.65833 9.00833 1.65833 10.9833 2.40833 12.1583C4.31667 15.1583 7.05833 16.8917 10 16.8917Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>عرض التفاصيل</a>
                 <proposal-ways data-request="#GeneralTenderOrderModal"></proposal-ways>
               </div>
-              <div class="managed-column-empty d-none">لا توجد منافسات في هذه المرحلة</div>
+              <div class="managed-column-empty d-none">لا توجد مناقصات في هذه المرحلة</div>
             </div>
           </div>
 
           <!-- Column 2: تم شراء الكراسة -->
           <div class="col-lg-3">
             <div class="kanban-column black-kanban" data-column="1">
-              <div class="managed-column-empty">لا توجد منافسات في هذه المرحلة</div>
+              <div class="managed-column-empty">لا توجد مناقصات في هذه المرحلة</div>
             </div>
           </div>
 
           <!-- Column 3: جاري تحضير العروض -->
           <div class="col-lg-3">
             <div class="kanban-column yellow-kanban" data-column="2">
-              <div class="managed-column-empty">لا توجد منافسات في هذه المرحلة</div>
+              <div class="managed-column-empty">لا توجد مناقصات في هذه المرحلة</div>
             </div>
           </div>
           <!-- Column 4: تم تقديم العرض -->
           <div class="col-lg-3">
             <div class="kanban-column blue-kanban" data-column="3">
-              <div class="managed-column-empty">لا توجد منافسات في هذه المرحلة</div>
+              <div class="managed-column-empty">لا توجد مناقصات في هذه المرحلة</div>
             </div>
           </div>
           <!-- Column 5: تم الترسية-->
           <div class="col-lg-3">
             <div class="kanban-column green-kanban" data-column="4">
-              <div class="managed-column-empty">لا توجد منافسات في هذه المرحلة</div>
+              <div class="managed-column-empty">لا توجد مناقصات في هذه المرحلة</div>
             </div>
           </div>
           <!-- Column 6: لم تتم الترسية-->
           <div class="col-lg-3">
             <div class="kanban-column red-kanban" data-column="5">
-              <div class="managed-column-empty">لا توجد منافسات في هذه المرحلة</div>
+              <div class="managed-column-empty">لا توجد مناقصات في هذه المرحلة</div>
             </div>
           </div>
           <!-- Column 7: تم تقديم المطالبة المالية-->
           <div class="col-lg-3">
             <div class="kanban-column move-kanban" data-column="6">
-              <div class="managed-column-empty">لا توجد منافسات في هذه المرحلة</div>
+              <div class="managed-column-empty">لا توجد مناقصات في هذه المرحلة</div>
             </div>
           </div>
         </div>
@@ -954,7 +953,7 @@
   <template id="managedTenderCard"><div class="tender-card p-3 bg-white managed-tender-card">
                 <div class="tender-header d-flex align-items-center justify-content-between mb-3">
                   <div class="d-flex flex-column gap-10">
-                    <span class="text-gray fz-12">رقم/رمز المناقصة </span>
+                    <span class="text-gray fz-12">الرقم المرجعي للمناقصة </span>
                     <span class="ff-onest fz-14 black-text fw-medium" data-mt="reference"></span>
                   </div>
                   <div class="tender-actions d-flex align-items-center gap-2">
@@ -974,7 +973,7 @@
                   </div>
                 </div>
                 <div class="d-flex align-items-center gap-3">
-                  <span class="tender-status prim-status managed-stage-badge">للمعاينة</span>
+                  <span class="tender-status prim-status managed-stage-badge">للاطّلاع</span>
                   <span class="etimad-badge" data-mt="platform"></span>
                 </div>
                 <div class="tender-section d-flex align-items-center justify-content-between position-relative">
@@ -1005,7 +1004,7 @@
                 <div class="d-flex align-items-center mb-3">
                   <div class="sm-logo"><img src="images/clock.svg" alt=""></div>
                   <div>
-                    <span class="fz-12 gray-text d-block">الموعد النهائي لتقديم العروض</span>
+                    <span class="fz-12 gray-text d-block">آخر موعد لتقديم العروض</span>
                     <span class="black-text fz-12 fw-medium" data-mt="deadline"></span>
                   </div>
                 </div>
@@ -1015,11 +1014,11 @@
                     <span class="black-text fz-12 fw-medium" data-mt="activity"></span>
                   </div>
                   <div class="col-6">
-                    <span class="fz-12 gray-text d-block">سعر الوثائق</span>
+                    <span class="fz-12 gray-text d-block">قيمة الكراسة</span>
                     <span class="black-text fz-12 fw-medium"><span data-mt="documentPrice"></span> <img src="images/ryall.svg" alt="ريال"></span>
                   </div>
                 </div>
-                <a href="tender-management-details.html" data-mt-link class="t-btn t-btn--primary t-btn--block mt-3"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path opacity="0.5" d="M12.9833 10C12.9833 11.65 11.65 12.9833 10 12.9833C8.35 12.9833 7.01667 11.65 7.01667 10C7.01667 8.35 8.35 7.01667 10 7.01667C11.65 7.01667 12.9833 8.35 12.9833 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16.8917C12.9417 16.8917 15.6833 15.1583 17.5917 12.1583C18.3417 10.9833 18.3417 9.00833 17.5917 7.83333C15.6833 4.83333 12.9417 3.1 10 3.1C7.05833 3.1 4.31667 4.83333 2.40833 7.83333C1.65833 9.00833 1.65833 10.9833 2.40833 12.1583C4.31667 15.1583 7.05833 16.8917 10 16.8917Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>التفاصيل</a>
+                <a href="tender-management-details.html" data-mt-link class="t-btn t-btn--primary t-btn--block mt-3"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path opacity="0.5" d="M12.9833 10C12.9833 11.65 11.65 12.9833 10 12.9833C8.35 12.9833 7.01667 11.65 7.01667 10C7.01667 8.35 8.35 7.01667 10 7.01667C11.65 7.01667 12.9833 8.35 12.9833 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16.8917C12.9417 16.8917 15.6833 15.1583 17.5917 12.1583C18.3417 10.9833 18.3417 9.00833 17.5917 7.83333C15.6833 4.83333 12.9417 3.1 10 3.1C7.05833 3.1 4.31667 4.83333 2.40833 7.83333C1.65833 9.00833 1.65833 10.9833 2.40833 12.1583C4.31667 15.1583 7.05833 16.8917 10 16.8917Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>عرض التفاصيل</a>
                 <proposal-ways data-request="#GeneralTenderOrderModal"></proposal-ways>
               </div></template>
   <!-- Bootstrap JS -->
@@ -1041,6 +1040,7 @@
   <!-- Preview only: sample search answers. Delete for production. -->
   <script src="js/add-tender-preview.js" defer></script>
   <script src="js/order-mode.js" defer></script>
+  <script src="js/request-notes.js" defer></script>
   <script src="js/tender-request.js" defer></script>
 
 

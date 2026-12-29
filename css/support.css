@@ -685,6 +685,13 @@
   }
 }
 
+/* "Show all questions" sits at the end of the row: left in Arabic, right in English */
+#supMore {
+  display: flex;
+  width: fit-content;
+  margin-inline-start: auto;
+}
+
 @media (max-width: 767.98px) {
   .sup-faq summary {
     gap: 12px;

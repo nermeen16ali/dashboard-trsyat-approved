@@ -4,7 +4,7 @@
     ["New customer", { done: [], small: false, open: true }],
     ["After two steps", { done: ["home", "nominated"], small: false, open: true }],
     ["Icon closed", { done: ["home", "nominated"], small: false, open: false }],
-    ["Steps done", { done: ["home", "nominated", "manage", "writer", "team", "profile", "plans"], small: false, open: true }]
+    ["Steps done", { done: ["home", "nominated", "manage", "results", "writer", "team", "profile", "plans"], small: false, open: true }]
   ];
   const row = document.createElement("div");
   row.className = "add-tender-samples mb-4";

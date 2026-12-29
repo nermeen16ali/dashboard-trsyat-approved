@@ -215,9 +215,19 @@
     const labelEl =
       $("#spgWizardTypeLabel");
 
-    if (labelEl) {
+        if (labelEl) {
       labelEl.textContent = typeLabel;
     }
+
+    // a private project has no tender reference number
+    const needed = proposalType === "government";
+    const number = $("#spgTenderNumber");
+    if (number) {
+      number.required = needed;
+      number.classList.remove("is-invalid");
+      $$("[data-spg-ref]").forEach((el) => el.classList.toggle("d-none", (el.dataset.spgRef === "required") !== needed));
+    }
+
   }
 
   function updateWizardUI() {
@@ -376,6 +386,14 @@
         ?.classList.remove(
           "is-invalid"
         );
+
+      const number = $("#spgTenderNumber");
+      const missing = Boolean(number?.required) && !number.value.trim();
+      number?.classList.toggle("is-invalid", missing);
+      if (missing) {
+        number.focus();
+        return false;
+      }
     }
 
     if (step === 2) {
@@ -2251,7 +2269,7 @@
       const title =
         tr.getAttribute("data-spg-name") ||
         tr.getAttribute("data-spg-project-name") ||
-        (spgIsEn() ? "Details" : "التفاصيل");
+        (spgIsEn() ? "Details" : "عرض التفاصيل");
 
       const body =
         spgGetRowDescription(tr) ||
@@ -2963,7 +2981,7 @@
 
     setView(view);
 
-    // Opened from a tender card (تنظيم المناقصات → "إنشاء عرض ذكي"):
+    // Opened from a tender card (تنظيم المناقصات → "إعداد العرض باستخدام كاتب العروض الذكي"):
     // ?start=government&referenceNumber=…&tenderName=… skips the landing and prefills step 1.
     // The backend can also render these values directly in the inputs.
     const params = new URLSearchParams(window.location.search);
@@ -3005,7 +3023,7 @@
   }
 
   // Usage balance. The page never changes balances or prices itself:
-  // - "Use additional balance" / "كمّل عرضي بالرصيد الإضافي" fire "spg:tokens-activate" ({resume}),
+  // - "Use additional balance" / "إكمال العرض بالرصيد الإضافي" fire "spg:tokens-activate" ({resume}),
   //   the backend confirms with TrsyatSPG.tokens.setExtraState("active") + setSource("extra").
   // - The switch in the usage window fires "spg:tokens-activate" when turned on and "spg:tokens-deactivate" when
   //   turned off; the backend confirms the second with setExtraState("available") + setSource("plan").
@@ -3183,8 +3201,10 @@
       // left: percent of the additional balance not used yet ; until: its last day, as shown to the customer
       setExtra({ left, until }) {
         document.querySelectorAll("[data-tkn-extra]").forEach((el) => (el.textContent = `${left}%`));
-        document.querySelectorAll("[data-tkn-extra-bar]").forEach((el) => (el.style.width = `${left}%`));
-        bar.querySelector("[data-tkn-extra-meter]")?.setAttribute("aria-valuenow", left);
+        // the coloured part of every meter is what was used
+        document.querySelectorAll("[data-tkn-extra-used]").forEach((el) => (el.textContent = `${100 - left}%`));
+        document.querySelectorAll("[data-tkn-extra-bar]").forEach((el) => (el.style.width = `${100 - left}%`));
+        bar.querySelector("[data-tkn-extra-meter]")?.setAttribute("aria-valuenow", 100 - left);
         if (until) document.querySelectorAll("[data-tkn-extra-until]").forEach((el) => (el.textContent = until));
       },
       // reason: daily | plan | extra ; options.plan: monthly | semiannual | annual ; options.hasExtra: boolean

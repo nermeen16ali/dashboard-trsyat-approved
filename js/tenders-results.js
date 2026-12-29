@@ -1,5 +1,5 @@
 /**
- * Tender intelligence (ذكاء المناقصات).
+ * Tender results (نتائج المناقصات).
  * TENDERS is sample data standing in for the API; every total, ranking and profile is calculated from it.
  * Row and card markup lives in the page's <template> elements.
  */
@@ -66,20 +66,33 @@ document.addEventListener("DOMContentLoaded", () => {
   ].reverse();
   const SEEN = "2026-10-24";
 
-  const NOTE_ORDER = "الترتيب حسب آخر رصد للمصدر؛ تاريخ الرصد ليس تاريخ الترسية الفعلي.";
-  const NOTE_RATE = "معدل الفوز مبني على المشاركات المسجلة فقط، وليس كامل نشاط الشركة في السوق.";
-  const NOTE_WINNERS = "عدد الموردين هنا هو عدد الفائزين المسجلين.";
-  const NOTE_ACTS = "قد تظهر المنافسة في أكثر من نشاط؛ لا تُجمع صفوف الأنشطة للحصول على إجمالي فريد.";
-  const NOTE_PRIOR = "المطابقة تعتمد على الاسم والمرجع في السجلات المتاحة. لا يوجد تاريخ طرح أو ترسية فعلي موثوق لتأكيد ترتيب الطروحات السابقة.";
-  const NO_RESULTS = "لا توجد نتائج تطابق اختياراتك.";
+  const NOTE_ORDER = "تُرتّب النتائج حسب آخر تحديث للبيانات، وليس تاريخ الترسية.";
+  const NOTE_RATE = "تُحتسب نسبة الفوز وفق المشاركات المتاحة في المنصة فقط.";
+  const NOTE_WINNERS = "قد تفوز المنشأة نفسها في أكثر من جهة، لذلك قد يختلف مجموع العمود عن إجمالي المنشآت الفائزة.";
+  const NOTE_ACTS = "قد تظهر المناقصة ضمن أكثر من نشاط، لذلك قد يختلف مجموع صفوف الأنشطة عن إجمالي المناقصات.";
+  const NOTE_PRIOR = "تعتمد المطابقة على اسم المناقصة ورقمها المرجعي وفق البيانات المتاحة، ولا يعني التشابه بالضرورة إعادة طرح المناقصة نفسها.";
+    const NOTE_SIMILAR = "تشابه المناقصات لا يعني بالضرورة أنها إعادة طرح للمناقصة نفسها.";
+  /** Why a tender is in the results: [badge text, badge class, explanation]. */
+  const MATCH = {
+    ref: ["مطابقة بالرقم المرجعي", "prim-opacity-outlined"],
+    name: ["مطابقة بالاسم", "badge-reviewed"],
+    similar: ["مناقصة مشابهة", "badge-similar", "يتضمن اسم المناقصة عبارة البحث، ولا يعني ذلك أنها أُعيد طرحها."],
+  };
+  const WINNERS_TITLE = { wins: "المنشآت الأكثر فوزًا", value: "المنشآت الأعلى في قيمة الترسيات", rate: "المنشآت الأعلى في نسبة الفوز" };
+  const NO_RESULTS = "لم نجد مناقصات تطابق بحثك. جرّب استخدام كلمات أخرى أو تعديل معايير البحث.";
   const ERROR = "تعذر الاتصال بخدمة النتائج. حاول مرة أخرى.";
 
   /* ---------- Helpers ---------- */
   const num = (n) => n.toLocaleString("en-US");
 
   const has = (text, part) => text.toLowerCase().includes(String(part).trim().toLowerCase()); // capital letters do not matter in English
-  const money = (n) => (n == null ? "غير متاح" : `${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`);
-  const percent = (n) => `${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}%`;
+  const money = (n) => (n == null ? "غير متاح" : `${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })} ⃁`);
+  const percent = (n) => `${n.toLocaleString("en-US", { maximumFractionDigits: 1 })}%`;
+    /** The number with its noun: one, two, 3 to 10, 11 to 99. */
+  const count = (n, one, two, few, many) => {
+    const r = n % 100;
+    return n === 1 ? one : n === 2 ? two : `${num(n)} ${r >= 3 && r <= 10 ? few : r >= 11 ? many : one.split(" ")[0]}`;
+  };
   const date = (iso) => iso.split("-").reverse().join("/");
   const show = (el, on) => el.classList.toggle("d-none", !on);
   const uniq = (list) => [...new Set(list)];
@@ -100,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const known = awards.filter((a) => a[1] != null);
     return { value: known.length ? known.reduce((s, a) => s + a[1], 0) : null, known: known.length, missing: awards.length - known.length };
   }
-  const partial = (t) => (t.missing && t.value != null ? `${money(t.value)} (جزئي)` : money(t.value));
+  const partial = (t) => (t.missing && t.value != null ? `${money(t.value)} (بعض القيم غير متاحة)` : money(t.value));
 
   /* ---------- Queries ---------- */
   function apply(f) {
@@ -121,11 +134,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function prior({ name, ref, mode }) {
     return TENDERS.flatMap((t) => {
-      if (ref && t.ref === ref && mode !== "exactName" && mode !== "similar") return [{ ...t, match: "الرقم المرجعي مطابق." }];
+      if (ref && t.ref === ref && mode !== "exactName" && mode !== "similar") return [{ ...t, match: "ref" }];
       if (mode === "exactReference" || !name) return [];
-      if (t.title === name && mode !== "similar") return [{ ...t, match: "الاسم مطابق." }];
+      if (t.title === name && mode !== "similar") return [{ ...t, match: "name" }];
       if (mode === "exactName") return [];
-      return has(t.title, name) ? [{ ...t, match: "الاسم يحتوي عبارة البحث؛ نتيجة مشابهة تحتاج مراجعة ولا تثبت تكرار الطرح." }] : [];
+      return has(t.title, name) ? [{ ...t, match: "similar" }] : [];
     });
   }
   const takesPart = (t, s) => t.bids.some((b) => b[0] === s) || t.awards.some((a) => a[0] === s);
@@ -166,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
       winners: num(uniq(awards.map((a) => a[0])).length),
       sum: money(t.value),
       avg: money(t.known ? t.value / t.known : null),
-      partial: t.missing ? `إجمالي جزئي؛ مبالغ غير متاحة: ${num(t.missing)}` : "",
+      partial: t.missing ? `الإجمالي لا يشمل ${count(t.missing, "قيمة ترسية واحدة غير متاحة", "قيمتي ترسيتين غير متاحتين", "قيم ترسيات غير متاحة", "قيمة ترسية غير متاحة")}.` : "",
     });
   }
   /** "How are these results calculated?" help; note = the line specific to this view. */
@@ -231,7 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const box = el("div", "");
     const pages = Math.ceil(rows.length / size);
     const go = (page, focus) => {
-      const pager = make("trPagerTpl", { text: `صفحة ${num(page)} / ${num(pages)} · ${num(rows.length)} نتيجة` });
+      const pager = make("trPagerTpl", { text: `صفحة ${num(page)} من ${num(pages)} · ${count(rows.length, "نتيجة واحدة", "نتيجتان", "نتائج", "نتيجة")}` });
       [["prev", -1, page === 1], ["next", 1, page === pages]].forEach(([act, step, off]) => {
         const b = pager.querySelector(`[data-act="${act}"]`);
         b.disabled = off;
@@ -250,10 +263,11 @@ document.addEventListener("DOMContentLoaded", () => {
       rows.forEach((t) => {
         const total = sumAwards(t.awards);
         const node = make("trCardTpl", {
-          ref: t.ref, title: t.title, agency: t.agency, agency2: t.agency, value: partial(total), match: t.match,
-          acts: t.acts.join("، "), bids: num(t.bids.length), winner: t.awards[0]?.[0] || "تفاصيل المورد غير متاحة",
-          more: t.awards.length > 1 ? "بقية الترسيات في التفاصيل" : "",
+          ref: t.ref, title: t.title, agency: t.agency, agency2: t.agency, value: partial(total), match: MATCH[t.match]?.[0], why: MATCH[t.match]?.[2],
+          acts: t.acts.join("، "), bids: t.bids.length ? num(t.bids.length) : "غير متاح", winner: t.awards[0]?.[0] || "بيانات المنشأة غير متاحة",
+          more: t.awards.length > 1 ? "تظهر بقية الترسيات في التفاصيل" : "",
         });
+        if (t.match) node.querySelector('[data-f="match"]').classList.add(MATCH[t.match][1]);
         node.querySelector('[data-act="detail"]').addEventListener("click", () => (state.tender = t));
         const winner = node.querySelector('[data-act="supplier"]');
         if (t.awards.length) winner.addEventListener("click", () => (state.supplier = t.awards[0][0]));
@@ -264,9 +278,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
   const METRICS = {
-    wins: ["مرات الفوز", (s) => num(s.won.length)],
-    value: ["قيمة الترسيات", (s) => partial(s.total)],
-    rate: ["معدل الفوز %", (s) => percent(s.rate)],
+    wins: ["عدد مرات الفوز", (s) => num(s.won.length)],
+    value: ["إجمالي قيمة الترسيات", (s) => partial(s.total)],
+    rate: ["نسبة الفوز", (s) => percent(s.rate)],
   };
   function supplierRanking(list, size, metric = "wins") {
     return paged(suppliers(list, metric), size, (rows) => {
@@ -274,11 +288,11 @@ document.addEventListener("DOMContentLoaded", () => {
       box.append(
         table(
           [
-            ["المورد", (s) => link(s.name, () => openSupplier(s.name)), true],
-            ["المشاركات المسجلة", (s) => num(s.joined.length)],
-            ["الفوز", (s) => num(s.won.length)],
-            ["معدل الفوز المسجل", (s) => percent(s.rate)],
-            ["إجمالي الترسيات المعروف", (s) => partial(s.total)],
+            ["المنشأة", (s) => link(s.name, () => openSupplier(s.name)), true],
+            ["عدد المشاركات", (s) => num(s.joined.length)],
+            ["عدد مرات الفوز", (s) => num(s.won.length)],
+            ["نسبة الفوز", (s) => percent(s.rate)],
+            ["إجمالي قيم الترسيات المتاحة", (s) => partial(s.total)],
           ],
           rows
         ),
@@ -287,21 +301,46 @@ document.addEventListener("DOMContentLoaded", () => {
       return box;
     });
   }
+  /** The order of a table, chosen by the user. */
+  function sorter(rows, draw) {
+    const box = el("div", "");
+    const label = el("label", "form-label mb-0", "ترتيب حسب");
+    const select = el("select", "form-select tr-sort-select");
+    select.id = "trAgencySort";
+    label.htmlFor = select.id;
+    select.append(new Option("عدد المناقصات", "count"), new Option("إجمالي قيمة الترسيات", "value"));
+    select.value = state.agencySort;
+    const bar = el("div", "tr-sort d-flex align-items-center gap-2 mb-3");
+    bar.append(label, select);
+    const slot = el("div", "");
+    const run = () => {
+      const by = { count: (r) => r.count, value: (r) => r.total.value || 0 };
+      const [first, second] = state.agencySort === "value" ? [by.value, by.count] : [by.count, by.value];
+      slot.replaceChildren(draw([...rows].sort((a, b) => first(b) - first(a) || second(b) - second(a))));
+    };
+    select.addEventListener("change", () => {
+      state.agencySort = select.value;
+      run();
+    });
+    run();
+    box.append(bar, slot);
+    return box;
+  }
   function ranking(rows, size, columns, title) {
     return paged(rows, size, (page) => {
       const box = el("div", "");
-      box.append(table(columns, page), chart(title, page.map((r) => [r.name, r.total.value, partial(r.total)])));
+      box.append(table(columns, page), chart(title, [...page].sort((a, b) => (b.total.value || 0) - (a.total.value || 0)).map((r) => [r.name, r.total.value, partial(r.total)])));
       return box;
     });
   }
 
   /* ---------- State, history ---------- */
-  const state = { filters: {}, query: "", prior: null, agency: null, mode: "tenders", metric: "wins", tender: TENDERS[0], supplier: HULUL };
+  const state = { filters: {}, query: "", prior: null, agency: null, mode: "tenders", metric: "wins", agencySort: "count", tender: TENDERS[0], supplier: HULUL };
   const requests = [
     { title: "صيانة", today: true, date: "22/12/2026", view: "tr-results", data: { query: "صيانة" } },
     { title: "جامعة الملك فيصل", today: true, date: "22/12/2026", view: "tr-entity-kfu", data: { agency: "جامعة الملك فيصل", mode: "tenders" } },
     { title: "تحليل القطاعات والأنشطة", date: "21/12/2026", view: "tr-sector-analysis", data: {} },
-    { title: "أكثر الموردين فوزاً", date: "20/12/2026", view: "tr-top-winners", data: {} },
+    { title: "المنشآت الأكثر فوزًا", date: "20/12/2026", view: "tr-top-winners", data: {} },
     { title: "تشغيل وصيانة الشبكات والبنية التحتية", date: "18/12/2026", view: "tr-history-list", data: { prior: { name: "تشغيل وصيانة الشبكات والبنية التحتية", ref: "", mode: "all" } } },
   ];
   let active = null;
@@ -321,8 +360,8 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       return box.append(el("p", "fz-12 text-gray text-center pt-3 mb-3", "تعذر تحميل سجل البحث."), retry);
     }
-    if (historyState === "empty") return box.append(el("p", "fz-12 text-gray text-center py-3 mb-0", "طلبات البحث التي تحفظها ستظهر هنا."));
-    [["اليوم", true], ["سابقة", false]].forEach(([label, today]) => {
+    if (historyState === "empty") return box.append(el("p", "fz-12 text-gray text-center py-3 mb-0", "ستظهر عمليات البحث التي تحفظها هنا."));
+    [["اليوم", true], ["عمليات البحث السابقة", false]].forEach(([label, today]) => {
       const rows = requests.filter((r) => Boolean(r.today) === today && has(r.title, query));
       if (!rows.length) return;
       const list = el("div", "chat-list d-flex flex-column gap-2 mb-3");
@@ -347,7 +386,7 @@ document.addEventListener("DOMContentLoaded", () => {
       box.append(el("div", "black-text fw-medium fz-12 mb-2", label), list);
     });
     if (!box.children.length)
-      box.append(el("p", "fz-12 text-gray text-center py-3 mb-0", requests.length ? "لا توجد طلبات تطابق البحث." : "طلبات البحث التي تحفظها ستظهر هنا."));
+      box.append(el("p", "fz-12 text-gray text-center py-3 mb-0", requests.length ? "لا توجد عمليات بحث مطابقة." : "ستظهر عمليات البحث التي تحفظها هنا."));
   }
   function save(title, view, data = {}) {
     historyState = "";
@@ -361,16 +400,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Views ---------- */
   const agencyColumns = [
-    ["الجهة", (r) => link(r.name, () => openAgency(r.name)), true],
-    ["المنافسات", (r) => num(r.count)],
-    ["المرساة", (r) => num(r.awarded)],
-    ["الموردون", (r) => num(r.winners)],
-    ["إجمالي الترسيات المعروف", (r) => partial(r.total)],
+    ["الجهة الحكومية", (r) => link(r.name, () => openAgency(r.name)), true],
+    ["عدد المناقصات", (r) => num(r.count)],
+    ["المناقصات التي تمت ترسيتها", (r) => num(r.awarded)],
+    ["المنشآت الفائزة", (r) => num(r.winners)],
+    ["إجمالي قيم الترسيات المتاحة", (r) => partial(r.total)],
   ];
   const activityColumns = [
-    ["النشاط", (r) => el("span", "black-text fw-medium", r.name), true],
+    ["النشاط الأساسي", (r) => el("span", "black-text fw-medium", r.name), true],
     ...agencyColumns.slice(1, 4),
-    ["الجهات", (r) => num(r.agencies)],
+    ["الجهات الحكومية", (r) => num(r.agencies)],
     agencyColumns[4],
   ];
   const listing = (list, size, note) => [stats(list), notes(note), cards(list, size)];
@@ -383,18 +422,18 @@ document.addEventListener("DOMContentLoaded", () => {
     "tr-history-list": {
       title: () => state.prior.name || state.prior.ref,
       find: () => prior(state.prior),
-      draw: (list, size) => listing(list, size, NOTE_PRIOR),
+      draw: (list, size) => [el("p", "tr-similar-note fz-14 text-gray mb-4", NOTE_SIMILAR), ...listing(list, size, NOTE_PRIOR)],
     },
     "tr-sector": { find: apply, draw: (list, size) => listing(list, size, NOTE_ORDER) },
-    "tr-latest-awards": { find: apply, draw: (list, size) => listing(list, size, NOTE_ORDER) },
+    "tr-latest-awards": { find: apply, draw: (list, size) => listing(list, size) },
     "tr-top-winners": { find: apply, draw: (list, size) => [stats(list), notes(NOTE_RATE), supplierRanking(list, size, state.metric)] },
     "tr-largest-agencies": {
       find: apply,
-      draw: (list, size) => [stats(list), notes(NOTE_WINNERS), ranking(group(list, (t) => [t.agency]), size, agencyColumns, "قيمة الترسيات حسب الجهة")],
+      draw: (list, size) => [stats(list), notes(NOTE_WINNERS), sorter(group(list, (t) => [t.agency]), (rows) => ranking(rows, size, agencyColumns, "إجمالي قيمة الترسيات حسب الجهة الحكومية"))],
     },
     "tr-sector-analysis": {
       find: apply,
-      draw: (list, size) => [stats(list), notes(NOTE_ACTS), ranking(group(list, (t) => t.acts), size, activityColumns, "قيمة الترسيات حسب النشاط")],
+      draw: (list, size) => [stats(list), notes(NOTE_ACTS), ranking(group(list, (t) => t.acts), size, activityColumns, "إجمالي قيمة الترسيات حسب النشاط")],
     },
     "tr-entity-kfu": {
       title: () => state.agency,
@@ -431,15 +470,23 @@ document.addEventListener("DOMContentLoaded", () => {
     slot.append(form);
     slot.form = form;
     slot.choices = {};
+    window.TrsyatDate?.mount(form);
     form.querySelectorAll("[data-tr-search-select]").forEach((s) => (slot.choices[s.name] = searchable(s)));
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
       const wrong = data.from && data.to && data.from > data.to;
       show(form.querySelector("[data-tr-date-error]"), wrong);
-      form.querySelectorAll('input[type="date"]').forEach((i) => i.classList.toggle("is-invalid", Boolean(wrong)));
+      form.querySelectorAll("[data-tr-date] input").forEach((i) => i.classList.toggle("is-invalid", Boolean(wrong)));
       if (wrong) return;
       state.filters[id] = data;
+      renderView(id);
+    });
+    form.querySelector("[data-tr-reset]").addEventListener("click", () => {
+      delete state.filters[id];
+      show(form.querySelector("[data-tr-date-error]"), false);
+      form.querySelectorAll(".is-invalid").forEach((i) => i.classList.remove("is-invalid"));
+      syncFilter(id);
       renderView(id);
     });
   }
@@ -452,6 +499,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!field.name) return;
       const value = saved[field.name] || (field.name === "size" ? "10" : field.name === "basis" ? "expected" : "");
       if (slot.choices[field.name]) slot.choices[field.name].setChoiceByValue(value);
+      else if (field.name === "from" || field.name === "to") window.TrsyatDate ? TrsyatDate.set(field, value) : (field.value = value);
       else field.value = value;
     });
   }
@@ -518,15 +566,15 @@ document.addEventListener("DOMContentLoaded", () => {
     $("trDetailWinners").replaceChildren(...t.awards.map(([name]) => link(name, () => openSupplier(name), "colored fw-medium fz-16")));
     show($("trDetailMore"), t.awards.length > 1);
     show($("trDetailBadge"), t.awards.length);
-    $("trBidCount").textContent = num(t.bids.length);
-    $("trAwardCount").textContent = num(t.awards.length);
+    $("trBidCount").textContent = t.bids.length ? ` (${num(t.bids.length)})` : "";
+    $("trAwardCount").textContent = t.awards.length ? ` (${num(t.awards.length)})` : "";
     tiles("trDetailTiles", [
-      ["الجهة", t.agency], ["نوع المنافسة", t.type], ["الرقم المرجعي", t.ref], ["رقم المنافسة", t.no], ["النشاط", t.acts.join("، ")],
-      ["المكان", `${t.region} — ${t.city}`], ["حالة المنافسة من المصدر", "تم اعتماد الترسية"], ["مدة العقد", `${t.months} شهر`],
-      ["قيمة الوثائق", money(t.fee)],
+      ["الجهة الحكومية", t.agency], ["نوع المناقصة", t.type], ["الرقم المرجعي", t.ref], ["رقم المناقصة", t.no], ["النشاط الأساسي", t.acts.join("، ")],
+      ["موقع التنفيذ", `${t.region} — ${t.city}`], ["حالة المناقصة في منصة اعتماد", "تم اعتماد الترسية"], ["مدة العقد", count(t.months, "شهر واحد", "شهران", "أشهر", "شهرًا")],
+      ["قيمة الكراسة", money(t.fee)],
     ]);
     $("trDetailDates").replaceChildren(
-      ...[["موعد تقديم العروض", t.submit], ["موعد فتح العروض", t.open], ["موعد الترسية المتوقع", t.expected], ["آخر رصد للمصدر", SEEN]].map(
+      ...[["آخر موعد لتقديم العروض", t.submit], ["موعد فتح العروض", t.open], ["موعد الترسية المتوقع", t.expected], ["آخر رصد للبيانات", SEEN]].map(
         ([label, value]) => make("trFieldTpl", { label, value: value ? date(value) : "غير متاح" })
       )
     );
@@ -536,28 +584,28 @@ document.addEventListener("DOMContentLoaded", () => {
     firstTab("tr-overview-tab");
     clamp($("trDetailPurpose"), t.purpose || t.title);
     clamp($("trDetailExec"), t.exec || "غير متاح");
-    const name = ["المورد", (b) => link(b[0], () => openSupplier(b[0])), true];
-    if (!t.awards.length) $("trDetailWinners").append(el("span", "fz-14 text-gray", "تفاصيل المورد غير متاحة"));
+    const name = ["المنشأة", (b) => link(b[0], () => openSupplier(b[0])), true];
+    if (!t.awards.length) $("trDetailWinners").append(el("span", "fz-14 text-gray", "بيانات المنشأة غير متاحة"));
     $("trBids").replaceChildren(
-      !t.bids.length ? empty("لا تتوفر تفاصيل المتقدمين في البيانات الحالية.") : paged(t.bids, 10, (rows) =>
+      !t.bids.length ? empty("بيانات المنشآت المتقدمة غير متاحة حاليًا.") : paged(t.bids, 10, (rows) =>
         table(
           [
             name,
-            ["العرض المالي", (b) => money(b[1])],
-            ["النتيجة الفنية من المصدر", (b) => badge(b[2], b[2] === OK ? "badge-success" : "badge-ended"), true],
-            ["الترسية", (b) => (t.awards.some((a) => a[0] === b[0]) ? badge("ترسية مسجلة", "badge-success") : el("span", "fz-12 text-gray", "لا توجد له ترسية مسجلة")), true],
+            ["قيمة العرض المالي", (b) => money(b[1])],
+            ["نتيجة التقييم الفني", (b) => badge(b[2], b[2] === OK ? "badge-success" : "badge-ended"), true],
+            ["حالة الترسية", (b) => (t.awards.some((a) => a[0] === b[0]) ? badge("تمت الترسية", "badge-success") : el("span", "fz-12 text-gray", "لا توجد ترسية مسجلة")), true],
           ],
           rows
         )
       )
     );
     $("trAwards").replaceChildren(
-      !t.awards.length ? empty("لا تتوفر تفاصيل الترسيات في البيانات الحالية.") : paged(t.awards, 10, (rows) =>
+      !t.awards.length ? empty("بيانات الترسيات غير متاحة حاليًا.") : paged(t.awards, 10, (rows) =>
         table(
           [
-            ["المورد الفائز", name[1], true],
-            ["مبلغ الترسية", (a) => money(a[1])],
-            ["العرض المالي", (a) => money(t.bids.find((b) => b[0] === a[0])?.[1])],
+            ["المنشأة الفائزة", name[1], true],
+            ["قيمة الترسية", (a) => money(a[1])],
+            ["قيمة العرض المالي", (a) => money(t.bids.find((b) => b[0] === a[0])?.[1])],
             ["نوع الترسية", () => (t.awards.length > 1 ? "ترسية جزئية" : "ترسية كاملة"), true],
           ],
           rows
@@ -570,12 +618,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const s = supplierStats(TENDERS, state.supplier);
     $("trSupplierName").textContent = s.name;
     tiles("trSupplierTiles", [
-      ["المشاركات المسجلة", num(s.joined.length)], ["المنافسات الفائز بها", num(s.won.length)], ["إجمالي الترسيات المعروف", partial(s.total)],
-      ["معدل الفوز ضمن المشاركات المسجلة", percent(s.rate)], ["منافسات بها عرض مسجل", num(s.joined.filter((t) => t.bids.some((b) => b[0] === s.name)).length)],
-      ["مبالغ غير متاحة", num(s.total.missing)],
+      ["عدد المشاركات", num(s.joined.length)], ["عدد مرات الفوز", num(s.won.length)], ["إجمالي قيم الترسيات المتاحة", partial(s.total)],
+      ["نسبة الفوز", percent(s.rate)], ["المناقصات التي قدّمت فيها المنشأة عرضًا", num(s.joined.filter((t) => t.bids.some((b) => b[0] === s.name)).length)],
+      ["ترسيات بقيم غير متاحة", num(s.total.missing)],
     ]);
-    $("trSupplierAliases").textContent = `أسماء مسجلة أخرى: ${s.name}`;
-    $("tr-sup-wins").replaceChildren(s.won.length ? cards(s.won) : empty("لا توجد ترسيات مسجلة تطابق الفلاتر لهذا المورد."));
+    $("trSupplierAliases").textContent = `الأسماء الأخرى للمنشأة:  ${s.name}`;
+    $("tr-sup-wins").replaceChildren(s.won.length ? cards(s.won) : empty("لا توجد ترسيات مسجلة لهذه المنشأة تطابق خيارات التصفية."));
     const won = (t, n) => t.awards.some((a) => a[0] === n);
     const rivals = uniq(s.joined.flatMap((t) => [...t.bids, ...t.awards].map((x) => x[0])))
       .filter((n) => n !== s.name)
@@ -589,10 +637,10 @@ document.addEventListener("DOMContentLoaded", () => {
         ? paged(rivals, 10, (rows) =>
             table(
               [
-                ["المورد", (r) => link(r.n, () => openSupplier(r.n)), true],
-                ["المنافسات المشتركة", (r) => num(r.shared)],
-                ["فوز هذا المورد", (r) => num(r.mine)],
-                ["فوز المنافس", (r) => num(r.theirs)],
+                ["المنشأة", (r) => link(r.n, () => openSupplier(r.n)), true],
+                ["المناقصات المشتركة", (r) => num(r.shared)],
+                ["عدد مرات فوز المنشأة", (r) => num(r.mine)],
+                ["عدد مرات فوز المنشأة المنافسة", (r) => num(r.theirs)],
               ],
               rows
             )
@@ -642,6 +690,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (id === "tr-supplier") renderSupplier();
     syncTabs("[data-tr-entity-mode]", "trEntityMode", state.mode);
     syncTabs("[data-tr-supplier-metric]", "trSupplierMetric", state.metric);
+    $("trWinnersTitle").textContent = WINNERS_TITLE[state.metric];
     renderHistory();
   }
 
@@ -662,12 +711,13 @@ document.addEventListener("DOMContentLoaded", () => {
     b.addEventListener("click", () => {
       state.metric = b.dataset.trSupplierMetric;
       syncTabs("[data-tr-supplier-metric]", "trSupplierMetric", state.metric);
+    $("trWinnersTitle").textContent = WINNERS_TITLE[state.metric];
       renderView("tr-top-winners");
     })
   );
 
   /* ---------- Search forms ---------- */
-  document.querySelectorAll("#tr-panels .form-control").forEach((i) => i.addEventListener("input", () => i.classList.remove("is-invalid")));
+  document.querySelectorAll("#tr-panels .form-control").forEach((i) => i.addEventListener("input", () => i.closest("form")?.querySelectorAll(".is-invalid").forEach((f) => f.classList.remove("is-invalid"))));
   $("tr-direct-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const input = $("trSearchQuery");
@@ -683,18 +733,18 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     const [nameInput, refInput] = [$("trCompetitionName"), $("trReferenceNumber")];
     const data = { name: nameInput.value.trim(), ref: refInput.value.trim(), mode: $("tr-match").value };
-    const needRef = data.mode === "exactReference" && !data.ref;
-    const needName = data.mode === "exactReference" ? false : data.mode === "all" ? !data.name && !data.ref : !data.name;
-    $("trNameError").textContent = data.mode === "all" ? "أدخل اسم المنافسة أو رقمها المرجعي." : "أدخل اسم المنافسة للمطابقة بالاسم.";
-    nameInput.classList.toggle("is-invalid", needName);
-    refInput.classList.toggle("is-invalid", needRef);
-    if (needName) return nameInput.focus();
-    if (needRef) return refInput.focus();
+    // One field is enough. The error shows only when both are empty.
+    const none = !data.name && !data.ref;
+    $("trNameError").textContent = "أدخل اسم المناقصة أو رقمها المرجعي.";
+    nameInput.classList.toggle("is-invalid", none);
+    refInput.classList.toggle("is-invalid", none);
+    if (none) return nameInput.focus();
+    if (data.mode === "exactReference" ? !data.ref : data.mode !== "all" && !data.name) data.mode = "all"; // the chosen match needs the empty field
     state.prior = data;
     save(data.name || data.ref, "tr-history-list", { prior: data });
     go("tr-history-list");
   });
-  options($("tr-agency-select"), TENDERS.map((t) => t.agency), "اختر الجهة");
+  options($("tr-agency-select"), TENDERS.map((t) => t.agency), "اختر الجهة الحكومية");
   searchable($("tr-agency-select"));
   $("tr-agency-select").addEventListener("change", () => show($("trAgencyError"), false));
   $("tr-agency-form").addEventListener("submit", (e) => {

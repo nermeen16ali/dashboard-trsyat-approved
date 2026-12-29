@@ -28,15 +28,15 @@
           <div class="modal-header brd-btm position-relative">
             <div>
               <span class="cn-eyebrow">Nomination preferences</span>
-              <h5 class="modal-title fz-20 black-text fw-medium" id="customerNotificationPreferencesTitle">Set the nominated tenders that suit you</h5>
-              <p class="fz-14 text-gray mt-2">Choose fields, regions and keywords, and we will update your nominations to match.</p>
+              <h5 class="modal-title fz-20 black-text fw-medium" id="customerNotificationPreferencesTitle">Customize your tender nominations</h5>
+              <p class="fz-14 text-gray mt-2">Set your establishment’s activities, regions and keywords, and we will nominate matching tenders for you.</p>
             </div>
             <button type="button" class="btn-close cn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
             <label class="cn-switch-card cn-block">
               <span>
-                <strong class="cn-block-title">Email notifications</strong>
+                <strong class="cn-block-title">Email notifications</strong><small class="cn-block-hint d-block mb-0">Receive notifications of nominated tenders by email, as well as the platform’s notifications.</small>
               </span>
               <span class="form-check form-switch m-0">
                 <input class="form-check-input" type="checkbox" name="EmailNotificationsEnabled" value="true" checked>
@@ -45,16 +45,16 @@
             </label>
             <div class="cn-block">
               <strong class="cn-block-title">Nomination method</strong>
-              <span class="cn-block-hint">Set how much the system relies on keywords besides activity and region.</span>
+              <span class="cn-block-hint">Choose how you want us to nominate tenders for your establishment.</span>
               <div class="row g-2">
-                <div class="col-md-4"><label class="cn-mode-card"><input class="form-check-input mt-1" type="radio" name="RecommendationMode" value="Basic"><span><strong>Main nomination only</strong><small>Based on activity and regions.</small></span></label></div>
-                <div class="col-md-4"><label class="cn-mode-card"><input class="form-check-input mt-1" type="radio" name="RecommendationMode" value="Keywords"><span><strong>Keywords only</strong><small>Searches for the words within the main activities, regions and types you chose.</small></span></label></div>
-                <div class="col-md-4"><label class="cn-mode-card"><input class="form-check-input mt-1" type="radio" name="RecommendationMode" value="Combined" checked><span><strong>Main + keywords</strong><small>Combines activity nominations and keywords within the main activities you chose.</small></span></label></div>
+                <div class="col-md-4"><label class="cn-mode-card"><input class="form-check-input mt-1" type="radio" name="RecommendationMode" value="Basic"><span><strong>By activity</strong><small>Tenders that suit the activities and regions you choose.</small></span></label></div>
+                <div class="col-md-4"><label class="cn-mode-card"><input class="form-check-input mt-1" type="radio" name="RecommendationMode" value="Keywords"><span><strong>By keyword</strong><small>Tenders that match your keywords within the activities you chose.</small></span></label></div>
+                <div class="col-md-4"><label class="cn-mode-card"><input class="form-check-input mt-1" type="radio" name="RecommendationMode" value="Combined" checked><span><strong>Activities and keywords</strong><small>Nominations that combine your activities and your keywords.</small></span></label></div>
               </div>
             </div>
             <div class="cn-block" id="cnActivitySection" tabindex="-1">
               <strong class="cn-block-title">Main activities and sub-activities</strong>
-              <span class="cn-block-hint">You can choose up to 4 main activities, each with its own sub-activities.</span>
+              <span class="cn-block-hint">You can choose up to 4 main activities, and set the sub-activities of each one separately.</span>
               <!-- js/preferences.js draws one group for each activity in data-selected, from the template below -->
               <div class="d-grid gap-3" id="cnActivityGroups" data-selected="[]"></div>
               <template id="cnActivityTpl">
@@ -78,24 +78,24 @@
             </div>
             <div class="cn-block" id="cnRegionSection" tabindex="-1">
               <strong class="cn-block-title">Regions</strong>
-              <span class="cn-block-hint">You can choose more than one region to get more nominations.</span>
+              <span class="cn-block-hint">Choose the regions you want tender nominations from.</span>
               <div class="cn-chips"><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Al Bahah"><span>Al Bahah</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Al Jouf"><span>Al Jouf</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Northern Borders"><span>Northern Borders</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Riyadh"><span>Riyadh</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Eastern Province"><span>Eastern Province</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Al Qassim"><span>Al Qassim</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Madinah"><span>Madinah</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Tabuk"><span>Tabuk</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Jazan"><span>Jazan</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Hail"><span>Hail</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Asir"><span>Asir</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Makkah"><span>Makkah</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden " name="SelectedRegions" value="Najran"><span>Najran</span></label></div>
             </div>
             <div class="cn-block">
               <strong class="cn-block-title">Tender types</strong>
-              <span class="cn-block-hint">Choosing all means nominations are not limited to one tender type.</span>
+              <span class="cn-block-hint">If you choose “All”, nominations cover all tender types.</span>
               <div class="cn-chips" data-cn-all><label class="cn-chip cn-chip-all"><input type="checkbox" class="visually-hidden js-cn-tender-type-all" checked><span>All</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Electronic reverse auction"><span>Electronic reverse auction</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Revenue sharing"><span>Revenue sharing</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Two-stage tender (first stage)"><span>Two-stage tender (first stage)</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Direct purchase"><span>Direct purchase</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Major companies’ tenders"><span>Major companies’ tenders</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Framework agreement tender"><span>Framework agreement tender</span></label><label class="cn-chip"><input type="checkbox" class="visually-hidden js-cn-tender-type-item" name="SelectedTenderTypes" value="Public tender"><span>Public tender</span></label></div>
             </div>
             <div class="cn-block mb-0">
               <strong class="cn-block-title">Keywords</strong>
-              <span class="cn-block-hint">Type a word, then press Enter. The limit is 30 words.</span>
+              <span class="cn-block-hint">Add a keyword, then press Enter. You can add up to 30 keywords.</span>
               <div class="cn-keyword-box">
                 <div class="cn-keyword-tags" id="cnKeywordTags"></div>
                 <input type="text" class="cn-keyword-input" id="cnKeywordInput" placeholder="Example: supply, maintenance, IT" aria-label="Keywords">
               </div>
               <small class="fz-12 text-gray d-block mt-2 cn-keyword-note" id="cnKeywordNote" role="status"></small>
               <input type="hidden" id="cnKeywordsText" name="KeywordsText">
-              <small class="text-gray fz-12 d-block mt-2">A keyword match alone is not enough: the tender must also be in one of your main activities. Choose short, direct words.</small>
+              <small class="text-gray fz-12 d-block mt-2">When searching by keywords, the tender must be in one of the main activities you chose. Use specific, direct words.</small>
             </div>
           </div>
           <div class="modal-footer gap-3 flex-nowrap">
@@ -134,7 +134,7 @@
               </div>
               <div class="notification-content">
                 <h6 class="fz-14 fw-medium mb-10 black-text">Your request has been received</h6>
-                <p class="fz-12 text-gray">Your tender request was received and is under review.</p>
+                <p class="fz-12 text-gray">We received your request, and our specialized team will review it.</p>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium">11:30 PM</span>
@@ -150,7 +150,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Your request is under review</div>
-                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any action.
+                <div class="fz-12 text-gray">The Trsyat team is reviewing your request. We will notify you of any update.
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
@@ -166,8 +166,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M9.2 14.8l5.6-5.6M14.8 14.8L9.2 9.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Request rejected</div>
-                <div class="fz-12 text-gray">We are sorry to tell you that your tender request was rejected. You can review the details to see why.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Your request was not accepted</div>
+                <div class="fz-12 text-gray">We are sorry, your request was not accepted. See the details to find out why.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium">11:30 PM</span>
@@ -231,7 +231,7 @@
             </div>
 
             <!-- Older -->
-            <div class="black-text fw-medium mb-3">5 November 2025</div>
+            <div class="black-text fw-medium mb-3">05/11/2025</div>
 
             <div class="notification-item">
               <div class="notification-icon success">
@@ -280,7 +280,7 @@
           <input type="hidden" name="bucket" />
           <input type="hidden" name="search" />
           <div class="modal-header brd-btm">
-            <h6 class="modal-title" id="filterModalLabel">Filter</h6>
+            <h6 class="modal-title" id="filterModalLabel">Filter tenders</h6>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
@@ -310,8 +310,8 @@
             </div>
           </div>
           <div class="modal-footer pt-0 gap-3 flex-nowrap">
-            <button type="submit" class="t-btn t-btn--primary t-btn--block"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M9.58333 17.5C13.9556 17.5 17.5 13.9556 17.5 9.58333C17.5 5.21108 13.9556 1.66667 9.58333 1.66667C5.21108 1.66667 1.66667 5.21108 1.66667 9.58333C1.66667 13.9556 5.21108 17.5 9.58333 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M18.3333 18.3333L16.6667 16.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Search</span></button>
-            <a href="nominated-tenders-ltr.html" class="t-btn t-btn--secondary t-btn--block"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.500 9.500l.6 8.700C6.200 19.900 6.900 21 9 21h6c2.100 0 2.800-1.100 2.900-2.800l.6-8.700" fill="currentColor" fill-opacity="0.14"/><path d="M4 6.500c5.300-.6 10.700-.6 16 0M9 6l.3-1.600C9.500 3.500 9.900 3 11 3h2c1.100 0 1.500.5 1.700 1.400L15 6"/><path d="M9.700 12.500h4.600M10.500 16.500h3" opacity="0.55"/></svg><span>Delete</span></a>
+            <button type="submit" class="t-btn t-btn--primary t-btn--block"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M9.58333 17.5C13.9556 17.5 17.5 13.9556 17.5 9.58333C17.5 5.21108 13.9556 1.66667 9.58333 1.66667C5.21108 1.66667 1.66667 5.21108 1.66667 9.58333C1.66667 13.9556 5.21108 17.5 9.58333 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M18.3333 18.3333L16.6667 16.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Show results</span></button>
+            <a href="nominated-tenders-ltr.html" class="t-btn t-btn--secondary t-btn--block"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.500 9.500l.6 8.700C6.200 19.900 6.900 21 9 21h6c2.100 0 2.800-1.100 2.900-2.800l.6-8.700" fill="currentColor" fill-opacity="0.14"/><path d="M4 6.500c5.300-.6 10.700-.6 16 0M9 6l.3-1.600C9.500 3.500 9.900 3 11 3h2c1.100 0 1.500.5 1.700 1.400L15 6"/><path d="M9.700 12.500h4.600M10.500 16.500h3" opacity="0.55"/></svg><span>Reset filter</span></a>
           </div>
         </form>
       </div>
@@ -326,22 +326,22 @@
           <input type="hidden" id="orderReferenceNumber" name="ReferenceNumber" />
           <input type="hidden" name="ReturnUrl" />
           <div class="modal-header brd-btm">
-            <h6 class="modal-title" id="CreateModalLabel">Create proposal</h6>
+            <h6 class="modal-title" id="CreateModalLabel">Request a proposal</h6>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body gap-4">
             <div class="tender-card p-12">
               <div class="mb-4">
                 <h6 class="black-text mb-10">Choose the request type</h6>
-                <p class="fz-12 text-gray mb-0">At least 72 hours must be left before the submission deadline. One request is reserved from your service balance when you send it.</p>
+                <p class="fz-12 text-gray mb-0">To send a new request, at least 72 hours must be left before the tender closes. One request is reserved from your balance until a decision is made on it.</p>
               </div>
               <div class="d-none mb-20" data-request-note></div>
               <div class="modal-nav-tabs mb-20">
-                <button type="button" class="w-100 js-order-mode active">New proposal</button>
-                <button type="button" class="w-100 js-order-mode">Consultation</button>
+                <button type="button" class="w-100 js-order-mode active">Request a proposal</button>
+                <button type="button" class="w-100 js-order-mode">Request a consultation</button>
               </div>
               <div id="proposalTypeChoices">
-                <span class="fz-14 fw-medium black-text d-block mb-3">Choose the proposal type</span>
+                <span class="fz-14 fw-medium black-text d-block mb-3">Proposal type</span>
                 <div class="p-3 bg-white rounded-4 d-flex flex-column gap-2 flex-md-row align-items-md-center justify-content-md-between mb-4">
                   <div class="form-check">
                     <input class="form-check-input" type="radio" name="RequestedOrderType" id="proposalFinancial" value="Financial" />
@@ -353,7 +353,7 @@
                   </div>
                   <div class="form-check">
                     <input class="form-check-input" type="radio" name="RequestedOrderType" id="proposalBoth" value="Both" checked />
-                    <label class="form-check-label fz-12 black-text" for="proposalBoth">Financial and technical proposal</label>
+                    <label class="form-check-label fz-12 black-text" for="proposalBoth">Technical and financial proposal</label>
                   </div>
                 </div>
               </div>
@@ -377,7 +377,7 @@
                     </div>
                     <h6 class="tender-title mb-3" data-mt="title"></h6>
                     <div class="tender-price" data-mt-row>
-                      <span class="fz-10 d-block mb-2 gray-text">Documents price</span>
+                      <span class="fz-10 d-block mb-2 gray-text">Booklet price</span>
                       <span class="fs-6 black-text fw-medium"><span data-mt="documentPrice"></span> <img src="images/ryall.svg" alt="SAR"></span>
                     </div>
                   </div>
@@ -417,8 +417,8 @@
               </div>
               
               <div class="mt-3">
-                <label class="form-label" for="orderCustomerNotes">Notes for the request <span class="text-gray">(optional)</span></label>
-                <textarea class="form-control" id="orderCustomerNotes" name="CustomerNotes" rows="3" placeholder="Add any details the operations team needs"></textarea>
+                <label class="form-label" for="orderCustomerNotes" data-notes-label>Notes for the request <span class="text-gray">(optional)</span></label>
+                <textarea class="form-control" id="orderCustomerNotes" name="CustomerNotes" rows="3" placeholder="Add any details the Trsyat team needs"></textarea>
               </div>
             </div>
           </div>
@@ -577,7 +577,7 @@
 
             <span>Support</span>
           </a>
-          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade account</a>
+          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-plans="none">View plans</span><span data-plans="alerts smart">Upgrade plan</span><span data-plans="full">Trsyat plans and renewal</span></a>
         </div>
       </div>
     </div>
@@ -677,9 +677,10 @@
         <div>
           <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
             <h3 class="cn-prefs-title" id="cnPrefsTitle">Nomination preferences</h3>
-            <span class="cn-status cn-status--on">On</span>
+            <!-- Backend: with at least one main activity, class "cn-status cn-status--on" and the text "On" -->
+            <span class="cn-status">Setup not complete</span>
           </div>
-          <p class="cn-prefs-sub">We nominate tenders based on your activity, regions and the keywords you choose.</p>
+          <p class="cn-prefs-sub">We nominate tenders for you based on the activities, regions and keywords you choose.</p>
         </div>
         <button type="button" class="t-btn t-btn--secondary cn-prefs-edit" data-bs-toggle="modal" data-bs-target="#customerNotificationPreferencesModal">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.26 3.6L5.05 12.29C4.74 12.62 4.44 13.27 4.38 13.72L4.01 16.96C3.88 18.13 4.72 18.93 5.88 18.73L9.1 18.18C9.55 18.1 10.18 17.77 10.49 17.43L18.7 8.74C20.12 7.24 20.76 5.53 18.55 3.44C16.35 1.37 14.68 2.1 13.26 3.6Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M11.89 5.05C12.32 7.81 14.56 9.92 17.34 10.2M3 22H21" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -690,13 +691,13 @@
         <div class="cn-pref cn-pref--missing">
           <dt>Main activities</dt>
           <dd>
-            <span class="cn-pref-value"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9V14M12 21.41H5.94C2.47 21.41 1.02 18.93 2.7 15.9L5.82 10.28L8.76 5C10.54 1.79 13.46 1.79 15.24 5L18.18 10.29L21.3 15.91C22.98 18.94 21.52 21.42 18.06 21.42H12V21.41Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.995 17H12.004" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Not specified</span>
-            <button type="button" class="cn-pref-fix" data-bs-toggle="modal" data-bs-target="#customerNotificationPreferencesModal" data-cn-focus="cnActivitySection"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.26 3.6L5.05 12.29C4.74 12.62 4.44 13.27 4.38 13.72L4.01 16.96C3.88 18.13 4.72 18.93 5.88 18.73L9.1 18.18C9.55 18.1 10.18 17.77 10.49 17.43L18.7 8.74C20.12 7.24 20.76 5.53 18.55 3.44C16.35 1.37 14.68 2.1 13.26 3.6Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path opacity="0.4" d="M11.89 5.05C12.32 7.81 14.56 9.92 17.34 10.2M3 22H21" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Set now</span></button>
+            <span class="cn-pref-value"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9V14M12 21.41H5.94C2.47 21.41 1.02 18.93 2.7 15.9L5.82 10.28L8.76 5C10.54 1.79 13.46 1.79 15.24 5L18.18 10.29L21.3 15.91C22.98 18.94 21.52 21.42 18.06 21.42H12V21.41Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.995 17H12.004" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Not set yet</span>
+            <button type="button" class="cn-pref-fix" data-bs-toggle="modal" data-bs-target="#customerNotificationPreferencesModal" data-cn-focus="cnActivitySection"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.26 3.6L5.05 12.29C4.74 12.62 4.44 13.27 4.38 13.72L4.01 16.96C3.88 18.13 4.72 18.93 5.88 18.73L9.1 18.18C9.55 18.1 10.18 17.77 10.49 17.43L18.7 8.74C20.12 7.24 20.76 5.53 18.55 3.44C16.35 1.37 14.68 2.1 13.26 3.6Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path><path opacity="0.4" d="M11.89 5.05C12.32 7.81 14.56 9.92 17.34 10.2M3 22H21" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Set activities</span></button>
           </dd>
         </div>
         <div class="cn-pref">
           <dt>Nomination method</dt>
-          <dd><span class="cn-pref-value">Main + keywords</span></dd>
+          <dd><span class="cn-pref-value">Activities and keywords</span></dd>
         </div>
         <div class="cn-pref">
           <dt>Email notifications</dt>
@@ -708,9 +709,9 @@
     <!-- Shown only when the current plan does not include the smart proposal generator -->
     <div data-plans="alerts" class="decleration-row tm-upsell-row alert alert-dismissible fade show mb-4" role="region" aria-label="Smart Proposal Generator">
       <span class="tm-upsell-row-icon"><svg width="24" height="24" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8.33333 3.33333L9.42083 6.27167C9.65 6.89 9.765 7.19917 9.98333 7.4175C10.2017 7.63583 10.5108 7.75083 11.1292 7.98L14.1667 9.16667L11.1292 10.2875C10.5108 10.5167 10.2017 10.6317 9.98333 10.85C9.765 11.0683 9.65 11.3775 9.42083 11.9958L8.33333 15L7.24583 11.9958C7.01667 11.3775 6.90167 11.0683 6.68333 10.85C6.465 10.6317 6.15583 10.5167 5.5375 10.2875L2.5 9.16667L5.5375 7.98C6.15583 7.75083 6.465 7.63583 6.68333 7.4175C6.90167 7.19917 7.01667 6.89 7.24583 6.27167L8.33333 3.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path opacity="0.5" d="M15 1.66667V5M16.6667 3.33333H13.3333M15.8333 13.3333V16.6667M17.5 15H14.1667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-      <p class="tm-upsell-row-text mb-0"><span class="fw-medium">Create your proposals yourself in minutes with the smart proposal generator.</span> Available in the Trsyat Smart Plan.</p>
+      <p class="tm-upsell-row-text mb-0"><span class="fw-medium">Prepare your proposal yourself with Trsyat’s smart tools.</span> Available in the Trsyat Smart Plan.</p>
       <div class="tm-upsell-row-actions">
-        <a href="smart-proposal-generator-ltr.html" class="t-btn t-btn--secondary"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 6.66667V10.8333M9.99542 13.3333H10.0029" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Learn more</a>
+        <a href="smart-proposal-generator-ltr.html" class="t-btn t-btn--secondary"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 6.66667V10.8333M9.99542 13.3333H10.0029" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Discover the features</a>
         <a href="upgrade-ltr.html?package=smart" class="t-btn t-btn--upgrade"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade plan</a>
       </div>
       <button type="button" class="btn-close tm-upsell-row-close" data-bs-dismiss="alert" aria-label="Hide"></button>
@@ -721,7 +722,7 @@
         <nav class="sub-nav-tabs mb-0" aria-label="Nomination period">
           <a href="nominated-tenders-ltr.html" class="nav-link active" aria-current="page">All <span class="outlined-base-prim fz-10 ff-onest">0</span></a>
           <a href="nominated-tenders-ltr.html?bucket=today" class="nav-link">Today <span class="outlined-base-prim fz-10 ff-onest">0</span></a>
-          <a href="nominated-tenders-ltr.html?bucket=previous" class="nav-link">Previous <span class="outlined-base-prim fz-10 ff-onest">0</span></a>
+          <a href="nominated-tenders-ltr.html?bucket=previous" class="nav-link">Previous nominations <span class="outlined-base-prim fz-10 ff-onest">0</span></a>
         </nav>
       </div>
       <!-- Search and Filter Bar -->
@@ -733,18 +734,18 @@
         <input type="hidden" name="mainActivity" />
         <input type="hidden" name="competitionType" />
         <div class="search-box position-relative">
-          <input type="search" class="form-control h-44" name="search" placeholder="Search nominations by tender name, entity or reference number" aria-label="Search nominations" />
+          <input type="search" class="form-control h-44" name="search" placeholder="Search by tender name, entity or reference number" aria-label="Search nominations" />
           <span class="search-icon position-absolute"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M9.58268 17.4993C13.9549 17.4993 17.4993 13.9549 17.4993 9.58268C17.4993 5.21043 13.9549 1.66602 9.58268 1.66602C5.21043 1.66602 1.66602 5.21043 1.66602 9.58268C1.66602 13.9549 5.21043 17.4993 9.58268 17.4993Z" stroke="#C9C9C9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M18.3327 18.3327L16.666 16.666" stroke="#C9C9C9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
         </div>
-        <button type="submit" class="t-btn t-btn--primary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M9.58333 17.5C13.9556 17.5 17.5 13.9556 17.5 9.58333C17.5 5.21108 13.9556 1.66667 9.58333 1.66667C5.21108 1.66667 1.66667 5.21108 1.66667 9.58333C1.66667 13.9556 5.21108 17.5 9.58333 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M18.3333 18.3333L16.6667 16.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Search</button>
+        <button type="submit" class="t-btn t-btn--primary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M9.58333 17.5C13.9556 17.5 17.5 13.9556 17.5 9.58333C17.5 5.21108 13.9556 1.66667 9.58333 1.66667C5.21108 1.66667 1.66667 5.21108 1.66667 9.58333C1.66667 13.9556 5.21108 17.5 9.58333 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M18.3333 18.3333L16.6667 16.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Show results</button>
         <button type="button" class="t-btn t-btn--secondary" data-bs-toggle="modal" data-bs-target="#filterModal"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Filter</span></button>
       </form>
 
       <!-- Empty state A – setup incomplete (current live state: no main activity chosen) -->
       <div class="cn-empty-state" data-cn-state="setup" role="status">
         <div class="icon-con cn-empty-icon mb-3"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M15 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM9 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M4 12h16" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
-        <h6 class="black-text fw-medium">Complete your preferences to see nominations</h6>
-        <p class="fz-14 text-gray mb-4">We will not nominate tenders until you choose at least one main activity.</p>
+        <h6 class="black-text fw-medium">Customize your preferences to receive nominated tenders</h6>
+        <p class="fz-14 text-gray mb-4">Choose at least one main activity to start nominating tenders for your establishment.</p>
         <button type="button" class="t-btn t-btn--primary" data-bs-toggle="modal" data-bs-target="#customerNotificationPreferencesModal" data-cn-focus="cnActivitySection"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3.500 7 1.500 1.500L8 5.500M3.500 16.500 5 18l3-3"/><path opacity="0.5" d="M12 7h8.500M12 16.500h8.500"/></svg>Set the main activities</button>
       </div>
 
@@ -794,7 +795,7 @@
                     </div>
                     <h6 class="tender-title mb-3" data-mt="title"></h6>
                     <div class="tender-price" data-mt-row>
-                      <span class="fz-10 d-block mb-2 gray-text">Documents price</span>
+                      <span class="fz-10 d-block mb-2 gray-text">Booklet price</span>
                       <span class="fs-6 black-text fw-medium"><span data-mt="documentPrice"></span> <img src="images/ryall.svg" alt="SAR"></span>
                     </div>
                   </div>
@@ -832,7 +833,7 @@
                 </div>
               </div>
               <div class="tender-footer gap-12">
-                <a href="nominated-tender-details-ltr.html" data-mt-link class="t-btn t-btn--primary t-btn--sm flex-grow-1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path opacity="0.5" d="M12.9833 10C12.9833 11.65 11.65 12.9833 10 12.9833C8.35 12.9833 7.01667 11.65 7.01667 10C7.01667 8.35 8.35 7.01667 10 7.01667C11.65 7.01667 12.9833 8.35 12.9833 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16.8917C12.9417 16.8917 15.6833 15.1583 17.5917 12.1583C18.3417 10.9833 18.3417 9.00833 17.5917 7.83333C15.6833 4.83333 12.9417 3.1 10 3.1C7.05833 3.1 4.31667 4.83333 2.40833 7.83333C1.65833 9.00833 1.65833 10.9833 2.40833 12.1583C4.31667 15.1583 7.05833 16.8917 10 16.8917Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Details</a>
+                <a href="nominated-tender-details-ltr.html" data-mt-link class="t-btn t-btn--primary t-btn--sm flex-grow-1"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path opacity="0.5" d="M12.9833 10C12.9833 11.65 11.65 12.9833 10 12.9833C8.35 12.9833 7.01667 11.65 7.01667 10C7.01667 8.35 8.35 7.01667 10 7.01667C11.65 7.01667 12.9833 8.35 12.9833 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16.8917C12.9417 16.8917 15.6833 15.1583 17.5917 12.1583C18.3417 10.9833 18.3417 9.00833 17.5917 7.83333C15.6833 4.83333 12.9417 3.1 10 3.1C7.05833 3.1 4.31667 4.83333 2.40833 7.83333C1.65833 9.00833 1.65833 10.9833 2.40833 12.1583C4.31667 15.1583 7.05833 16.8917 10 16.8917Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>View details</a>
               </div>
               <proposal-ways data-request="#CreateModal"></proposal-ways>
           </article>
@@ -855,6 +856,7 @@
   <script src="js/en/filtering.js"></script>
   <script src="js/order-mode.js"></script>
   <script src="js/tender-card.js"></script>
+  <script src="js/request-notes.js" defer></script>
   <script src="js/tender-request.js"></script>
   <script src="js/preferences-focus.js"></script>
   <script src="js/en/preferences.js"></script>

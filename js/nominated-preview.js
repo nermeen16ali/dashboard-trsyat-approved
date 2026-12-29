@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const { reference } = JSON.parse(button.closest("[data-tender]").dataset.tender), on = !managed.has(reference);
     managed.set(reference, on);
     setTimeout(() => mark(button, on)); // after js/main.js has played the heart
-    window.TrsyatFeedback.toast(on ? "أُضيفت المنافسة إلى تنظيم المناقصات." : "أُزيلت المنافسة من تنظيم المناقصات.");
+    window.TrsyatFeedback.toast(on ? "أُضيفت المناقصة إلى تنظيم المناقصات." : "أُزيلت المناقصة من تنظيم المناقصات.");
   });
 
   /* The page starts with no activity chosen; what is saved stays while the prototype is open */

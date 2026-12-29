@@ -11,10 +11,10 @@
 
   const T = en ? {
     status: { open: "In progress", waiting: "Waiting for you", solved: "Solved" },
-    active: "Active", you: "You", team: "Trsyat team", number: "Request number", requests: "Support requests", noMatch: "No request matches your search.", noneYet: "Your requests will appear here.", topic: "Topic", tender: "Tender reference",  today: "Today", yesterday: "Yesterday",
+    active: "Active", you: "You", team: "Trsyat team", number: "Request number", requests: "Technical support requests", noMatch: "No request matches your search.", noneYet: "Your requests will appear here.", topic: "Topic", tender: "Tender reference",  today: "Today", yesterday: "Yesterday",
     question: "Question", video: "Video", found: (n) => (n === 1 ? "1 result" : `${n} results`),
-    none: (q) => `No answer matches “${q}”`, askNone: "Send it to the support team and they will reply here.", askMore: "Did not find your answer?", ask: "Send your question",
-    remove: (n) => `Remove ${n}`, big: (n) => `${n} is larger than ${MAX_MB} MB.`, many: `You can attach up to ${MAX_FILES} files.`,
+    none: (q) => `No answer matches “${q}”`, askNone: "Send it to the technical support team and they will reply here.", askMore: "Did not find your answer?", ask: "Send your question",
+    remove: (n) => `Remove ${n}`, type: (n) => `${n} cannot be attached. Accepted: PDF, Word, Excel, JPG, PNG and ZIP.`, big: (n) => `${n} is larger than ${MAX_MB} MB.`, many: `You can attach up to ${MAX_FILES} files.`,
     failed: "Your message was not sent", failedText: "Your text is still here. Check your connection and try again.", failedNew: "Your request was not sent", again: "Try again",
     sent: (id) => `Your request was sent. Its number is ${id}.`, solved: "The request is marked as solved.", reopened: "The request is open again.",
     openNow: "Available now", closed: "Outside working hours",
@@ -22,15 +22,15 @@
     rateAsk: "How was the support on this request?", good: "Good", bad: "Could be better", rated: "Thank you, your rating was recorded.", reopen: "Reopen the request", allTopics: "All questions"
   } : {
     status: { open: "قيد المعالجة", waiting: "بانتظار ردك", solved: "تم الحل" },
-    active: "مفتوحة", you: "أنت", team: "فريق ترسيات", number: "رقم الطلب", requests: "طلبات الدعم", noMatch: "لا يوجد طلب يطابق بحثك.", noneYet: "ستظهر طلباتك هنا.", topic: "الموضوع", tender: "الرقم المرجعي للمناقصة",  today: "اليوم", yesterday: "أمس",
+    active: "مفتوحة", you: "أنت", team: "فريق ترسيات", number: "رقم الطلب", requests: "طلبات الدعم الفني", noMatch: "لا يوجد طلب يطابق بحثك.", noneYet: "ستظهر طلباتك هنا.", topic: "الموضوع", tender: "الرقم المرجعي للمناقصة",  today: "اليوم", yesterday: "أمس",
     question: "سؤال", video: "فيديو", found: (n) => (n === 1 ? "نتيجة واحدة" : n === 2 ? "نتيجتان" : `${n} نتائج`),
-    none: (q) => `لا توجد إجابة تطابق «${q}»`, askNone: "أرسل سؤالك إلى فريق الدعم وسيصلك الرد هنا.", askMore: "لم تجد إجابتك؟", ask: "أرسل سؤالك",
-    remove: (n) => `إزالة ${n}`, big: (n) => `حجم ⁨${n}⁩ أكبر من ${MAX_MB} ميغابايت.`, many: `يمكنك إرفاق ${MAX_FILES} ملفات كحد أقصى.`,
+    none: (q) => `لا توجد إجابة تطابق «${q}»`, askNone: "أرسل سؤالك إلى فريق الدعم الفني وسيصلك الرد هنا.", askMore: "لم تجد إجابتك؟", ask: "أرسل سؤالك",
+    remove: (n) => `إزالة ${n}`, type: (n) => `لا يمكن إرفاق ⁨${n}⁩. الصيغ المقبولة: PDF وWord وExcel وJPG وPNG وZIP.`, big: (n) => `حجم ⁨${n}⁩ أكبر من ${MAX_MB} ميغابايت.`, many: `يمكنك إرفاق ${MAX_FILES} ملفات كحد أقصى.`,
     failed: "لم تُرسل رسالتك", failedText: "النص محفوظ هنا. تأكد من اتصالك وحاول مرة أخرى.", failedNew: "لم يُرسل طلبك", again: "إعادة المحاولة",
     sent: (id) => `تم إرسال طلبك، ورقمه ${id}.`, solved: "تم تحديد الطلب كمحلول.", reopened: "أُعيد فتح الطلب.",
-    openNow: "متاح الآن", closed: "خارج ساعات العمل",
+    openNow: "متاح الآن", closed: "خارج أوقات العمل",
     days: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], range: (a, b, c, d) => `من ${a} إلى ${b}، ${c} حتى ${d}`,
-    rateAsk: "كيف كان الدعم في هذا الطلب؟", good: "جيد", bad: "يحتاج إلى تحسين", rated: "شكرًا لك، سجّلنا تقييمك.", reopen: "إعادة فتح الطلب", allTopics: "كل الأسئلة"
+    rateAsk: "كيف كان الدعم في هذا الطلب؟", good: "جيد", bad: "يحتاج إلى تحسين", rated: "شكرًا لك، سجّلنا تقييمك.", reopen: "إعادة فتح الطلب", allTopics: "جميع الأسئلة"
   };
 
   const icon = (path, size = 18) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${path}</svg>`;
@@ -51,7 +51,7 @@
   const clock = (d) => d.toLocaleTimeString(en ? "en-US" : loc, { hour: "numeric", minute: "2-digit" });
   function day(d) {
     const days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5);
-    return days === 0 ? T.today : days === 1 ? T.yesterday : d.toLocaleDateString(loc, { day: "numeric", month: "long", ...(d.getFullYear() !== new Date().getFullYear() && { year: "numeric" }) });
+    return days === 0 ? T.today : days === 1 ? T.yesterday : [d.getDate(), d.getMonth() + 1, d.getFullYear()].map((n) => String(n).padStart(2, "0")).join("/");
   }
   const brief = (d) => (day(d) === T.today ? clock(d) : day(d));
   // the badges of the requests pages
@@ -68,10 +68,12 @@
       box.hidden = !list.length;
     };
     const say = (text) => { note.textContent = text; note.hidden = !text; };
+    const types = (input.accept || "").split(",").map((x) => x.trim()).filter(Boolean);
     const add = (more) => {
       say("");
       for (const f of more) {
-        if (f.size > MAX_MB * 1048576) say(T.big(f.name));
+        if (types.length && !types.some((x) => f.name.toLowerCase().endsWith(x))) say(T.type(f.name));
+        else if (f.size > MAX_MB * 1048576) say(T.big(f.name));
         else if (list.length >= MAX_FILES) say(T.many);
         else list.push(f);
       }
@@ -98,7 +100,7 @@
   const COMMON = new Set(plain("كيف ما ماذا لماذا متى اين هل في من الى على عن لا لم مع او و انا لي هذا هذه عند بعد قبل كل ان يمكن يمكنني اريد how what why when where can do does i my the a an to of in on is not it and or for with me").split(/\s+/));
   const SAME = Object.entries(en
     ? { "sign login log passcode": "password", "bill receipt billing": "invoice", "excel upload pdf attachment": "document", "price prices competitor": "bidders", "stuck stopped limit quota": "limit", "downgrade cancel cheaper": "lower", "pay payment transfer bank": "transfer", "credit": "balance" }
-    : { "السر باسورد الباسورد الرقم السري": "كلمه المرور", "فاتوره الفاتوره فاتورتي": "فواتير", "رفع ملف ملفات اكسل": "مستندات", "منافس المنافسين سعر": "اسعار", "واقف معلق حد": "حدك اليومي", "تخفيض الغاء ارخص": "اقل", "دفع حواله تحويل بنك": "التحويل البنكي", "ايميل بريد": "البريد", "رصيد حصه": "رصيد" });
+    : { "السر باسورد الباسورد الرقم السري": "كلمه المرور", "فاتوره الفاتوره فاتورتي": "فواتير", "رفع ملف ملفات اكسل": "مستندات", "منافس المنافسين سعر": "اسعار", "واقف معلق حد": "حدك اليومي", "تخفيض الغاء ارخص": "اقل", "دفع حواله تحويل بنك": "التحويل البنكي", "ايميل بريد": "البريد الإلكتروني", "رصيد حصه": "رصيد" });
   function stems(text) {
     return plain(text).split(/\s+/).filter((w) => w.length > 1 && !COMMON.has(w)).map((w) => {
       const same = SAME.filter(([k]) => k.split(" ").includes(w)).map(([, v]) => v);
@@ -217,7 +219,7 @@
   }
   (function team() {
     const now = new Date(Date.now() + 3 * 36e5), today = now.getUTCDay(), h = now.getUTCHours(); // Saudi time, UTC+3
-    const works = (d) => hours.days.includes(d % 7), open = works(today) && h >= hours.from && h < hours.to;
+    const works = (d) => hours.days.includes(d % 7), off = (hours.holidays || []).includes(now.toISOString().slice(0, 10)), open = !off && works(today) && h >= hours.from && h < hours.to;
     $("supTeam").className = `request-status-badge ${open ? "badge-success" : "badge-ended"}`;
     $("supTeam").textContent = open ? T.openNow : T.closed;
     $("supHours").textContent = T.range(T.days[hours.days[0]], T.days[hours.days.at(-1)], hour(hours.from), hour(hours.to));
@@ -312,7 +314,13 @@
       else $("supDone").querySelector("button")?.focus();
     });
   }
-  $("supSolve").addEventListener("click", () => setStatus("solved", T.solved));
+  // closing a request asks first; it can be reopened after that
+  const solveModal = $("supSolveModal");
+  $("supSolve").addEventListener("click", () => bootstrap.Modal.getOrCreateInstance(solveModal).show());
+  $("supSolveYes").addEventListener("click", () => {
+    solveModal.addEventListener("hidden.bs.modal", () => setStatus("solved", T.solved), { once: true });
+    bootstrap.Modal.getInstance(solveModal).hide();
+  });
   $("supDone").addEventListener("click", (e) => {
     const rate = e.target.closest("[data-rate]");
     if (e.target.closest("[data-reopen]")) return setStatus("open", T.reopened);

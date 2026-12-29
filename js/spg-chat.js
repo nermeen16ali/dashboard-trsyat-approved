@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
         opening: "جارٍ فتح المشروع…", openFailed: "تعذر فتح المشروع. تحقق من اتصالك ثم حاول مرة أخرى.", files: (a, b) => `المرفقات ${a}، الملفات ${b}`, download: "تحميل ", thinking: "يفكّر…", stopped: "أوقفتَ الرد.", failed: "تعذر إكمال الرد. تحقق من اتصالك ثم حاول مرة أخرى.", retry: "إعادة المحاولة",
         seeUsage: "عرض الاستخدام", close: "إغلاق", remove: "إزالة ",
         limit: { daily: "وصلت إلى حدك اليومي. يتجدد بعد ", plan: "نفد رصيد باقتك.", extra: "نفد رصيدك الإضافي. يتجدد حدك اليومي بعد " },
-        options: "خيارات المتابعة", onExtra: (left) => `تعمل الآن على الرصيد الإضافي حتى يتجدد حدك اليومي. متبقٍّ \u2066${left}\u2069 منه.`, cancel: "إلغاء", send: "إرسال", version: "الإصدار ", title: "اسم المحادثة",
+        options: "خيارات المتابعة", onExtra: (left) => `تعمل الآن على الرصيد الإضافي حتى يتجدد حدك اليومي. المتبقي منه: \u2066${left}\u2069.`, cancel: "إلغاء", send: "إرسال", version: "الإصدار ", title: "اسم المحادثة",
       };
   const X = root.querySelector(".spc-side-close").innerHTML;
   const log = $("spcLog"), scroll = $("spcScroll"), form = $("spcForm"), input = $("spcInput"), send = $("spcSend"), notice = $("spcNotice");

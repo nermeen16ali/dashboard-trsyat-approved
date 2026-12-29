@@ -26,23 +26,25 @@
         searching: "Searching for the tender…",
         required: "Enter the reference number.",
         digits: "Use numbers only for the reference number.",
-        missing: ["No tender has this number", "Check the reference number and search again."],
-        offline: ["We could not search", "Check your connection and try again.", "Try again"],
-        plan: ["This tender is not covered by your plan", "Upgrade your account to request it.", "Upgrade account"],
-        late: ["It is too late to request this tender", `At least ${HOURS} hours must be left before the submission deadline.`],
+        missing: ["We did not find a tender with this number", "Check the reference number and try again."],
+        offline: ["Could not connect", "Check your internet connection and try again.", "Try again"],
+        plan: ["This tender is not covered by your plan", "Upgrade your plan to request it.", "Upgrade plan"],
+        late: ["You cannot send this request", `Less than ${HOURS} hours are left before the tender closes.`],
         today: { proposal: ["You have used today’s proposal request", "You can send a new one tomorrow."], consultation: ["You have used today’s consultation request", "You can send a new one tomorrow."] },
         unsent: ["Your request was not sent", "Check your connection, then press send again."],
+        why: { check: "Check the reference number and confirm the tender to send the request.", subject: "Write the subject of the consultation to send the request.", today: "You have used today’s request." },
       }
     : {
-        searching: "جارٍ البحث عن المنافسة…",
+        searching: "جارٍ البحث عن المناقصة…",
         required: "أدخل الرقم المرجعي.",
         digits: "اكتب الرقم المرجعي بالأرقام فقط.",
-        missing: ["لا توجد منافسة بهذا الرقم", "راجع الرقم المرجعي ثم ابحث مرة أخرى."],
-        offline: ["تعذر البحث عن المنافسة", "تحقق من اتصالك ثم حاول مرة أخرى.", "إعادة المحاولة"],
-        plan: ["المناقصة غير متاحة لباقتك", "رقِّ حسابك لتتمكن من طلبها.", "ترقية الحساب"],
-        late: ["انتهت مهلة طلب هذه المنافسة", `يجب أن يتبقى ${HOURS} ساعة على الأقل قبل آخر موعد للتقديم.`],
+        missing: ["لم نجد مناقصة بهذا الرقم", "تحقّق من الرقم المرجعي وحاول مرة أخرى."],
+        offline: ["تعذّر الاتصال", "تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.", "إعادة المحاولة"],
+        plan: ["المناقصة غير متاحة لباقتك", "رقِّ باقتك لتتمكن من طلبها.", "ترقية الباقة"],
+        late: ["لا يمكن تقديم الطلب", `الوقت المتبقي على إغلاق المناقصة أقل من ${HOURS} ساعة.`],
         today: { proposal: ["استخدمت طلب العروض المتاح اليوم", "يمكنك إرسال طلب جديد غدًا."], consultation: ["استخدمت طلب الاستشارة المتاح اليوم", "يمكنك إرسال طلب جديد غدًا."] },
         unsent: ["لم يُرسل طلبك", "تحقق من اتصالك ثم اضغط إرسال الطلب مرة أخرى."],
+        why: { check: "لإرسال الطلب، تحقّق من الرقم المرجعي وأكّد المناقصة.", subject: "لإرسال الطلب، اكتب موضوع الاستشارة.", today: "استخدمت الطلب المتاح اليوم." },
       };
 
   let tender = null, confirmed = false, sending = false;
@@ -67,13 +69,16 @@
     el.replaceChildren();
   }
 
-  /** The send button follows two things: a confirmed tender, and a request left for today. */
+  /** The send button follows three things: a confirmed tender, a request left for today, and the subject of a consultation. */
   function refresh() {
     const left = form.querySelector('[name="request-kind"]:checked').dataset.today;
     const none = left !== undefined && Number(left) < 1;
     if (none) feedback.note($("today-note"), { type: "warning", title: T.today[kind()][0], text: T.today[kind()][1] });
     else hush($("today-note"));
-    submit.disabled = !confirmed || none || sending;
+    window.TrsyatRequestNotes($("create-notes"), kind() === "consultation");
+    const reason = none ? "today" : !confirmed ? "check" : kind() === "consultation" && !$("create-notes").value.trim() ? "subject" : "";
+    $("send-why").textContent = reason && !sending ? T.why[reason] : "";
+    submit.disabled = Boolean(reason) || sending;
     submit.setAttribute("aria-disabled", String(submit.disabled));
   }
 
@@ -183,6 +188,7 @@
     if (!confirmed) search();
   });
   input.addEventListener("input", reset);
+  $("create-notes").addEventListener("input", refresh);
   $("confirm-tender").addEventListener("click", choose);
   $("reject-tender").addEventListener("click", another);
   $("change-tender").addEventListener("click", another);

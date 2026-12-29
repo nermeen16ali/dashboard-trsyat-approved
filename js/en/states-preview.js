@@ -24,13 +24,14 @@ window.addEventListener("load", () => {
       await wait(80);
       $("tr-results").querySelector("details").open = true;
       if (!dates) return;
-      $("tr-results-from").value = "2026-01-01";
-      $("tr-results-to").value = "2025-01-01";
+      const f = $("tr-results").querySelector("form").elements;
+      TrsyatDate.set(f.from, "2026-01-01");
+      TrsyatDate.set(f.to, "2025-01-01");
       click('#tr-results form button[type="submit"]');
     };
 
     return {
-      title: "Tender intelligence states in the prototype:",
+      title: "Tender results states in the prototype:",
       anchor: $("tr-notice"),
       reset() {
         R.notice("");
@@ -56,10 +57,9 @@ window.addEventListener("load", () => {
           ["Invalid period", () => filter(true)],
           ["Search not saved", () => (search("Maintenance"), R.notice("The search results are available, but this search was not saved to your history."))],
         ]],
-        ["Published before?", [
+        ["Has this tender been issued before?", [
           ["Search form", () => form("tr-search-prior")],
           ["Name or number required", () => form("tr-search-prior", "#trSearchPriorForm button")],
-          ["Reference number required", () => form("tr-search-prior", "#trSearchPriorForm button", () => ($("tr-match").value = "exactReference"))],
           ["Number match", () => prior("", one.ref, "exactReference")],
           ["Name match", () => prior(one.title, "", "exactName")],
           ["Similar tenders", () => prior("Maintenance", "", "similar")],
@@ -69,13 +69,13 @@ window.addEventListener("load", () => {
           ["Choose entity", () => form("tr-entity")],
           ["Entity required", () => form("tr-entity", '#tr-agency-form button[type="submit"]')],
           ["Entity tenders", () => R.show("tr-entity-kfu", { agency: "King Faisal University" })],
-          ["Winning companies", () => R.show("tr-entity-kfu", { agency: "King Faisal University", mode: "suppliers" })],
-          ["Largest Entities", () => R.show("tr-largest-agencies")],
+          ["Winning establishments", () => R.show("tr-entity-kfu", { agency: "King Faisal University", mode: "suppliers" })],
+          ["Most active entities", () => R.show("tr-largest-agencies")],
         ]],
         ["Awards and analysis", [
           ["Tenders by activity", () => R.show("tr-sector")],
           ["Latest Awards", () => R.show("tr-latest-awards")],
-          ["How results are worked out", async () => {
+          ["How results are calculated", async () => {
             R.show("tr-latest-awards");
             await wait(400);
             $("tr-latest-awards").querySelector(".cd-quota-explanation").open = true;
@@ -88,8 +88,8 @@ window.addEventListener("load", () => {
             slot("total", "66,523");
             slot("awarded", "66,523");
             slot("winners", "10,646");
-            slot("sum", "135,021,114,045.25 SAR");
-            slot("avg", "2,007,659.35 SAR");
+            slot("sum", "⃁ 135,021,114,045.25");
+            slot("avg", "⃁ 2,007,659.35");
           }],
           ["Most wins", () => R.show("tr-top-winners")],
           ["Highest value", () => R.show("tr-top-winners", { metric: "value" })],
@@ -113,9 +113,9 @@ window.addEventListener("load", () => {
           ["No bidder data", () => detail({ ...one, bids: [] }, "#tr-applicants-tab")],
           ["No award data", () => detail({ ...one, awards: [] }, "#tr-awards-tab")],
         ]],
-        ["Supplier file", [
+        ["Establishment file", [
           ["Tenders won", () => supplier("Advanced Digital Solutions Company")],
-          ["Competing companies", () => supplier("Advanced Digital Solutions Company", "#tr-sup-rivals-tab")],
+          ["Competing establishments", () => supplier("Advanced Digital Solutions Company", "#tr-sup-rivals-tab")],
           ["No awards", () => supplier("Integrated Services Establishment")],
           ["Amount not available", () => supplier("Laboratory Supply Company")],
         ]],

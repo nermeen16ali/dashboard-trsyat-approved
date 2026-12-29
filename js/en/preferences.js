@@ -67,7 +67,7 @@
       const remove = group.querySelector("[data-cn-remove]");
       remove.hidden = list.length === 1 && !used[0];
       remove.setAttribute("aria-label", `Remove main activity ${i + 1}`);
-      main(group).dataset.msg = i ? "Choose the activity or remove it." : "Choose at least one main activity to receive suitable nominations.";
+      main(group).dataset.msg = i ? "Choose the activity or remove it." : "Choose at least one main activity to receive nominated tenders.";
       [...main(group).options].forEach((o) => (o.disabled = Boolean(o.value) && o.value !== used[i] && used.includes(o.value)));
     });
     add.hidden = list.length >= MAX;

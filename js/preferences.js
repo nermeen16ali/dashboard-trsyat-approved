@@ -63,10 +63,10 @@
   function refresh() {
     const list = all(), used = list.map((g) => main(g).value);
     list.forEach((group, i) => {
-      group.querySelector("[data-cn-no]").textContent = i + 1;
+      group.querySelector("[data-cn-no]").textContent = ["الأول", "الثاني", "الثالث", "الرابع"][i];
       const remove = group.querySelector("[data-cn-remove]");
       remove.hidden = list.length === 1 && !used[0];
-      remove.setAttribute("aria-label", `حذف النشاط الأساسي ${i + 1}`);
+      remove.setAttribute("aria-label", `حذف النشاط الأساسي ${["الأول", "الثاني", "الثالث", "الرابع"][i]}`);
       main(group).dataset.msg = i ? "اختر النشاط أو احذفه." : "اختر نشاطًا أساسيًا واحدًا على الأقل لتصلك ترشيحات مناسبة.";
       [...main(group).options].forEach((o) => (o.disabled = Boolean(o.value) && o.value !== used[i] && used.includes(o.value)));
     });

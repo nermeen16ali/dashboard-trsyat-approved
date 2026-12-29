@@ -45,7 +45,7 @@
     if (input.required && !value) return input.dataset.msg || (label ? `${input.tagName === "SELECT" ? "Choose the" : "Enter the"} ${/^[A-Z][a-z]/.test(label) ? label[0].toLowerCase() + label.slice(1) : label}.` : "This field is required.");
     if (input.dataset.match && value !== document.getElementById(input.dataset.match).value) return "The passwords do not match.";
     if (!value) return v.badInput ? "Enter a valid number." : "";
-    if (v.typeMismatch && input.type === "email") return "Write the full email, such as name@company.com.";
+    if (v.typeMismatch && input.type === "email") return "Write the full email, such as name@example.com.";
     if (input.type === "tel" && value.replace(/\D/g, "").length < 8) return "The mobile number is not complete.";
     if (v.patternMismatch && input.dataset.format) return input.dataset.format;
     if (v.rangeUnderflow) return `Enter ${input.min} or more.`;

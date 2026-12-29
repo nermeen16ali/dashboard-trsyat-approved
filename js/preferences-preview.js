@@ -31,10 +31,13 @@
     warning = warning || values[0].querySelector("svg");
     const row = values[0].closest(".cn-pref"), none = !groups.length;
     row.classList.toggle("cn-pref--missing", none);
-    values[0].textContent = none ? "غير محددة" : groups.map((g) => g.main).join("، ");
-    row.querySelector(".cn-pref-fix span").textContent = none ? "حدّد الآن" : "تعديل";
+    values[0].textContent = none ? "لم تُحدّد بعد" : groups.map((g) => g.main).join("، ");
+    row.querySelector(".cn-pref-fix span").textContent = none ? "تحديد الأنشطة" : "تعديل";
     if (none && warning) values[0].prepend(warning, " ");
     values[1].textContent = document.querySelector('[name="RecommendationMode"]:checked').closest("label").querySelector("strong").textContent;
+    const chip = document.querySelector(".cn-status"); // nominations start only after an activity is chosen
+    chip.classList.toggle("cn-status--on", !none);
+    chip.textContent = none ? "الإعدادات غير مكتملة" : "مفعّلة";
     values[2].textContent = document.querySelector('[type="checkbox"][name="EmailNotificationsEnabled"]').checked ? "مفعّلة" : "متوقفة";
   });
 })();

@@ -6,9 +6,10 @@
   <link rel="icon" type="image/png" href="images/trsyat-logo.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tender Results</title>
-  <meta name="description" content="Tender intelligence — search prior tender results, awards, and bidders." />
+  <meta name="description" content="Tender Results: explore past tender results, awards and bidding establishments." />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/styles/choices.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/themes/material_blue.css">
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/buttons.css" />
   <link rel="stylesheet" href="css/services.css">
@@ -44,7 +45,7 @@
               </div>
               <div class="notification-content">
                 <h6 class="fz-14 fw-medium mb-10 black-text">Your request has been received</h6>
-                <p class="fz-12 text-gray">Your tender request was received and is under review.</p>
+                <p class="fz-12 text-gray">We received your request, and our specialized team will review it.</p>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -60,7 +61,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Your request is under review</div>
-                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any action.
+                <div class="fz-12 text-gray">The Trsyat team is reviewing your request. We will notify you of any update.
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
@@ -76,8 +77,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M9.2 14.8l5.6-5.6M14.8 14.8L9.2 9.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Request rejected</div>
-                <div class="fz-12 text-gray">We are sorry to tell you that your tender request was rejected. You can review the details to see why.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Your request was not accepted</div>
+                <div class="fz-12 text-gray">We are sorry, your request was not accepted. See the details to find out why.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -116,7 +117,7 @@
                 <div class="fz-12 text-gray">There is little time left until the submission deadline for this tender.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">21/12/2026</span>11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -133,7 +134,7 @@
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">21/12/2026</span>11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -141,7 +142,7 @@
             </div>
 
             <!-- Older -->
-            <div class="black-text fw-medium mb-3">5 November 2025</div>
+            <div class="black-text fw-medium mb-3">05/11/2025</div>
 
             <div class="notification-item">
               <div class="notification-icon success">
@@ -152,7 +153,7 @@
                 <div class="fz-12 text-gray">Your financial proposal was sent successfully.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">05/11/2025</span>11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -168,7 +169,7 @@
                 <div class="fz-12 text-gray">The administration added a note to your request. Please review it.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">05/11/2025</span>11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -328,7 +329,7 @@
 
             <span>Support</span>
           </a>
-          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade account</a>
+          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-plans="none">View plans</span><span data-plans="alerts smart">Upgrade plan</span><span data-plans="full">Trsyat plans and renewal</span></a>
         </div>
       </div>
     </div>
@@ -431,16 +432,16 @@
               class="sidebar-header spg-projects-sidebar-header d-flex  align-items-lg-center gap-4 justify-content-between mb-4">
               <div
                 class="spg-projects-sidebar-title-row d-none d-md-flex align-items-center justify-content-between w-100 gap-2">
-                <h6 class="black-text mb-0">Recent searches</h6>
+                <h6 class="black-text mb-0">Search history</h6>
               </div>
               <div class="spg-projects-mobile-toolbar d-md-none flex-grow-1 min-w-0">
                 <button type="button" class="spg-projects-mobile-dropdown-toggle w-100" data-history-open
-                  aria-expanded="false" aria-label="Select search request">
+                  aria-expanded="false" aria-label="Choose a search">
                   <span class="spg-projects-mobile-select-icon flex-shrink-0" aria-hidden="true">
                     <img src="images/folder-open.svg" alt="">
                   </span>
                   <span class="spg-projects-mobile-select-label text-truncate flex-grow-1 black-text fz-14 fw-medium"
-                    data-history-label>Recent searches</span>
+                    data-history-label>Search history</span>
                   <span class="spg-projects-mobile-select-chevron flex-shrink-0" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
                       <path
@@ -453,13 +454,13 @@
               </div>
               <a href="#tr-welcome" class="t-btn t-btn--strong t-btn--sm spg-add-project text-decoration-none">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
-                <span>New request</span>
+                <span>New search</span>
               </a>
             </div>
             <div class="support-chats flex-grow-1 spg-projects-dropdown-panel" data-history-dropdown
               aria-hidden="true">
               <div class="search-box w-100 position-relative mb-3">
-                <input type="search" class="form-control" placeholder="Search requests" id="tr-history-search" name="results-history-search"
+                <input type="search" class="form-control" placeholder="Search the history" id="tr-history-search" name="results-history-search"
                   autocomplete="off" />
                 <span class="search-icon position-absolute">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
@@ -482,9 +483,9 @@
 
               <div class="tender-card p-3 p-lg-4 d-flex flex-column min-h-spg-main mb-0">
                 <div class="text-center mb-4 mb-lg-5">
-                  <span class="badge-opacity-prim fz-12 mb-3 d-inline-flex align-items-center gap-2">Tender Intelligence</span>
-                  <h3 class="black-text fw-medium mb-3">Welcome to Tender Intelligence</h3>
-                  <p class="fz-14 text-gray mb-0 mx-auto spg-intro-copy">Past tenders and their results: bidders, technical qualification and award details.</p>
+                  <span class="badge-opacity-prim fz-12 mb-3 d-inline-flex align-items-center gap-2">Tender Results</span>
+                  <h3 class="black-text fw-medium mb-3">Welcome to Tender Results</h3>
+                  <p class="fz-14 text-gray mb-0 mx-auto spg-intro-copy">Explore the results of past tenders, and study the market, the competitors and the award details.</p>
                 </div>
                 <h4 class="black-text fz-16 fw-medium text-center mb-4">How can we help you today?</h4>
                 <div class="row g-3"><a href="#tr-search" class="col-12 col-md-6 col-lg-4 text-decoration-none">
@@ -514,7 +515,7 @@
                       </div>
                       <div class="service-choice-info flex-grow-1">
                         <h4 class="black-text">Tenders by Activity</h4>
-                        <p class="mb-0">Explore tender history within a specific sector or activity.</p>
+                        <p class="mb-0">Explore past tenders by sector or activity.</p>
                       </div>
                     </div>
                   </a><a href="#tr-search-prior" class="col-12 col-md-6 col-lg-4 text-decoration-none">
@@ -534,8 +535,8 @@
                         </svg>
                       </div>
                       <div class="service-choice-info flex-grow-1">
-                        <h4 class="black-text">Published before?</h4>
-                        <p class="mb-0">Compare your current tender with similar past publications or results.</p>
+                        <h4 class="black-text">Was the tender published before?</h4>
+                        <p class="mb-0">Compare your current tender with similar tenders and their past results.</p>
                       </div>
                     </div>
                   </a><a href="#tr-entity" class="col-12 col-md-6 col-lg-4 text-decoration-none">
@@ -553,8 +554,8 @@
                         </svg>
                       </div>
                       <div class="service-choice-info flex-grow-1">
-                        <h4 class="black-text">Government Entity Tenders</h4>
-                        <p class="mb-0">View all tenders and results linked to a government entity.</p>
+                        <h4 class="black-text">Government Entities’ Tenders</h4>
+                        <p class="mb-0">Explore tenders and their results by government entity.</p>
                       </div>
                     </div>
                   </a>
@@ -573,7 +574,7 @@
                       </div>
                       <div class="service-choice-info flex-grow-1">
                         <h4 class="black-text">Latest Awards</h4>
-                        <p class="mb-0">Track the latest awarded tenders, values, and awarding entities.</p>
+                        <p class="mb-0">See the latest data on awarded tenders, their values and the publishing entities, sorted by data update.</p>
                       </div>
                     </div>
                   </a>
@@ -594,8 +595,8 @@
                         </svg>
                       </div>
                       <div class="service-choice-info flex-grow-1">
-                        <h4 class="black-text">Top Winning Companies</h4>
-                        <p class="mb-0">Rank companies by number of awards and total award value.</p>
+                        <h4 class="black-text">Top Winning Establishments</h4>
+                        <p class="mb-0">See which establishments win the most tenders and the total value of their awards.</p>
                       </div>
                     </div>
                   </a>
@@ -616,8 +617,8 @@
                         </svg>
                       </div>
                       <div class="service-choice-info flex-grow-1">
-                        <h4 class="black-text">Largest Entities</h4>
-                        <p class="mb-0">Government entities with the highest publication volume and award value.</p>
+                        <h4 class="black-text">Most Active Government Entities</h4>
+                        <p class="mb-0">See which government entities publish the most tenders and the value of their awards.</p>
                       </div>
                     </div>
                   </a>
@@ -637,7 +638,7 @@
                       </div>
                       <div class="service-choice-info flex-grow-1">
                         <h4 class="black-text">Sector Analysis</h4>
-                        <p class="mb-0">Award indicators and trends by sector and activity.</p>
+                        <p class="mb-0">Explore award indicators and trends by sector and activity.</p>
                       </div>
                     </div>
                   </a>
@@ -648,8 +649,8 @@
                         <svg xmlns="http://www.w3.org/2000/svg" class="tr-flow-icon" width="24" height="24" viewBox="0 0 17 16" fill="none" aria-hidden="true" focusable="false"><path d="M0.75 14.666H15.4167" stroke="currentColor" stroke-width="1.06" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M13.2715 14.6726V11.6992" stroke="currentColor" stroke-width="1.06" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M13.2831 7.25977C12.4697 7.25977 11.8164 7.91311 11.8164 8.72644V10.2397C11.8164 11.0531 12.4697 11.7064 13.2831 11.7064C14.0964 11.7064 14.7498 11.0531 14.7498 10.2397V8.72644C14.7498 7.91311 14.0964 7.25977 13.2831 7.25977Z" stroke="currentColor" stroke-width="1.06" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /><path d="M1.48438 14.6659V4.01921C1.48438 2.67921 2.15108 2.00586 3.47774 2.00586H7.63106C8.95773 2.00586 9.61772 2.67921 9.61772 4.01921V14.6659" stroke="currentColor" stroke-width="1.06" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M3.95117 5.5H7.25118" stroke="currentColor" stroke-width="1.06" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M3.95117 8H7.25118" stroke="currentColor" stroke-width="1.06" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M5.58398 14.666V12.166" stroke="currentColor" stroke-width="1.06" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg>
                       </div>
                       <div class="service-choice-info flex-grow-1">
-                        <h4 class="black-text">Tender Results Analysis</h4>
-                        <p class="mb-0">Advanced award and pricing analytics — coming soon.</p>
+                        <h4 class="black-text d-flex align-items-center flex-wrap gap-2">Tender Results Analysis<span class="outlined-base-prim fz-10">Coming soon</span></h4>
+                        <p class="mb-0">Advanced analytics of proposal and award values.</p>
                       </div>
                     </div>
                   </div>
@@ -685,8 +686,9 @@
                 </div>
                 <div class="tender-card p-3 p-lg-4 mb-0 bg-white">
                   <h6 class="black-text fw-medium text-start mb-2">Was this tender published before?</h6>
-                  <p class="fz-14 text-gray text-start mb-4 fz-sm-12">Enter the tender name or reference number. Similar results do not always mean it was published again.</p>
+                  <p class="fz-14 text-gray text-start mb-4 fz-sm-12">Enter the tender name or its reference number to find matching and similar tenders.</p>
                   <form id="trSearchPriorForm" novalidate>
+                  <p class="fz-12 text-gray text-start mb-3">One of the two fields is enough to search.</p>
                     <div class="row g-3 mb-4">
                       <div class="col-12">
                         <label class="form-label" for="trCompetitionName">Tender name</label>
@@ -697,16 +699,15 @@
                       <div class="col-12">
                         <label class="form-label" for="trReferenceNumber">Reference number</label>
                         <input type="text" class="form-control" id="trReferenceNumber" name="reference"
-                          placeholder="Example: 230139873561" autocomplete="off" aria-describedby="trRefError" />
-                        <div class="invalid-feedback" id="trRefError">Enter the reference number for an exact match.</div>
+                          placeholder="Example: 230139873561" autocomplete="off" aria-describedby="trNameError" />
                       </div>
                       <div class="col-12">
-                        <label class="form-label" for="tr-match">Match</label>
+                        <label class="form-label" for="tr-match">Match type</label>
                         <select class="form-select" id="tr-match" name="matchMode">
-                          <option value="all">Exact and similar</option>
+                          <option value="all">Matching and similar tenders</option>
                           <option value="exactReference">Reference number match</option>
                           <option value="exactName">Name match</option>
-                          <option value="similar">Similar name</option>
+                          <option value="similar">Similar tenders</option>
                         </select>
                       </div>
                     </div>
@@ -731,7 +732,7 @@
                       <p class="fz-14 text-gray mb-0" data-tr-sub></p>
                     </div>
                     <div class="d-flex flex-wrap align-items-center gap-3"><a href="#tr-search" class="t-btn t-btn--secondary">Edit search <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M13.26 3.6L5.05 12.29C4.74 12.62 4.44 13.27 4.38 13.72L4.01 16.96C3.88 18.13 4.72 18.93 5.88 18.73L9.1 18.18C9.55 18.1 10.18 17.77 10.49 17.43L18.7 8.74C20.12 7.24 20.76 5.53 18.55 3.44C16.35 1.37 14.68 2.1 13.26 3.6Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M11.89 5.05C12.32 7.81 14.56 9.92 17.34 10.2M3 22H21" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                    <span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">From platform data</span></div>
+                    <span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">Based on available data</span></div>
                   </div>
                   <details class="cd-chart-data tr-filter mb-4">
                     <summary><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.25" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Filter results</span><svg class="cd-how-chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
@@ -749,11 +750,11 @@
                 <div class="tender-card p-3 p-lg-4 mb-0 bg-white text-start">
                   <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
                     <div class="min-w-0">
-                      <h6 class="black-text fw-medium mb-2">Previous publication and similar tenders</h6>
+                      <h6 class="black-text fw-medium mb-2">Previous and similar tenders</h6>
                       <p class="fz-14 text-gray mb-0" data-tr-sub></p>
                     </div>
                     <div class="d-flex flex-wrap align-items-center gap-3"><a href="#tr-search-prior" class="t-btn t-btn--secondary">Edit search <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M13.26 3.6L5.05 12.29C4.74 12.62 4.44 13.27 4.38 13.72L4.01 16.96C3.88 18.13 4.72 18.93 5.88 18.73L9.1 18.18C9.55 18.1 10.18 17.77 10.49 17.43L18.7 8.74C20.12 7.24 20.76 5.53 18.55 3.44C16.35 1.37 14.68 2.1 13.26 3.6Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.4" d="M11.89 5.05C12.32 7.81 14.56 9.92 17.34 10.2M3 22H21" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                    <span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">From platform data</span></div>
+                    <span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">Based on available data</span></div>
                   </div>
                   <div data-tr-out aria-live="polite"></div>
                 </div>
@@ -768,9 +769,9 @@
                   <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
                     <div class="min-w-0">
                       <h6 class="black-text fw-medium mb-2">Tenders by activity or sector</h6>
-                      <p class="fz-14 text-gray mb-0" data-tr-sub>From the historical data recorded in the platform</p>
+                      <p class="fz-14 text-gray mb-0" data-tr-sub>Explore past tenders and their results by your establishment’s activity or sector.</p>
                     </div>
-                    <div class="d-flex flex-wrap align-items-center gap-3"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">From platform data</span></div>
+                    <div class="d-flex flex-wrap align-items-center gap-3"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">Based on available data</span></div>
                   </div>
                   <div class="mb-4" data-tr-filter></div>
                   <div data-tr-out aria-live="polite"></div>
@@ -785,10 +786,10 @@
                 <div class="tender-card p-3 p-lg-4 mb-0 bg-white text-start">
                   <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
                     <div class="min-w-0">
-                      <h6 class="black-text fw-medium mb-2">Latest recorded awards</h6>
-                      <p class="fz-14 text-gray mb-0" data-tr-sub>From the historical data recorded in the platform</p>
+                      <h6 class="black-text fw-medium mb-2">Latest award data</h6>
+                      <p class="fz-14 text-gray mb-0" data-tr-sub>Results are sorted by the latest data update, not by award date.</p>
                     </div>
-                    <div class="d-flex flex-wrap align-items-center gap-3"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">From platform data</span></div>
+                    <div class="d-flex flex-wrap align-items-center gap-3"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">Based on available data</span></div>
                   </div>
                   <details class="cd-chart-data tr-filter mb-4">
                     <summary><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.25" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Filter results</span><svg class="cd-how-chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
@@ -806,10 +807,10 @@
                 <div class="tender-card p-3 p-lg-4 mb-0 bg-white text-start">
                   <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
                     <div class="min-w-0">
-                      <h6 class="black-text fw-medium mb-2">Top winning suppliers</h6>
-                      <p class="fz-14 text-gray mb-0" data-tr-sub>From the historical data recorded in the platform</p>
+                      <h6 class="black-text fw-medium mb-2" id="trWinnersTitle">Top winning establishments</h6>
+                      <p class="fz-14 text-gray mb-0" data-tr-sub>Based on the available data of past tenders.</p>
                     </div>
-                    <div class="d-flex flex-wrap align-items-center gap-3"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">From platform data</span></div>
+                    <div class="d-flex flex-wrap align-items-center gap-3"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">Based on available data</span></div>
                   </div>
                   <details class="cd-chart-data tr-filter mb-4">
                     <summary><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.25" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Filter results</span><svg class="cd-how-chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
@@ -836,7 +837,7 @@
                         <path opacity="0.45" d="M5 8H11M5 10H9" stroke="currentColor" stroke-width="1.25"
                           stroke-linecap="round" />
                       </svg>
-                      By value
+                      By total awards value
                     </button>
                     <button type="button" class="nav-link" data-tr-supplier-metric="rate" role="tab"
                       aria-selected="false" tabindex="-1">
@@ -850,7 +851,7 @@
                         <path d="M6.35 10.75L7.45 11.85L9.85 9.45" stroke="currentColor" stroke-width="1.25"
                           stroke-linecap="round" stroke-linejoin="round" />
                       </svg>
-                      By win rate %
+                      By win rate
                     </button>
                   </div>
                   <div data-tr-out aria-live="polite"></div>
@@ -865,10 +866,10 @@
                 <div class="tender-card p-3 p-lg-4 mb-0 bg-white text-start">
                   <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
                     <div class="min-w-0">
-                      <h6 class="black-text fw-medium mb-2">Largest Entities</h6>
-                      <p class="fz-14 text-gray mb-0" data-tr-sub>From the historical data recorded in the platform</p>
+                      <h6 class="black-text fw-medium mb-2">Most Active Government Entities</h6>
+                      <p class="fz-14 text-gray mb-0" data-tr-sub>Based on the available data of past tenders.</p>
                     </div>
-                    <div class="d-flex flex-wrap align-items-center gap-3"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">From platform data</span></div>
+                    <div class="d-flex flex-wrap align-items-center gap-3"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">Based on available data</span></div>
                   </div>
                   <details class="cd-chart-data tr-filter mb-4">
                     <summary><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.25" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Filter results</span><svg class="cd-how-chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
@@ -887,9 +888,9 @@
                   <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
                     <div class="min-w-0">
                       <h6 class="black-text fw-medium mb-2">Sector and activity analysis</h6>
-                      <p class="fz-14 text-gray mb-0" data-tr-sub>From the historical data recorded in the platform</p>
+                      <p class="fz-14 text-gray mb-0" data-tr-sub>Based on the available data of past tenders.</p>
                     </div>
-                    <div class="d-flex flex-wrap align-items-center gap-3"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">From platform data</span></div>
+                    <div class="d-flex flex-wrap align-items-center gap-3"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">Based on available data</span></div>
                   </div>
                   <details class="cd-chart-data tr-filter mb-4">
                     <summary><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.25" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Filter results</span><svg class="cd-how-chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
@@ -916,8 +917,8 @@
                           stroke="currentColor" stroke-width="1.5" />
                       </svg></div>
                     <div>
-                      <h6 class="black-text fw-medium mb-1">Government entity tenders</h6>
-                      <p class="fz-14 text-gray mb-0">Choose the entity and query type to see its tenders and awards.</p>
+                      <h6 class="black-text fw-medium mb-1">Government entities’ tenders</h6>
+                      <p class="fz-14 text-gray mb-0">Choose a government entity to see its tenders and their results.</p>
                     </div>
                   </div>
                   <form id="tr-agency-form" novalidate>
@@ -928,10 +929,10 @@
                         <p class="fz-12 red-colored mb-0 mt-2 d-none" id="trAgencyError">Choose a government entity first.</p>
                       </div>
                       <div class="col-12 col-md-6">
-                        <label class="form-label" for="tr-agency-mode">Query type</label>
+                        <label class="form-label" for="tr-agency-mode">Results type</label>
                         <select class="form-select tr-select-tall" id="tr-agency-mode" name="agencyMode">
-                          <option value="tenders">Tenders and results</option>
-                          <option value="suppliers">Winning companies only</option>
+                          <option value="tenders">The entity’s tenders and results</option>
+                          <option value="suppliers">Winning establishments only</option>
                         </select>
                       </div>
                     </div>
@@ -952,7 +953,7 @@
                         <path opacity="0.45" d="M12.3337 12.333L13.667 13.6663" stroke="currentColor" stroke-width="1.25"
                           stroke-linecap="round" />
                       </svg></span>
-                    <p class="fz-14 text-gray mb-0">Choose an entity to see its data</p>
+                    <p class="fz-14 text-gray mb-0">Choose a government entity to see its tenders and results.</p>
                   </div>
                 </div>
               </div>
@@ -965,10 +966,10 @@
                 <div class="tender-card p-3 p-lg-4 mb-0 bg-white text-start">
                   <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
                     <div class="min-w-0">
-                      <h6 class="black-text fw-medium mb-2">Entity tenders and results</h6>
+                      <h6 class="black-text fw-medium mb-2">The entity’s tenders and results</h6>
                       <p class="fz-14 text-gray mb-0" data-tr-sub></p>
                     </div>
-                    <div class="d-flex flex-wrap align-items-center gap-3"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">From platform data</span></div>
+                    <div class="d-flex flex-wrap align-items-center gap-3"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">Based on available data</span></div>
                   </div>
                   <details class="cd-chart-data tr-filter mb-4">
                     <summary><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4.5 1.75H15.5C16.4167 1.75 17.1667 2.5 17.1667 3.41667V5.25C17.1667 5.91667 16.75 6.75 16.3333 7.16667L12.75 10.3333C12.25 10.75 11.9167 11.5833 11.9167 12.25V15.8333C11.9167 16.3333 11.5833 17 11.1667 17.25L10 18C8.91667 18.6667 7.41667 17.9167 7.41667 16.5833V12.1667C7.41667 11.5833 7.08333 10.8333 6.75 10.4167L3.58333 7.08333C3.16667 6.66667 2.83333 5.91667 2.83333 5.41667V3.5C2.83333 2.5 3.58333 1.75 4.5 1.75Z" stroke="currentColor" stroke-width="1.25" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" /></svg><span>Filter results</span><svg class="cd-how-chev" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></summary>
@@ -976,7 +977,7 @@
                   </details>
                   <div class="sub-nav-tabs tr-detail-sub-nav-tabs w-100 mb-4" id="tr-entity-sub-nav" role="tablist">
                     <button class="nav-link active" data-tr-entity-mode="tenders" type="button" role="tab" aria-selected="true">Tenders</button>
-                    <button class="nav-link" data-tr-entity-mode="suppliers" type="button" role="tab" aria-selected="false">Winning companies</button>
+                    <button class="nav-link" data-tr-entity-mode="suppliers" type="button" role="tab" aria-selected="false">Winning establishments</button>
                   </div>
                   <div data-tr-out aria-live="polite"></div>
                 </div>
@@ -985,7 +986,7 @@
             <section id="tr-detail-full" class="tp-flow-panel">
               <div class="tender-card p-3 p-lg-4 d-flex flex-column min-h-spg-main">
                 <div class="mb-4 d-flex gap-2">
-                  <button type="button" class="t-btn t-btn--secondary t-btn--sm t-btn--back" data-tr-back><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><g transform="matrix(-1 0 0 1 20 0)"><path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></g></svg> Back</button>
+                  <button type="button" class="t-btn t-btn--secondary t-btn--sm t-btn--back" data-tr-back><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><g transform="matrix(-1 0 0 1 20 0)"><path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></g></svg> Back to results</button>
                   <a href="#tr-welcome" class="t-btn t-btn--secondary t-btn--sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M9.5 3.3 4.3 7.4C3.4 8.1 3 9.200 3 10.300V17c0 2.500 1.500 4 4 4h10c2.500 0 4-1.500 4-4v-6.700c0-1.100-.5-2.200-1.300-2.900l-5.200-4.100c-1.500-1.100-3.500-1.100-5 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.45" d="M12 17.500v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> Back to start</a>
                 </div>
                 <div class="tender-card p-3 p-lg-4 mb-0 bg-white text-start">
@@ -995,41 +996,41 @@
                       <p class="fz-14 text-gray mb-0"><a href="#tr-entity-kfu" class="colored" id="trDetailAgency"></a> · <span class="ff-onest" dir="ltr" id="trDetailRef"></span></p>
                     </div>
                     <div class="d-flex flex-wrap align-items-center gap-2 flex-shrink-0">
-                      <span id="trDetailBadge" class="sm-ele fz-10 bordered-8 badge-success flex-shrink-0">Recorded award</span>
-                      <a href="#" class="t-btn t-btn--etimad t-btn--sm" data-tr-source><img src="images/etimad-mark.png" alt="" width="22" height="22">Open in Etimad<svg class="t-btn-ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8.500 8.500M17 14v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3"/></svg><span class="visually-hidden">(opens in a new window)</span></a>
+                      <span id="trDetailBadge" class="sm-ele fz-10 bordered-8 badge-success flex-shrink-0">Awarded</span>
+                      <a href="#" class="t-btn t-btn--etimad t-btn--sm" data-tr-source><img src="images/etimad-mark.png" alt="" width="22" height="22">View on Etimad<svg class="t-btn-ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8.500 8.500M17 14v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3"/></svg><span class="visually-hidden">(opens in a new window)</span></a>
                     </div>
                   </div>
                   <h6 class="black-text mb-3">Tender result</h6>
                   <div class="row g-3 align-items-stretch mb-4">
                     <div class="col-12 col-md-5">
                       <div class="tender-card p-3 p-lg-4 h-100 prim-opacity-outlined">
-                        <p class="fz-12 text-gray mb-1">Known award value</p>
+                        <p class="fz-12 text-gray mb-1">Award value</p>
                         <p class="ff-onest fz-20 fw-medium black-text mb-2" id="trDetailValue"></p>
-                        <p class="fz-12 text-gray mb-0">Actual award date: not available</p>
-                        <p class="fz-12 text-gray mb-0 mt-1" id="trDetailPartial">The total is partial. Some amounts are not available.</p>
+                        <p class="fz-12 text-gray mb-0">Award date: not available</p>
+                        <p class="fz-12 text-gray mb-0 mt-1" id="trDetailPartial">The total leaves out award values that are not available.</p>
                       </div>
                     </div>
                     <div class="col-12 col-md-7">
                       <div class="tender-card p-3 p-lg-4 h-100 prim-opacity-outlined">
-                        <p class="fz-12 text-gray mb-2">Awarded to</p>
+                        <p class="fz-12 text-gray mb-2">Winning establishment</p>
                         <div class="d-flex flex-column gap-2" id="trDetailWinners"></div>
-                        <p class="fz-12 text-gray mb-0 mt-2" id="trDetailMore">All winners are listed in the Awards tab below.</p>
+                        <p class="fz-12 text-gray mb-0 mt-2" id="trDetailMore">All winning establishments are listed in the Awards tab below.</p>
                       </div>
                     </div>
                   </div>
                   <div class="sub-nav-tabs tr-detail-sub-nav-tabs w-100 mb-4" role="tablist">
                     <button class="nav-link active" id="tr-overview-tab" data-bs-toggle="tab" data-bs-target="#tr-overview" type="button" role="tab" aria-controls="tr-overview" aria-selected="true">Overview</button>
-                    <button class="nav-link" id="tr-applicants-tab" data-bs-toggle="tab" data-bs-target="#tr-applicants" type="button" role="tab" aria-controls="tr-applicants" aria-selected="false"><span>Bidders (<span id="trBidCount"></span>)</span></button>
-                    <button class="nav-link" id="tr-awards-tab" data-bs-toggle="tab" data-bs-target="#tr-awards" type="button" role="tab" aria-controls="tr-awards" aria-selected="false"><span>Awards (<span id="trAwardCount"></span>)</span></button>
+                    <button class="nav-link" id="tr-applicants-tab" data-bs-toggle="tab" data-bs-target="#tr-applicants" type="button" role="tab" aria-controls="tr-applicants" aria-selected="false"><span>Bidding establishments<span id="trBidCount"></span></span></button>
+                    <button class="nav-link" id="tr-awards-tab" data-bs-toggle="tab" data-bs-target="#tr-awards" type="button" role="tab" aria-controls="tr-awards" aria-selected="false"><span>Awards<span id="trAwardCount"></span></span></button>
                   </div>
                   <div class="tab-content">
                     <div class="tab-pane fade show active" id="tr-overview" role="tabpanel" aria-labelledby="tr-overview-tab">
                       <div class="row g-2 g-lg-3 mb-3" id="trDetailTiles"></div>
                       <div class="tender-card p-3 d-flex flex-column gap-3 tr-detail-blocks">
                         <div class="tender-sections p-3 rounded-12 bg-white">
-                          <h6 class="black-text mb-3">Dates</h6>
+                          <h6 class="black-text mb-3">Main tender dates</h6>
                           <div class="row gy-3" id="trDetailDates"></div>
-                          <p class="cd-how-note"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 13.3333V9.16667M10.0046 6.66667H9.99708" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The expected date and the last seen date are not the actual award date.</span></p>
+                          <p class="cd-how-note"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 13.3333V9.16667M10.0046 6.66667H9.99708" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The expected award date and the data last seen date are not the actual award date.</span></p>
                         </div>
                         <div class="tender-sections p-3 rounded-12 bg-white">
                           <h6 class="black-text mb-3">Purpose of the tender</h6>
@@ -1039,14 +1040,14 @@
                           <h6 class="black-text mb-3">Execution details</h6>
                           <p class="fz-14 text-gray mb-0 tr-clamp" id="trDetailExec"></p>
                           <div class="mt-3" id="trDetailCitiesBox">
-                            <span class="fz-12 gray-text d-block mb-2">Execution cities as given by the source</span>
+                            <span class="fz-12 gray-text d-block mb-2">Execution cities as given on Etimad</span>
                             <div class="d-flex flex-wrap gap-2" id="trDetailCities"></div>
                           </div>
                         </div>
                       </div>
                     </div>
                     <div class="tab-pane fade" id="tr-applicants" role="tabpanel" aria-labelledby="tr-applicants-tab">
-                      <p class="fz-12 text-gray mb-3">The technical result is shown as the source gives it. A supplier without an award was not necessarily rejected technically.</p>
+                      <p class="fz-12 text-gray mb-3">Technical evaluation results follow the data on Etimad. No recorded award does not mean the proposal was rejected technically.</p>
                       <div id="trBids"></div>
                     </div>
                     <div class="tab-pane fade" id="tr-awards" role="tabpanel" aria-labelledby="tr-awards-tab">
@@ -1059,32 +1060,32 @@
             <section id="tr-supplier" class="tp-flow-panel">
               <div class="tender-card p-3 p-lg-4 d-flex flex-column min-h-spg-main">
                 <div class="mb-4 d-flex gap-2">
-                  <button type="button" class="t-btn t-btn--secondary t-btn--sm t-btn--back" data-tr-back><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><g transform="matrix(-1 0 0 1 20 0)"><path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></g></svg> Back</button>
+                  <button type="button" class="t-btn t-btn--secondary t-btn--sm t-btn--back" data-tr-back><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><g transform="matrix(-1 0 0 1 20 0)"><path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></g></svg> Back to results</button>
                   <a href="#tr-welcome" class="t-btn t-btn--secondary t-btn--sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M9.5 3.3 4.3 7.4C3.4 8.1 3 9.200 3 10.300V17c0 2.500 1.500 4 4 4h10c2.500 0 4-1.500 4-4v-6.700c0-1.100-.5-2.200-1.300-2.900l-5.200-4.100c-1.500-1.100-3.500-1.100-5 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.45" d="M12 17.500v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> Back to start</a>
                 </div>
                 <div class="tender-card p-3 p-lg-4 mb-0 bg-white text-start">
                   <div class="d-flex align-items-start justify-content-between gap-3 mb-4">
                     <div class="min-w-0">
-                      <p class="fz-12 text-gray mb-1">Supplier file in the award records</p>
+                      <p class="fz-12 text-gray mb-1">Establishment file in the award records</p>
                       <h6 class="black-text fw-medium mb-2" id="trSupplierName"></h6>
-                      <p class="fz-14 text-gray mb-0">The figures follow the recorded data and the filters in use.</p>
+                      <p class="fz-14 text-gray mb-0">The indicators follow the available data and the filters in use.</p>
                     </div>
-                    <span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">From platform data</span>
+                    <span class="sm-ele fz-10 bordered-8 prim-opacity-outlined flex-shrink-0">Based on available data</span>
                   </div>
                   <div class="row g-2 g-lg-3 mb-3" id="trSupplierTiles"></div>
                   <p class="fz-12 text-gray mb-4" id="trSupplierAliases"></p>
                   <div class="sub-nav-tabs tr-detail-sub-nav-tabs w-100 mb-4" role="tablist">
-                    <button class="nav-link active" id="tr-sup-wins-tab" data-bs-toggle="tab" data-bs-target="#tr-sup-wins" type="button" role="tab" aria-controls="tr-sup-wins" aria-selected="true">Tenders won</button>
-                    <button class="nav-link" id="tr-sup-rivals-tab" data-bs-toggle="tab" data-bs-target="#tr-sup-rivals" type="button" role="tab" aria-controls="tr-sup-rivals" aria-selected="false">Competing companies</button>
+                    <button class="nav-link active" id="tr-sup-wins-tab" data-bs-toggle="tab" data-bs-target="#tr-sup-wins" type="button" role="tab" aria-controls="tr-sup-wins" aria-selected="true">Tenders the establishment won</button>
+                    <button class="nav-link" id="tr-sup-rivals-tab" data-bs-toggle="tab" data-bs-target="#tr-sup-rivals" type="button" role="tab" aria-controls="tr-sup-rivals" aria-selected="false">Competing establishments</button>
                   </div>
                   <div class="tab-content mb-3">
                     <div class="tab-pane fade show active" id="tr-sup-wins" role="tabpanel" aria-labelledby="tr-sup-wins-tab"></div>
                     <div class="tab-pane fade" id="tr-sup-rivals" role="tabpanel" aria-labelledby="tr-sup-rivals-tab">
-                      <p class="fz-12 text-gray mb-3">Companies that appeared in the same tenders, based on recorded bids and awards.</p>
+                      <p class="fz-12 text-gray mb-3">Establishments that appeared in the same tenders, based on recorded bids and awards.</p>
                       <div id="trRivals"></div>
                     </div>
                   </div>
-                  <p class="fz-12 text-gray mb-0">Participations are the tenders recorded in the supplier’s bids or awards. The win rate is worked out within these records only and does not cover all of its business. The supplier total covers its own awards only; the tender details show all winners.</p>
+                  <p class="fz-12 text-gray mb-0">Participations are the tenders in which the establishment appears in the bid or award records. The win rate is calculated from this data only. The total awards value covers this establishment alone, while the tender details show all winning establishments.</p>
                 </div>
               </div>
             </section>
@@ -1100,40 +1101,40 @@
       <div class="row g-3">
         <div class="col-12 col-lg-8"><label class="form-label">Tender name or reference number</label><input type="text" class="form-control" name="q" autocomplete="off"></div>
         <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">Tender type</label><select class="form-select tr-select-tall" name="type"><option value="">All</option></select></div>
-        <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">Entity</label><select class="form-select" name="agency" data-tr-search-select><option value="">All</option></select></div>
-        <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">Activity</label><select class="form-select" name="activity" data-tr-search-select><option value="">All</option></select></div>
-        <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">Sub-activity</label><input type="text" class="form-control" name="sub" placeholder="Search in the activity description" autocomplete="off"></div>
+        <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">Government entity</label><select class="form-select" name="agency" data-tr-search-select><option value="">All</option></select></div>
+        <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">Main activity</label><select class="form-select" name="activity" data-tr-search-select><option value="">All</option></select></div>
+        <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">Sub-activity</label><input type="text" class="form-control" name="sub" placeholder="Search the activity description" autocomplete="off"></div>
         <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">Region</label><select class="form-select" name="region" data-tr-search-select><option value="">All</option></select></div>
         <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">City</label><select class="form-select" name="city" data-tr-search-select><option value="">All</option></select></div>
-        <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">Number of results</label><select class="form-select tr-select-tall" name="size"><option>10</option><option>20</option><option>50</option></select></div>
-        <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">Date used for the period</label><select class="form-select tr-select-tall" name="basis"><option value="expected">Expected award date</option><option value="submit">Bid submission date</option><option value="open">Bid opening date</option></select></div>
-        <div class="col-6 col-lg-4"><label class="form-label">From date</label><input type="date" class="form-control" name="from"></div>
-        <div class="col-6 col-lg-4"><label class="form-label">To date</label><input type="date" class="form-control" name="to"></div>
+        <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">Results per page</label><select class="form-select tr-select-tall" name="size"><option>10</option><option>20</option><option>50</option></select></div>
+        <div class="col-12 col-sm-6 col-lg-4"><label class="form-label">Filter by date</label><select class="form-select tr-select-tall" name="basis"><option value="expected">Expected award date</option><option value="submit">Bid submission deadline</option><option value="open">Bid opening date</option></select></div>
+        <div class="col-6 col-lg-4" data-tr-date><label class="form-label">From date</label><input type="date" class="form-control" name="from"></div>
+        <div class="col-6 col-lg-4" data-tr-date><label class="form-label">To date</label><input type="date" class="form-control" name="to"></div>
       </div>
       <p class="fz-12 red-colored mb-0 mt-2 d-none" role="alert" data-tr-date-error>The start date must be before the end date.</p>
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3">
-        <p class="fz-12 text-gray mb-0">The period follows the date you choose from what the source provides. It is not the actual award date.</p>
-        <button type="submit" class="t-btn t-btn--primary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="tr-flow-icon flex-shrink-0"><path d="M9.58333 17.5C13.9556 17.5 17.5 13.9556 17.5 9.58333C17.5 5.21108 13.9556 1.66667 9.58333 1.66667C5.21108 1.66667 1.66667 5.21108 1.66667 9.58333C1.66667 13.9556 5.21108 17.5 9.58333 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M18.3333 18.3333L16.6667 16.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>View results</button>
+        <p class="fz-12 text-gray mb-0">The results follow the type of date you choose.</p>
+        <div class="d-flex flex-wrap gap-2"><button type="button" class="t-btn t-btn--secondary" data-tr-reset>Reset filters</button><button type="submit" class="t-btn t-btn--primary"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="tr-flow-icon flex-shrink-0"><path d="M9.58333 17.5C13.9556 17.5 17.5 13.9556 17.5 9.58333C17.5 5.21108 13.9556 1.66667 9.58333 1.66667C5.21108 1.66667 1.66667 5.21108 1.66667 9.58333C1.66667 13.9556 5.21108 17.5 9.58333 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M18.3333 18.3333L16.6667 16.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>View results</button></div>
       </div>
     </form>
   </template>
   <template id="trStatsTpl">
     <div class="row g-3 mb-3 tr-stat-grid">
       <div class="col-12 col-sm-4"><div class="summary-card tr-stat-card tr-stat-card--total p-3 h-100"><p class="summary-title">Total tenders</p><span class="ff-onest fz-16 fw-medium black-text" data-f="total"></span></div></div>
-      <div class="col-12 col-sm-4"><div class="summary-card tr-stat-card tr-stat-card--awarded p-3 h-100"><p class="summary-title">Tenders with an award</p><span class="ff-onest fz-16 fw-medium " data-f="awarded"></span></div></div>
-      <div class="col-12 col-sm-4"><div class="summary-card tr-stat-card tr-stat-card--winners p-3 h-100"><p class="summary-title">Winning companies</p><span class="ff-onest fz-16 fw-medium " data-f="winners"></span></div></div>
-      <div class="col-12 col-md-6"><div class="summary-card tr-stat-card tr-stat-card--value p-3 h-100"><p class="summary-title">Total of known values</p><span class="ff-onest fz-16 fw-medium colored" data-f="sum"></span><span class="fz-12 text-gray" data-f="partial"></span></div></div>
-      <div class="col-12 col-md-6"><div class="summary-card tr-stat-card tr-stat-card--avg p-3 h-100"><p class="summary-title">Average of known amounts</p><span class="ff-onest fz-16 fw-medium " data-f="avg"></span></div></div>
+      <div class="col-12 col-sm-4"><div class="summary-card tr-stat-card tr-stat-card--awarded p-3 h-100"><p class="summary-title">Awarded tenders</p><span class="ff-onest fz-16 fw-medium " data-f="awarded"></span></div></div>
+      <div class="col-12 col-sm-4"><div class="summary-card tr-stat-card tr-stat-card--winners p-3 h-100"><p class="summary-title">Winning establishments</p><span class="ff-onest fz-16 fw-medium " data-f="winners"></span></div></div>
+      <div class="col-12 col-md-6"><div class="summary-card tr-stat-card tr-stat-card--value p-3 h-100"><p class="summary-title">Total of available award values</p><span class="ff-onest fz-16 fw-medium colored" data-f="sum"></span><span class="fz-12 text-gray" data-f="partial"></span></div></div>
+      <div class="col-12 col-md-6"><div class="summary-card tr-stat-card tr-stat-card--avg p-3 h-100"><p class="summary-title">Average of available award values</p><span class="ff-onest fz-16 fw-medium " data-f="avg"></span></div></div>
     </div>
   </template>
   <template id="trNotesTpl">
     <details class="cd-quota-explanation mt-0 mb-4">
-          <summary><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 13.3333V9.16667M10.0046 6.66667H9.99708" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>How are these results worked out?</span><svg class="cd-how-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 13.3333V9.16667M10.0046 6.66667H9.99708" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>How are these indicators calculated?</span><svg class="cd-how-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <dl class="cd-how-list">
-        <div><dt>Data source</dt><dd>Available award records only.</dd></div>
-        <div><dt>Amounts</dt><dd>Missing amounts are left out of the total and are not counted as zero.</dd></div>
-        <div><dt>Latest data</dt><dd>Last seen at the source, not the actual award date.</dd></div>
-        <div><dt>Filter the period</dt><dd>Leaves out records without the chosen date.</dd></div>
+        <div><dt>Data source</dt><dd>The indicators are calculated from the available award records.</dd></div>
+        <div><dt>Calculating award values</dt><dd>Values that are not available are left out of the total and the average.</dd></div>
+        <div><dt>Latest data update</dt><dd>It is the date the data was last seen, not the award date.</dd></div>
+        <div><dt>Filter by period</dt><dd>Records that do not have the date used in the filter are left out.</dd></div>
       </dl>
           <p class="cd-how-note"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 13.3333V9.16667M10.0046 6.66667H9.99708" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-f="note"></span></p>
         </details>
@@ -1142,16 +1143,18 @@
     <div class="col-12 col-md-6 d-flex">
       <article class="tender-card tr-sector-listing-card p-3 mb-0 h-100 w-100 d-flex flex-column text-start">
         <div class="tender-header d-flex align-items-center justify-content-between gap-2 mb-2">
-          <div class="tender-number"><span>Tender number </span><span class="fz-14 black-text fw-medium ff-onest" dir="ltr" data-f="ref"></span></div>
+          <div class="tender-number"><span>Tender reference number </span><span class="fz-14 black-text fw-medium ff-onest" dir="ltr" data-f="ref"></span></div>
           <div class="tender-header-end"><span class="etimad-badge">Etimad Platform</span></div>
         </div>
         <div class="tender-sections p-12 rounded-12 bg-white flex-grow-1">
           <div class="tender-section position-relative">
-            <div class="tr-card-status"><span class="sm-ele fz-12 text-nowrap flex-shrink-0 d-inline-block bordered-8 badge-success">Recorded award</span></div>
+            <div class="tr-card-status"><span class="sm-ele fz-12 text-nowrap flex-shrink-0 d-inline-block bordered-8 badge-success">Awarded</span></div>
                             <h6 class="tender-title" data-f="title"></h6>
+            <span class="sm-ele fz-12 bordered-8 tr-match" data-f="match"></span>
+            <p class="fz-12 text-gray mb-2" data-f="why"></p>
             <div class="tender-subtitle mb-2" data-f="agency"></div>
-            <div class="tender-price mb-0"><span class="fz-10 d-block mb-1 gray-text">Known award value</span><span class="fs-6 black-text fw-medium ff-onest" data-f="value"></span></div>
-            <p class="fz-12 text-gray mb-0 mt-2" data-f="match"></p>
+            <div class="tender-price mb-0"><span class="fz-10 d-block mb-1 gray-text">Award value</span><span class="fs-6 black-text fw-medium ff-onest" data-f="value"></span></div>
+            
           </div>
           <div class="tender-section d-flex flex-column flex-md-row gap-3 position-relative company-details">
             <div class="gap-12 d-flex align-items-start tr-half"><span class="sm-logo flex-shrink-0"><svg class="tr-flow-icon flex-shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1159,14 +1162,15 @@
                             <path d="M2.75 6.5H13.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
                             <path d="M4.25 6.5V12.25M8 6.5V12.25M11.75 6.5V12.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
                             <path opacity="0.45" d="M2 13.25H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-                          </svg></span><div class="min-w-0"><span class="fz-10 gray-text">Announcing entity</span><div class="fz-14 black-text" data-f="agency2"></div></div></div>
+                          </svg></span><div class="min-w-0"><span class="fz-10 gray-text">Publishing entity</span><div class="fz-14 black-text" data-f="agency2"></div></div></div>
             <div class="tr-half min-w-0"><span class="fz-10 gray-text">Main activity</span><div class="fz-14 black-text" data-f="acts"></div></div>
           </div>
           <div class="tender-section d-flex flex-column flex-md-row gap-3 align-items-md-center justify-content-md-between mb-0">
-            <div class="d-flex align-items-center tr-half"><div class="sm-logo"><img src="images/calendar.svg" alt=""></div><div><span class="fz-10 gray-text">Actual award date</span><span class="fz-14 black-text fw-medium d-block">Not available</span></div></div>
-            <div class="d-flex align-items-center tr-half"><div class="sm-logo"><img src="images/receipt.svg" alt=""></div><div><span class="fz-10 gray-text">Recorded proposals</span><span class="fz-14 black-text fw-medium ff-onest d-block" data-f="bids"></span></div></div>
+            <div class="d-flex align-items-center tr-half"><div class="sm-logo"><img src="images/calendar.svg" alt=""></div><div><span class="fz-10 gray-text">Award date</span><span class="fz-14 black-text fw-medium d-block">Not available</span></div></div>
+            <div class="d-flex align-items-center tr-half"><div class="sm-logo"><img src="images/receipt.svg" alt=""></div><div><span class="fz-10 gray-text">Number of recorded proposals</span><span class="fz-14 black-text fw-medium ff-onest d-block" data-f="bids"></span></div></div>
           </div>
           <div class="tr-sector-tender-winner__inner">
+            <p class="fz-12 text-gray mb-2">Winning establishment</p>
             <div class="d-flex align-items-center gap-2"><svg class="tr-flow-icon tr-flow-icon--success flex-shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                           <circle cx="8" cy="8" r="7" fill="currentColor" opacity="0.14" />
                           <path d="M5.25 8.1L7.1 9.95L10.85 6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
@@ -1209,6 +1213,8 @@
   </template>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/scripts/choices.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+  <script src="js/date-field.js"></script>
   <script src="js/en/feedback.js"></script>
   <script src="js/flow-history-sidebar.js" defer></script>
   <script src="js/main.js" defer></script>

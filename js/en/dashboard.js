@@ -9,15 +9,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     };
 
-    // 1. Performance Overview Chart (Line Chart) - Keep existing logic
+    // 1. Performance Overview Chart (columns: whole numbers for each month)
     const performanceCanvas = document.getElementById('customerPerformanceChart');
     if (performanceCanvas) new Chart(performanceCanvas.getContext('2d'), {
-        type: 'line',
+        type: 'bar',
         data: {
-            labels: ['2026/07', '2026/08', '2026/09', '2026/10', '2026/11', '2026/12'],
+            labels: ['July 2026', 'August 2026', 'September 2026', 'October 2026', 'November 2026', 'December 2026'],
             datasets: [
-                { label: 'Proposals', data: [0, 0, 0, 0, 0, 1], borderColor: '#397D86', backgroundColor: 'transparent', borderWidth: 2, tension: 0.4, pointBackgroundColor: '#397D86', pointRadius: 3.5 },
-                { label: 'Consultations', data: [0, 0, 0, 0, 0, 0], borderColor: '#F59E0B', backgroundColor: 'transparent', borderWidth: 2, tension: 0.4, pointBackgroundColor: '#F59E0B', pointRadius: 3.5 }
+                { label: 'Proposal requests', data: [0, 0, 0, 0, 0, 1], borderColor: '#397D86', backgroundColor: '#397D86', borderRadius: 4, maxBarThickness: 20 },
+                { label: 'Consultation requests', data: [0, 0, 0, 0, 0, 0], borderColor: '#F59E0B', backgroundColor: '#F59E0B', borderRadius: 4, maxBarThickness: 20 }
             ]
         },
         options: {
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 strokeStyle: dataset.borderColor,
                                 hidden: !chart.isDatasetVisible(i),
                                 index: i,
-                                pointStyle: 'line',
+                                pointStyle: 'rectRounded',
                                 padding: 16   // 👈 SPACE between bullet and text
                             }))
                     }
@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Donut cards (tenders, proposals, request types).
     // Numbers, labels and colours come from the legend list under each chart.
-    function getDonutOptions(items) {
+    function getDonutOptions(items, total) {
         const font = 'Expo Arabic, Inter, sans-serif';
         return {
             series: items.map(item => item.value),
@@ -105,8 +105,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 animations: animationConfig,
                 toolbar: { show: false }
             },
-            dataLabels: {
-                enabled: true,
+            dataLabels: { enabled: true,
+                formatter: (share) => `${Number(share.toFixed(1))}%`, // 100% and 66.7%
                 style: { fontSize: '10px', fontFamily: 'Inter, sans-serif', fontWeight: 500 },
                 dropShadow: { enabled: false }
             },
@@ -120,8 +120,8 @@ document.addEventListener('DOMContentLoaded', function () {
                             value: { fontFamily: 'Inter, sans-serif' },
                             total: {
                                 show: true,
-                                label: 'Total',
-                                fontSize: '14px',
+                                label: total,
+                                fontSize: '12px',
                                 fontFamily: font,
                                 color: '#6F6F6F'
                             }
@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 value: Number(li.querySelector('strong').textContent) || 0,
                 color: li.dataset.color
             }));
-            new ApexCharts(entry.target, getDonutOptions(items)).render();
+            new ApexCharts(entry.target, getDonutOptions(items, document.querySelector(`[data-chart="${entry.target.id}"]`).dataset.total)).render();
         });
     }, { threshold: 0.6 });
 

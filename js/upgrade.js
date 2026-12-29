@@ -7,7 +7,7 @@
   if (!root) return;
   const $$ = (s) => Array.from(root.querySelectorAll(s));
   const fmt = (n) => Math.round(n).toLocaleString("en-US");
-  const money = (n) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const money = (n) => n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
   const out = (k, v) => $$(`[data-out="${k}"]`).forEach((el) => (el.textContent = v));
   // Sample code for the static preview. The backend validates real codes.
   const COUPONS = { TRSTAT10: 0.1 };
@@ -19,6 +19,12 @@
   const tag = root.querySelector('input[name="package"][value="shamel"]').closest("label").querySelector(".upg-tag");
   const ownInput = $$('input[name="package"]').find((el) => RANK[el.value] === OWN);
   if (ownInput) ownInput.closest("label").querySelector(".upg-pkg-name").append(tag); else tag.remove();
+
+    // what is left of the current subscription, shown before the payment
+  const ack = root.querySelector("[data-ack]"), ackBox = document.getElementById("upg-ack"), ackError = document.getElementById("upg-ack-e");
+  const days = Number(root.dataset.daysLeft);
+  if (ownInput) ack.querySelector("[data-own-name]").textContent = ownInput.dataset.name;
+  ack.querySelector("[data-own-left]").textContent = days === 1 ? "يوم واحد" : days === 2 ? "يومان" : `${days} ${days % 100 >= 3 && days % 100 <= 10 ? "أيام" : "يومًا"}`;
 
   const plan = () => root.querySelector('input[name="plan"]:checked');
 
@@ -45,12 +51,13 @@
     out("package", pkg.dataset.name);
     out("label", custom ? "تُحدد مع المبيعات" : p.dataset.label);
     const net = Math.round((total / 1.15) * 100) / 100;
-    out("price", money(price));
+    
     out("disc", "-" + money(disc));
     out("net", money(net));
     out("vat", money(total - net));
     out("due", money(total));
     out("total", fmt(total));
+    ack.hidden = !OWN || down || custom;
     root.querySelector('[data-line="disc"]').hidden = down || custom || !disc;
     root.querySelector(".upg-coupon-ok").hidden = view !== "pay" || !disc;
     root.querySelector("#upg-coupon-form").parentElement.hidden = view !== "pay" || !!disc;
@@ -66,7 +73,23 @@
   }
   window.TrsyatUpgrade = { show };
 
+    // a customer with a subscription agrees to lose what is left of it before paying
+  function agreed() {
+    if (ack.hidden || ackBox.checked) return true;
+    ackError.hidden = false;
+    ackBox.setAttribute("aria-invalid", "true");
+    ack.scrollIntoView({ block: "center" });
+    ackBox.focus({ preventScroll: true });
+    return false;
+  }
+  ackBox.addEventListener("change", () => {
+    ackError.hidden = true;
+    ackBox.removeAttribute("aria-invalid");
+  });
+  ack.querySelector("[data-terms]").addEventListener("click", () => (document.getElementById("upg-terms").open = true));
+
   function go(view) {
+    if (view === "pay" && !agreed()) return;
     show(view);
     try { history.pushState({ upg: view }, ""); } catch (e) {}
   }

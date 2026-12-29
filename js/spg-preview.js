@@ -108,36 +108,36 @@
       cons: "<p>I checked your proposal against the tender requirements and found 9 points to review before you submit.</p><p>Open the file to see them. You can ask me to fix any of them.</p>",
       tech: "<p>I updated the technical proposal as you asked, and kept the rest of its sections as they were.</p><p>Open the file to review the change, or tell me what else to adjust.</p>",
       fin: "<p>I updated the financial proposal as you asked, and checked the totals and VAT again.</p><p>Open the file to review the change, or tell me what else to adjust.</p>",
-      talk: "<p>This is a sample answer in the prototype. In the live dashboard, the assistant answers from your tender documents and company data.</p><p>To see a file being updated here, ask me to prepare the financial proposal, change the technical one, or review the proposal.</p>",
+      talk: "<p>This is a sample answer in the prototype. In the live dashboard, the assistant answers from your tender documents and your establishment’s data.</p><p>To see a file being updated here, ask me to prepare the financial proposal, change the technical one, or review the proposal.</p>",
       dl: "The prototype has no real files to download."
     } : {
-      read: "يقرأ مستندات المنافسة…", write: { tech: "يعمل على العرض الفني…", fin: "يعمل على العرض المالي…", cons: "يراجع العرض على متطلبات الكراسة…" },
+      read: "يقرأ مستندات المناقصة…", write: { tech: "يعمل على العرض الفني…", fin: "يعمل على العرض المالي…", cons: "يراجع العرض على متطلبات الكراسة…" },
       finNew: "<p>أعددتُ العرض المالي من جدول الكميات، وراجعتُ الإجمالي وضريبة القيمة المضافة.</p><p>افتح الملف لمراجعته، أو أخبرني بما تريد تغييره.</p>",
       cons: "<p>راجعتُ عرضك على متطلبات الكراسة، ووجدتُ 9 ملاحظات تستحق المراجعة قبل التقديم.</p><p>افتح الملف للاطلاع عليها، ويمكنك أن تطلب مني معالجة أي منها.</p>",
       tech: "<p>حدّثتُ العرض الفني كما طلبت، وأبقيتُ بقية أقسامه كما هي.</p><p>افتح الملف لمراجعة التعديل، أو أخبرني بما تريد تغييره.</p>",
       fin: "<p>حدّثتُ العرض المالي كما طلبت، وراجعتُ الإجمالي وضريبة القيمة المضافة مرة أخرى.</p><p>افتح الملف لمراجعة التعديل، أو أخبرني بما تريد تغييره.</p>",
-      talk: "<p>هذا رد توضيحي في النموذج. في اللوحة الفعلية يجيب المساعد من مستندات المنافسة وبيانات شركتك.</p><p>لترى كيف يُحدَّث ملف هنا، اطلب إعداد العرض المالي، أو تعديل العرض الفني، أو مراجعة العرض.</p>",
+      talk: "<p>هذا رد توضيحي في النموذج. في اللوحة الفعلية يجيب المساعد من مستندات المناقصة وبيانات منشأتك.</p><p>لترى كيف يُحدَّث ملف هنا، اطلب إعداد العرض المالي، أو تعديل العرض الفني، أو مراجعة العرض.</p>",
       dl: "لا توجد ملفات فعلية للتحميل في النموذج."
     };
     /* Consultations: written in the chat, no file */
     var C = en ? {
       status: "Going over your question…",
-      apply: "<p><strong>Yes, I advise you to apply, on two conditions.</strong></p><p>In your favour:</p><ul><li>The activity matches your company’s classification.</li><li>You have two similar contracts, and the document asks for one.</li></ul><p>To settle first:</p><ul><li>A certified safety engineer in the team. This is a mandatory term.</li><li>The preliminary guarantee, 2% of the proposal value.</li></ul><p>Is the safety engineer available in your team now?</p>",
+      apply: "<p><strong>Yes, I advise you to apply, on two conditions.</strong></p><p>In your favour:</p><ul><li>The activity matches your establishment’s classification.</li><li>You have two similar contracts, and the document asks for one.</li></ul><p>To settle first:</p><ul><li>A certified safety engineer in the team. This is a mandatory term.</li><li>The preliminary guarantee, 2% of the proposal value.</li></ul><p>Is the safety engineer available in your team now?</p>",
       risk: "<p>These are the points to watch, most important first:</p><ol><li><strong>Late penalties:</strong> up to 10% of the contract value.</li><li><strong>Response time:</strong> 4 hours for urgent faults, which needs a team on call.</li><li><strong>Spare parts:</strong> on the contractor, with no separate item in the bill of quantities.</li></ol><p>The third one affects your price directly. Do you want me to estimate its cost?</p>",
       score: "<p>The quickest gains are in three places:</p><ul><li><strong>Methodology:</strong> tie each phase to an output and a date, not a general description.</li><li><strong>Team:</strong> add certificates and years of experience for each member.</li><li><strong>Similar projects:</strong> put the closest ones in size first, with completion certificates.</li></ul><p>Which one do you want to start with?</p>",
       price: "<p>I suggest building the price in this order:</p><ol><li>Work out the direct cost of each item in the bill of quantities.</li><li>Add running costs and guarantees.</li><li>Set the margin after comparing with award results of similar tenders.</li></ol><p>You can find those in <strong>Tender Results</strong>. Attach your cost list and I will review it with you.</p>",
       review: "<p>I went over your proposal against the tender document. Three points come first:</p><ol><li><strong>Preliminary guarantee:</strong> it is not mentioned in the financial proposal.</li><li><strong>Safety engineer:</strong> the certificate is missing from the team section.</li><li><strong>Schedule:</strong> the handover phase has no acceptance report.</li></ol><p>Do you want me to fix them in the proposal, or go through them one by one?</p>",
-      more: "<p>This is a sample answer in the prototype. In the live dashboard, the assistant answers from the tender document and your company data, and asks you when something is missing.</p>",
+      more: "<p>This is a sample answer in the prototype. In the live dashboard, the assistant answers from the tender document and your establishment’s data, and asks you when something is missing.</p>",
       doc: "<p>To answer about your tender itself, attach the tender document or type the reference number. Meanwhile, this is how I would look at it:</p>"
     } : {
       status: "يدرس سؤالك…",
-      apply: "<p><strong>نعم، أنصحك بالتقديم، بشرطين.</strong></p><p>ما يدعم فرصتك:</p><ul><li>نشاط المنافسة ضمن تصنيف شركتك.</li><li>لديك عقدان مشابهان، والكراسة تطلب عقدًا واحدًا.</li></ul><p>ما يجب حسمه أولًا:</p><ul><li>مهندس سلامة معتمد ضمن الفريق، وهو شرط إلزامي.</li><li>الضمان الابتدائي بنسبة 2% من قيمة العرض.</li></ul><p>هل مهندس السلامة متوفر لديكم الآن؟</p>",
+      apply: "<p><strong>نعم، أنصحك بالتقديم، بشرطين.</strong></p><p>ما يدعم فرصتك:</p><ul><li>نشاط المناقصة ضمن تصنيف منشأتك.</li><li>لديك عقدان مشابهان، والكراسة تطلب عقدًا واحدًا.</li></ul><p>ما يجب حسمه أولًا:</p><ul><li>مهندس سلامة معتمد ضمن الفريق، وهو شرط إلزامي.</li><li>الضمان الابتدائي بنسبة 2% من قيمة العرض.</li></ul><p>هل مهندس السلامة متوفر لديكم الآن؟</p>",
       risk: "<p>هذه أهم النقاط التي تنتبه لها، من الأهم إلى الأقل:</p><ol><li><strong>غرامات التأخير:</strong> تصل إلى 10% من قيمة العقد.</li><li><strong>زمن الاستجابة:</strong> 4 ساعات للأعطال الطارئة، ويحتاج فريقًا مناوبًا.</li><li><strong>قطع الغيار:</strong> على المتعاقد، ولا يوجد لها بند مستقل في جدول الكميات.</li></ol><p>النقطة الثالثة تؤثر على سعرك مباشرة. هل تريد أن أقدّر تكلفتها؟</p>",
       score: "<p>أسرع تحسين لدرجتك في ثلاثة مواضع:</p><ul><li><strong>المنهجية:</strong> اربط كل مرحلة بمخرج وموعد، بدل الوصف العام.</li><li><strong>الفريق:</strong> أضف الشهادات وسنوات الخبرة لكل عضو.</li><li><strong>المشاريع المشابهة:</strong> قدّم الأقرب حجمًا أولًا مع شهادات الإنجاز.</li></ul><p>بأيها تريد أن نبدأ؟</p>",
-      price: "<p>أقترح أن تبني السعر بهذا الترتيب:</p><ol><li>احسب التكلفة المباشرة لكل بند في جدول الكميات.</li><li>أضف المصاريف التشغيلية والضمانات.</li><li>حدد هامش الربح بعد مقارنته بأسعار الترسية في منافسات مشابهة.</li></ol><p>تجد هذه الأسعار في <strong>نتائج المناقصات</strong>. أرفق قائمة تكاليفك وسأراجعها معك.</p>",
+      price: "<p>أقترح أن تبني السعر بهذا الترتيب:</p><ol><li>احسب التكلفة المباشرة لكل بند في جدول الكميات.</li><li>أضف المصاريف التشغيلية والضمانات.</li><li>حدد هامش الربح بعد مقارنته بأسعار الترسية في مناقصات مشابهة.</li></ol><p>تجد هذه الأسعار في <strong>نتائج المناقصات</strong>. أرفق قائمة تكاليفك وسأراجعها معك.</p>",
       review: "<p>راجعتُ عرضك على متطلبات الكراسة، وهذه أهم ثلاث ملاحظات:</p><ol><li><strong>الضمان الابتدائي:</strong> غير مذكور في العرض المالي.</li><li><strong>مهندس السلامة:</strong> شهادته غير مرفقة في قسم الفريق.</li><li><strong>الجدول الزمني:</strong> مرحلة التسليم بلا محضر استلام.</li></ol><p>هل تريد أن أعالجها في العرض، أم نناقشها واحدة واحدة؟</p>",
-      more: "<p>هذا رد توضيحي في النموذج. في اللوحة الفعلية يجيب المساعد من كراسة المنافسة وبيانات شركتك، ويسألك عند نقص أي معلومة.</p>",
-      doc: "<p>لأجيبك عن منافستك نفسها، أرفق كراسة الشروط أو اكتب الرقم المرجعي. وحتى ذلك الحين، هذا مثال لما ستحصل عليه:</p>"
+      more: "<p>هذا رد توضيحي في النموذج. في اللوحة الفعلية يجيب المساعد من كراسة المناقصة وبيانات منشأتك، ويسألك عند نقص أي معلومة.</p>",
+      doc: "<p>لأجيبك عن مناقصتك نفسها، أرفق كراسة الشروط أو اكتب الرقم المرجعي. وحتى ذلك الحين، هذا مثال لما ستحصل عليه:</p>"
     };
     var asks = [["review", /راجع|مراجعة|ملاحظات|review|findings/i], ["apply", /تنصح|أتقدم|بالتقديم|advise|should i|apply/i], ["risk", /مخاطر|شروط|غرام|risk|terms|penalt/i], ["score", /درجة|أرفع|أحسّ?ن|score|raise|improve/i], ["price", /سعر.*منافس|أحدد سعر|competitive price|set a.*price/i]];
     /** The consultation a message asks for, or null when it asks for work on a file. */
@@ -201,12 +201,12 @@
         { role: "assistant", html: "<p>I prepared the technical proposal from the scope of work and your team’s data. It covers the event programme, the team and similar contracts.</p>", files: [{ id: "tech", version: 1 }] } ] }
     } : {
       furniture: { title: "تأمين أثاث مكتبي", reference: "250839004412", messages: [
-        { role: "user", text: "أعدّ العرض المالي من جدول الكميات المرفق.", attachments: [{ name: "كراسة منافسة الأثاث.pdf", size: "1.8 MB" }, { name: "جدول كميات الأثاث.xlsx", size: "96 KB" }] },
+        { role: "user", text: "أعدّ العرض المالي من جدول الكميات المرفق.", attachments: [{ name: "كراسة مناقصة الأثاث.pdf", size: "1.8 MB" }, { name: "جدول كميات الأثاث.xlsx", size: "96 KB" }] },
         { role: "assistant", html: "<p>أعددتُ العرض المالي من جدول الكميات، وراجعتُ الإجمالي وضريبة القيمة المضافة.</p>", files: [{ id: "fin", version: 1 }] },
         { role: "user", text: "أضف التوريد والتركيب كبند مستقل.", attachments: [{ name: "قائمة أسعار المورد.pdf", size: "640 KB" }] },
         { role: "assistant", html: "<p>أضفتُ التوريد والتركيب كبند مستقل، وحدّثتُ الإجمالي وضريبة القيمة المضافة وفقًا له.</p>", files: [{ id: "fin", version: 2 }] } ] },
       consult: { title: "صيانة أنظمة الإنذار ومكافحة الحريق", reference: "261239005230", messages: [
-        { role: "user", text: "هل تنصحني بالتقديم على هذه المنافسة؟", attachments: [{ name: "كراسة الشروط والمواصفات.pdf", size: "2.2 MB" }] },
+        { role: "user", text: "هل تنصحني بالتقديم على هذه المناقصة؟", attachments: [{ name: "كراسة الشروط والمواصفات.pdf", size: "2.2 MB" }] },
         { role: "assistant", html: C.apply },
         { role: "user", text: "نعم، متوفر. ما أهم المخاطر في الكراسة؟" },
         { role: "assistant", html: C.risk } ] },

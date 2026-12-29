@@ -24,13 +24,14 @@ window.addEventListener("load", () => {
       await wait(80);
       $("tr-results").querySelector("details").open = true;
       if (!dates) return;
-      $("tr-results-from").value = "2026-01-01";
-      $("tr-results-to").value = "2025-01-01";
+      const f = $("tr-results").querySelector("form").elements;
+      TrsyatDate.set(f.from, "2026-01-01");
+      TrsyatDate.set(f.to, "2025-01-01");
       click('#tr-results form button[type="submit"]');
     };
 
     return {
-      title: "حالات ذكاء المناقصات في النموذج:",
+      title: "حالات نتائج المناقصات في النموذج:",
       anchor: $("tr-notice"),
       reset() {
         R.notice("");
@@ -43,7 +44,7 @@ window.addEventListener("load", () => {
       groups: [
         ["البداية", [
           ["الوضع الطبيعي", () => R.show("tr-welcome")],
-          ["لا توجد طلبات سابقة", () => (R.show("tr-welcome"), wait(80).then(() => R.history("empty")))],
+          ["لا توجد عمليات بحث سابقة", () => (R.show("tr-welcome"), wait(80).then(() => R.history("empty")))],
         ]],
         ["البحث المباشر", [
           ["نموذج البحث", () => form("tr-search")],
@@ -56,26 +57,25 @@ window.addEventListener("load", () => {
           ["فترة غير صحيحة", () => filter(true)],
           ["تعذر حفظ البحث", () => (search("صيانة"), R.notice("نتائج البحث متاحة، لكن تعذر حفظ هذا البحث في السجل."))],
         ]],
-        ["هل طرحت سابقاً؟", [
+        ["هل طُرحت المناقصة سابقًا؟", [
           ["نموذج البحث", () => form("tr-search-prior")],
           ["الاسم أو الرقم مطلوب", () => form("tr-search-prior", "#trSearchPriorForm button")],
-          ["الرقم المرجعي مطلوب", () => form("tr-search-prior", "#trSearchPriorForm button", () => ($("tr-match").value = "exactReference"))],
           ["مطابقة بالرقم", () => prior("", one.ref, "exactReference")],
           ["مطابقة بالاسم", () => prior(one.title, "", "exactName")],
-          ["منافسات مشابهة", () => prior("صيانة", "", "similar")],
+          ["مناقصات مشابهة", () => prior("صيانة", "", "similar")],
           ["لا توجد نتائج", () => prior("إنشاء جسور", "", "all")],
         ]],
         ["الجهات الحكومية", [
           ["اختيار الجهة", () => form("tr-entity")],
           ["الجهة مطلوبة", () => form("tr-entity", '#tr-agency-form button[type="submit"]')],
           ["مناقصات الجهة", () => R.show("tr-entity-kfu", { agency: "جامعة الملك فيصل" })],
-          ["الشركات الفائزة", () => R.show("tr-entity-kfu", { agency: "جامعة الملك فيصل", mode: "suppliers" })],
+          ["المنشآت الفائزة", () => R.show("tr-entity-kfu", { agency: "جامعة الملك فيصل", mode: "suppliers" })],
           ["أكبر الجهات", () => R.show("tr-largest-agencies")],
         ]],
         ["الترسيات والتحليل", [
-          ["منافسات حسب النشاط", () => R.show("tr-sector")],
+          ["المناقصات حسب النشاط", () => R.show("tr-sector")],
           ["أحدث الترسيات", () => R.show("tr-latest-awards")],
-          ["كيف تُحسب النتائج", async () => {
+          ["كيف تُحتسب المؤشرات", async () => {
             R.show("tr-latest-awards");
             await wait(400);
             $("tr-latest-awards").querySelector(".cd-quota-explanation").open = true;
@@ -88,12 +88,12 @@ window.addEventListener("load", () => {
             slot("total", "66,523");
             slot("awarded", "66,523");
             slot("winners", "10,646");
-            slot("sum", "135,021,114,045.25 ر.س");
-            slot("avg", "2,007,659.35 ر.س");
+            slot("sum", "135,021,114,045.25 ⃁");
+            slot("avg", "2,007,659.35 ⃁");
           }],
-          ["الأكثر فوزاً", () => R.show("tr-top-winners")],
-          ["الأعلى قيمة", () => R.show("tr-top-winners", { metric: "value" })],
-          ["الأعلى معدل فوز", () => R.show("tr-top-winners", { metric: "rate" })],
+          ["الأكثر فوزًا", () => R.show("tr-top-winners")],
+          ["الأعلى في قيمة الترسيات", () => R.show("tr-top-winners", { metric: "value" })],
+          ["الأعلى في نسبة الفوز", () => R.show("tr-top-winners", { metric: "rate" })],
           ["تحليل القطاعات", () => R.show("tr-sector-analysis")],
         ]],
         ["تفاصيل المناقصة", [
@@ -105,19 +105,19 @@ window.addEventListener("load", () => {
               exec: "منطقة الرياض: مركز البيانات الرئيس وثلاثة مواقع فرعية، مع تواجد فريق مقيم خلال ساعات العمل الرسمية. المنطقة الشرقية: موقع التعافي من الكوارث وموقعان للاتصالات، بزيارات صيانة شهرية. منطقة مكة المكرمة: موقعان في جدة ومكة المكرمة، بزيارات ربع سنوية واستجابة للأعطال خلال أربع ساعات. منطقة تبوك ومنطقة الجوف: خمسة مواقع طرفية تشمل أنظمة الطاقة والتبريد وكابلات الشبكة، مع تقرير فني بعد كل زيارة. يلتزم المورد بتوفير وسائل النقل والعدد اللازمة لجميع المواقع.",
               cities: ["الرياض", "الخرج", "الدمام", "الأحساء", "جدة", "مكة المكرمة", "تبوك", "سكاكا", "طبرجل"],
             })],
-          ["المتقدمون", () => detail(by("250739020801"), "#tr-applicants-tab")],
+          ["المنشآت المتقدمة (3)", () => detail(by("250739020801"), "#tr-applicants-tab")],
           ["الترسيات", () => detail(one, "#tr-awards-tab")],
           ["أكثر من فائز", () => detail(many, "#tr-awards-tab")],
-          ["مبلغ غير متاح", () => detail(unknown)],
-          ["إجمالي جزئي", () => detail({ ...many, awards: [many.awards[0], [many.awards[1][0], null]] })],
+          ["قيمة غير متاحة", () => detail(unknown)],
+          ["بعض القيم غير متاحة", () => detail({ ...many, awards: [many.awards[0], [many.awards[1][0], null]] })],
           ["لا توجد بيانات متقدمين", () => detail({ ...one, bids: [] }, "#tr-applicants-tab")],
           ["لا توجد بيانات ترسية", () => detail({ ...one, awards: [] }, "#tr-awards-tab")],
         ]],
-        ["ملف المورد", [
-          ["المنافسات الفائز بها", () => supplier("شركة الحلول الرقمية المتقدمة")],
-          ["الشركات المنافسة", () => supplier("شركة الحلول الرقمية المتقدمة", "#tr-sup-rivals-tab")],
+        ["ملف المنشأة", [
+          ["المناقصات التي فازت بها المنشأة", () => supplier("شركة الحلول الرقمية المتقدمة")],
+          ["المنشآت المنافسة", () => supplier("شركة الحلول الرقمية المتقدمة", "#tr-sup-rivals-tab")],
           ["لا توجد ترسيات", () => supplier("مؤسسة الخدمات المتكاملة")],
-          ["مبلغ غير متاح", () => supplier("شركة إمداد المختبرات")],
+          ["قيمة غير متاحة", () => supplier("شركة إمداد المختبرات")],
         ]],
       ],
     };

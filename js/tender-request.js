@@ -1,4 +1,4 @@
-/* "طلب عرض / طلب استشارة" pop-up opened from a tender: shows that tender, and checks the time left before sending.
+/* "طلب إعداد عرض / طلب استشارة" pop-up opened from a tender: shows that tender, and checks the time left before sending.
  *
  * Backend: write the tender on the card (or on the details block) that holds the two buttons:
  *   data-tender='{"reference":"261239003826","title":"…","agency":"…","activity":"…","type":"…","region":"…",
@@ -8,8 +8,8 @@
   const HOURS = 72;
   const en = document.documentElement.lang.startsWith("en");
   const T = en
-    ? { titles: ["New proposal", "New consultation"], send: ["Send proposal request", "Send consultation request"], late: ["It is too late to request this tender", `At least ${HOURS} hours must be left before the submission deadline.`] }
-    : { titles: ["إنشاء عرض", "طلب استشارة"], send: ["إرسال طلب العرض", "إرسال طلب الاستشارة"], late: ["انتهت مهلة طلب هذه المنافسة", `يجب أن يتبقى ${HOURS} ساعة على الأقل قبل آخر موعد للتقديم.`] };
+    ? { titles: ["Request a proposal", "Request a consultation"], send: ["Send proposal request", "Send consultation request"], late: ["You cannot send this request", `Less than ${HOURS} hours are left before the tender closes.`] }
+    : { titles: ["طلب إعداد عرض", "طلب استشارة"], send: ["إرسال طلب العرض", "إرسال طلب الاستشارة"], late: ["لا يمكن تقديم الطلب", `الوقت المتبقي على إغلاق المناقصة أقل من ${HOURS} ساعة.`] };
 
   document.querySelectorAll("[data-request-card]").forEach((card) => {
     const modal = card.closest(".modal"), form = card.closest("form"), note = modal.querySelector("[data-request-note]");
@@ -18,6 +18,7 @@
     function name(i) {
       modal.querySelector(".modal-title").textContent = T.titles[i];
       submit.lastChild.textContent = T.send[i]; // after the icon
+      window.TrsyatRequestNotes(form.elements.CustomerNotes, i === 1);
     }
     modes.forEach((button, i) => button.addEventListener("click", () => name(i)));
 

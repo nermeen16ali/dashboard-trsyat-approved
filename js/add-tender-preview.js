@@ -1,4 +1,4 @@
-/* Preview only: sample answers for the "إضافة منافسة" pop-up, and a row of example numbers inside it.
+/* Preview only: sample answers for the "إضافة مناقصة" pop-up, and a row of example numbers inside it.
    For production, delete this file and its <script> tag, and set TrsyatAddTender.lookup / .add to the real requests. */
 (function () {
   const en = document.documentElement.lang.startsWith("en");
@@ -26,7 +26,7 @@
   row.className = "add-tender-samples";
   row.append(Object.assign(document.createElement("span"), { textContent: en ? "Prototype examples:" : "أمثلة للتجربة في النموذج:" }));
   [
-    [en ? "Found" : "منافسة موجودة", samples[0].reference],
+    [en ? "Found" : "مناقصة موجودة", samples[0].reference],
     [en ? "Already added" : "مضافة بالفعل", board?.dataset.reference],
     [en ? "Not found" : "غير موجودة", "261239000001"],
     [en ? "Connection problem" : "تعذر الاتصال", OFFLINE],

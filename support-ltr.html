@@ -50,7 +50,7 @@
               </div>
               <div class="notification-content">
                 <h6 class="fz-14 fw-medium mb-10 black-text">Your request has been received</h6>
-                <p class="fz-12 text-gray">Your tender request was received and is under review.</p>
+                <p class="fz-12 text-gray">We received your request, and our specialized team will review it.</p>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -66,7 +66,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Your request is under review</div>
-                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any action.
+                <div class="fz-12 text-gray">The Trsyat team is reviewing your request. We will notify you of any update.
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
@@ -82,8 +82,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M9.2 14.8l5.6-5.6M14.8 14.8L9.2 9.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Request rejected</div>
-                <div class="fz-12 text-gray">We are sorry to tell you that your tender request was rejected. You can review the details to see why.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Your request was not accepted</div>
+                <div class="fz-12 text-gray">We are sorry, your request was not accepted. See the details to find out why.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -122,7 +122,7 @@
                 <div class="fz-12 text-gray">There is little time left until the submission deadline for this tender.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">21/12/2026</span>11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -139,7 +139,7 @@
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">21/12/2026</span>11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -147,7 +147,7 @@
             </div>
 
             <!-- Older -->
-            <div class="black-text fw-medium mb-3">5 November 2025</div>
+            <div class="black-text fw-medium mb-3">05/11/2025</div>
 
             <div class="notification-item">
               <div class="notification-icon success">
@@ -158,7 +158,7 @@
                 <div class="fz-12 text-gray">Your financial proposal was sent successfully.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">05/11/2025</span>11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -174,7 +174,7 @@
                 <div class="fz-12 text-gray">The administration added a note to your request. Please review it.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">05/11/2025</span>11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -189,6 +189,23 @@
   </div>
 
   <!-- New support request: js/support.js -->
+  <div class="modal fade" id="supSolveModal" tabindex="-1" aria-labelledby="supSolveTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h4 class="modal-title" id="supSolveTitle">Is the problem solved?</h4>
+            <p class="text-gray">This closes the request. You can reopen it at any time.</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="t-btn t-btn--primary t-btn--block" id="supSolveYes">Yes, it is solved</button>
+          <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="modal fade" id="supRequestModal" tabindex="-1" aria-labelledby="supRequestTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content w-620">
@@ -201,23 +218,24 @@
         </div>
         <form id="supRequestForm" method="post" action="/Customer/Support/Create" enctype="multipart/form-data" data-validate novalidate>
           <div class="modal-body">
+<p class="fz-12 text-gray mb-0">Fields marked <span class="req">*</span> are required.</p>
             <div>
-              <label class="form-label" for="supTopic">Request topic</label>
+              <label class="form-label" for="supTopic">Request topic <span class="req" aria-hidden="true">*</span></label>
               <select class="form-select" id="supTopic" name="topic" required data-msg="Choose a topic so your request reaches the right person."><option value="">Choose a topic</option></select>
             </div>
             <div>
-              <label class="form-label" for="supTitle">Request title</label>
+              <label class="form-label" for="supTitle">Request title <span class="req" aria-hidden="true">*</span></label>
               <input type="text" class="form-control" id="supTitle" name="title" maxlength="100" autocomplete="off" placeholder="Example: the bill of quantities does not upload" required data-msg="Write a short title for the problem.">
             </div>
             <div class="sup-suggest" id="supSuggest" hidden><p role="status">You may find the answer here:</p><div id="supSuggestList"></div></div>
             <div>
-              <label class="form-label" for="supDetails">Details</label>
+              <label class="form-label" for="supDetails">Details <span class="req" aria-hidden="true">*</span></label>
               <textarea class="form-control" id="supDetails" name="body" rows="4" maxlength="3000" placeholder="What were you doing, and what did you see?" required data-msg="Explain what happened so we can help you."></textarea>
             </div>
             <div>
-              <label class="sup-blocks" for="supBlocks"><input class="form-check-input" type="checkbox" id="supBlocks" name="blocksTender" value="true"><span>The problem is delaying my bid for a tender<small>Add its number so the team knows when it closes.</small></span></label>
+              <label class="sup-blocks" for="supBlocks"><input class="form-check-input" type="checkbox" id="supBlocks" name="blocksTender" value="true"><span>The problem is delaying my bid for a tender<small>Add the tender reference number so the team can see when it closes.</small></span></label>
               <div class="d-none" id="supTenderBox">
-                <label class="form-label" for="supTender">Tender reference number</label>
+                <label class="form-label" for="supTender">Tender reference number <span class="req" aria-hidden="true">*</span></label>
                 <input type="text" inputmode="numeric" class="form-control" id="supTender" name="tenderReference" maxlength="30" autocomplete="off" required data-msg="Enter the tender reference number.">
               </div>
             </div>
@@ -228,11 +246,11 @@
                   <span class="upload-icon"><img src="images/document-download.svg" alt=""></span>
                   <span class="d-flex flex-column gap-1">
                     <span class="upload-title fz-12 black-text">Drag files here or browse</span>
-                    <span class="upload-subtitle fz-10 text-gray">Max size 20 MB per file, up to 5 files</span>
+                    <span class="upload-subtitle fz-10 text-gray">You can attach up to 5 files, up to 20 MB each. Accepted: PDF, Word, Excel, JPG, PNG and ZIP.</span>
                   </span>
                 </label>
               </div>
-              <input type="file" id="supFiles" name="attachment" multiple>
+              <input type="file" id="supFiles" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip" multiple>
               <p class="sup-file-error" id="supFilesNote" role="alert" hidden></p>
               <ul class="sup-attached" id="supFilesList" hidden></ul>
             </div>
@@ -393,7 +411,7 @@
 
             <span>Support</span>
           </a>
-          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade account</a>
+          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-plans="none">View plans</span><span data-plans="alerts smart">Upgrade plan</span><span data-plans="full">Trsyat plans and renewal</span></a>
         </div>
       </div>
     </div>
@@ -581,7 +599,7 @@
               <ul class="sup-attached" id="supReplyFiles" hidden></ul>
               <p class="sup-file-error mb-2" id="supReplyFilesNote" role="alert" hidden></p>
               <div class="d-none mb-2" id="supReplyNote"></div>
-              <input class="d-none" id="supportAttachment" name="attachment" type="file" multiple />
+              <input class="d-none" id="supportAttachment" name="attachment" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,.zip" multiple />
               <div class="input-wrapper d-flex gap-10 p-8-12">
                 <div class="input-box d-flex w-100 bg-white rounded-12">
                   <label for="supportBody" class="visually-hidden">Message text</label>
@@ -615,7 +633,7 @@
       </section>
 
       <section class="ug" aria-labelledby="supVideosTitle">
-        <div class="ug-tools"><h3 id="supVideosTitle">Watch how it is done</h3><a class="t-btn t-btn--secondary" href="user-guide-ltr.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500V20" opacity=".5"/></svg>All videos</a></div>
+        <div class="ug-tools"><h3 id="supVideosTitle">How-to videos</h3><a class="t-btn t-btn--secondary" href="user-guide-ltr.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500V20" opacity=".5"/></svg>All videos</a></div>
         <ul class="ug-grid" id="supVideos"></ul>
       </section>
     </div>
@@ -634,6 +652,8 @@
   <script src="js/support.js" defer></script>
   <!-- Preview only: shows the requests in every state. Delete for production. -->
   <script src="js/support-preview.js" defer></script>
+  <!-- Preview only: the plan chosen on the other pages. Delete for production, and print the plan on <body data-plan>. -->
+  <script src="js/en/plan-preview.js" data-quiet defer></script>
 </body>
 
 </html>

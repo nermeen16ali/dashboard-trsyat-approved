@@ -1,5 +1,5 @@
 /**
- * Tender intelligence (ذكاء المناقصات).
+ * Tender results (ذكاء المناقصات).
  * TENDERS is sample data standing in for the API; every total, ranking and profile is calculated from it.
  * Row and card markup lives in the page's <template> elements.
  */
@@ -66,20 +66,28 @@ document.addEventListener("DOMContentLoaded", () => {
   ].reverse();
   const SEEN = "2026-10-24";
 
-  const NOTE_ORDER = "Sorted by last seen at the source, which is not the actual award date.";
-  const NOTE_RATE = "The win rate covers recorded participations only, not all the company’s work in the market.";
-  const NOTE_WINNERS = "The number of suppliers here is the number of recorded winners.";
+  const NOTE_ORDER = "Results are sorted by the latest data update, not by award date.";
+  const NOTE_RATE = "The win rate is calculated from the participations available on the platform only.";
+  const NOTE_WINNERS = "An establishment can win with more than one entity, so the column total may differ from the total number of winning establishments.";
   const NOTE_ACTS = "A tender may appear under more than one activity, so activity rows do not add up to a unique total.";
-  const NOTE_PRIOR = "Matching relies on the name and reference in the available records. There is no reliable publication or award date to confirm the order of past publications.";
-  const NO_RESULTS = "No results match your choices.";
+  const NOTE_PRIOR = "Matching relies on the tender name and reference number in the available data. Similarity does not always mean the same tender was published again.";
+    const NOTE_SIMILAR = "Similarity between tenders does not always mean the same tender was published again.";
+  /** Why a tender is in the results: [badge text, badge class, explanation]. */
+  const MATCH = {
+    ref: ["Reference number match", "prim-opacity-outlined"],
+    name: ["Name match", "badge-reviewed"],
+    similar: ["Similar tender", "badge-similar", "The tender name includes the search phrase. This does not mean it was published again."],
+  };
+  const WINNERS_TITLE = { wins: "Top winning establishments", value: "Establishments with the highest awards value", rate: "Establishments with the highest win rate" };
+  const NO_RESULTS = "We found no tenders that match your search. Try other words or change the search criteria.";
   const ERROR = "Could not reach the results service. Try again.";
 
   /* ---------- Helpers ---------- */
   const num = (n) => n.toLocaleString("en-US");
 
   const has = (text, part) => text.toLowerCase().includes(String(part).trim().toLowerCase()); // capital letters do not matter in English
-  const money = (n) => (n == null ? "Not available" : `${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SAR`);
-  const percent = (n) => `${n.toLocaleString("en-US", { maximumFractionDigits: 2 })}%`;
+  const money = (n) => (n == null ? "Not available" : `⃁ ${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`);
+  const percent = (n) => `${n.toLocaleString("en-US", { maximumFractionDigits: 1 })}%`;
   const date = (iso) => iso.split("-").reverse().join("/");
   const show = (el, on) => el.classList.toggle("d-none", !on);
   const uniq = (list) => [...new Set(list)];
@@ -100,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const known = awards.filter((a) => a[1] != null);
     return { value: known.length ? known.reduce((s, a) => s + a[1], 0) : null, known: known.length, missing: awards.length - known.length };
   }
-  const partial = (t) => (t.missing && t.value != null ? `${money(t.value)} (partial)` : money(t.value));
+  const partial = (t) => (t.missing && t.value != null ? `${money(t.value)} (some values are not available)` : money(t.value));
 
   /* ---------- Queries ---------- */
   function apply(f) {
@@ -121,11 +129,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   function prior({ name, ref, mode }) {
     return TENDERS.flatMap((t) => {
-      if (ref && t.ref === ref && mode !== "exactName" && mode !== "similar") return [{ ...t, match: "The reference number matches." }];
+      if (ref && t.ref === ref && mode !== "exactName" && mode !== "similar") return [{ ...t, match: "ref" }];
       if (mode === "exactReference" || !name) return [];
-      if (t.title === name && mode !== "similar") return [{ ...t, match: "The name matches." }];
+      if (t.title === name && mode !== "similar") return [{ ...t, match: "name" }];
       if (mode === "exactName") return [];
-      return has(t.title, name) ? [{ ...t, match: "The name contains the search phrase. This is a similar result that needs a review and does not prove a repeat publication." }] : [];
+      return has(t.title, name) ? [{ ...t, match: "similar" }] : [];
     });
   }
   const takesPart = (t, s) => t.bids.some((b) => b[0] === s) || t.awards.some((a) => a[0] === s);
@@ -166,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
       winners: num(uniq(awards.map((a) => a[0])).length),
       sum: money(t.value),
       avg: money(t.known ? t.value / t.known : null),
-      partial: t.missing ? `Partial total; amounts not available: ${num(t.missing)}` : "",
+      partial: t.missing ? `The total leaves out ${t.missing === 1 ? "one award value that is" : `${num(t.missing)} award values that are`} not available.` : "",
     });
   }
   /** "How are these results calculated?" help; note = the line specific to this view. */
@@ -231,7 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const box = el("div", "");
     const pages = Math.ceil(rows.length / size);
     const go = (page, focus) => {
-      const pager = make("trPagerTpl", { text: `Page ${num(page)} / ${num(pages)} · ${num(rows.length)} results` });
+      const pager = make("trPagerTpl", { text: `Page ${num(page)} of ${num(pages)} · ${rows.length === 1 ? "1 result" : `${num(rows.length)} results`}` });
       [["prev", -1, page === 1], ["next", 1, page === pages]].forEach(([act, step, off]) => {
         const b = pager.querySelector(`[data-act="${act}"]`);
         b.disabled = off;
@@ -250,10 +258,11 @@ document.addEventListener("DOMContentLoaded", () => {
       rows.forEach((t) => {
         const total = sumAwards(t.awards);
         const node = make("trCardTpl", {
-          ref: t.ref, title: t.title, agency: t.agency, agency2: t.agency, value: partial(total), match: t.match,
-          acts: t.acts.join(",  "), bids: num(t.bids.length), winner: t.awards[0]?.[0] || "Supplier details are not available",
+          ref: t.ref, title: t.title, agency: t.agency, agency2: t.agency, value: partial(total), match: MATCH[t.match]?.[0], why: MATCH[t.match]?.[2],
+          acts: t.acts.join(",  "), bids: t.bids.length ? num(t.bids.length) : "Not available", winner: t.awards[0]?.[0] || "Establishment details are not available",
           more: t.awards.length > 1 ? "The other awards are in the details" : "",
         });
+        if (t.match) node.querySelector('[data-f="match"]').classList.add(MATCH[t.match][1]);
         node.querySelector('[data-act="detail"]').addEventListener("click", () => (state.tender = t));
         const winner = node.querySelector('[data-act="supplier"]');
         if (t.awards.length) winner.addEventListener("click", () => (state.supplier = t.awards[0][0]));
@@ -265,8 +274,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const METRICS = {
     wins: ["Number of wins", (s) => num(s.won.length)],
-    value: ["Awards value", (s) => partial(s.total)],
-    rate: ["Win rate %", (s) => percent(s.rate)],
+    value: ["Total awards value", (s) => partial(s.total)],
+    rate: ["Win rate", (s) => percent(s.rate)],
   };
   function supplierRanking(list, size, metric = "wins") {
     return paged(suppliers(list, metric), size, (rows) => {
@@ -274,11 +283,11 @@ document.addEventListener("DOMContentLoaded", () => {
       box.append(
         table(
           [
-            ["Supplier", (s) => link(s.name, () => openSupplier(s.name)), true],
-            ["Recorded participations", (s) => num(s.joined.length)],
-            ["Wins", (s) => num(s.won.length)],
-            ["Recorded win rate", (s) => percent(s.rate)],
-            ["Known awards total", (s) => partial(s.total)],
+            ["Establishment", (s) => link(s.name, () => openSupplier(s.name)), true],
+            ["Participations", (s) => num(s.joined.length)],
+            ["Number of wins", (s) => num(s.won.length)],
+            ["Win rate", (s) => percent(s.rate)],
+            ["Total of available award values", (s) => partial(s.total)],
           ],
           rows
         ),
@@ -287,21 +296,46 @@ document.addEventListener("DOMContentLoaded", () => {
       return box;
     });
   }
+  /** The order of a table, chosen by the user. */
+  function sorter(rows, draw) {
+    const box = el("div", "");
+    const label = el("label", "form-label mb-0", "Sort by");
+    const select = el("select", "form-select tr-sort-select");
+    select.id = "trAgencySort";
+    label.htmlFor = select.id;
+    select.append(new Option("Number of tenders", "count"), new Option("Total awards value", "value"));
+    select.value = state.agencySort;
+    const bar = el("div", "tr-sort d-flex align-items-center gap-2 mb-3");
+    bar.append(label, select);
+    const slot = el("div", "");
+    const run = () => {
+      const by = { count: (r) => r.count, value: (r) => r.total.value || 0 };
+      const [first, second] = state.agencySort === "value" ? [by.value, by.count] : [by.count, by.value];
+      slot.replaceChildren(draw([...rows].sort((a, b) => first(b) - first(a) || second(b) - second(a))));
+    };
+    select.addEventListener("change", () => {
+      state.agencySort = select.value;
+      run();
+    });
+    run();
+    box.append(bar, slot);
+    return box;
+  }
   function ranking(rows, size, columns, title) {
     return paged(rows, size, (page) => {
       const box = el("div", "");
-      box.append(table(columns, page), chart(title, page.map((r) => [r.name, r.total.value, partial(r.total)])));
+      box.append(table(columns, page), chart(title, [...page].sort((a, b) => (b.total.value || 0) - (a.total.value || 0)).map((r) => [r.name, r.total.value, partial(r.total)])));
       return box;
     });
   }
 
   /* ---------- State, history ---------- */
-  const state = { filters: {}, query: "", prior: null, agency: null, mode: "tenders", metric: "wins", tender: TENDERS[0], supplier: HULUL };
+  const state = { filters: {}, query: "", prior: null, agency: null, mode: "tenders", metric: "wins", agencySort: "count", tender: TENDERS[0], supplier: HULUL };
   const requests = [
     { title: "Maintenance", today: true, date: "22/12/2026", view: "tr-results", data: { query: "Maintenance" } },
     { title: "King Faisal University", today: true, date: "22/12/2026", view: "tr-entity-kfu", data: { agency: "King Faisal University", mode: "tenders" } },
     { title: "Sector and activity analysis", date: "21/12/2026", view: "tr-sector-analysis", data: {} },
-    { title: "Top winning suppliers", date: "20/12/2026", view: "tr-top-winners", data: {} },
+    { title: "Top winning establishments", date: "20/12/2026", view: "tr-top-winners", data: {} },
     { title: "Operation and maintenance of networks and infrastructure", date: "18/12/2026", view: "tr-history-list", data: { prior: { name: "Operation and maintenance of networks and infrastructure", ref: "", mode: "all" } } },
   ];
   let active = null;
@@ -322,7 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return box.append(el("p", "fz-12 text-gray text-center pt-3 mb-3", "The search history did not load."), retry);
     }
     if (historyState === "empty") return box.append(el("p", "fz-12 text-gray text-center py-3 mb-0", "The searches you save will appear here."));
-    [["Today", true], ["Previous", false]].forEach(([label, today]) => {
+    [["Today", true], ["Previous searches", false]].forEach(([label, today]) => {
       const rows = requests.filter((r) => Boolean(r.today) === today && has(r.title, query));
       if (!rows.length) return;
       const list = el("div", "chat-list d-flex flex-column gap-2 mb-3");
@@ -347,7 +381,7 @@ document.addEventListener("DOMContentLoaded", () => {
       box.append(el("div", "black-text fw-medium fz-12 mb-2", label), list);
     });
     if (!box.children.length)
-      box.append(el("p", "fz-12 text-gray text-center py-3 mb-0", requests.length ? "No searches match." : "The searches you save will appear here."));
+      box.append(el("p", "fz-12 text-gray text-center py-3 mb-0", requests.length ? "No matching searches." : "The searches you save will appear here."));
   }
   function save(title, view, data = {}) {
     historyState = "";
@@ -361,16 +395,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Views ---------- */
   const agencyColumns = [
-    ["Entity", (r) => link(r.name, () => openAgency(r.name)), true],
-    ["Tenders", (r) => num(r.count)],
-    ["awarded", (r) => num(r.awarded)],
-    ["Suppliers", (r) => num(r.winners)],
-    ["Known awards total", (r) => partial(r.total)],
+    ["Government entity", (r) => link(r.name, () => openAgency(r.name)), true],
+    ["Number of tenders", (r) => num(r.count)],
+    ["Awarded tenders", (r) => num(r.awarded)],
+    ["Winning establishments", (r) => num(r.winners)],
+    ["Total of available award values", (r) => partial(r.total)],
   ];
   const activityColumns = [
-    ["Activity", (r) => el("span", "black-text fw-medium", r.name), true],
+    ["Main activity", (r) => el("span", "black-text fw-medium", r.name), true],
     ...agencyColumns.slice(1, 4),
-    ["Entities", (r) => num(r.agencies)],
+    ["Government entities", (r) => num(r.agencies)],
     agencyColumns[4],
   ];
   const listing = (list, size, note) => [stats(list), notes(note), cards(list, size)];
@@ -383,18 +417,18 @@ document.addEventListener("DOMContentLoaded", () => {
     "tr-history-list": {
       title: () => state.prior.name || state.prior.ref,
       find: () => prior(state.prior),
-      draw: (list, size) => listing(list, size, NOTE_PRIOR),
+      draw: (list, size) => [el("p", "tr-similar-note fz-14 text-gray mb-4", NOTE_SIMILAR), ...listing(list, size, NOTE_PRIOR)],
     },
     "tr-sector": { find: apply, draw: (list, size) => listing(list, size, NOTE_ORDER) },
-    "tr-latest-awards": { find: apply, draw: (list, size) => listing(list, size, NOTE_ORDER) },
+    "tr-latest-awards": { find: apply, draw: (list, size) => listing(list, size) },
     "tr-top-winners": { find: apply, draw: (list, size) => [stats(list), notes(NOTE_RATE), supplierRanking(list, size, state.metric)] },
     "tr-largest-agencies": {
       find: apply,
-      draw: (list, size) => [stats(list), notes(NOTE_WINNERS), ranking(group(list, (t) => [t.agency]), size, agencyColumns, "Awards value by entity")],
+      draw: (list, size) => [stats(list), notes(NOTE_WINNERS), sorter(group(list, (t) => [t.agency]), (rows) => ranking(rows, size, agencyColumns, "Total awards value by government entity"))],
     },
     "tr-sector-analysis": {
       find: apply,
-      draw: (list, size) => [stats(list), notes(NOTE_ACTS), ranking(group(list, (t) => t.acts), size, activityColumns, "Awards value by activity")],
+      draw: (list, size) => [stats(list), notes(NOTE_ACTS), ranking(group(list, (t) => t.acts), size, activityColumns, "Total awards value by activity")],
     },
     "tr-entity-kfu": {
       title: () => state.agency,
@@ -431,15 +465,23 @@ document.addEventListener("DOMContentLoaded", () => {
     slot.append(form);
     slot.form = form;
     slot.choices = {};
+    window.TrsyatDate?.mount(form);
     form.querySelectorAll("[data-tr-search-select]").forEach((s) => (slot.choices[s.name] = searchable(s)));
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
       const wrong = data.from && data.to && data.from > data.to;
       show(form.querySelector("[data-tr-date-error]"), wrong);
-      form.querySelectorAll('input[type="date"]').forEach((i) => i.classList.toggle("is-invalid", Boolean(wrong)));
+      form.querySelectorAll("[data-tr-date] input").forEach((i) => i.classList.toggle("is-invalid", Boolean(wrong)));
       if (wrong) return;
       state.filters[id] = data;
+      renderView(id);
+    });
+    form.querySelector("[data-tr-reset]").addEventListener("click", () => {
+      delete state.filters[id];
+      show(form.querySelector("[data-tr-date-error]"), false);
+      form.querySelectorAll(".is-invalid").forEach((i) => i.classList.remove("is-invalid"));
+      syncFilter(id);
       renderView(id);
     });
   }
@@ -452,6 +494,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!field.name) return;
       const value = saved[field.name] || (field.name === "size" ? "10" : field.name === "basis" ? "expected" : "");
       if (slot.choices[field.name]) slot.choices[field.name].setChoiceByValue(value);
+      else if (field.name === "from" || field.name === "to") window.TrsyatDate ? TrsyatDate.set(field, value) : (field.value = value);
       else field.value = value;
     });
   }
@@ -518,15 +561,15 @@ document.addEventListener("DOMContentLoaded", () => {
     $("trDetailWinners").replaceChildren(...t.awards.map(([name]) => link(name, () => openSupplier(name), "colored fw-medium fz-16")));
     show($("trDetailMore"), t.awards.length > 1);
     show($("trDetailBadge"), t.awards.length);
-    $("trBidCount").textContent = num(t.bids.length);
-    $("trAwardCount").textContent = num(t.awards.length);
+    $("trBidCount").textContent = t.bids.length ? ` (${num(t.bids.length)})` : "";
+    $("trAwardCount").textContent = t.awards.length ? ` (${num(t.awards.length)})` : "";
     tiles("trDetailTiles", [
-      ["Entity", t.agency], ["Tender type", t.type], ["Reference number", t.ref], ["Tender number", t.no], ["Activity", t.acts.join(",  ")],
-      ["Place", `${t.region} — ${t.city}`], ["Tender status from the source", "Award approved"], ["Contract duration", `${t.months} months`],
-      ["Documents price", money(t.fee)],
+      ["Government entity", t.agency], ["Tender type", t.type], ["Reference number", t.ref], ["Tender number", t.no], ["Main activity", t.acts.join(",  ")],
+      ["Execution location", `${t.region} — ${t.city}`], ["Tender status on Etimad", "Award approved"], ["Contract duration", t.months === 1 ? "1 month" : `${t.months} months`],
+      ["Booklet price", money(t.fee)],
     ]);
     $("trDetailDates").replaceChildren(
-      ...[["Bid submission date", t.submit], ["Bid opening date", t.open], ["Expected award date", t.expected], ["Last seen at the source", SEEN]].map(
+      ...[["Bid submission deadline", t.submit], ["Bid opening date", t.open], ["Expected award date", t.expected], ["Data last seen", SEEN]].map(
         ([label, value]) => make("trFieldTpl", { label, value: value ? date(value) : "Not available" })
       )
     );
@@ -536,28 +579,28 @@ document.addEventListener("DOMContentLoaded", () => {
     firstTab("tr-overview-tab");
     clamp($("trDetailPurpose"), t.purpose || t.title);
     clamp($("trDetailExec"), t.exec || "Not available");
-    const name = ["Supplier", (b) => link(b[0], () => openSupplier(b[0])), true];
-    if (!t.awards.length) $("trDetailWinners").append(el("span", "fz-14 text-gray", "Supplier details are not available"));
+    const name = ["Establishment", (b) => link(b[0], () => openSupplier(b[0])), true];
+    if (!t.awards.length) $("trDetailWinners").append(el("span", "fz-14 text-gray", "Establishment details are not available"));
     $("trBids").replaceChildren(
-      !t.bids.length ? empty("Bidder details are not available in the current data.") : paged(t.bids, 10, (rows) =>
+      !t.bids.length ? empty("Data on the bidding establishments is not available at the moment.") : paged(t.bids, 10, (rows) =>
         table(
           [
             name,
-            ["Financial proposal", (b) => money(b[1])],
-            ["Technical result from the source", (b) => badge(b[2], b[2] === OK ? "badge-success" : "badge-ended"), true],
-            ["Awarded", (b) => (t.awards.some((a) => a[0] === b[0]) ? badge("Recorded award", "badge-success") : el("span", "fz-12 text-gray", "No recorded award")), true],
+            ["Financial proposal value", (b) => money(b[1])],
+            ["Technical evaluation result", (b) => badge(b[2], b[2] === OK ? "badge-success" : "badge-ended"), true],
+            ["Award status", (b) => (t.awards.some((a) => a[0] === b[0]) ? badge("Awarded", "badge-success") : el("span", "fz-12 text-gray", "No recorded award")), true],
           ],
           rows
         )
       )
     );
     $("trAwards").replaceChildren(
-      !t.awards.length ? empty("Award details are not available in the current data.") : paged(t.awards, 10, (rows) =>
+      !t.awards.length ? empty("Award data is not available at the moment.") : paged(t.awards, 10, (rows) =>
         table(
           [
-            ["Winning supplier", name[1], true],
-            ["Award amount", (a) => money(a[1])],
-            ["Financial proposal", (a) => money(t.bids.find((b) => b[0] === a[0])?.[1])],
+            ["Winning establishment", name[1], true],
+            ["Award value", (a) => money(a[1])],
+            ["Financial proposal value", (a) => money(t.bids.find((b) => b[0] === a[0])?.[1])],
             ["Award type", () => (t.awards.length > 1 ? "Partial award" : "Full award"), true],
           ],
           rows
@@ -570,12 +613,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const s = supplierStats(TENDERS, state.supplier);
     $("trSupplierName").textContent = s.name;
     tiles("trSupplierTiles", [
-      ["Recorded participations", num(s.joined.length)], ["Tenders won", num(s.won.length)], ["Known awards total", partial(s.total)],
-      ["Win rate within recorded participations", percent(s.rate)], ["Tenders with a recorded bid", num(s.joined.filter((t) => t.bids.some((b) => b[0] === s.name)).length)],
-      ["Amounts not available", num(s.total.missing)],
+      ["Participations", num(s.joined.length)], ["Number of wins", num(s.won.length)], ["Total of available award values", partial(s.total)],
+      ["Win rate", percent(s.rate)], ["Tenders the establishment bid on", num(s.joined.filter((t) => t.bids.some((b) => b[0] === s.name)).length)],
+      ["Awards without an available value", num(s.total.missing)],
     ]);
-    $("trSupplierAliases").textContent = `Other recorded names: ${s.name}`;
-    $("tr-sup-wins").replaceChildren(s.won.length ? cards(s.won) : empty("No recorded awards match the filters for this supplier."));
+    $("trSupplierAliases").textContent = `Other names of the establishment:  ${s.name}`;
+    $("tr-sup-wins").replaceChildren(s.won.length ? cards(s.won) : empty("No recorded awards of this establishment match the filters."));
     const won = (t, n) => t.awards.some((a) => a[0] === n);
     const rivals = uniq(s.joined.flatMap((t) => [...t.bids, ...t.awards].map((x) => x[0])))
       .filter((n) => n !== s.name)
@@ -589,9 +632,9 @@ document.addEventListener("DOMContentLoaded", () => {
         ? paged(rivals, 10, (rows) =>
             table(
               [
-                ["Supplier", (r) => link(r.n, () => openSupplier(r.n)), true],
+                ["Establishment", (r) => link(r.n, () => openSupplier(r.n)), true],
                 ["Shared tenders", (r) => num(r.shared)],
-                ["This supplier’s wins", (r) => num(r.mine)],
+                ["Establishment wins", (r) => num(r.mine)],
                 ["Competitor wins", (r) => num(r.theirs)],
               ],
               rows
@@ -642,6 +685,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (id === "tr-supplier") renderSupplier();
     syncTabs("[data-tr-entity-mode]", "trEntityMode", state.mode);
     syncTabs("[data-tr-supplier-metric]", "trSupplierMetric", state.metric);
+    $("trWinnersTitle").textContent = WINNERS_TITLE[state.metric];
     renderHistory();
   }
 
@@ -662,12 +706,13 @@ document.addEventListener("DOMContentLoaded", () => {
     b.addEventListener("click", () => {
       state.metric = b.dataset.trSupplierMetric;
       syncTabs("[data-tr-supplier-metric]", "trSupplierMetric", state.metric);
+    $("trWinnersTitle").textContent = WINNERS_TITLE[state.metric];
       renderView("tr-top-winners");
     })
   );
 
   /* ---------- Search forms ---------- */
-  document.querySelectorAll("#tr-panels .form-control").forEach((i) => i.addEventListener("input", () => i.classList.remove("is-invalid")));
+  document.querySelectorAll("#tr-panels .form-control").forEach((i) => i.addEventListener("input", () => i.closest("form")?.querySelectorAll(".is-invalid").forEach((f) => f.classList.remove("is-invalid"))));
   $("tr-direct-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const input = $("trSearchQuery");
@@ -683,18 +728,18 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     const [nameInput, refInput] = [$("trCompetitionName"), $("trReferenceNumber")];
     const data = { name: nameInput.value.trim(), ref: refInput.value.trim(), mode: $("tr-match").value };
-    const needRef = data.mode === "exactReference" && !data.ref;
-    const needName = data.mode === "exactReference" ? false : data.mode === "all" ? !data.name && !data.ref : !data.name;
-    $("trNameError").textContent = data.mode === "all" ? "Enter the tender name or its reference number." : "Enter the tender name to match by name.";
-    nameInput.classList.toggle("is-invalid", needName);
-    refInput.classList.toggle("is-invalid", needRef);
-    if (needName) return nameInput.focus();
-    if (needRef) return refInput.focus();
+    // One field is enough. The error shows only when both are empty.
+    const none = !data.name && !data.ref;
+    $("trNameError").textContent = "Enter the tender name or its reference number.";
+    nameInput.classList.toggle("is-invalid", none);
+    refInput.classList.toggle("is-invalid", none);
+    if (none) return nameInput.focus();
+    if (data.mode === "exactReference" ? !data.ref : data.mode !== "all" && !data.name) data.mode = "all"; // the chosen match needs the empty field
     state.prior = data;
     save(data.name || data.ref, "tr-history-list", { prior: data });
     go("tr-history-list");
   });
-  options($("tr-agency-select"), TENDERS.map((t) => t.agency), "Choose the entity");
+  options($("tr-agency-select"), TENDERS.map((t) => t.agency), "Choose the government entity");
   searchable($("tr-agency-select"));
   $("tr-agency-select").addEventListener("change", () => show($("trAgencyError"), false));
   $("tr-agency-form").addEventListener("submit", (e) => {

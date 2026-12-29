@@ -28,7 +28,7 @@
   row.className = "add-tender-samples mt-3";
   row.append(Object.assign(document.createElement("span"), { textContent: en ? "Prototype examples:" : "أمثلة للتجربة في النموذج:" }));
   [
-    [en ? "Found" : "منافسة موجودة", samples[0].reference],
+    [en ? "Found" : "مناقصة موجودة", samples[0].reference],
     [en ? "Not found" : "غير موجودة", "261239000001"],
     [en ? "Not in the plan" : "غير متاحة للباقة", samples[2].reference],
     [en ? "Less than 72 hours" : "أقل من 72 ساعة", samples[1].reference],
@@ -51,8 +51,8 @@
     const tr = table.tBodies[0].rows[0].cloneNode(true);
     const cell = tr.cells;
     const names = en
-      ? { Both: "Technical and financial proposal", Financial: "Financial proposal", Technical: "Technical proposal", consultation: "Consultation", status: "Under Review" }
-      : { Both: "عرض فني ومالي", Financial: "عرض مالي", Technical: "عرض فني", consultation: "استشارة", status: "قيد المراجعة" };
+      ? { Both: "Technical and financial proposal", Financial: "Financial proposal", Technical: "Technical proposal", consultation: "Consultation", status: "Under review" }
+      : { Both: "عرض فني ومالي", Financial: "عرض مالي", Technical: "عرض فني", consultation: "طلب استشارة", status: "قيد المراجعة" };
     cell[0].querySelector("span").textContent = tender.reference;
     const title = cell[1].querySelector(".fw-medium") || cell[1].querySelector(".sm-logo + span");
     title.textContent = tender.title;
@@ -76,7 +76,7 @@
     const radio = document.getElementById(kind === "proposal" ? "type1" : "type2");
     if (radio.dataset.today) radio.dataset.today = Number(radio.dataset.today) - 1;
     radio.dispatchEvent(new Event("change", { bubbles: true }));
-    if (en) return; // the English page has no balances
+    
     const add = (el, n) => (el.textContent = el.textContent.replace(/\d+/, (v) => Number(v) + n));
     const card = document.querySelectorAll(".cd-quota-card")[kind === "proposal" ? 0 : 1];
     add(card.querySelector(".cd-legend-reserved"), 1);
@@ -84,13 +84,15 @@
     add(card.querySelector(".cd-quota-daily strong"), -1);
     const tabs = document.querySelectorAll("#sub-nav-tab .nav-link"), tab = tabs[kind === "proposal" ? 1 : 2];
     [tabs[0], tab].forEach((el) => (el.firstChild.textContent = el.firstChild.textContent.replace(/\d+/, (v) => Number(v) + 1)));
-    add(document.querySelector(".stat-card .stat-value"), 1);
+    const counts = document.querySelectorAll(".filter-btns [data-count]"); // all, under review
+    add(counts[0], 1);
+    add(counts[1], 1);
     const left = tab.querySelector("span");
-    left.textContent = left.textContent.replace(/اليوم \d+/, `اليوم ${radio.dataset.today}`);
+    left.textContent = left.textContent.replace(/\d+$/, radio.dataset.today);
     if (kind !== "proposal") return;
     add(card.querySelector(".cd-quota-main strong"), -1);
     add(card.querySelector(".cd-meter-legend .ms-auto"), -1);
     card.querySelector(".cd-meter-reserved").style.width = parseFloat(card.querySelector(".cd-meter-reserved").style.width) + 20 + "%";
-    left.textContent = left.textContent.replace(/متبقي \d+/, `متبقي ${card.querySelector(".cd-quota-main strong").textContent}`);
+    left.textContent = left.textContent.replace(/\d+/, card.querySelector(".cd-quota-main strong").textContent);
   });
 })();

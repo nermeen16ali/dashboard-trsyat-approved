@@ -9,7 +9,7 @@
   const { fromPlan, servicePage } = document.body.dataset;
   const PLANS = fromPlan ? ALL.slice(ALL.findIndex(([plan]) => plan === fromPlan)) : ALL;
   if (servicePage && ALL.some(([plan]) => plan === saved) && !PLANS.some(([plan]) => plan === saved)) return location.replace(servicePage);
-  const row = document.createElement("div");
+  const row = document.createElement("div"), quiet = document.currentScript?.dataset.quiet !== undefined; // quiet: takes the saved plan, without the row
   function show(plan) {
     document.body.dataset.plan = plan;
     if (home) home.dataset.plan = plan;
@@ -19,7 +19,7 @@
     window.dispatchEvent(new Event("resize")); // the charts take their new width
   }
   const header = document.querySelector(".main-content .page-header");
-  if (header && !document.querySelector("[data-upg-overview]")) {
+  if (header && !quiet && !document.querySelector("[data-upg-overview]")) {
     row.className = "add-tender-samples plan-samples mb-4";
     row.setAttribute("role", "group");
     row.setAttribute("aria-label", "عرض النموذج حسب الباقة");

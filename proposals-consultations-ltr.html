@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/buttons.css" />
   <link rel="stylesheet" href="css/services.css">
   <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/themes/material_blue.css">
 </head>
 
 <body>
@@ -34,9 +35,9 @@
           </div>
           <div class="modal-body">
             <div class="tender-card p-12">
-              <h6 class="black-text mb-3">Basic information</h6>
+              <h6 class="black-text mb-3">Request details</h6>
               <div class="tender-card p-12 rounded-12 bg-white d-flex flex-column gap-3">
-                <input type="text" name="search" placeholder="Enter reference number" class="form-control" aria-label="Search">
+                <input type="text" name="search" placeholder="Enter the reference number or tender name" class="form-control" aria-label="Show results">
                 <div>
                   <label class="form-label">Request status</label>
                   <select class="form-select form-control" name="status"><option value="">All statuses</option><option>Under review</option><option>Approved</option><option>Rejected</option></select>
@@ -53,8 +54,8 @@
             </div>
           </div>
           <div class="modal-footer pt-0 gap-3 flex-nowrap">
-            <button type="submit" class="t-btn t-btn--primary t-btn--block"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M9.58333 17.5C13.9556 17.5 17.5 13.9556 17.5 9.58333C17.5 5.21108 13.9556 1.66667 9.58333 1.66667C5.21108 1.66667 1.66667 5.21108 1.66667 9.58333C1.66667 13.9556 5.21108 17.5 9.58333 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M18.3333 18.3333L16.6667 16.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Search</button>
-            <a href="proposals-consultations-ltr.html" class="t-btn t-btn--secondary t-btn--block"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.500 9.500l.6 8.700C6.200 19.900 6.900 21 9 21h6c2.100 0 2.800-1.100 2.900-2.800l.6-8.700" fill="currentColor" fill-opacity="0.14"/><path d="M4 6.500c5.300-.6 10.700-.6 16 0M9 6l.3-1.600C9.500 3.500 9.900 3 11 3h2c1.100 0 1.500.5 1.700 1.400L15 6"/><path d="M9.700 12.500h4.600M10.500 16.500h3" opacity="0.55"/></svg>Delete</a>
+            <button type="submit" class="t-btn t-btn--primary t-btn--block"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M9.58333 17.5C13.9556 17.5 17.5 13.9556 17.5 9.58333C17.5 5.21108 13.9556 1.66667 9.58333 1.66667C5.21108 1.66667 1.66667 5.21108 1.66667 9.58333C1.66667 13.9556 5.21108 17.5 9.58333 17.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M18.3333 18.3333L16.6667 16.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Show results</button>
+            <a href="proposals-consultations-ltr.html" class="t-btn t-btn--secondary t-btn--block"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.500 9.500l.6 8.700C6.200 19.900 6.900 21 9 21h6c2.100 0 2.800-1.100 2.900-2.800l.6-8.700" fill="currentColor" fill-opacity="0.14"/><path d="M4 6.500c5.300-.6 10.700-.6 16 0M9 6l.3-1.600C9.500 3.500 9.900 3 11 3h2c1.100 0 1.500.5 1.700 1.400L15 6"/><path d="M9.700 12.500h4.600M10.500 16.500h3" opacity="0.55"/></svg>Reset filter</a>
           </div>
         </form>
       </div>
@@ -88,7 +89,7 @@
               </div>
               <div class="notification-content">
                 <h6 class="fz-14 fw-medium mb-10 black-text">Your request has been received</h6>
-                <p class="fz-12 text-gray">Your tender request was received and is under review.</p>
+                <p class="fz-12 text-gray">We received your request, and our specialized team will review it.</p>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -104,7 +105,7 @@
               </div>
               <div class="notification-content">
                 <div class="fz-14 fw-medium mb-10 black-text">Your request is under review</div>
-                <div class="fz-12 text-gray">The tender request is currently being reviewed. You will be notified of any action.
+                <div class="fz-12 text-gray">The Trsyat team is reviewing your request. We will notify you of any update.
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
@@ -120,8 +121,8 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M9.2 14.8l5.6-5.6M14.8 14.8L9.2 9.2" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
               </div>
               <div class="notification-content">
-                <div class="fz-14 fw-medium mb-10 black-text">Request rejected</div>
-                <div class="fz-12 text-gray">We are sorry to tell you that your tender request was rejected. You can review the details to see why.</div>
+                <div class="fz-14 fw-medium mb-10 black-text">Your request was not accepted</div>
+                <div class="fz-12 text-gray">We are sorry, your request was not accepted. See the details to find out why.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
                 <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
@@ -160,7 +161,7 @@
                 <div class="fz-12 text-gray">There is little time left until the submission deadline for this tender.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">21/12/2026</span>11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -177,7 +178,7 @@
                 </div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">21/12/2026</span>11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -185,7 +186,7 @@
             </div>
 
             <!-- Older -->
-            <div class="black-text fw-medium mb-3">5 November 2025</div>
+            <div class="black-text fw-medium mb-3">05/11/2025</div>
 
             <div class="notification-item">
               <div class="notification-icon success">
@@ -196,7 +197,7 @@
                 <div class="fz-12 text-gray">Your financial proposal was sent successfully.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">05/11/2025</span>11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -212,7 +213,7 @@
                 <div class="fz-12 text-gray">The administration added a note to your request. Please review it.</div>
               </div>
               <div class="d-flex align-items-center gap-4">
-                <span class="text-dark-gray fz-12 fw-medium text-nowrap">11:30 PM</span>
+                <span class="text-dark-gray fz-12 fw-medium text-nowrap text-end"><span class="d-block" dir="ltr">05/11/2025</span>11:30 PM</span>
                 <a href="#" class="icon-container gray-outline-btn">
                   <img src="images/arrow-next.svg" alt="Next">
                 </a>
@@ -238,32 +239,32 @@
           <div class="modal-body">
             <div>
               <h6 class="black-text mb-10">Choose the request type</h6>
-              <p class="fz-12 text-gray mb-3">At least 72 hours must be left before the submission deadline. One request is reserved from your balance when you send it.</p>
+              <p class="fz-12 text-gray mb-3">To send a new request, at least 72 hours must be left before the tender closes. One request is reserved from your balance until a decision is made on it.</p>
               <div class="modal-nav-tabs">
                 <div class="form-check">
                   <input class="form-check-input d-none" checked type="radio" name="request-kind" id="type1" value="proposal" data-today="1">
-                  <label class="w-100" for="type1">New proposal</label>
+                  <label class="w-100" for="type1">Request a proposal</label>
                 </div>
                 <div class="form-check">
                   <input class="form-check-input d-none" type="radio" name="request-kind" id="type2" value="consultation" data-today="1">
-                  <label class="w-100" for="type2">Consultation</label>
+                  <label class="w-100" for="type2">Request a consultation</label>
                 </div>
               </div>
               <div class="d-none" id="today-note"></div>
             </div>
             <div id="types-choices">
-              <span class="fz-14 fw-medium black-text d-block mb-2">Select type</span>
+              <span class="fz-14 fw-medium black-text d-block mb-2">Proposal type</span>
               <div class="bg-white d-flex flex-column gap-2 flex-md-row align-items-md-center justify-content-md-between">
                 <label class="form-check"><input class="form-check-input" type="radio" name="RequestedOrderType" value="Financial"><span class="form-check-label fz-12 black-text">Financial proposal only</span></label>
                 <label class="form-check"><input class="form-check-input" type="radio" name="RequestedOrderType" value="Technical"><span class="form-check-label fz-12 black-text">Technical proposal only</span></label>
-                <label class="form-check"><input class="form-check-input" type="radio" name="RequestedOrderType" value="Both" checked><span class="form-check-label fz-12 black-text">Financial and technical proposal</span></label>
+                <label class="form-check"><input class="form-check-input" type="radio" name="RequestedOrderType" value="Both" checked><span class="form-check-label fz-12 black-text">Technical and financial proposal</span></label>
               </div>
             </div>
             <div class="add-tender-search">
               <label class="form-label" for="create-reference">Reference number</label>
               <p class="fz-12 text-gray mb-2" id="create-reference-hint">Enter the reference number, then check the tender details.</p>
               <div class="search-wrapper position-relative">
-                <button type="button" class="icon-box" id="lookup-tender" aria-label="Search for the tender"><img src="images/search-normal.svg" alt=""></button>
+                <button type="button" class="icon-box icon-box--text" id="lookup-tender" aria-label="Search for the tender"><img src="images/search-normal.svg" alt=""><span>Check</span></button>
                 <input type="text" inputmode="numeric" autocomplete="off" class="form-control" id="create-reference" name="ReferenceNumber" placeholder="Enter the reference number" aria-describedby="create-reference-hint">
               </div>
               <small class="d-block mt-2 text-gray" id="lookup-status" role="status"></small>
@@ -272,7 +273,7 @@
             <div class="tender-card p-3 d-none" id="tender-lookup-result">
               <div class="tender-header d-flex align-items-center justify-content-between mb-3">
                 <div class="tender-number">
-                  <span>Tender number</span>
+                  <span>Tender reference number</span>
                   <span class="fz-14 black-text fw-medium ff-onest" data-mt="reference"></span>
                 </div>
 <div class="tender-header-end"><span class="etimad-badge" data-mt="platform"></span></div>
@@ -289,7 +290,7 @@
                     </div>
                     <h6 class="tender-title" data-mt="title"></h6>
                     <div class="tender-price" data-mt-row>
-                      <span class="fz-10 d-block mb-2 gray-text">Documents price</span>
+                      <span class="fz-10 d-block mb-2 gray-text">Booklet price</span>
                       <span class="fs-6 black-text fw-medium"><span class="ff-onest" data-mt="documentPrice"></span> <img src="images/ryall.svg" alt="SAR"></span>
                     </div>
                   </div>
@@ -350,13 +351,14 @@
             </div>
             <div class="d-none" id="tender-lookup-message"></div>
             <div>
-              <label class="form-label" for="create-notes">Notes for the request <span class="text-gray fw-normal">(optional)</span></label>
+              <label class="form-label" for="create-notes" data-notes-label>Notes for the request <span class="text-gray fw-normal">(optional)</span></label>
               <textarea class="form-control" id="create-notes" name="CustomerNotes" rows="3"></textarea>
             </div>
             <div class="d-none" id="send-note"></div>
           </div>
-          <div class="modal-footer">
-            <button type="submit" class="t-btn t-btn--primary t-btn--block" id="submit-request" disabled aria-disabled="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 24 0)"><path d="M20.500 3.500 14 20.500l-3.800-6.700L3.500 10l17-6.500Z"/><path opacity="0.5" d="m10.200 13.800 4-4"/></g></svg>Send request</button>
+          <div class="modal-footer flex-wrap">
+            <p class="fz-12 text-gray mb-0 w-100" id="send-why" role="status"></p>
+            <button type="submit" class="t-btn t-btn--primary t-btn--block" id="submit-request" disabled aria-disabled="true" aria-describedby="send-why"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g transform="matrix(-1 0 0 1 24 0)"><path d="M20.500 3.500 14 20.500l-3.800-6.700L3.500 10l17-6.500Z"/><path opacity="0.5" d="m10.200 13.800 4-4"/></g></svg>Send request</button>
             <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>Cancel</button>
           </div>
         </form>
@@ -528,7 +530,7 @@
 
             <span>Support</span>
           </a>
-          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade account</a>
+          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-plans="none">View plans</span><span data-plans="alerts smart">Upgrade plan</span><span data-plans="full">Trsyat plans and renewal</span></a>
         </div>
       </div>
     </div>
@@ -640,20 +642,20 @@
               </div>
               <div class="cd-quota-main ms-auto">
                 <strong class="ff-inter">4</strong>
-                <span>Available</span>
+                <span>Requests left</span>
               </div>
             </header>
-            <div class="cd-meter" role="img" aria-label="4 of 5 left"><span class="cd-meter-used" style="width:20%"></span><span class="cd-meter-reserved" style="width:0%"></span></div>
-            <div class="cd-meter-legend"><span class="cd-legend-used">1 used</span><span class="cd-legend-reserved">0 reserved</span><span class="ms-auto">4 of 5 left</span></div>
+            <div class="cd-meter" role="img" aria-label="Left of the main balance: 4 of 5"><span class="cd-meter-used" style="width:20%"></span><span class="cd-meter-reserved" style="width:0%"></span></div>
+            <div class="cd-meter-legend"><span class="cd-legend-used">Requests used: 1</span><span class="cd-legend-reserved">Requests under review: 0</span><span class="ms-auto">Left of the main balance: 4 of 5</span></div>
             <dl class="cd-quota-grid cd-quota-grid--4">
-                <div><dt>Main quota</dt><dd class="ff-inter">5</dd></div>
-                <div><dt>Used</dt><dd class="ff-inter">1</dd></div>
-                <div><dt>Reserved</dt><dd class="ff-inter">0</dd></div>
-                <div><dt>Additional left</dt><dd class="ff-inter">0</dd></div>
+                <div><dt>Main balance</dt><dd class="ff-inter">5</dd></div>
+                <div><dt>Requests used</dt><dd class="ff-inter">1</dd></div>
+                <div><dt>Requests under review</dt><dd class="ff-inter">0</dd></div>
+                <div><dt>Additional balance left</dt><dd class="ff-inter">0</dd></div>
             </dl>
             <div class="d-flex flex-wrap gap-2 justify-content-between">
               <div class="cd-quota-daily"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2C17.52 2 22 6.48 22 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.71 15.18L12.61 13.33C12.07 13.01 11.63 12.24 11.63 11.61V7.51" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Available today: <strong class="ff-inter">1</strong></span></div>
-              <p class="cd-quota-foot align-self-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2V5M16 2V5M3.5 9.09H20.5M21 8.5V17C21 20 19.5 22 16 22H8C4.5 22 3 20 3 17V8.5C3 5.5 4.5 3.5 8 3.5H16C19.5 3.5 21 5.5 21 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ff-onest">Until 17-01-2027 13:17</span></p>
+              <p class="cd-quota-foot align-self-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2V5M16 2V5M3.5 9.09H20.5M21 8.5V17C21 20 19.5 22 16 22H8C4.5 22 3 20 3 17V8.5C3 5.5 4.5 3.5 8 3.5H16C19.5 3.5 21 5.5 21 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The balance ends on <bdi class="ff-onest">17/01/2027</bdi> at <bdi class="ff-onest">1:17 PM</bdi></span></p>
             </div>
           </article>
         </div>
@@ -666,43 +668,43 @@
                 <span class="cd-chip">For the whole subscription</span>
               </div>
               <div class="cd-quota-main ms-auto">
-                <strong class="ff-inter">Unlimited</strong>
-                <span>Available</span>
+                <strong class="cd-quota-words">Unlimited, up to one request a day</strong>
+                <span>Requests left</span>
               </div>
             </header>
             <div class="cd-meter cd-meter--unlimited" role="img" aria-label="Unlimited balance"><span style="width:100%"></span></div>
-            <div class="cd-meter-legend"><span class="cd-legend-used">0 used</span><span class="cd-legend-reserved">0 reserved</span><span class="ms-auto">No period limit</span></div>
+            <div class="cd-meter-legend"><span class="cd-legend-used">Requests used: 0</span><span class="cd-legend-reserved">Requests under review: 0</span><span class="ms-auto">Left of the main balance: unlimited</span></div>
             <dl class="cd-quota-grid cd-quota-grid--4">
-                <div><dt>Main quota</dt><dd class="ff-inter">Unlimited</dd></div>
-                <div><dt>Used</dt><dd class="ff-inter">0</dd></div>
-                <div><dt>Reserved</dt><dd class="ff-inter">0</dd></div>
-                <div><dt>Additional left</dt><dd class="ff-inter">0</dd></div>
+                <div><dt>Main balance</dt><dd class="ff-inter">Unlimited</dd></div>
+                <div><dt>Requests used</dt><dd class="ff-inter">0</dd></div>
+                <div><dt>Requests under review</dt><dd class="ff-inter">0</dd></div>
+                <div><dt>Additional balance left</dt><dd class="ff-inter">0</dd></div>
             </dl>
             <div class="d-flex flex-wrap gap-2 justify-content-between">
               <div class="cd-quota-daily"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 12C22 17.52 17.52 22 12 22C6.48 22 2 17.52 2 12C2 6.48 6.48 2 12 2C17.52 2 22 6.48 22 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.71 15.18L12.61 13.33C12.07 13.01 11.63 12.24 11.63 11.61V7.51" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Available today: <strong class="ff-inter">1</strong></span></div>
-              <p class="cd-quota-foot align-self-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2V5M16 2V5M3.5 9.09H20.5M21 8.5V17C21 20 19.5 22 16 22H8C4.5 22 3 20 3 17V8.5C3 5.5 4.5 3.5 8 3.5H16C19.5 3.5 21 5.5 21 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ff-onest">Until 17-01-2027 13:17</span></p>
+              <p class="cd-quota-foot align-self-center"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 2V5M16 2V5M3.5 9.09H20.5M21 8.5V17C21 20 19.5 22 16 22H8C4.5 22 3 20 3 17V8.5C3 5.5 4.5 3.5 8 3.5H16C19.5 3.5 21 5.5 21 8.5Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The balance ends on <bdi class="ff-onest">17/01/2027</bdi> at <bdi class="ff-onest">1:17 PM</bdi></span></p>
             </div>
           </article>
         </div>
       </div>
       <details class="cd-quota-explanation">
-          <summary><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 13.3333V9.16667M10.0046 6.66667H9.99708" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>How are quotas counted?</span><svg class="cd-how-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M10 18.3333C14.5833 18.3333 18.3333 14.5833 18.3333 10C18.3333 5.41667 14.5833 1.66667 10 1.66667C5.41667 1.66667 1.66667 5.41667 1.66667 10C1.66667 14.5833 5.41667 18.3333 10 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M10 13.3333V9.16667M10.0046 6.66667H9.99708" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>How is the services balance counted?</span><svg class="cd-how-chev" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <dl class="cd-how-list">
             <div>
-              <dt>Reserved</dt>
-              <dd>Reserved from your balance as soon as you send the request, and cannot be used for a new one.</dd>
+              <dt>Requests under review</dt>
+              <dd>The request’s balance is reserved temporarily when you send it, until the specialized team reviews it and decides whether to accept it.</dd>
             </div>
             <div>
-              <dt>Used</dt>
-              <dd>Counted once the operations team accepts the request, under your subscription terms.</dd>
+              <dt>Requests used</dt>
+              <dd>Requests the specialized team accepted, taken from your balance.</dd>
             </div>
             <div>
-              <dt>Available</dt>
-              <dd>What you can request now, including any additional balance left.</dd>
+              <dt>Requests left</dt>
+              <dd>The number of requests you can send now from your current balance, including the additional balance left.</dd>
             </div>
             <div>
               <dt>Daily limit</dt>
-              <dd>Separate from the period balance, and does not renew when you replace the plan.</dd>
+              <dd>The most requests you can send in a day. It does not renew when you change the plan.</dd>
             </div>
           </dl>
           <p class="cd-how-note"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M18.3333 10C18.3333 14.6 14.6 18.3333 10 18.3333C5.4 18.3333 1.66667 14.6 1.66667 10C1.66667 5.4 5.4 1.66667 10 1.66667C14.6 1.66667 18.3333 5.4 18.3333 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M13.0917 12.65L10.5083 11.1083C10.0583 10.8417 9.69167 10.2 9.69167 9.675V6.25833" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>At least <span class="ff-inter">72</span> hours must be left before the submission deadline to send the request.</span></p>
@@ -713,28 +715,22 @@
     <nav class="d-md-flex align-items-center justify-content-between mb-4 gap-3" aria-label="Request type">
       <div class="sub-nav-tabs mb-3 mb-md-0" id="sub-nav-tab">
         <a href="proposals-consultations-ltr.html" class="nav-link active" aria-current="page">All (1)</a>
-        <a href="proposals-consultations-ltr.html?type=proposal" class="nav-link">Proposals (1) <span class="outlined-base-prim fz-10">4 left for the period · 1 today</span></a>
-        <a href="proposals-consultations-ltr.html?type=consultation" class="nav-link">Consultations (0) <span class="outlined-base-prim fz-10">Unlimited for the period · 1 today</span></a>
+        <a href="proposals-consultations-ltr.html?type=proposal" class="nav-link">Proposals (1) <span class="outlined-base-prim fz-10">Left: 4 · Available today: 1</span></a>
+        <a href="proposals-consultations-ltr.html?type=consultation" class="nav-link">Consultations (0) <span class="outlined-base-prim fz-10">Available today: 1</span></a>
       </div>
       <button class="t-btn t-btn--strong t-btn--sm" type="button" data-bs-toggle="modal" data-bs-target="#CreateModal">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>Create request</span>
-        <span class="btn-primary sm-ele fz-12 bordered-40 border-white">Available</span>
       </button>
     </nav>
 
     <div class="dash-widget sm-0 p-lg-3 mb-4" id="tender-requests-index">
-      <div class="row g-3 mb-4">
-        <div class="col-4"><a href="proposals-consultations-ltr.html?status=review" class="stat-card"><span class="stat-label">Under review</span><span class="stat-value ff-onest">0</span></a></div>
-        <div class="col-4"><a href="proposals-consultations-ltr.html?status=approved" class="stat-card"><span class="stat-label">Approved</span><span class="stat-value ff-onest">1</span></a></div>
-        <div class="col-4"><a href="proposals-consultations-ltr.html?status=rejected" class="stat-card"><span class="stat-label">Rejected</span><span class="stat-value ff-onest">0</span></a></div>
-      </div>
       <!-- Search and Filter Bar -->
       <div class="filter-bar">
         <div class="filter-btns d-flex align-items-center gap-3">
-          <a href="proposals-consultations-ltr.html" class="active">All</a>
-          <a href="proposals-consultations-ltr.html?status=review">Under review</a>
-          <a href="proposals-consultations-ltr.html?status=approved">Approved</a>
-          <a href="proposals-consultations-ltr.html?status=rejected">Rejected</a>
+          <a href="proposals-consultations-ltr.html" class="active">All <span class="ff-onest" data-count>(1)</span></a>
+          <a href="proposals-consultations-ltr.html?status=review">Under review <span class="ff-onest" data-count>(0)</span></a>
+          <a href="proposals-consultations-ltr.html?status=approved">Approved <span class="ff-onest" data-count>(1)</span></a>
+          <a href="proposals-consultations-ltr.html?status=rejected">Rejected <span class="ff-onest" data-count>(0)</span></a>
         </div>
         <div class="d-flex justify-content-between align-items-center w-100 search-filter-bar gap-3">
           <form class="search-box w-100 position-relative" method="get" action="proposals-consultations-ltr.html">
@@ -751,18 +747,18 @@
             <thead>
               <tr>
                 <th>Request number</th>
-                <th>Tender title</th>
+                <th>Tender name</th>
                 <th>Main activity</th>
-                <th>Documents price</th>
-                <th>Type</th>
-                <th>Status</th>
-                <th class="text-center">Actions</th>
+                <th>Booklet price</th>
+                <th>Request type</th>
+                <th>Request status</th>
+                <th class="text-center" data-orderable="false">Actions</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td data-label="Proposal number"><span class="ff-onest black-text fw-medium">261239004117</span></td>
-                <td data-label="Tender title">
+                <td data-label="Request number"><span class="ff-onest black-text fw-medium">261239004117</span></td>
+                <td data-label="Tender name">
                   <div class="d-flex align-items-center">
                     <span class="sm-logo"><img src="images/folder-open.svg" alt=""></span>
                     <div>
@@ -777,17 +773,17 @@
                     <span class="black-text">Security and safety activities</span>
                   </div>
                 </td>
-                <td data-label="Documents price"><span class="fw-medium ff-onest">200.00 <img src="images/ryall.svg" class="ms-1" alt="SAR"></span></td>
-                <td data-label="Type">
+                <td data-label="Booklet price"><span class="fw-medium ff-onest">200.00 <img src="images/ryall.svg" class="ms-1" alt="SAR"></span></td>
+                <td data-label="Request type">
                   <div class="d-flex align-items-center">
                     <span class="sm-logo"><img src="images/folder-cloud.svg" alt=""></span>
                     <span class="prim-sec">Technical and financial proposal</span>
                   </div>
                 </td>
-                <td data-label="Status"><span class="sm-ele fz-12 bordered-8 text-nowrap request-status-badge badge-success">Approved</span></td>
+                <td data-label="Request status"><span class="sm-ele fz-12 bordered-8 text-nowrap request-status-badge badge-success">Approved</span></td>
                 <td data-label="Actions">
                   <div class="d-flex align-items-center justify-content-center">
-                    <a href="proposals-consultations-details-ltr.html" class="t-btn t-btn--primary t-btn--sm"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path opacity="0.5" d="M12.9833 10C12.9833 11.65 11.65 12.9833 10 12.9833C8.35 12.9833 7.01667 11.65 7.01667 10C7.01667 8.35 8.35 7.01667 10 7.01667C11.65 7.01667 12.9833 8.35 12.9833 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16.8917C12.9417 16.8917 15.6833 15.1583 17.5917 12.1583C18.3417 10.9833 18.3417 9.00833 17.5917 7.83333C15.6833 4.83333 12.9417 3.1 10 3.1C7.05833 3.1 4.31667 4.83333 2.40833 7.83333C1.65833 9.00833 1.65833 10.9833 2.40833 12.1583C4.31667 15.1583 7.05833 16.8917 10 16.8917Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Details</a>
+                    <a href="proposals-consultations-details-ltr.html" class="t-btn t-btn--primary t-btn--sm"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path opacity="0.5" d="M12.9833 10C12.9833 11.65 11.65 12.9833 10 12.9833C8.35 12.9833 7.01667 11.65 7.01667 10C7.01667 8.35 8.35 7.01667 10 7.01667C11.65 7.01667 12.9833 8.35 12.9833 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 16.8917C12.9417 16.8917 15.6833 15.1583 17.5917 12.1583C18.3417 10.9833 18.3417 9.00833 17.5917 7.83333C15.6833 4.83333 12.9417 3.1 10 3.1C7.05833 3.1 4.31667 4.83333 2.40833 7.83333C1.65833 9.00833 1.65833 10.9833 2.40833 12.1583C4.31667 15.1583 7.05833 16.8917 10 16.8917Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>View details</a>
                   </div>
                 </td>
               </tr>
@@ -809,6 +805,8 @@
   <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive@2.5.0/js/dataTables.responsive.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive-bs5@2.5.0/js/responsive.bootstrap5.min.js"></script>
   <!-- Custom JS -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+  <script src="js/date-field.js"></script>
   <script src="js/en/feedback.js"></script>
   <script src="js/main.js"></script>
   <!-- Preview only: shows the page by plan. Delete for production, and print the plan on <body data-plan>. -->
@@ -851,6 +849,7 @@
   <!-- Preview only: shows saving and success without a backend. Delete for production. -->
   <script src="js/feedback-preview.js"></script>
   <script src="js/tender-card.js"></script>
+  <script src="js/request-notes.js"></script>
   <script src="js/create-request.js"></script>
   <!-- Preview only: sample answers. Delete for production. -->
   <script src="js/create-request-preview.js"></script>
