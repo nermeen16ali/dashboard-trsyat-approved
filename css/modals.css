@@ -687,3 +687,54 @@
   color: var(--white-color);
   font-weight: 500;
 }
+
+/* Phones: long tab names stay inside the bar. They take two lines when one is not enough, and both tabs keep the same height */
+@media (max-width: 767.98px) {
+  .modal .modal-nav-tabs {
+    align-items: stretch;
+  }
+
+  .modal .modal-nav-tabs .form-check {
+    display: grid;
+    place-content: center;
+    height: auto;
+    min-height: 40px;
+    line-height: 1.5;
+  }
+
+  .modal .modal-nav-tabs > button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+/* Phones: the buttons of a window keep their label on one line and share the width by the length of the label.
+   Two labels that do not fit side by side go one under the other, both on the full width */
+@media (max-width: 767.98px) {
+  .modal .modal-footer.modal-footer:not(.tkn-done-foot) {
+    flex-flow: row wrap !important;
+    align-items: stretch;
+  }
+
+  .modal .modal-footer.modal-footer:not(.tkn-done-foot) > .t-btn {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+
+  #CreateModal .modal-footer .t-btn--block {
+    flex: 1 1 auto;
+  }
+
+  .modal .modal-footer.modal-footer > p {
+    flex: 1 0 100%;
+  }
+
+  .modal .modal-footer.tkn-done-foot > .t-btn {
+    padding-inline: 8px;
+  }
+}

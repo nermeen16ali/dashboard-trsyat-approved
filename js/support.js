@@ -217,11 +217,21 @@
   function hour(h) {
     return en ? `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}` : `${h % 12 || 12} ${h < 12 ? "صباحًا" : "مساءً"}`;
   }
-  (function team() {
+  // open or closed by the team hours and official holidays, checked again every minute. S.team(true | false) from the server wins over the hours
+  let teamOpen = null;
+  function drawTeam() {
     const now = new Date(Date.now() + 3 * 36e5), today = now.getUTCDay(), h = now.getUTCHours(); // Saudi time, UTC+3
-    const works = (d) => hours.days.includes(d % 7), off = (hours.holidays || []).includes(now.toISOString().slice(0, 10)), open = !off && works(today) && h >= hours.from && h < hours.to;
-    $("supTeam").className = `request-status-badge ${open ? "badge-success" : "badge-ended"}`;
-    $("supTeam").textContent = open ? T.openNow : T.closed;
+    const off = (hours.holidays || []).includes(now.toISOString().slice(0, 10));
+    const open = teamOpen ?? (!off && hours.days.includes(today) && h >= hours.from && h < hours.to);
+    const badge = $("supTeam"), text = open ? T.openNow : T.closed;
+    if (badge.textContent === text) return;
+    badge.className = `request-status-badge ${open ? "badge-success" : "badge-ended"}`;
+    badge.textContent = text;
+  }
+  S.team = (open = null) => { teamOpen = open; drawTeam(); };
+  drawTeam();
+  setInterval(drawTeam, 60000);
+  (function reach() {
     $("supHours").textContent = T.range(T.days[hours.days[0]], T.days[hours.days.at(-1)], hour(hours.from), hour(hours.to));
     const real = (n) => !/X/.test(n);
     [["Whatsapp", contact.whatsapp, `https://wa.me/${contact.whatsapp.replace(/\D/g, "").replace(/^0/, "966")}`], ["Phone", contact.phone, `tel:${contact.phone}`], ["Email", contact.email, `mailto:${contact.email}`]].forEach(([k, v, href]) => {

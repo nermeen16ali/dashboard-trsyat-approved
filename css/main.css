@@ -17381,15 +17381,52 @@ ol.gs-body {
     --gs-gap: 16px;
   }
 
+  /* space on the left, the right and below, as wide as the page's own margins */
   .gs .gs-panel {
-    inset-inline: 0;
-    bottom: 0;
+    inset-inline: var(--gs-gap);
+    bottom: calc(var(--gs-gap) + env(safe-area-inset-bottom));
     z-index: 1040;
-    width: 100%;
+    width: auto;
     max-width: none;
     max-height: 86vh;
-    max-height: 86dvh;
-    border-radius: 20px 20px 0 0;
+    max-height: calc(100dvh - 112px - env(safe-area-inset-bottom));
+  }
+
+  /* the open step stays inside the window: its text wraps, and the buttons go under each other when they do not fit */
+  .gs-more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gs-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .gs-actions .t-btn {
+    flex: 1 1 auto;
+  }
+
+  .gs-foot {
+    padding-inline: 12px 4px;
+  }
+
+  .gs-foot .t-btn {
+    white-space: nowrap;
+  }
+
+  /* the end of the tour: the check, the title and the text in the middle */
+  .gs-done-mark {
+    margin-inline: auto;
+  }
+
+  .gs-done h3,
+  .gs-done > p {
+    text-align: center;
+  }
+
+  /* the round button does not show behind the open window */
+  .gs:has(.gs-panel:not([hidden])) .gs-launch {
+    visibility: hidden;
   }
 }
 
@@ -17672,12 +17709,22 @@ html[dir="ltr"] .form-select.form-control {
   border: 0;
   background: transparent;
   font-size: 14px;
-  color: #b9c6cd;
+  font-weight: 500;
+  color: #ff6b6b; /* a light red: the usual danger red is too dark on the navy header */
 }
 
 .pf-remove:hover {
-  color: var(--white-color);
+  color: #ff8f8f;
   text-decoration: underline;
+}
+
+/* the same button after a removal: "restore photo" is not a delete, so it is not red */
+.pf-remove:has(+ #RemoveProfileImage:checked) {
+  color: #b9c6cd;
+}
+
+.pf-remove:has(+ #RemoveProfileImage:checked):hover {
+  color: var(--white-color);
 }
 
 /* the details, and beside them what opens somewhere else */
@@ -18224,5 +18271,44 @@ html[dir="ltr"] .sign-right .branding-icon-con {
 @media (max-width: 359.98px) {
   #spgDocumentsTableBody .gap-12 {
     gap: 4px !important;
+  }
+}
+
+/* ---------- Balance cards on phones ---------- */
+@media (max-width: 767.98px) {
+  /* a balance written in words takes a full line under the title, not a narrow column beside it */
+  .cd-quota-card--compact .cd-quota-card-head:has(.cd-quota-words) {
+    flex-wrap: wrap;
+  }
+
+  .cd-quota-card--compact .cd-quota-card-head:has(.cd-quota-words) > .flex-grow-1 {
+    flex: 1 1 0;
+  }
+
+  .cd-quota-card--compact .cd-quota-main.cd-quota-main:has(.cd-quota-words) {
+    flex: 1 0 100%;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .cd-quota-card--compact.cd-quota-card--unlimited .cd-quota-main .cd-quota-words {
+    font-size: 18px;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+
+  /* the count beside the title never leaves the card */
+  .cd-quota-card--compact .cd-quota-card-head > .flex-grow-1 {
+    min-width: 0;
+  }
+
+  .cd-quota-card--compact .cd-chip {
+    white-space: normal;
+  }
+
+  /* what is left of the main balance starts in line with the two counts above it */
+  .cd-meter-legend > .ms-auto {
+    flex: 1 0 100%;
+    margin-inline-start: 0 !important;
   }
 }

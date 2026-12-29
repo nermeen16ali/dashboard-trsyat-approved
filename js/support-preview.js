@@ -1,4 +1,20 @@
 /* Preview only: shows the support requests in every state without a backend. Delete this file and its <script> tag for production. */
+/* The badge of the support team in both states, whatever the time is. Without this file the badge follows the team hours in js/support-data.js. */
+(function () {
+  const S = window.TrsyatSupport, { en } = S, bar = document.createElement("div");
+  bar.className = "add-tender-samples plan-samples mb-4";
+  bar.setAttribute("role", "group");
+  bar.setAttribute("aria-label", en ? "Support team in the preview" : "حالة فريق الدعم الفني في النموذج");
+  bar.innerHTML = `<span>${en ? "Support team in the preview:" : "حالة فريق الدعم الفني في النموذج:"}</span><button type="button" data-open="true">${en ? "Available now" : "متاح الآن"}</button><button type="button" data-open="false">${en ? "Outside working hours" : "خارج أوقات العمل"}</button>`;
+  const show = (open) => {
+    S.team(open);
+    bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.open === String(open))));
+  };
+  bar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.open === "true"); });
+  document.querySelector(".main-content .page-header").after(bar);
+  show(true);
+})();
+
 window.addEventListener("load", () => {
   const S = window.TrsyatSupport, { en } = S, all = S.requests;
   const states = [

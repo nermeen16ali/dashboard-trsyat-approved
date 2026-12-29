@@ -437,3 +437,154 @@ a.icon-container.gray-outline-btn:focus-visible {
     width: auto;
   }
 }
+
+/* the same for links, alert buttons and the live state of a chat, wherever they take a line of their own */
+@media (max-width: 767.98px) {
+  .cn-pref-fix,
+  .info-note > :is(a, button),
+  .billing-includes-foot > .view-link,
+  .cd-page-header > .cd-subscription-link,
+  .lookup-answer > :last-child {
+    margin-inline-start: auto;
+  }
+
+  #chat-live-state {
+    align-self: flex-end;
+  }
+
+  .tr-more,
+  .sv-note > a,
+  .customer-inbox-retry {
+    display: block;
+    width: fit-content;
+    margin-inline-start: auto;
+  }
+
+  .customer-inbox > .customer-inbox-retry {
+    margin-inline-end: 0;
+  }
+}
+
+/* the two request buttons of a tender: one line each, the same height */
+@media (max-width: 767.98px) {
+  .pw-actions,
+  .d-flex:has(> .t-btn.w-sm-100 + .t-btn.w-sm-100) {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: stretch !important;
+  }
+
+  .pw-actions .t-btn,
+  .d-flex > .t-btn.w-sm-100:is(:has(+ .t-btn.w-sm-100), .t-btn + .t-btn) {
+    flex: 1 1 auto;
+    width: auto !important;
+    white-space: nowrap;
+  }
+}
+
+/* One label for wide screens and a shorter one for phones. The phone label is "hidden" in the page and only this file shows it,
+   so the two are never drawn together, not even while the page opens */
+@media (max-width: 767.98px) {
+  .lbl-wide {
+    display: none;
+  }
+
+  .lbl-phone {
+    display: inline !important;
+  }
+
+  /* the two buttons of the subscription card sit side by side */
+  .cd-quota-hero:not(.sv-hero) > .cd-quota-hero-actions:has(> .t-btn + .t-btn) {
+    gap: 8px;
+  }
+
+  .cd-quota-hero:not(.sv-hero) > .cd-quota-hero-actions > .t-btn.t-btn:not(:only-child) {
+    flex: 1 1 auto;
+    gap: 6px;
+    padding-inline: 8px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 374.98px) {
+  .cd-quota-hero:not(.sv-hero) > .cd-quota-hero-actions > .t-btn.t-btn:not(:only-child) {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}
+
+/* the upgrade strip on the tenders pages: both buttons on one line, and no label breaks inside its button */
+@media (max-width: 767.98px) {
+  .tm-upsell-row-actions {
+    gap: 8px;
+  }
+
+  .tm-upsell-row-actions > .t-btn.t-btn {
+    flex: 0 1 auto;
+    gap: 6px;
+    padding-inline: 12px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 374.98px) {
+  .tm-upsell-row-actions > .t-btn.t-btn {
+    flex: 1 1 auto;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}
+
+/* English strip: the close mark stays at the far side, not over the icon */
+@media (max-width: 767.98px) {
+  [dir="ltr"] .alert-dismissible.tm-upsell-row .btn-close {
+    left: auto !important;
+    right: 12px !important;
+  }
+}
+
+/* the service upgrade window: its two buttons stay on one line on the narrowest phones */
+@media (max-width: 374.98px) {
+  #serviceUpgradeModal .modal-footer {
+    gap: 8px !important;
+    flex-wrap: nowrap !important;
+  }
+
+  #serviceUpgradeModal .modal-footer > .t-btn.t-btn {
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 0;
+    gap: 6px;
+    padding-inline: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+/* narrowest phones: the service cards' pair keeps its labels inside the buttons, and the longer English pair still fits one line */
+@media (max-width: 374.98px) {
+  .sv-hero > .cd-quota-hero-actions:has(> .t-btn + .t-btn) {
+    gap: 8px;
+  }
+
+  .sv-hero > .cd-quota-hero-actions > .t-btn.t-btn:not(:only-child) {
+    flex: 1 1 auto;
+    gap: 6px;
+    padding-inline: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 359.98px) {
+  [dir="ltr"] .cd-quota-hero:not(.sv-hero) > .cd-quota-hero-actions > .t-btn.t-btn:not(:only-child) {
+    gap: 4px;
+    padding-inline: 4px;
+    font-size: 12.5px;
+  }
+
+  [dir="ltr"] .cd-quota-hero:not(.sv-hero) > .cd-quota-hero-actions > .t-btn.t-btn:not(:only-child) > svg {
+    width: 16px;
+    height: 16px;
+  }
+}
