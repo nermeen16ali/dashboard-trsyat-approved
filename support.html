@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="css/main.css" />
   <link rel="stylesheet" href="css/buttons.css" />
   <link rel="stylesheet" href="css/modals.css">
+  <link rel="stylesheet" href="css/user-guide.css">
+  <link rel="stylesheet" href="css/support.css">
 </head>
 
 <body>
@@ -183,6 +185,65 @@
               class="t-btn t-btn--primary t-btn--block"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M10.0167 2.42505C7.25841 2.42505 5.01674 4.66672 5.01674 7.42505V9.83338C5.01674 10.3417 4.80007 11.1167 4.54174 11.55L3.58341 13.1417C2.99174 14.125 3.40007 15.2167 4.48341 15.5834C8.07507 16.7834 11.9501 16.7834 15.5417 15.5834C16.5501 15.25 16.9917 14.0584 16.4417 13.1417L15.4834 11.55C15.2334 11.1167 15.0167 10.3417 15.0167 9.83338V7.42505C15.0167 4.67505 12.7667 2.42505 10.0167 2.42505Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"/> <path d="M11.5584 2.6667C11.3001 2.5917 11.0334 2.53337 10.7584 2.50003C9.95843 2.40003 9.19176 2.45837 8.4751 2.6667C8.71676 2.05003 9.31676 1.6167 10.0168 1.6167C10.7168 1.6167 11.3168 2.05003 11.5584 2.6667Z" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/> <path opacity="0.4" d="M12.5166 15.8833C12.5166 17.2583 11.3916 18.3833 10.0166 18.3833C9.33327 18.3833 8.69993 18.1 8.24993 17.65C7.79993 17.2 7.5166 16.5666 7.5166 15.8833" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"/> </svg>عرض جميع الإشعارات</a>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New support request: js/support.js -->
+  <div class="modal fade" id="supRequestModal" tabindex="-1" aria-labelledby="supRequestTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content w-620">
+        <div class="modal-header">
+          <div>
+            <h4 class="modal-title" id="supRequestTitle">طلب دعم جديد</h4>
+            <p class="text-gray">سيصلك الرد في هذه الصفحة، وننبّهك بإشعار عند وصوله.</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+        <form id="supRequestForm" method="post" action="/Customer/Support/Create" enctype="multipart/form-data" data-validate novalidate>
+          <div class="modal-body">
+            <div>
+              <label class="form-label" for="supTopic">موضوع الطلب</label>
+              <select class="form-select" id="supTopic" name="topic" required data-msg="اختر الموضوع ليصل طلبك إلى الشخص المناسب."><option value="">اختر الموضوع</option></select>
+            </div>
+            <div>
+              <label class="form-label" for="supTitle">عنوان الطلب</label>
+              <input type="text" class="form-control" id="supTitle" name="title" maxlength="100" autocomplete="off" placeholder="مثال: جدول الكميات لا يُرفع" required data-msg="اكتب عنوانًا قصيرًا للمشكلة.">
+            </div>
+            <div class="sup-suggest" id="supSuggest" hidden><p role="status">قد تجد الإجابة هنا:</p><div id="supSuggestList"></div></div>
+            <div>
+              <label class="form-label" for="supDetails">التفاصيل</label>
+              <textarea class="form-control" id="supDetails" name="body" rows="4" maxlength="3000" placeholder="ماذا كنت تفعل؟ وماذا ظهر لك؟" required data-msg="اشرح ما حدث حتى نتمكن من مساعدتك."></textarea>
+            </div>
+            <div>
+              <label class="sup-blocks" for="supBlocks"><input class="form-check-input" type="checkbox" id="supBlocks" name="blocksTender" value="true"><span>المشكلة تؤخر تقديمي على مناقصة<small>أضف رقمها ليعرف الفريق موعد إغلاقها.</small></span></label>
+              <div class="d-none" id="supTenderBox">
+                <label class="form-label" for="supTender">الرقم المرجعي للمناقصة</label>
+                <input type="text" inputmode="numeric" class="form-control" id="supTender" name="tenderReference" maxlength="30" autocomplete="off" required data-msg="أدخل الرقم المرجعي للمناقصة.">
+              </div>
+            </div>
+            <div>
+              <span class="form-label d-block">صور أو ملفات <span class="text-gray fw-normal">(اختياري)</span></span>
+              <div class="upload-container">
+                <label class="upload-box uploadBox mb-0" id="supDrop" for="supFiles" role="button" tabindex="0">
+                  <span class="upload-icon"><img src="images/document-download.svg" alt=""></span>
+                  <span class="d-flex flex-column gap-1">
+                    <span class="upload-title fz-12 black-text">اسحب الملفات هنا أو تصفح الملفات</span>
+                    <span class="upload-subtitle fz-10 text-gray">أقصى حجم 20 ميغابايت لكل ملف، وحتى 5 ملفات</span>
+                  </span>
+                </label>
+              </div>
+              <input type="file" id="supFiles" name="attachment" multiple>
+              <p class="sup-file-error" id="supFilesNote" role="alert" hidden></p>
+              <ul class="sup-attached" id="supFilesList" hidden></ul>
+            </div>
+            <div class="d-none" id="supRequestNote"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="t-btn t-btn--primary t-btn--block"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.500 3.500 14 20.500l-3.800-6.700L3.500 10l17-6.500Z"/><path opacity="0.5" d="m10.200 13.800 4-4"/></svg>إرسال الطلب</button>
+            <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>إلغاء</button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -424,72 +485,140 @@
         </button>
       </div>
     </div>
-    <div class="dash-widget p-3 p-lg-4 mb-4">
-      <div class="tender-card p-3 p-lg-4 support-card">
-        <div class="support-card-head">
-          <div class="d-flex align-items-center gap-12">
-            <div class="chat-item-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M5 18v-5.5C5 8.4 8.1 5 12 5s7 3.4 7 7.5V18" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M5 13.5h1c1.1 0 2 .9 2 2V18c0 1.1-.9 2-2 2H5c-.6 0-1-.4-1-1v-4.5c0-.6.4-1 1-1Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M19 13.5h-1c-1.1 0-2 .9-2 2V18c0 1.1.9 2 2 2h1c.6 0 1-.4 1-1v-4.5c0-.6-.4-1-1-1Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    <div class="sup">
+      <!-- The dark card and the cards on it: same as the profile page -->
+      <div class="pf">
+        <section class="pf-hero" aria-labelledby="supHelp">
+          <div class="pf-who">
+            <h3 id="supHelp">كيف نساعدك؟</h3>
+            <p>اكتب مشكلتك بكلماتك لتصل إلى الإجابة، أو أرسلها إلى فريق الدعم.</p>
+          </div>
+          <form class="sup-find" id="supFind" role="search">
+            <label for="supSearch" class="visually-hidden">ابحث عن إجابة</label>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7.500"/><path opacity=".5" d="m20.500 20.500-4-4"/></svg>
+            <input type="search" id="supSearch" placeholder="مثال: لا تظهر لي مناقصات مرشحة" autocomplete="off" maxlength="120">
+            <button type="button" class="sup-clear" id="supClear" aria-label="مسح البحث" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+            <div class="sup-results" id="supResults" hidden></div>
+            <span class="visually-hidden" id="supFound" role="status"></span>
+          </form>
+        </section>
+        <div class="pf-cols sup-reach" role="group" aria-label="طرق التواصل مع فريق الدعم">
+          <div class="pf-card"><div class="pf-head"><span class="pf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path opacity=".5" d="M4 14h2.500v5H6a2 2 0 0 1-2-2v-3ZM20 14h-2.500v5h.5a2 2 0 0 0 2-2v-3ZM18 19c0 1.500-1.500 2.500-4 2.500"/></svg></span><div><h3>فريق الدعم</h3><p id="supHours"></p></div><span class="request-status-badge" id="supTeam"></span></div></div>
+          <div class="pf-card"><div class="pf-head"><span class="pf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.500 20.500 4.700 16.200A8.500 8.500 0 1 1 8 19.400l-4.500 1.100Z"/><path opacity=".5" d="M9 8.500c0 3.500 3 6.500 6.500 6.500l.8-1.800-2.100-1-1 1c-1-.4-2-1.400-2.400-2.400l1-1-1-2.100L9 8.500Z"/></svg></span><div><p>واتساب</p><a id="supWhatsapp" target="_blank" rel="noopener"><bdi></bdi></a></div></div></div>
+          <div class="pf-card"><div class="pf-head"><span class="pf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 17.300c0 1.900-1.500 3.700-3.700 3.700C10 21 3 14 3 6.700 3 4.500 4.800 3 6.700 3c.7 0 1.100.4 1.400 1l1.300 2.900c.2.600.1 1.100-.3 1.600L7.700 10c.9 2.600 3.600 5.300 6.300 6.300l1.500-1.400c.5-.4 1-.5 1.600-.3l2.900 1.300c.6.300 1 .7 1 1.400Z"/></svg></span><div><p>الهاتف</p><a id="supPhone"><bdi></bdi></a></div></div></div>
+          <div class="pf-card"><div class="pf-head"><span class="pf-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 20H7c-3 0-5-1.500-5-5V9c0-3.500 2-5 5-5h10c3 0 5 1.500 5 5v6c0 3.500-2 5-5 5Z"/><path opacity=".5" d="m17 9-3.100 2.500c-1 .8-2.700.8-3.700 0L7 9"/></svg></span><div><p>البريد</p><a id="supEmail"><bdi></bdi></a></div></div></div>
+        </div>
+      </div>
+
+      <!-- Requests: the side list of tender results, and the conversation of the request details -->
+      <section class="dash-widget sm-0 p-lg-4 spg-root" id="supRequests" aria-label="طلبات الدعم" data-flow-history-sidebar>
+        <div class="row g-lg-4">
+        <div class="col-12 col-lg-3 spg-projects-sidebar-col">
+          <div class="spg-projects-drawer-backdrop d-md-none" data-history-backdrop tabindex="-1" aria-hidden="true"></div>
+          <div class="tender-card sm-0 p-lg-3 spg-projects-sidebar-panel d-flex flex-column h-100" data-history-panel
+            role="complementary">
+            <div
+              class="sidebar-header spg-projects-sidebar-header d-flex  align-items-lg-center gap-4 justify-content-between mb-4">
+              <div
+                class="spg-projects-sidebar-title-row d-none d-md-flex align-items-center justify-content-between w-100 gap-2">
+                <h6 class="black-text mb-0">طلبات الدعم</h6>
+              </div>
+              <div class="spg-projects-mobile-toolbar d-md-none flex-grow-1 min-w-0">
+                <button type="button" class="spg-projects-mobile-dropdown-toggle w-100" data-history-open
+                  aria-expanded="false" aria-label="اختر طلب دعم">
+                  <span class="spg-projects-mobile-select-icon flex-shrink-0" aria-hidden="true">
+                    <img src="images/folder-open.svg" alt="">
+                  </span>
+                  <span class="spg-projects-mobile-select-label text-truncate flex-grow-1 black-text fz-14 fw-medium"
+                    data-history-label>طلبات الدعم</span>
+                  <span class="spg-projects-mobile-select-chevron flex-shrink-0" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
+                      <path
+                        d="M14.6 1.45825L9.16669 6.89159C8.52502 7.53325 7.47503 7.53325 6.83336 6.89159L1.40002 1.45825"
+                        stroke="#0C2030" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+              <button type="button" class="t-btn t-btn--strong t-btn--sm spg-add-project" data-sup-new>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                <span>طلب جديد</span>
+              </button>
             </div>
-            <div>
-              <h5 class="black-text fz-16 fw-medium mb-1">فريق خدمة عملاء ترسيات</h5>
-              <p class="text-gray fz-12 mb-0">أرسل استفسارك وسيظهر الرد هنا مباشرة.</p>
+            <div class="support-chats flex-grow-1 spg-projects-dropdown-panel" data-history-dropdown
+              aria-hidden="true">
+              <div class="search-box w-100 position-relative mb-3">
+                <input type="search" class="form-control" placeholder="البحث في الطلبات" aria-label="البحث في الطلبات" id="supListSearch"
+                  autocomplete="off" />
+                <span class="search-icon position-absolute">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
+                    aria-hidden="true">
+                    <path
+                      d="M9.58341 17.5001C13.9557 17.5001 17.5001 13.9557 17.5001 9.58341C17.5001 5.21116 13.9557 1.66675 9.58341 1.66675C5.21116 1.66675 1.66675 5.21116 1.66675 9.58341C1.66675 13.9557 5.21116 17.5001 9.58341 17.5001Z"
+                      fill="white" stroke="#0C2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path opacity="0.4" d="M18.3334 18.3334L16.6667 16.6667" stroke="#0C2030" stroke-width="1.5"
+                      stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+              <div data-history-list id="supList"></div>
             </div>
           </div>
-          <span class="tender-status colored" id="supportStatus">متصل</span>
         </div>
-        <div class="support-messages" id="supportMessages" aria-live="polite">
-          <div class="support-welcome">
-            <div class="icon-con bg-light-prim">
-              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M5 18v-5.5C5 8.4 8.1 5 12 5s7 3.4 7 7.5V18" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M5 13.5h1c1.1 0 2 .9 2 2V18c0 1.1-.9 2-2 2H5c-.6 0-1-.4-1-1v-4.5c0-.6.4-1 1-1Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M19 13.5h-1c-1.1 0-2 .9-2 2V18c0 1.1.9 2 2 2h1c.6 0 1-.4 1-1v-4.5c0-.6-.4-1-1-1Z" stroke="#397D86" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <div class="col-12 col-lg-9">
+          <div class="tender-card p-3 d-flex flex-column h-100" id="supTalk" role="region" aria-label="محادثة الطلب">
+            <div class="sup-talk-head">
+              <div>
+                <h6 class="black-text fw-medium" id="supTalkTitle" tabindex="-1"></h6>
+                <div class="sup-meta" id="supTalkMeta"></div>
+              </div>
+              <span id="supTalkStatus"></span>
+              <button type="button" class="t-btn t-btn--secondary t-btn--sm" id="supSolve"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" opacity="0.5"/><path d="m8 12.300 2.800 2.800L16 9.700"/></svg>تم حل المشكلة</button>
             </div>
-            <h6 class="black-text fw-medium mb-2">أهلًا بك في الدعم الفني</h6>
-            <p class="text-gray fz-14 mb-0">اكتب رسالتك وسيتابعها فريق خدمة العملاء من CRM.</p>
+            <div class="chat-main">
+              <div class="chat-messages" id="supportMessages" role="log" aria-label="رسائل الطلب" tabindex="0"></div>
+              <form class="chat-input-area" id="supportForm" method="post" action="/Customer/Support/Send" enctype="multipart/form-data">
+              <ul class="sup-attached" id="supReplyFiles" hidden></ul>
+              <p class="sup-file-error mb-2" id="supReplyFilesNote" role="alert" hidden></p>
+              <div class="d-none mb-2" id="supReplyNote"></div>
+              <input class="d-none" id="supportAttachment" name="attachment" type="file" multiple />
+              <div class="input-wrapper d-flex gap-10 p-8-12">
+                <div class="input-box d-flex w-100 bg-white rounded-12">
+                  <label for="supportBody" class="visually-hidden">نص الرسالة</label>
+                  <textarea class="form-control chat-input border-0" id="supportBody" name="body" rows="1" placeholder="اكتب ردك"></textarea>
+                  <label class="action-btn mb-0" for="supportAttachment" role="button" tabindex="0" aria-label="إرفاق ملفات" title="إرفاق ملفات"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.500 11.500 12.300 19.700a5 5 0 0 1-7.100-7.100l8.700-8.700a3.300 3.300 0 0 1 4.700 4.700l-8.500 8.500a1.700 1.700 0 0 1-2.400-2.400l7.600-7.600"/></svg></label>
+                </div>
+                <button type="submit" class="send-btn" aria-label="إرسال"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"> <path d="M0.400948 9.3371L17.9169 0.0871053C18.2069 -0.0648947 18.5569 -0.0148948 18.7899 0.213105C19.0199 0.439105 19.0829 0.790105 18.9399 1.08111L14.5779 10.0011L18.9399 18.9211C19.0829 19.2131 19.0199 19.5641 18.7899 19.7891C18.6449 19.9291 18.4569 20.0011 18.2669 20.0011C18.1469 20.0011 18.0269 19.9731 17.9169 19.9141L0.399946 10.6641C0.154945 10.5341 -5.34058e-05 10.2781 -5.34058e-05 10.0001C-5.34058e-05 9.72211 0.154945 9.46811 0.399946 9.33811L0.400948 9.3371ZM16.5829 2.48911L3.77895 9.25111H13.2759L16.5829 2.49111V2.48911ZM13.2759 10.7491H3.77795L16.5829 17.5141L13.2759 10.7511V10.7491Z" fill="#6BAFB8" /> </svg></button>
+              </div>
+            </form>
+              <div class="sup-done" id="supDone" hidden></div>
+            </div>
           </div>
-        </div>
-        <form class="support-compose chat-input-area" id="supportForm" method="post" action="/Customer/Support/Send" enctype="multipart/form-data">
-          <input class="d-none" id="supportAttachment" name="attachment" type="file" />
-          <div class="input-wrapper d-flex align-items-center gap-10 p-8-12">
-            <div class="input-box d-flex align-items-center w-100 bg-white rounded-12">
-              <label for="supportBody" class="visually-hidden">نص الرسالة</label>
-              <input type="text" class="form-control chat-input border-0" id="supportBody" name="body" placeholder="ابدأ رسالة جديدة" autocomplete="off">
-              <div class="d-flex align-items-center gap-2 gap-md-3">
-                <label class="action-btn mb-0" for="supportAttachment" role="button" aria-label="إرفاق ملف">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                          <path
-                            d="M21.6698 14.3L21.2698 19.3C21.1198 20.83 20.9998 22 18.2898 22H5.70977C2.99977 22 2.87977 20.83 2.72977 19.3L2.32977 14.3C2.24977 13.47 2.50977 12.7 2.97977 12.11C2.98977 12.1 2.98977 12.1 2.99977 12.09C3.54977 11.42 4.37977 11 5.30977 11H18.6898C19.6198 11 20.4398 11.42 20.9798 12.07C20.9898 12.08 20.9998 12.09 20.9998 12.1C21.4898 12.69 21.7598 13.46 21.6698 14.3Z"
-                            stroke="#6F6F6F" stroke-width="1.5" stroke-miterlimit="10" />
-                          <path opacity="0.4"
-                            d="M3.5 11.4293V6.2793C3.5 2.8793 4.35 2.0293 7.75 2.0293H9.02C10.29 2.0293 10.58 2.4093 11.06 3.0493L12.33 4.7493C12.65 5.1693 12.84 5.4293 13.69 5.4293H16.24C19.64 5.4293 20.49 6.2793 20.49 9.6793V11.4693"
-                            stroke="#6F6F6F" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                          <path opacity="0.4" d="M9.43018 17H14.5702" stroke="#6F6F6F" stroke-width="1.5"
-                            stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                </label>
-                <label class="action-btn mb-0" for="supportAttachment" role="button" aria-label="إرفاق صورة">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none">
-                          <rect x="0.5" y="0.5" width="21" height="21" rx="3.5" stroke="black" stroke-opacity="0.19" />
-                          <path
-                            d="M19.8732 15.5473L17.004 8.84648C16.0323 6.57315 14.2448 6.48148 13.044 8.64481L11.3115 11.7706C10.4315 13.3565 8.79068 13.494 7.65402 12.0731L7.45235 11.8165C6.26985 10.3315 4.60152 10.5148 3.74902 12.2106L2.17235 15.3731C1.06318 17.5731 2.66735 20.1673 5.12402 20.1673H16.8207C19.204 20.1673 20.8082 17.7381 19.8732 15.5473Z"
-                            stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                          <path opacity="0.4"
-                            d="M6.38916 7.33398C7.90794 7.33398 9.13916 6.10277 9.13916 4.58398C9.13916 3.0652 7.90794 1.83398 6.38916 1.83398C4.87038 1.83398 3.63916 3.0652 3.63916 4.58398C3.63916 6.10277 4.87038 7.33398 6.38916 7.33398Z"
-                            stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                </label>
+          <div class="tender-card p-3 h-100" id="supNone" hidden>
+            <div class="chat-main">
+              <div class="chat-empty-state sup-none" role="status"><p id="supNoneText" data-empty="لا توجد طلبات دعم حتى الآن. عندما ترسل طلبًا، تتابع ردود الفريق من هنا." data-loading="جارٍ تحميل طلباتك." data-error="تعذر تحميل طلباتك. تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى."></p>
+                <button type="button" class="t-btn t-btn--primary" id="supNoneNew" data-sup-new><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>طلب دعم جديد</button>
+                <button type="button" class="t-btn t-btn--secondary" id="supRetry"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.500 12a8.500 8.500 0 1 1-2.500-6l2.500 2.500"/><path d="M20.500 3.500v5h-5"/></svg>إعادة المحاولة</button>
               </div>
             </div>
-            <button type="submit" class="send-btn" aria-label="إرسال">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                      <path
-                        d="M0.400948 9.3371L17.9169 0.0871053C18.2069 -0.0648947 18.5569 -0.0148948 18.7899 0.213105C19.0199 0.439105 19.0829 0.790105 18.9399 1.08111L14.5779 10.0011L18.9399 18.9211C19.0829 19.2131 19.0199 19.5641 18.7899 19.7891C18.6449 19.9291 18.4569 20.0011 18.2669 20.0011C18.1469 20.0011 18.0269 19.9731 17.9169 19.9141L0.399946 10.6641C0.154945 10.5341 -5.34058e-05 10.2781 -5.34058e-05 10.0001C-5.34058e-05 9.72211 0.154945 9.46811 0.399946 9.33811L0.400948 9.3371ZM16.5829 2.48911L3.77895 9.25111H13.2759L16.5829 2.49111V2.48911ZM13.2759 10.7491H3.77795L16.5829 17.5141L13.2759 10.7511V10.7491Z"
-                        fill="#6BAFB8" />
-                    </svg>
-            </button>
           </div>
-        </form>
-      </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- Questions and videos: titles, filters and cards of the user guide -->
+      <section class="ug" aria-labelledby="supFaqTitle">
+        <div class="ug-tools"><h3 id="supFaqTitle">الأسئلة الشائعة</h3></div>
+        <div class="filter-btns d-flex gap-2" id="supTopics" role="group" aria-label="مواضيع الأسئلة"></div>
+        <div class="sup-faq-list" id="supFaq"></div>
+        <button type="button" class="t-btn t-btn--secondary" id="supMore"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg><span>عرض كل الأسئلة</span></button>
+      </section>
+
+      <section class="ug" aria-labelledby="supVideosTitle">
+        <div class="ug-tools"><h3 id="supVideosTitle">شاهد الطريقة بالفيديو</h3><a class="t-btn t-btn--secondary" href="user-guide.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500Z"/><path d="M12 6.500V20" opacity=".5"/></svg>كل الفيديوهات</a></div>
+        <ul class="ug-grid" id="supVideos"></ul>
+      </section>
     </div>
   </div>
 
@@ -499,11 +628,14 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Custom JS -->
   <script src="js/feedback.js"></script>
-  <!-- Preview only: shows a sent message without a backend. Delete for production. -->
-  <script src="js/chat-preview.js" defer></script>
+  <script src="js/flow-history-sidebar.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/user-guide-data.js" defer></script>
   <script src="js/guide-help.js" defer></script>
+  <script src="js/support-data.js" defer></script>
+  <script src="js/support.js" defer></script>
+  <!-- Preview only: shows the requests in every state. Delete for production. -->
+  <script src="js/support-preview.js" defer></script>
 </body>
 
 </html>

@@ -5,7 +5,8 @@
    - Print the customer's plan on <body data-plan="none | alerts | smart | full">  ("none" = signed in, no subscription).
    - Print what is left on <body data-writer-left="60" data-team-left="4" data-team-total="5">.
    - <proposal-ways data-request="#modalId"></proposal-ways> goes inside the element that has data-tender
-     (see js/tender-request.js). Its buttons open that request pop-up. */
+     (see js/tender-request.js). Its buttons open that request pop-up.
+     It is a box with a row for each way, on the tender cards and on the tender details pages. */
 (function () {
   "use strict";
   const RANK = { none: 0, alerts: 1, smart: 2, full: 3 };
@@ -14,13 +15,17 @@
     smart: { name: "باقة ترسيات الذكية", from: "708", link: "upgrade.html?package=smart" },
     full: { name: "باقة ترسيات الشاملة", from: "", link: "upgrade.html?package=shamel" }
   };
-  // the plan that opens each service; a higher plan opens it too
+  // the plan that sells each service
   const SERVICES = { nominated: "alerts", manage: "alerts", results: "smart", writer: "smart", team: "full" };
+  // the services each plan opens. The smart writer is in the smart plan only; the comprehensive plan does not include it
+  const OPENS = { none: [], alerts: ["nominated", "manage"], smart: ["nominated", "manage", "results", "writer"], full: ["nominated", "manage", "results", "team"] };
   const current = () => {
     const plan = document.body.dataset.plan || document.querySelector(".customer-dashboard[data-plan]")?.dataset.plan;
     return plan in RANK ? plan : "full";
   };
-  const has = (service) => RANK[current()] >= RANK[SERVICES[service]];
+  const has = (service) => OPENS[current()].includes(service);
+  // the button that leads to the plan of a locked service: moving from the comprehensive plan to the smart one is not an upgrade
+  const cta = (service) => (current() === "none" ? "اشترك في الباقة" : RANK[current()] > RANK[SERVICES[service]] ? "عرض الباقة الذكية" : "ترقية الباقة");
   const price = (plan) => (PLANS[plan].from ? `تبدأ من <bdi class="ff-inter">${PLANS[plan].from}</bdi> ريال شهريًا` : "السعر حسب احتياج شركتك");
 
   /* ---------- Icons ---------- */
@@ -142,7 +147,7 @@
     el.querySelector(".modal-content").innerHTML = `${head(el.id, "إنشاء العرض")}
       <div class="modal-body">
         ${tender?.title ? `<div class="sv-tender"><b>${esc(tender.title)}</b><span>${esc(tender.agency)}${days > 0 ? ` <i></i> متبقٍّ ${days} ${days > 10 ? "يومًا" : "أيام"}` : ""}</span></div>` : ""}
-        ${has("writer") ? "" : tabs(Object.entries(WAYS).map(([k, x]) => [k, x.tab]), kind, "data-sv-way")}
+        ${has("writer") || has("team") ? "" : tabs(Object.entries(WAYS).map(([k, x]) => [k, x.tab]), kind, "data-sv-way")}
         <div class="sv-offer">
           <div class="sv-offer-head"><span class="sv-mark">${ICON[kind](24)}</span><div><h3>${w.name}</h3><p>${plan.name} <i></i> ${price(SERVICES[kind])}</p></div></div>
           <p class="sv-offer-text">${w.text}</p>
@@ -150,16 +155,12 @@
           ${w.note ? `<p class="sv-offer-note">${w.note}</p>` : ""}
         </div>
       </div>
-      <div class="modal-footer gap-3 flex-nowrap"><a class="t-btn t-btn--upgrade t-btn--block" href="${plan.link}">${ICON.upgrade(20)}${current() === "none" ? "اشترك في الباقة" : "ترقية الباقة"}</a><a class="t-btn t-btn--secondary t-btn--block" href="${w.page}">${ICON.play(18)}شاهد كيف تعمل</a></div>`;
+      <div class="modal-footer gap-3 flex-nowrap"><a class="t-btn t-btn--upgrade t-btn--block" href="${plan.link}">${ICON.upgrade(20)}${cta(kind)}</a><a class="t-btn t-btn--secondary t-btn--block" href="${w.page}">${ICON.play(18)}شاهد كيف تعمل</a></div>`;
     if (!el.classList.contains("show")) open(el);
   }
 
   /* ---------- Proposal buttons on a tender ---------- */
   const tenderOf = (el) => { try { return JSON.parse(el.closest("[data-tender]").dataset.tender); } catch { return {}; } };
-  const REQUEST_ICON = {
-    proposal: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M8 6.5V5.8C8 3.7 9 3 11 3h5.2L21 7.8v7.4c0 2-1 2.8-3 2.8h-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M3 10.3C3 8.2 4 7.5 6 7.5h5.2L16 12.3v6.9c0 2.1-1 2.8-3 2.8H6c-2 0-3-.7-3-2.8v-8.9Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M6.5 15h5M6.5 18h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>',
-    consultation: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M9 5.6C10 3.5 12.1 2 14.6 2 18.1 2 21 4.7 21 8c0 1.4-.5 2.7-1.4 3.7l.9 2.8-2.8-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M16.5 11.5c0 3.3-2.9 6-6.5 6-1 0-1.9-.2-2.8-.5L3.5 18.5l1-3.3c-.6-1.1-1-2.4-1-3.7 0-3.3 2.9-6 6.5-6s6.5 2.7 6.5 6Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.2 11.5h.01M10 11.5h.01M12.8 11.5h.01" stroke="currentColor" stroke-width="2.88" stroke-linecap="round" stroke-linejoin="round" /></svg>'
-  };
   class ProposalWays extends HTMLElement {
     connectedCallback() {
       this.draw();
@@ -167,13 +168,25 @@
       document.addEventListener("plan:changed", this.redraw);
     }
     disconnectedCallback() { document.removeEventListener("plan:changed", this.redraw); }
+    // one box with a row for each way. The way that the plan opens comes first, and a locked one opens the upgrade pop-up
     draw() {
-      // a service outside the plan keeps its button, with a lock; it opens the upgrade pop-up
-      const lock = `${ICON.lock(16)}<span class="visually-hidden">خارج باقتك الحالية</span>`;
-      const ask = (type, look, text) => `<button type="button" class="t-btn ${look}${has("team") ? "" : " is-locked"}" ${has("team") ? `data-bs-toggle="modal" data-bs-target="${this.dataset.request}" data-proposal-type="${type}"` : 'data-sv-up="team"'}>${REQUEST_ICON[type]}${text}${has("team") ? "" : lock}</button>`;
-      const writer = `${ICON.writer(18)}إنشاء عرض بالكاتب الذكي`;
-      this.innerHTML = (has("writer") ? `<a class="t-btn t-btn--soft" href="${WAYS.writer.page}?start=government" data-sv-write>${writer}</a>` : `<button type="button" class="t-btn t-btn--soft" data-sv-up="writer">${writer}${lock}</button>`)
-        + ask("proposal", "t-btn--strong", "طلب عرض") + ask("consultation", "t-btn--secondary", "طلب استشارة");
+      const { writerLeft, teamLeft, teamTotal } = document.body.dataset;
+      const NAME = { writer: "إنشاء العرض بالكاتب الذكي", team: "إنشاء العرض بواسطة فريق ترسيات" };
+      const note = (kind) => {
+        if (!has(kind)) return `ضمن ${PLANS[SERVICES[kind]].name}`;
+        const left = kind === "writer" ? writerLeft : teamLeft, total = teamTotal;
+        if (!left || (kind === "team" && !total)) return "ضمن باقتك";
+        return kind === "writer" ? `متبقٍّ ${left}% من رصيدك` : `متبقٍّ ${left} من ${total} عروض`;
+      };
+      const inside = (kind, end) => `<span class="pw-icon">${ICON[kind](22)}</span><span class="pw-text"><b>${NAME[kind]}</b><small>${note(kind)}</small></span>${end}`;
+      const row = (kind) => {
+        if (!has(kind)) return `<button type="button" class="pw-row is-locked" data-sv-up="${kind}">${inside(kind, `<span class="pw-end">${ICON.lock(20)}</span><span class="visually-hidden">خارج باقتك الحالية</span>`)}</button>`;
+        if (kind === "writer") return `<a class="pw-row" href="${WAYS.writer.page}?start=government" data-sv-write>${inside(kind, `<span class="pw-end">${ICON.go(20)}</span>`)}</a>`;
+        const ask = (type, look, text) => `<button type="button" class="t-btn t-btn--sm ${look}" data-bs-toggle="modal" data-bs-target="${this.dataset.request}" data-proposal-type="${type}">${text}</button>`;
+        return `<div class="pw-team"><div class="pw-row is-team">${inside(kind, "")}</div><div class="pw-actions">${ask("proposal", "t-btn--strong", "إنشاء العرض")}${ask("consultation", "t-btn--secondary", "استشارة فريقنا")}</div></div>`;
+      };
+      const kinds = has("team") ? ["team", "writer"] : ["writer", "team"];
+      this.innerHTML = `<p class="pw-title">إعداد العرض</p><div class="pw-box">${kinds.map(row).join("")}</div>`;
     }
   }
   customElements.define("proposal-ways", ProposalWays);
@@ -212,6 +225,6 @@
   // coming back with the browser's back button must not show the loading screen again
   window.addEventListener("pageshow", (e) => { if (e.persisted) document.querySelector(".sv-moving")?.remove(); });
 
-  window.TrsyatPlan = { current, has, PLANS, SERVICES, price };
+  window.TrsyatPlan = { current, has, cta, PLANS, SERVICES, price };
   window.TrsyatServices = { ICON, DOCS, paper, upgrade, TENDER };
 })();

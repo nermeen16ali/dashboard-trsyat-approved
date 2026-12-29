@@ -607,9 +607,41 @@
                   </div>
                 </div>
                 <div class="spg-wizard-step d-none" data-step="2">
-                                    <div id="spgDocumentsPanel" class="spg-collection-section">
+                  <!-- Backend: spgProposalKind = technical | financial | merged (one PDF) | separate (two PDFs).
+                       Each document row carries data-spg-for = technical | financial | both, used when the kind is "separate". -->
+                  <fieldset class="spg-kind mb-4" aria-describedby="spgKindIntro">
+                    <legend class="black-text fz-14 mb-2">Proposal to prepare <span class="red-colored" aria-hidden="true">*</span><span class="visually-hidden">(required)</span></legend>
+                    <p class="fz-12 text-gray mb-3" id="spgKindIntro">Choose what you want to prepare, then upload its documents. The tender booklet says how proposals must be submitted.</p>
+                    <div class="info-note error mb-3 d-none" id="spgKindRequired" role="alert">Choose the proposal you want to prepare before you continue.</div>
+                    <div class="spg-kind-grid">
+                      <label class="spg-kind-card" for="spgKind-technical">
+                        <span class="spg-kind-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 3H7.500A2.500 2.500 0 0 0 5 5.500v13A2.500 2.500 0 0 0 7.500 21h9a2.500 2.500 0 0 0 2.500-2.500V8.500L13.500 3Z"/><path d="M13.500 3v3.500a2 2 0 0 0 2 2H19"/><path opacity=".5" d="M8.500 12.500h7M8.500 16.500h4.500"/></svg></span>
+                        <span class="spg-kind-text"><b>Technical proposal only</b><small>Methodology, delivery plan, team and past contracts.</small></span>
+                        <input class="form-check-input" type="radio" name="spgProposalKind" id="spgKind-technical" value="technical" />
+                      </label>
+                      <label class="spg-kind-card" for="spgKind-financial">
+                        <span class="spg-kind-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 3H7.500A2.500 2.500 0 0 0 5 5.500v13A2.500 2.500 0 0 0 7.500 21h9a2.500 2.500 0 0 0 2.500-2.500V8.500L13.500 3Z"/><path d="M13.500 3v3.500a2 2 0 0 0 2 2H19"/><path opacity=".5" d="M9 17.500v-2M12 17.500V12M15 17.500v-3.500"/></svg></span>
+                        <span class="spg-kind-text"><b>Financial proposal only</b><small>Price schedule, totals and VAT.</small></span>
+                        <input class="form-check-input" type="radio" name="spgProposalKind" id="spgKind-financial" value="financial" />
+                      </label>
+                      <label class="spg-kind-card" for="spgKind-merged">
+                        <span class="spg-kind-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 3H7.500A2.500 2.500 0 0 0 5 5.500v13A2.500 2.500 0 0 0 7.500 21h9a2.500 2.500 0 0 0 2.500-2.500V8.500L13.500 3Z"/><path d="M13.500 3v3.500a2 2 0 0 0 2 2H19"/><path opacity=".5" d="M8.500 11h4M5 14.200h14M9 18.300v-1.300M12 18.300V17M15 18.300V17"/></svg></span>
+                        <span class="spg-kind-text"><b>Both in one file</b><small>One PDF with the technical and financial proposals.</small></span>
+                        <input class="form-check-input" type="radio" name="spgProposalKind" id="spgKind-merged" value="merged" />
+                      </label>
+                      <label class="spg-kind-card" for="spgKind-separate">
+                        <span class="spg-kind-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3H5.500A2 2 0 0 0 3.500 5v8.500a2 2 0 0 0 2 2H7"/><path d="M16 7.500h-3.500a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-7L16 7.500Z"/><path d="M16 7.500V10a2 2 0 0 0 2 2h2.500"/><path d="M9 3l3 3"/><path opacity=".5" d="M13.500 17.800v-1.300M15.500 17.800V15M17.500 17.800v-1.800M6.300 7.500h2.500M6.300 10.500h1.200"/></svg></span>
+                        <span class="spg-kind-text"><b>Both in two separate files</b><small>One PDF for the technical proposal, one for the financial.</small></span>
+                        <input class="form-check-input" type="radio" name="spgProposalKind" id="spgKind-separate" value="separate" />
+                      </label>
+                    </div>
+                  </fieldset>
+                  <div id="spgDocumentsPanel" class="spg-collection-section d-none">
                     <h6 class="black-text fz-14 mb-2">Tender documents <span class="red-colored" aria-hidden="true">*</span><span class="visually-hidden">(required)</span></h6>
-                    <p class="fz-12 text-gray mb-3">Enter document details, then upload the file. Add at least one document to continue.</p>
+                    <p class="fz-12 text-gray mb-3" data-spg-kinds="technical">Upload the documents of the technical proposal, such as the terms and specifications booklet and the drawings. At least one document is required.</p>
+                    <p class="fz-12 text-gray mb-3" data-spg-kinds="financial">Upload the documents of the financial proposal, such as the bill of quantities and supplier quotes. At least one document is required.</p>
+                    <p class="fz-12 text-gray mb-3" data-spg-kinds="merged">Upload the documents of both proposals, such as the terms and specifications booklet and the bill of quantities. At least one document is required.</p>
+                    <p class="fz-12 text-gray mb-3" data-spg-kinds="separate">Upload the documents of each proposal, and set which proposal each one belongs to. At least one document is required for each proposal.</p>
                     <div class="info-note error mb-3 d-none" id="spgDocumentsRequired" role="alert">Add at least one tender document before you continue.</div>
 
                     <div class="tender-card p-3 bg-white mb-4 spg-collection-form-card" id="spgDocumentFormCard">
@@ -624,6 +656,23 @@
                           <input type="text" class="form-control" id="spgDocDraftDesc" placeholder="Short description"
                             autocomplete="off" />
                         </div>
+                        <fieldset class="col-12" data-spg-kinds="separate">
+                          <legend class="form-label">This document is for</legend>
+                          <div class="d-flex flex-wrap gap-10">
+                            <div class="form-check qns-btn">
+                              <input class="form-check-input" type="radio" name="spgDocFor" id="spgDocFor-technical" value="technical" />
+                              <label class="form-check-label" for="spgDocFor-technical">Technical proposal</label>
+                            </div>
+                            <div class="form-check qns-btn">
+                              <input class="form-check-input" type="radio" name="spgDocFor" id="spgDocFor-financial" value="financial" />
+                              <label class="form-check-label" for="spgDocFor-financial">Financial proposal</label>
+                            </div>
+                            <div class="form-check qns-btn">
+                              <input class="form-check-input" type="radio" name="spgDocFor" id="spgDocFor-both" value="both" checked />
+                              <label class="form-check-label" for="spgDocFor-both">Both proposals</label>
+                            </div>
+                          </div>
+                        </fieldset>
                         <div class="col-12">
                           <label class="form-label">File</label>
                           <div class="upload-container">
@@ -660,7 +709,7 @@
                             </tr>
                           </thead>
                           <tbody id="spgDocumentsTableBody">
-                            <tr data-spg-server-row="1" data-spg-entry-id="doc-1"
+                            <tr data-spg-server-row="1" data-spg-entry-id="doc-1" data-spg-for="both"
                               data-spg-name="Terms and specifications booklet"
                               data-spg-description="Technical and administrative tender booklet including scope of work and evaluation criteria."
                               data-spg-file-name="tender-specifications-2025.pdf">
@@ -686,6 +735,10 @@
                               </td>
                               <td data-label="Actions">
                                 <div class="d-flex align-items-center justify-content-center gap-12">
+                                  <button type="button" class="icon-container gray-outline-btn spg-doc-view"
+                                    data-id="doc-1" aria-label="View" title="View">
+                                    <img src="images/eye.svg" alt="">
+                                  </button>
                                   <button type="button" class="icon-container gray-outline-btn spg-doc-edit"
                                     data-id="doc-1" aria-label="Edit">
                                     <img src="images/edit-pen.svg" alt="">
@@ -697,7 +750,7 @@
                                 </div>
                               </td>
                             </tr>
-                            <tr data-spg-server-row="1" data-spg-entry-id="doc-2" data-spg-name="Bill of quantities"
+                            <tr data-spg-server-row="1" data-spg-entry-id="doc-2" data-spg-for="financial" data-spg-name="Bill of quantities"
                               data-spg-description="Work items and estimated quantities for the project."
                               data-spg-file-name="BOQ-project.xlsx">
                               <td data-label="File name">
@@ -716,6 +769,10 @@
                               </td>
                               <td data-label="Actions">
                                 <div class="d-flex align-items-center justify-content-center gap-12">
+                                  <button type="button" class="icon-container gray-outline-btn spg-doc-view"
+                                    data-id="doc-2" aria-label="View" title="View">
+                                    <img src="images/eye.svg" alt="">
+                                  </button>
                                   <button type="button" class="icon-container gray-outline-btn spg-doc-edit"
                                     data-id="doc-2" aria-label="Edit">
                                     <img src="images/edit-pen.svg" alt="">
@@ -727,7 +784,7 @@
                                 </div>
                               </td>
                             </tr>
-                            <tr data-spg-server-row="1" data-spg-entry-id="doc-3"
+                            <tr data-spg-server-row="1" data-spg-entry-id="doc-3" data-spg-for="technical"
                               data-spg-name="Approved engineering drawings"
                               data-spg-description="Approved architectural and electrical drawings from the owner."
                               data-spg-file-name="approved-drawings.pdf">
@@ -747,6 +804,10 @@
                               </td>
                               <td data-label="Actions">
                                 <div class="d-flex align-items-center justify-content-center gap-12">
+                                  <button type="button" class="icon-container gray-outline-btn spg-doc-view"
+                                    data-id="doc-3" aria-label="View" title="View">
+                                    <img src="images/eye.svg" alt="">
+                                  </button>
                                   <button type="button" class="icon-container gray-outline-btn spg-doc-edit"
                                     data-id="doc-3" aria-label="Edit">
                                     <img src="images/edit-pen.svg" alt="">
@@ -1474,15 +1535,15 @@
                     </div>
                     <p class="tp-smart-pricing-status fz-12 text-gray mb-0 mt-2">
                       <span class="tp-smart-pricing-status-dot" aria-hidden="true"></span>
-                      Drafting the technical proposal
+                      <span data-spg-kinds="technical merged separate">Drafting the technical proposal</span><span class="d-none" data-spg-kinds="financial">Drafting the financial proposal</span>
                     </p>
                   </div>
                   <h5 class="black-text fw-medium mb-2">Preparing your proposal<span class="tp-smart-pricing-ellipsis" aria-hidden="true"></span></h5>
-                  <p class="fz-14 text-gray mb-4 mx-auto spg-intro-copy">The system is analysing the tender documents, your team and past contracts, and drafting the technical and financial proposal.</p>
+                  <p class="fz-14 text-gray mb-4 mx-auto spg-intro-copy">The system is analysing the tender documents, your team and past contracts, <span data-spg-kinds="merged separate">and drafting the technical and financial proposal</span><span class="d-none" data-spg-kinds="technical">and drafting the technical proposal</span><span class="d-none" data-spg-kinds="financial">and drafting the financial proposal</span>.</p>
                   <div class="tender-card p-3 p-lg-4 mb-4 text-start">
                     <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="fz-14 black-text fw-medium">2 of 5 stages complete</span>
-                      <span class="fz-12 text-gray tp-smart-pricing-pct">≈ 40%</span>
+                      <span class="fz-14 black-text fw-medium"><span data-spg-kinds="merged separate">2 of 5 stages complete</span><span class="d-none" data-spg-kinds="technical financial">2 of 4 stages complete</span></span>
+                      <span class="fz-12 text-gray tp-smart-pricing-pct">≈ <span data-spg-kinds="merged separate">40%</span><span class="d-none" data-spg-kinds="technical financial">50%</span></span>
                     </div>
                     <div class="progress tp-smart-pricing-progress mb-4" style="height: 10px;">
                       <div class="progress-bar bg-dark-base tp-smart-pricing-progress-bar" id="spgGenProgressBar" style="width: 40%"></div>
@@ -1503,7 +1564,7 @@
                       <div class="col-4">
                         <div class="tender-card tp-pricing-stat tp-pricing-stat--remaining p-3 text-center h-100">
                           <p class="fz-12 mb-1 tp-pricing-stat-label">Remaining</p>
-                          <span class="ff-onest fz-18 fw-medium tp-pricing-stat-value">02</span>
+                          <span class="ff-onest fz-18 fw-medium tp-pricing-stat-value"><span data-spg-kinds="merged separate">02</span><span class="d-none" data-spg-kinds="technical financial">01</span></span>
                         </div>
                       </div>
                     </div>
@@ -1511,7 +1572,7 @@
                   <h6 class="black-text text-start mb-3">System activity</h6>
                   <div class="tp-system-activity mb-4" role="region" aria-label="System activity">
                     <ol class="tp-system-activity-steps list-unstyled mb-0">
-                      <li class="tp-system-activity-step is-running">
+                      <li data-spg-kinds="technical merged separate" class="tp-system-activity-step is-running">
                         <div class="tp-system-activity-rail" aria-hidden="true">
                           <span class="tp-system-activity-node"><span class="tp-system-activity-node-spinner"></span></span>
                           <span class="tp-system-activity-connector"></span>
@@ -1527,7 +1588,23 @@
                           </div>
                         </article>
                       </li>
-                      <li class="tp-system-activity-step is-queued">
+                      <li data-spg-kinds="financial" class="d-none tp-system-activity-step is-running">
+                        <div class="tp-system-activity-rail" aria-hidden="true">
+                          <span class="tp-system-activity-node"><span class="tp-system-activity-node-spinner"></span></span>
+                          <span class="tp-system-activity-connector"></span>
+                        </div>
+                        <article class="tp-system-activity-card">
+                          <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                            <h6 class="fz-14 fw-medium black-text mb-0">Drafting the financial proposal…</h6>
+                            <span class="tp-system-activity-tag tp-system-activity-tag--live">In progress</span>
+                          </div>
+                          <p class="fz-12 text-gray mb-2">Calculating the bill of quantities, totals and VAT.</p>
+                          <div class="tp-system-activity-track" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="Drafting the financial proposal…">
+                            <span class="tp-system-activity-track-fill" style="width: 55%;"></span>
+                          </div>
+                        </article>
+                      </li>
+                      <li data-spg-kinds="merged separate" class="tp-system-activity-step is-queued">
                         <div class="tp-system-activity-rail" aria-hidden="true">
                           <span class="tp-system-activity-node">2</span>
                           <span class="tp-system-activity-connector"></span>
@@ -1540,13 +1617,37 @@
                           <p class="fz-12 text-gray mb-0">Queued.</p>
                         </article>
                       </li>
-                      <li class="tp-system-activity-step is-queued">
+                      <li data-spg-kinds="technical financial" class="d-none tp-system-activity-step is-queued">
+                        <div class="tp-system-activity-rail" aria-hidden="true">
+                          <span class="tp-system-activity-node">2</span>
+                        </div>
+                        <article class="tp-system-activity-card">
+                          <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                            <h6 class="fz-14 fw-medium black-text mb-0">Final review and formatting</h6>
+                            <span class="tp-system-activity-tag">Queued</span>
+                          </div>
+                          <p class="fz-12 text-gray mb-0">Queued.</p>
+                        </article>
+                      </li>
+                      <li data-spg-kinds="separate" class="tp-system-activity-step is-queued">
                         <div class="tp-system-activity-rail" aria-hidden="true">
                           <span class="tp-system-activity-node">3</span>
                         </div>
                         <article class="tp-system-activity-card">
                           <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
                             <h6 class="fz-14 fw-medium black-text mb-0">Final review and formatting</h6>
+                            <span class="tp-system-activity-tag">Queued</span>
+                          </div>
+                          <p class="fz-12 text-gray mb-0">Queued.</p>
+                        </article>
+                      </li>
+                      <li data-spg-kinds="merged" class="d-none tp-system-activity-step is-queued">
+                        <div class="tp-system-activity-rail" aria-hidden="true">
+                          <span class="tp-system-activity-node">3</span>
+                        </div>
+                        <article class="tp-system-activity-card">
+                          <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                            <h6 class="fz-14 fw-medium black-text mb-0">Merging both proposals into one file and final review</h6>
                             <span class="tp-system-activity-tag">Queued</span>
                           </div>
                           <p class="fz-12 text-gray mb-0">Queued.</p>
@@ -1782,6 +1883,13 @@
                       </div>
                   </div>
                 </div>
+                <!-- One PDF with both proposals (spgProposalKind = merged). Backend: one .spg-page for each page, as in the files above -->
+                <div class="spg-doc" data-spc-doc="full" hidden>
+                  <div class="spg-doc-viewport" tabindex="0" aria-label="Technical and financial proposal">
+                    <p class="spg-doc-sample">Sample content — the system shows the real document pages here</p>
+                    <div class="spg-doc-pages"></div>
+                  </div>
+                </div>
                 <div class="spgw-cons" data-spc-doc="cons" tabindex="0" hidden>
                     <p class="spgw-cons-intro">Findings from analysing the tender documents and your proposal. Review them before submitting; you can ask the assistant to fix any of them.</p>
                     <!-- Sample consultations: the backend renders one <li class="spgw-cons-item"> per finding,
@@ -1896,6 +2004,13 @@
                             <span class="spc-file-text"><span class="spc-file-name">Financial proposal</span><span class="spc-file-meta">PDF<span class="spc-sep"></span>Version <span class="ff-inter" data-spc-ver>1</span></span></span>
                           </button>
                           <a class="spc-file-dl" href="#" download data-spc-download="fin" aria-label="Download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M4 16v1.500A2.500 2.500 0 0 0 6.500 20h11a2.500 2.500 0 0 0 2.500-2.500V16"/></svg><span>Download</span></a>
+                        </div></template>
+              <template data-spc-file-tpl="full"><div class="spc-file" data-spc-card="full">
+                          <button type="button" class="spc-file-open" data-spc-open="full">
+                            <span class="spc-file-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="spc-file-text"><span class="spc-file-name">Technical and financial proposal</span><span class="spc-file-meta">PDF<span class="spc-sep"></span>Version <span class="ff-inter" data-spc-ver>1</span></span></span>
+                          </button>
+                          <a class="spc-file-dl" href="#" download data-spc-download="full" aria-label="Download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M4 16v1.500A2.500 2.500 0 0 0 6.500 20h11a2.500 2.500 0 0 0 2.500-2.500V16"/></svg><span>Download</span></a>
                         </div></template>
               <template data-spc-file-tpl="cons"><div class="spc-file" data-spc-card="cons">
                           <button type="button" class="spc-file-open" data-spc-open="cons">
@@ -2167,6 +2282,7 @@
   <script src="js/user-guide-data.js" defer></script>
   <script src="js/guide-help.js" defer></script>
   <script src="js/smart-proposal-generator.js" defer></script>
+  <script src="js/spg-file-view.js" defer></script>
   <script src="js/spg-chat.js" defer></script>
   <!-- Preview only: walks the flow without a backend. Remove in production. -->
   <script src="js/spg-preview.js" defer></script>

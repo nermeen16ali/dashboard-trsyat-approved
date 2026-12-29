@@ -1,6 +1,6 @@
 /* =====================================================================
    Services by plan
-   1. A tender: three proposal buttons   2. Upgrade pop-up   3. Sample proposal
+   1. A tender: the ways to prepare its proposal   2. Upgrade pop-up   3. Sample proposal
    4. The page of a service outside the plan   5. Its clip
    Scripts: js/services.js, js/service-intro.js
    ===================================================================== */
@@ -38,101 +38,204 @@
   font-family: inherit;
 }
 
-/* ---------- 1. A tender: three proposal buttons ---------- */
-/* on a card: the smart writer has its own row, and the two requests share the next one */
+/* ---------- 1. A tender: the ways to prepare its proposal ---------- */
+/* on a card: one box with a row for each way to prepare the proposal */
 proposal-ways {
+  display: block;
+  container-type: inline-size;
+  margin-top: 16px;
+}
+
+.pw-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-gray-color);
+}
+
+.pw-box {
+  overflow: hidden;
+  border: 1px solid #e3e7ea;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.pw-box > * + * {
+  border-top: 1px solid #e3e7ea;
+}
+
+.pw-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: start;
+  text-decoration: none;
+  white-space: normal;
+  color: #0c2030;
+  transition: background-color 0.2s;
+}
+
+button.pw-row {
+  cursor: pointer;
+}
+
+.pw-box > * + .pw-row {
+  border-top: 1px solid #e3e7ea;
+}
+
+a.pw-row:hover,
+button.pw-row:hover {
+  background: #f6f9fa;
+  color: #0c2030;
+}
+
+.pw-row:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+
+.pw-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #e9f3f4;
+  color: var(--primary-color);
+}
+
+.is-team .pw-icon {
+  background: #e6e9f1;
+  color: #0c2030;
+}
+
+.is-locked .pw-icon {
+  background: #f3f4f5;
+  color: var(--text-gray-color);
+}
+
+.pw-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pw-text b,
+.pw-text small {
+  display: block;
+  line-height: 1.6;
+}
+
+.pw-text b {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pw-text small {
+  font-size: 12px;
+  color: var(--text-gray-color);
+}
+
+.pw-end {
+  flex: none;
+  display: grid;
+  color: #0c2030;
+}
+
+.is-locked .pw-end {
+  color: var(--text-gray-color);
+}
+
+.pw-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin-top: 8px;
+  padding: 0 12px 12px;
 }
 
-proposal-ways > .t-btn {
-  padding-inline: 10px;
+.pw-actions .t-btn {
+  padding-inline: 8px;
   white-space: nowrap;
 }
 
-proposal-ways > :first-child {
-  grid-column: 1 / -1;
-}
-
-proposal-ways > .t-btn svg {
-  flex: none;
-}
-
-/* board cards are narrow: the lock takes the place of the icon */
-.kanban-column proposal-ways > .is-locked > svg:first-child {
-  display: none;
-}
-
-/* tender details: beside the other buttons of the page */
-proposal-ways.is-bar {
-  display: contents;
-}
-
-.is-bar > .t-btn {
-  flex: none;
-  padding-inline: 16px;
-}
-
-@media (max-width: 575.98px) {
-  .is-bar > .t-btn {
-    flex: 1 1 auto;
-    padding-inline: 10px;
+/* board cards are narrow */
+@container (max-width: 270px) {
+  .pw-row {
+    gap: 8px;
+    padding: 10px;
   }
 
-  .is-bar > :first-child {
-    flex-basis: 100%;
+  .pw-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .pw-text b {
+    font-size: 13px;
+  }
+
+  .pw-actions {
+    gap: 6px;
+    padding: 0 10px 10px;
+  }
+
+  .pw-actions .t-btn {
+    padding-inline: 4px;
+    font-size: 12px;
   }
 }
 
-/* English labels are longer: the lock takes the place of the icon */
-[dir="ltr"] proposal-ways {
-  grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+@container (max-width: 210px) {
+  .pw-actions {
+    grid-template-columns: 1fr;
+  }
 }
 
-[dir="ltr"] proposal-ways:not(.is-bar) > .is-locked > svg:first-child {
-  display: none;
+/* tender details: the box takes the full width, so the ways sit side by side */
+@container (min-width: 640px) {
+  .pw-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pw-box > * + *,
+  .pw-box > * + .pw-row {
+    border-top: 0;
+    border-inline-start: 1px solid #e3e7ea;
+  }
 }
 
-/* board cards are too narrow for "Request": it stays for screen readers */
-.kanban-column .sv-ask {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+@container (min-width: 1000px) {
+  .pw-team {
+    display: flex;
+    align-items: center;
+  }
+
+  .pw-team .pw-row {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pw-team .pw-actions {
+    flex: none;
+    padding: 12px;
+    padding-inline-start: 0;
+  }
+
+  .pw-actions .t-btn {
+    padding-inline: 16px;
+  }
 }
 
 [dir="ltr"] .kanban-column .d-flex:has(> .managed-stage-badge) {
   flex-wrap: wrap;
   gap: 8px !important;
-}
-
-[dir="ltr"] .kanban-column proposal-ways > .t-btn:has(.sv-ask) {
-  text-transform: capitalize;
-}
-
-@media (max-width: 575.98px) {
-  [dir="ltr"] proposal-ways > .t-btn {
-    gap: 6px;
-    padding-inline: 6px;
-    font-size: 13px;
-  }
-
-  [dir="ltr"] .is-bar > .is-locked > svg:first-child {
-    display: none;
-  }
-}
-
-/* the smallest phones */
-@media (max-width: 359.98px) {
-  .is-bar > .t-btn,
-  [dir="ltr"] .is-bar > .t-btn {
-    gap: 4px;
-    padding-inline: 4px;
-    font-size: 12px;
-  }
 }
 
 /* ---------- 2. Upgrade pop-up ---------- */

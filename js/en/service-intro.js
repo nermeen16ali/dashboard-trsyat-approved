@@ -6,7 +6,7 @@
   "use strict";
   const page = document.querySelector(".sv-page[data-service]");
   if (!page) return;
-  const { current, has, PLANS, SERVICES, price } = window.TrsyatPlan, { ICON, DOCS, paper } = window.TrsyatServices;
+  const { has, cta, PLANS, SERVICES, price } = window.TrsyatPlan, { ICON, DOCS, paper } = window.TrsyatServices;
   const service = page.dataset.service, plan = SERVICES[service];
 
   /* ---------- Clips ----------
@@ -122,7 +122,7 @@
   const INCLUDES = {
     alerts: [["nominated", "Tenders nominated for your activity", "From Etimad, by your activity and region"], ["manage", "Tender Organizer", "A board that follows each tender from review to award"], ["", "Email notifications", "For every new tender that suits you"], ["", "Notification reports", "Regular reports on available tenders"]],
     smart: [["writer", "Smart Proposal Generator", "Create your proposal and edit it in a chat"], ["writer", "Technical and financial proposals", "In PDF, from the tender documents and your company details"], ["results", "Past tender results", "Bidders, their prices and the award value"], ["", "Consultations in chat", "Ask about any tender before you submit"], ["", "Everything in the Notifications Plan", "Nominations, notifications and the tender organizer"]],
-    full: [["team", "Technical and financial proposals", "Prepared and checked by the Trsyat team"], ["team", "Checked against the tender requirements", "To raise the chance of technical acceptance before you submit"], ["team", "A chat and a meeting with the specialist", "A private chat for each tender, at the time you choose"], ["", "Consultation before buying the tender documents", "We review it and explain how well it suits you"], ["", "A dedicated account manager", "Follows your requests and your Etimad account"], ["", "Everything in the Trsyat Smart Plan", "The smart generator, results and nominations"]]
+    full: [["team", "Technical and financial proposals", "Prepared and checked by the Trsyat team"], ["team", "Checked against the tender requirements", "To raise the chance of technical acceptance before you submit"], ["team", "A chat and a meeting with the specialist", "A private chat for each tender, at the time you choose"], ["", "Consultation before buying the tender documents", "We review it and explain how well it suits you"], ["", "A dedicated account manager", "Follows your requests and your Etimad account"], ["", "Tender results and everything in the Notifications Plan", "Bidders' prices and award values, nominations and the tender organizer"]]
   };
 
   /* ---------- Page ---------- */
@@ -255,7 +255,7 @@
     const locked = !has(service);
     page.classList.toggle("is-locked", locked);
     if (locked) {
-      $("[data-sv-cta]").textContent = current() === "none" ? "Subscribe" : "Upgrade plan";
+      $("[data-sv-cta]").textContent = cta(service);
       if (!intro.isConnected) page.before(intro);
       drawButton();
     } else { play(false); size(false); intro.remove(); }

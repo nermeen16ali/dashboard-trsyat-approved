@@ -15,7 +15,7 @@
  *   const reply = TrsyatSPG.chat.startReply();       // shows the working line
  *   reply.status("يقرأ كراسة الشروط…");               // optional: what it is doing now
  *   reply.html(html);                                // call again as the text streams in (sanitised by the backend)
- *   reply.file("tech", { version: 3, href: "…" });   // only the file the user asked for: tech | fin | cons
+ *   reply.file("tech", { version: 3, href: "…" });   // only the file the user asked for: tech | fin | full (both in one PDF) | cons
  *   reply.done();                                    // or reply.fail(): error line with "retry"
  *   TrsyatSPG.chat.addAssistantMessage(html, ["tech"]) does it in one step.
  *
@@ -27,7 +27,7 @@
  *
  * OTHER
  *   TrsyatSPG.chat.openFile("tech", page)   TrsyatSPG.chat.closeFile()
- *   TrsyatSPG.chat.setUsageLine(percent)    line above the message box and the share in the side list; 0 hides the line
+ *   TrsyatSPG.chat.setUsage(percent)        share of today's limit in the side list; also clears the line above the message box
  *   TrsyatSPG.tokens.showLimit(reason, …)   while the chat is open: a line above the message box, sending is paused
  */
 document.addEventListener("DOMContentLoaded", () => {
@@ -38,13 +38,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const T = en
     ? {
         opening: "Opening the project…", openFailed: "The project could not be opened. Check your connection and try again.", files: (a, b) => `${a} ${a === 1 ? "attachment" : "attachments"}, ${b} ${b === 1 ? "file" : "files"}`, download: "Download ", thinking: "Thinking…", stopped: "Stopped.", failed: "The answer could not be completed. Check your connection and try again.", retry: "Try again",
-        used: (n) => `You have used ${n}% of today’s limit. `, renews: "It renews in ", seeUsage: "View usage", close: "Close", remove: "Remove ",
+        seeUsage: "View usage", close: "Close", remove: "Remove ",
         limit: { daily: "You reached your daily limit. It renews in ", plan: "Your plan balance is used up.", extra: "Your additional balance is used up. Your daily limit renews in " },
         options: "See options", onExtra: (left) => `You are working on your additional balance until your daily limit renews. ${left} left.`, cancel: "Cancel", send: "Send", version: "Version ", title: "Conversation name",
       }
     : {
         opening: "جارٍ فتح المشروع…", openFailed: "تعذر فتح المشروع. تحقق من اتصالك ثم حاول مرة أخرى.", files: (a, b) => `المرفقات ${a}، الملفات ${b}`, download: "تحميل ", thinking: "يفكّر…", stopped: "أوقفتَ الرد.", failed: "تعذر إكمال الرد. تحقق من اتصالك ثم حاول مرة أخرى.", retry: "إعادة المحاولة",
-        used: (n) => `استخدمت ${n}% من حدك اليومي. `, renews: "يتجدد بعد ", seeUsage: "عرض الاستخدام", close: "إغلاق", remove: "إزالة ",
+        seeUsage: "عرض الاستخدام", close: "إغلاق", remove: "إزالة ",
         limit: { daily: "وصلت إلى حدك اليومي. يتجدد بعد ", plan: "نفد رصيد باقتك.", extra: "نفد رصيدك الإضافي. يتجدد حدك اليومي بعد " },
         options: "خيارات المتابعة", onExtra: (left) => `تعمل الآن على الرصيد الإضافي حتى يتجدد حدك اليومي. متبقٍّ \u2066${left}\u2069 منه.`, cancel: "إلغاء", send: "إرسال", version: "الإصدار ", title: "اسم المحادثة",
       };
@@ -599,12 +599,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- Usage ---------- */
   const openModal = (id) => window.bootstrap?.Modal.getOrCreateInstance($(id)).show();
-  function showNotice({ text, more = "", countdown, action, onAction, limit, closable }) {
+  function showNotice({ text, countdown, action, onAction, limit, closable }) {
     const line = make("p", { textContent: text });
     if (countdown) {
       const clock = make("span", { className: "ff-inter", textContent: document.querySelector("[data-tkn-countdown]")?.textContent || "" });
       clock.dataset.tknCountdown = "";
-      line.append(more ? make("span", { className: "spc-notice-more" }, more, clock) : clock);
+      line.append(clock);
     }
     const parts = [line];
     if (action) {
@@ -629,13 +629,11 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-spc-used]").forEach((el) => (el.textContent = percent + "%"));
     document.querySelectorAll("[data-spc-used-bar]").forEach((el) => (el.style.width = percent + "%"));
   }
-  function setUsageLine(percent) {
-    if (percent) setUsed(percent);
-    if (!percent) {
-      notice.hidden = true;
-      blocked = false;
-      refresh();
-    } else showNotice({ text: T.used(percent), more: T.renews, countdown: true, action: T.seeUsage, onAction: () => openModal("spgUsageModal"), closable: true });
+  function setUsage(percent) {
+    setUsed(percent);
+    notice.hidden = true;
+    blocked = false;
+    refresh();
   }
   document.addEventListener("spg:tokens-limit", (e) => {
     if (e.detail.reason !== "plan") setUsed(100);
@@ -647,7 +645,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.addEventListener("spg:tokens-state", (e) => {
     if (e.detail.state === "active") showNotice({ text: T.onExtra($("tknBar").querySelector("[data-tkn-extra]").textContent), action: T.seeUsage, onAction: () => openModal("spgUsageModal"), closable: true });
-    else setUsageLine(Number($("tknBar").querySelector('[role="progressbar"]').getAttribute("aria-valuenow")));
+    else setUsage(Number($("tknBar").querySelector('[role="progressbar"]').getAttribute("aria-valuenow")));
   });
 
   window.TrsyatSPG = window.TrsyatSPG || {};
@@ -665,9 +663,9 @@ document.addEventListener("DOMContentLoaded", () => {
     versionOf: newest,
     openFile,
     closeFile,
-    setUsageLine,
+    setUsage,
   };
-  setUsageLine(Number($("tknBar").querySelector('[role="progressbar"]').getAttribute("aria-valuenow")));
+  setUsage(Number($("tknBar").querySelector('[role="progressbar"]').getAttribute("aria-valuenow")));
   refresh();
   sync();
   // after the page's other scripts are ready

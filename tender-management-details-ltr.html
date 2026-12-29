@@ -21,7 +21,7 @@
 </head>
 
 <!-- Opens from the alerts plan up. A customer without a plan is sent to the service page: the backend does the same redirect. -->
-<body data-from-plan="alerts" data-service-page="tenders-management-ltr.html">
+<body data-writer-left="60" data-team-left="4" data-team-total="5" data-from-plan="alerts" data-service-page="tenders-management-ltr.html">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- Order Modal -->
   <div class="modal fade" id="GeneralTenderOrderModal" tabindex="-1" aria-labelledby="GeneralTenderOrderModalLabel" aria-hidden="true">
@@ -554,10 +554,10 @@
         </div>
         <div class="d-flex flex-wrap align-items-center gap-2">
           <span class="tender-status prim-status">To review</span>
-          <proposal-ways data-request="#GeneralTenderOrderModal" class="is-bar"></proposal-ways>
           <a href="https://tenders.etimad.sa/Tender/DetailsForVisitor" target="_blank" rel="noopener" class="t-btn t-btn--etimad"><img src="images/etimad-mark.png" alt="" width="22" height="22">Open in Etimad<svg class="t-btn-ext" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8.500 8.500M17 14v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3"/></svg><span class="visually-hidden">(opens in a new window)</span></a>
         </div>
       </nav>
+      <proposal-ways data-request="#GeneralTenderOrderModal" class="mt-0 mb-4"></proposal-ways>
       <div class="tab-content" id="Sub-nav-tabContent">
         <div class="tab-pane fade show active" id="nav-basic" role="tabpanel" aria-labelledby="nav-basic-tab">
           <div class="tender-card p-3 mb-4">

@@ -1,0 +1,783 @@
+/* =====================================================================
+   Support page (support.html). Script: js/support.js, content: js/support-data.js
+   The page is built from existing parts, and this file only fits them together:
+     dark card and its cards   .pf-hero, .pf-card      profile, main.css
+     side list                 .spg-projects-sidebar-* tender results, main.css
+     conversation              .tender-card, .chat-main request details, main.css
+     filters and video cards   .ug-*                   user guide, user-guide.css
+   ===================================================================== */
+.sup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-bottom: 24px;
+  color: var(--primary-secondary);
+}
+
+.sup [hidden],
+#supRequestModal [hidden] {
+  display: none !important;
+}
+
+.sup ul,
+.sup-files,
+.sup-attached {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sup :is(a, button, summary, label, [tabindex]):focus-visible,
+#supRequestModal :is(summary, label, .sup-attached button):focus-visible {
+  outline: 2px solid #0c2030;
+  outline-offset: 2px;
+}
+
+.sup .pf {
+  margin-bottom: 0;
+}
+
+.sup .ug-tools {
+  margin-top: 16px;
+}
+
+/* a little taller than the profile's */
+.sup .pf-hero {
+  padding-block: 48px 112px;
+}
+
+/* ---------- Search on the dark card ---------- */
+.sup-find {
+  position: relative;
+  flex: 0 1 480px;
+  color: var(--primary-secondary);
+}
+
+.sup-find > svg {
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 13px;
+  color: var(--text-gray-color);
+  pointer-events: none;
+}
+
+.sup-find input {
+  width: 100%;
+  height: 48px;
+  padding-inline: 46px;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  color: inherit;
+}
+
+.sup-find input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.sup-find input::placeholder {
+  color: var(--text-gray-color);
+}
+
+.sup-find input:focus {
+  border-color: var(--primary-base-color);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(107, 175, 184, 0.45);
+}
+
+.sup-clear {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--text-gray-color);
+}
+
+.sup-clear:hover {
+  background: #eef3f4;
+}
+
+.sup-results {
+  position: absolute;
+  z-index: 20;
+  top: 54px;
+  inset-inline: 0;
+  overflow: hidden;
+  border: 1px solid #e8eaec;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgba(12, 32, 48, 0.18);
+}
+
+.sup-results ul {
+  padding: 8px;
+}
+
+.sup-results li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: inherit;
+}
+
+.sup-results li a:hover,
+.sup-results li a:focus-visible {
+  background: #f3f8f9;
+}
+
+.sup-results li a:focus-visible {
+  outline-offset: -2px;
+}
+
+.sup-result-icon {
+  flex: none;
+  color: var(--primary-color);
+}
+
+.sup-result-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.sup-result-where {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-gray-color);
+}
+
+.sup-results-ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-top: 1px solid #e8eaec;
+}
+
+.sup-results > .sup-results-ask:first-child {
+  padding-block: 20px;
+  border-top: 0;
+}
+
+.sup-results-ask p {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-gray-1);
+}
+
+.sup-results-ask strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--primary-secondary);
+}
+
+.sup-results-ask .t-btn {
+  flex: none;
+}
+
+/* ---------- Ways to reach the team ---------- */
+.sup-reach {
+  grid-template-columns: 1.9fr repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.sup-reach .pf-card {
+  align-items: center;
+  padding: 20px;
+}
+
+.sup-reach .pf-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.sup-reach a {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--primary-secondary);
+}
+
+.sup-reach a[href]:hover {
+  color: var(--primary-color);
+}
+
+/* ---------- Requests ---------- */
+#supRequests {
+  scroll-margin-top: 96px;
+}
+
+.sup .chat-item {
+  white-space: normal;
+}
+
+.sup-item-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+}
+
+.sup-item-foot .request-status-badge {
+  padding: 2px 10px;
+}
+
+/* the same badge, dark enough to read */
+.sup .sup-wait {
+  color: #8a5300;
+}
+
+.sup-talk-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sup-talk-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.sup-talk-head h6 {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.sup-talk-head h6:focus {
+  outline: 0;
+}
+
+.sup-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.sup .chat-main {
+  height: 560px;
+}
+
+.sup .chat-messages {
+  padding-bottom: 24px;
+}
+
+.sup .chat-messages > :first-child {
+  margin-top: auto;
+}
+
+.sup .message-group {
+  max-width: 80%;
+}
+
+.sup .message-bubble {
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
+
+.sup .message-group.received .message-bubble,
+.sup .message-group.sent .message-bubble {
+  padding: 14px 20px;
+}
+
+.sup-files li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.sup-files:not(:first-child) {
+  margin-top: 6px;
+}
+
+.sup-files bdi,
+.sup-attached bdi {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* the message field grows with the text */
+.sup .input-wrapper,
+.sup .input-box {
+  align-items: flex-end !important;
+}
+
+.sup .input-box {
+  height: auto;
+  min-height: 49px;
+}
+
+.sup .chat-input-area textarea {
+  height: 47px;
+  min-height: 47px;
+  max-height: 140px;
+  padding: 11px 16px;
+  resize: none;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.sup .chat-input-area textarea:focus {
+  box-shadow: none;
+}
+
+.sup .action-btn {
+  display: flex;
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 47px;
+  border-radius: 10px;
+  color: var(--text-gray-color);
+}
+
+.sup .action-btn:hover {
+  color: var(--primary-color);
+}
+
+.sup .send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sup .send-btn[aria-busy] > svg {
+  display: none;
+}
+
+.sup .send-btn .spinner-border {
+  width: 18px;
+  height: 18px;
+  border-width: 2px;
+  color: var(--primary-color);
+}
+
+.sup-attached {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sup .sup-attached {
+  margin-bottom: 10px;
+}
+
+.sup-attached li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding-inline-start: 10px;
+  border-radius: 8px;
+  background: #eef5f6;
+  font-size: 13px;
+}
+
+.sup-attached svg {
+  flex: none;
+}
+
+.sup-attached button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--text-gray-1);
+}
+
+.sup-attached button:hover {
+  background: #dbebed;
+}
+
+.sup-file-error {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #b3261e;
+}
+
+.sup-done {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e8eaec;
+}
+
+.sup-rate {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sup-rate p {
+  margin: 0;
+  margin-inline-end: 8px;
+  font-size: 14px;
+}
+
+.sup-rate p:focus {
+  outline: 0;
+}
+
+.sup .chat-empty-state.sup-none {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  flex: 1;
+}
+
+.sup-none p {
+  margin: 0;
+}
+
+/* ---------- Common questions ---------- */
+.sup-faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.sup-faq-list > div {
+  display: grid;
+  gap: 12px;
+}
+
+.sup-faq {
+  border: 1px solid #e8eaec;
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.sup-faq summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: inherit;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.sup-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.sup-q {
+  flex: 1;
+  min-width: 0;
+}
+
+.sup-q small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-gray-color);
+}
+
+.sup-faq summary > svg {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--text-gray-color);
+  transition: transform 0.16s ease;
+}
+
+.sup-faq[open] summary > svg {
+  transform: rotate(180deg);
+  color: var(--primary-color);
+}
+
+/* the menu icons, all drawn with one line weight */
+.sup-faq .pf-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.sup-faq .pf-icon svg [stroke] {
+  stroke: currentColor;
+}
+
+.sup-faq .pf-icon svg * {
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* open: the pale color of a chosen option in the dashboard */
+.sup-faq-list .sup-faq:hover,
+.sup-faq-list .sup-faq[open] {
+  border-color: rgba(107, 175, 184, 0.6);
+}
+
+.sup-faq-list .sup-faq[open] {
+  background: rgba(107, 175, 184, 0.05);
+}
+
+.sup-faq[open] .pf-icon {
+  background: #fff;
+}
+
+/* the answer starts under the question, not under the icon */
+.sup-answer {
+  padding: 0 16px 16px;
+  padding-inline-start: 74px;
+}
+
+.sup-answer p {
+  max-width: 70ch;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text-gray-1);
+}
+
+.sup-answer-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* ---------- New request ---------- */
+.sup-suggest {
+  padding: 12px 16px 0;
+  border-radius: 12px;
+  background: #f5f7f8;
+}
+
+.sup-suggest > p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-gray-1);
+}
+
+.sup-suggest .sup-faq {
+  border: 0;
+  background: none;
+  border-radius: 0;
+}
+
+.sup-suggest .sup-faq + .sup-faq {
+  border-top: 1px solid #e8eaec;
+}
+
+.sup-suggest .sup-faq summary {
+  min-height: 48px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.sup-suggest .sup-answer {
+  padding: 0 0 12px;
+}
+
+.sup-suggest .sup-answer p {
+  font-size: 14px;
+}
+
+.sup-blocks {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.sup-blocks .form-check-input {
+  flex: none;
+  float: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+}
+
+.sup-blocks small {
+  display: block;
+  font-size: 13px;
+  color: var(--text-gray-color);
+}
+
+#supTenderBox {
+  margin-top: 14px;
+}
+
+#supRequestModal .upload-box.dragover {
+  background: #eef6f7;
+}
+
+#supRequestModal .sup-attached {
+  margin-top: 10px;
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 1199.98px) {
+  .sup-reach {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sup-reach .pf-card:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .sup-faq-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sup-talk-head {
+    flex-wrap: wrap;
+  }
+
+  .sup-talk-head > div {
+    flex-basis: 100%;
+  }
+
+  #supSolve {
+    margin-inline-start: auto;
+  }
+}
+
+/* the side list stays beside the conversation on a tablet */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .sup .spg-root > .row {
+    flex-wrap: nowrap;
+    gap: 16px;
+    margin: 0;
+  }
+
+  .sup .spg-root > .row > .col-lg-9 {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sup-faq summary {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .sup-faq-list .pf-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sup-faq-list .sup-answer {
+    padding: 0 12px 12px;
+  }
+
+  .sup .pf-hero {
+    align-items: stretch;
+    padding-block: 28px 84px;
+    flex-direction: column;
+  }
+
+  .sup-find {
+    flex: none;
+  }
+
+  .sup-reach {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .sup-reach .pf-card {
+    padding: 14px 12px;
+  }
+
+  .sup-reach .pf-head {
+    gap: 8px;
+  }
+
+  .sup-reach .pf-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sup-reach a {
+    font-size: 14px;
+  }
+
+  .sup-reach .pf-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .sup .chat-main {
+    padding: 16px;
+  }
+
+  .sup .message-group {
+    max-width: 90%;
+  }
+
+  /* one line of topics that moves sideways */
+  .sup .filter-btns {
+    flex-wrap: nowrap;
+    margin-inline: -4px;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sup .filter-btns button {
+    flex: none;
+  }
+
+  .sup-results-ask {
+    flex-wrap: wrap;
+    padding-inline: 16px;
+  }
+
+  #supMore {
+    width: 100%;
+  }
+
+  /* 16px keeps iPhones from zooming into the field */
+  .sup-find input,
+  .sup .search-box .form-control,
+  .sup .chat-input-area textarea,
+  #supRequestModal .modal-body :is(.form-control, .form-select) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sup-faq,
+  .sup-faq summary > svg {
+    transition: none;
+  }
+}

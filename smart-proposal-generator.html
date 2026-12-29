@@ -609,9 +609,41 @@
                   </div>
                 </div>
                 <div class="spg-wizard-step d-none" data-step="2">
-                                    <div id="spgDocumentsPanel" class="spg-collection-section">
+                  <!-- Backend: spgProposalKind = technical | financial | merged (one PDF) | separate (two PDFs).
+                       Each document row carries data-spg-for = technical | financial | both, used when the kind is "separate". -->
+                  <fieldset class="spg-kind mb-4" aria-describedby="spgKindIntro">
+                    <legend class="black-text fz-14 mb-2">العرض المطلوب <span class="red-colored" aria-hidden="true">*</span><span class="visually-hidden">(مطلوب)</span></legend>
+                    <p class="fz-12 text-gray mb-3" id="spgKindIntro">اختر ما تريد إعداده، ثم ارفع مستنداته. تجد طريقة تقديم العروض في كراسة الشروط.</p>
+                    <div class="info-note error mb-3 d-none" id="spgKindRequired" role="alert">اختر العرض الذي تريد إعداده قبل المتابعة.</div>
+                    <div class="spg-kind-grid">
+                      <label class="spg-kind-card" for="spgKind-technical">
+                        <span class="spg-kind-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 3H7.500A2.500 2.500 0 0 0 5 5.500v13A2.500 2.500 0 0 0 7.500 21h9a2.500 2.500 0 0 0 2.500-2.500V8.500L13.500 3Z"/><path d="M13.500 3v3.500a2 2 0 0 0 2 2H19"/><path opacity=".5" d="M8.500 12.500h7M8.500 16.500h4.500"/></svg></span>
+                        <span class="spg-kind-text"><b>العرض الفني فقط</b><small>المنهجية وخطة التنفيذ والفريق والعقود السابقة.</small></span>
+                        <input class="form-check-input" type="radio" name="spgProposalKind" id="spgKind-technical" value="technical" />
+                      </label>
+                      <label class="spg-kind-card" for="spgKind-financial">
+                        <span class="spg-kind-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 3H7.500A2.500 2.500 0 0 0 5 5.500v13A2.500 2.500 0 0 0 7.500 21h9a2.500 2.500 0 0 0 2.500-2.500V8.500L13.500 3Z"/><path d="M13.500 3v3.500a2 2 0 0 0 2 2H19"/><path opacity=".5" d="M9 17.500v-2M12 17.500V12M15 17.500v-3.500"/></svg></span>
+                        <span class="spg-kind-text"><b>العرض المالي فقط</b><small>جدول الأسعار والإجمالي وضريبة القيمة المضافة.</small></span>
+                        <input class="form-check-input" type="radio" name="spgProposalKind" id="spgKind-financial" value="financial" />
+                      </label>
+                      <label class="spg-kind-card" for="spgKind-merged">
+                        <span class="spg-kind-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13.5 3H7.500A2.500 2.500 0 0 0 5 5.500v13A2.500 2.500 0 0 0 7.500 21h9a2.500 2.500 0 0 0 2.500-2.500V8.500L13.500 3Z"/><path d="M13.500 3v3.500a2 2 0 0 0 2 2H19"/><path opacity=".5" d="M8.500 11h4M5 14.200h14M9 18.300v-1.300M12 18.300V17M15 18.300V17"/></svg></span>
+                        <span class="spg-kind-text"><b>العرضان في ملف واحد</b><small>ملف PDF واحد يضم العرض الفني والعرض المالي.</small></span>
+                        <input class="form-check-input" type="radio" name="spgProposalKind" id="spgKind-merged" value="merged" />
+                      </label>
+                      <label class="spg-kind-card" for="spgKind-separate">
+                        <span class="spg-kind-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3H5.500A2 2 0 0 0 3.500 5v8.500a2 2 0 0 0 2 2H7"/><path d="M16 7.500h-3.500a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-7L16 7.500Z"/><path d="M16 7.500V10a2 2 0 0 0 2 2h2.500"/><path d="M9 3l3 3"/><path opacity=".5" d="M13.500 17.800v-1.300M15.500 17.800V15M17.500 17.800v-1.800M6.300 7.500h2.500M6.300 10.500h1.200"/></svg></span>
+                        <span class="spg-kind-text"><b>العرضان في ملفين منفصلين</b><small>ملف PDF للعرض الفني، وآخر للعرض المالي.</small></span>
+                        <input class="form-check-input" type="radio" name="spgProposalKind" id="spgKind-separate" value="separate" />
+                      </label>
+                    </div>
+                  </fieldset>
+                  <div id="spgDocumentsPanel" class="spg-collection-section d-none">
                     <h6 class="black-text fz-14 mb-2">مستندات المناقصة <span class="red-colored" aria-hidden="true">*</span><span class="visually-hidden">(مطلوب)</span></h6>
-                    <p class="fz-12 text-gray mb-3">أدخل بيانات المستند ثم ارفع الملف. أضف مستندًا واحدًا على الأقل للمتابعة.</p>
+                    <p class="fz-12 text-gray mb-3" data-spg-kinds="technical">ارفع مستندات العرض الفني، مثل كراسة الشروط والمواصفات والمخططات. يلزم مستند واحد على الأقل.</p>
+                    <p class="fz-12 text-gray mb-3" data-spg-kinds="financial">ارفع مستندات العرض المالي، مثل جدول الكميات وعروض أسعار الموردين. يلزم مستند واحد على الأقل.</p>
+                    <p class="fz-12 text-gray mb-3" data-spg-kinds="merged">ارفع مستندات العرضين معًا، مثل كراسة الشروط والمواصفات وجدول الكميات. يلزم مستند واحد على الأقل.</p>
+                    <p class="fz-12 text-gray mb-3" data-spg-kinds="separate">ارفع مستندات كل عرض، وحدد العرض الذي يخصه كل مستند. يلزم مستند واحد على الأقل لكل عرض.</p>
                     <div class="info-note error mb-3 d-none" id="spgDocumentsRequired" role="alert">أضف مستندًا واحدًا على الأقل من مستندات المناقصة قبل المتابعة.</div>
 
                     <div class="tender-card p-3 bg-white mb-4 spg-collection-form-card" id="spgDocumentFormCard">
@@ -626,6 +658,23 @@
                           <input type="text" class="form-control" id="spgDocDraftDesc" placeholder="وصف مختصر"
                             autocomplete="off" />
                         </div>
+                        <fieldset class="col-12" data-spg-kinds="separate">
+                          <legend class="form-label">المستند خاص بـ</legend>
+                          <div class="d-flex flex-wrap gap-10">
+                            <div class="form-check qns-btn">
+                              <input class="form-check-input" type="radio" name="spgDocFor" id="spgDocFor-technical" value="technical" />
+                              <label class="form-check-label" for="spgDocFor-technical">العرض الفني</label>
+                            </div>
+                            <div class="form-check qns-btn">
+                              <input class="form-check-input" type="radio" name="spgDocFor" id="spgDocFor-financial" value="financial" />
+                              <label class="form-check-label" for="spgDocFor-financial">العرض المالي</label>
+                            </div>
+                            <div class="form-check qns-btn">
+                              <input class="form-check-input" type="radio" name="spgDocFor" id="spgDocFor-both" value="both" checked />
+                              <label class="form-check-label" for="spgDocFor-both">العرضين معًا</label>
+                            </div>
+                          </div>
+                        </fieldset>
                         <div class="col-12">
                           <label class="form-label">الملف</label>
                           <div class="upload-container">
@@ -662,7 +711,7 @@
                             </tr>
                           </thead>
                           <tbody id="spgDocumentsTableBody">
-                            <tr data-spg-server-row="1" data-spg-entry-id="doc-1"
+                            <tr data-spg-server-row="1" data-spg-entry-id="doc-1" data-spg-for="both"
                               data-spg-name="كراسة الشروط والمواصفات"
                               data-spg-description="كراسة الشروط الفنية والإدارية للمنافسة بما يشمل نطاق العمل ومعايير التقييم."
                               data-spg-file-name="tender-specifications-2025.pdf">
@@ -688,6 +737,10 @@
                               </td>
                               <td data-label="الإجراءات">
                                 <div class="d-flex align-items-center justify-content-center gap-12">
+                                  <button type="button" class="icon-container gray-outline-btn spg-doc-view"
+                                    data-id="doc-1" aria-label="عرض" title="عرض">
+                                    <img src="images/eye.svg" alt="">
+                                  </button>
                                   <button type="button" class="icon-container gray-outline-btn spg-doc-edit"
                                     data-id="doc-1" aria-label="تعديل">
                                     <img src="images/edit-pen.svg" alt="">
@@ -699,7 +752,7 @@
                                 </div>
                               </td>
                             </tr>
-                            <tr data-spg-server-row="1" data-spg-entry-id="doc-2" data-spg-name="جدول الكميات"
+                            <tr data-spg-server-row="1" data-spg-entry-id="doc-2" data-spg-for="financial" data-spg-name="جدول الكميات"
                               data-spg-description="بنود الأعمال والكميات التقديرية للمشروع."
                               data-spg-file-name="BOQ-project.xlsx">
                               <td data-label="اسم الملف">
@@ -718,6 +771,10 @@
                               </td>
                               <td data-label="الإجراءات">
                                 <div class="d-flex align-items-center justify-content-center gap-12">
+                                  <button type="button" class="icon-container gray-outline-btn spg-doc-view"
+                                    data-id="doc-2" aria-label="عرض" title="عرض">
+                                    <img src="images/eye.svg" alt="">
+                                  </button>
                                   <button type="button" class="icon-container gray-outline-btn spg-doc-edit"
                                     data-id="doc-2" aria-label="تعديل">
                                     <img src="images/edit-pen.svg" alt="">
@@ -729,7 +786,7 @@
                                 </div>
                               </td>
                             </tr>
-                            <tr data-spg-server-row="1" data-spg-entry-id="doc-3"
+                            <tr data-spg-server-row="1" data-spg-entry-id="doc-3" data-spg-for="technical"
                               data-spg-name="المخططات الهندسية المعتمدة"
                               data-spg-description="المخططات المعمارية والكهربائية المعتمدة من الجهة المالكة."
                               data-spg-file-name="approved-drawings.pdf">
@@ -750,6 +807,10 @@
                               </td>
                               <td data-label="الإجراءات">
                                 <div class="d-flex align-items-center justify-content-center gap-12">
+                                  <button type="button" class="icon-container gray-outline-btn spg-doc-view"
+                                    data-id="doc-3" aria-label="عرض" title="عرض">
+                                    <img src="images/eye.svg" alt="">
+                                  </button>
                                   <button type="button" class="icon-container gray-outline-btn spg-doc-edit"
                                     data-id="doc-3" aria-label="تعديل">
                                     <img src="images/edit-pen.svg" alt="">
@@ -1478,15 +1539,15 @@
                     </div>
                     <p class="tp-smart-pricing-status fz-12 text-gray mb-0 mt-2">
                       <span class="tp-smart-pricing-status-dot" aria-hidden="true"></span>
-                      صياغة العرض الفني
+                      <span data-spg-kinds="technical merged separate">صياغة العرض الفني</span><span class="d-none" data-spg-kinds="financial">صياغة العرض المالي</span>
                     </p>
                   </div>
                   <h5 class="black-text fw-medium mb-2">جارٍ إعداد عرضك<span class="tp-smart-pricing-ellipsis" aria-hidden="true"></span></h5>
-                  <p class="fz-14 text-gray mb-4 mx-auto spg-intro-copy">النظام يحلّل مستندات المناقصة وبيانات فريقك وعقودك السابقة، ويصوغ العرض الفني والمالي.</p>
+                  <p class="fz-14 text-gray mb-4 mx-auto spg-intro-copy">النظام يحلّل مستندات المناقصة وبيانات فريقك وعقودك السابقة، <span data-spg-kinds="merged separate">ويصوغ العرض الفني والمالي</span><span class="d-none" data-spg-kinds="technical">ويصوغ العرض الفني</span><span class="d-none" data-spg-kinds="financial">ويصوغ العرض المالي</span>.</p>
                   <div class="tender-card p-3 p-lg-4 mb-4 text-start">
                     <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="fz-14 black-text fw-medium">اكتملت 2 من 5 مراحل</span>
-                      <span class="fz-12 text-gray tp-smart-pricing-pct">≈ 40%</span>
+                      <span class="fz-14 black-text fw-medium"><span data-spg-kinds="merged separate">اكتملت 2 من 5 مراحل</span><span class="d-none" data-spg-kinds="technical financial">اكتملت 2 من 4 مراحل</span></span>
+                      <span class="fz-12 text-gray tp-smart-pricing-pct">≈ <span data-spg-kinds="merged separate">40%</span><span class="d-none" data-spg-kinds="technical financial">50%</span></span>
                     </div>
                     <div class="progress tp-smart-pricing-progress mb-4" style="height: 10px;">
                       <div class="progress-bar bg-dark-base tp-smart-pricing-progress-bar" id="spgGenProgressBar" style="width: 40%"></div>
@@ -1507,7 +1568,7 @@
                       <div class="col-4">
                         <div class="tender-card tp-pricing-stat tp-pricing-stat--remaining p-3 text-center h-100">
                           <p class="fz-12 mb-1 tp-pricing-stat-label">متبقي</p>
-                          <span class="ff-onest fz-18 fw-medium tp-pricing-stat-value">02</span>
+                          <span class="ff-onest fz-18 fw-medium tp-pricing-stat-value"><span data-spg-kinds="merged separate">02</span><span class="d-none" data-spg-kinds="technical financial">01</span></span>
                         </div>
                       </div>
                     </div>
@@ -1515,7 +1576,7 @@
                   <h6 class="black-text text-start mb-3">نشاط النظام</h6>
                   <div class="tp-system-activity mb-4" role="region" aria-label="نشاط النظام">
                     <ol class="tp-system-activity-steps list-unstyled mb-0">
-                      <li class="tp-system-activity-step is-running">
+                      <li data-spg-kinds="technical merged separate" class="tp-system-activity-step is-running">
                         <div class="tp-system-activity-rail" aria-hidden="true">
                           <span class="tp-system-activity-node"><span class="tp-system-activity-node-spinner"></span></span>
                           <span class="tp-system-activity-connector"></span>
@@ -1531,7 +1592,23 @@
                           </div>
                         </article>
                       </li>
-                      <li class="tp-system-activity-step is-queued">
+                      <li data-spg-kinds="financial" class="d-none tp-system-activity-step is-running">
+                        <div class="tp-system-activity-rail" aria-hidden="true">
+                          <span class="tp-system-activity-node"><span class="tp-system-activity-node-spinner"></span></span>
+                          <span class="tp-system-activity-connector"></span>
+                        </div>
+                        <article class="tp-system-activity-card">
+                          <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                            <h6 class="fz-14 fw-medium black-text mb-0">صياغة العرض المالي…</h6>
+                            <span class="tp-system-activity-tag tp-system-activity-tag--live">قيد التنفيذ</span>
+                          </div>
+                          <p class="fz-12 text-gray mb-2">حساب بنود جدول الكميات والإجمالي وضريبة القيمة المضافة.</p>
+                          <div class="tp-system-activity-track" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="صياغة العرض المالي…">
+                            <span class="tp-system-activity-track-fill" style="width: 55%;"></span>
+                          </div>
+                        </article>
+                      </li>
+                      <li data-spg-kinds="merged separate" class="tp-system-activity-step is-queued">
                         <div class="tp-system-activity-rail" aria-hidden="true">
                           <span class="tp-system-activity-node">2</span>
                           <span class="tp-system-activity-connector"></span>
@@ -1544,13 +1621,37 @@
                           <p class="fz-12 text-gray mb-0">في قائمة الانتظار.</p>
                         </article>
                       </li>
-                      <li class="tp-system-activity-step is-queued">
+                      <li data-spg-kinds="technical financial" class="d-none tp-system-activity-step is-queued">
+                        <div class="tp-system-activity-rail" aria-hidden="true">
+                          <span class="tp-system-activity-node">2</span>
+                        </div>
+                        <article class="tp-system-activity-card">
+                          <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                            <h6 class="fz-14 fw-medium black-text mb-0">التدقيق والتنسيق النهائي</h6>
+                            <span class="tp-system-activity-tag">بالانتظار</span>
+                          </div>
+                          <p class="fz-12 text-gray mb-0">في قائمة الانتظار.</p>
+                        </article>
+                      </li>
+                      <li data-spg-kinds="separate" class="tp-system-activity-step is-queued">
                         <div class="tp-system-activity-rail" aria-hidden="true">
                           <span class="tp-system-activity-node">3</span>
                         </div>
                         <article class="tp-system-activity-card">
                           <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
                             <h6 class="fz-14 fw-medium black-text mb-0">التدقيق والتنسيق النهائي</h6>
+                            <span class="tp-system-activity-tag">بالانتظار</span>
+                          </div>
+                          <p class="fz-12 text-gray mb-0">في قائمة الانتظار.</p>
+                        </article>
+                      </li>
+                      <li data-spg-kinds="merged" class="d-none tp-system-activity-step is-queued">
+                        <div class="tp-system-activity-rail" aria-hidden="true">
+                          <span class="tp-system-activity-node">3</span>
+                        </div>
+                        <article class="tp-system-activity-card">
+                          <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                            <h6 class="fz-14 fw-medium black-text mb-0">دمج العرضين في ملف واحد والتدقيق النهائي</h6>
                             <span class="tp-system-activity-tag">بالانتظار</span>
                           </div>
                           <p class="fz-12 text-gray mb-0">في قائمة الانتظار.</p>
@@ -1786,6 +1887,13 @@
                       </div>
                   </div>
                 </div>
+                <!-- One PDF with both proposals (spgProposalKind = merged). Backend: one .spg-page for each page, as in the files above -->
+                <div class="spg-doc" data-spc-doc="full" hidden>
+                  <div class="spg-doc-viewport" tabindex="0" aria-label="العرض الفني والمالي">
+                    <p class="spg-doc-sample">محتوى توضيحي — يعرض النظام صفحات المستند الفعلي هنا</p>
+                    <div class="spg-doc-pages"></div>
+                  </div>
+                </div>
                 <div class="spgw-cons" data-spc-doc="cons" tabindex="0" hidden>
                     <p class="spgw-cons-intro">نتائج تحليل مستندات المنافسة وعرضك. راجعها قبل التقديم، ويمكنك طلب معالجة أي منها من المساعد.</p>
                     <!-- Sample consultations: the backend renders one <li class="spgw-cons-item"> per finding,
@@ -1900,6 +2008,13 @@
                             <span class="spc-file-text"><span class="spc-file-name">العرض المالي</span><span class="spc-file-meta">PDF<span class="spc-sep"></span>الإصدار <span class="ff-inter" data-spc-ver>1</span></span></span>
                           </button>
                           <a class="spc-file-dl" href="#" download data-spc-download="fin" aria-label="تحميل"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M4 16v1.500A2.500 2.500 0 0 0 6.500 20h11a2.500 2.500 0 0 0 2.500-2.500V16"/></svg><span>تحميل</span></a>
+                        </div></template>
+              <template data-spc-file-tpl="full"><div class="spc-file" data-spc-card="full">
+                          <button type="button" class="spc-file-open" data-spc-open="full">
+                            <span class="spc-file-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M18.3333 8.33333V12.5C18.3333 16.6667 16.6667 18.3333 12.5 18.3333H7.5C3.33333 18.3333 1.66667 16.6667 1.66667 12.5V7.5C1.66667 3.33333 3.33333 1.66667 7.5 1.66667H11.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3333 8.33333H15C12.5 8.33333 11.6667 7.5 11.6667 5V1.66667L18.3333 8.33333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M5.83333 10.8333H10.8333M5.83333 14.1667H9.16667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            <span class="spc-file-text"><span class="spc-file-name">العرض الفني والمالي</span><span class="spc-file-meta">PDF<span class="spc-sep"></span>الإصدار <span class="ff-inter" data-spc-ver>1</span></span></span>
+                          </button>
+                          <a class="spc-file-dl" href="#" download data-spc-download="full" aria-label="تحميل"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.500 10.500 12 15l4.500-4.500M4 16v1.500A2.500 2.500 0 0 0 6.500 20h11a2.500 2.500 0 0 0 2.500-2.500V16"/></svg><span>تحميل</span></a>
                         </div></template>
               <template data-spc-file-tpl="cons"><div class="spc-file" data-spc-card="cons">
                           <button type="button" class="spc-file-open" data-spc-open="cons">
@@ -2171,6 +2286,7 @@
   <script src="js/user-guide-data.js" defer></script>
   <script src="js/guide-help.js" defer></script>
   <script src="js/smart-proposal-generator.js" defer></script>
+  <script src="js/spg-file-view.js" defer></script>
   <script src="js/spg-chat.js" defer></script>
   <!-- Preview only: walks the flow without a backend. Remove in production. -->
   <script src="js/spg-preview.js" defer></script>

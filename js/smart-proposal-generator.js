@@ -379,24 +379,17 @@
     }
 
     if (step === 2) {
-      const docsCount =
-        $("#spgDocumentsTableBody")
-          ?.querySelectorAll("tr").length || 0;
-      const requiredMsg = $("#spgDocumentsRequired");
-
-      if (!docsCount) {
-        requiredMsg?.classList.remove("d-none");
-        // The note goes away as soon as a document is in the table.
-        new MutationObserver((_, watcher) => {
-          if (!$("#spgDocumentsTableBody").querySelector("tr")) return;
-          requiredMsg?.classList.add("d-none");
-          watcher.disconnect();
-        }).observe($("#spgDocumentsTableBody"), { childList: true });
-        $("#spgDocDraftName")?.focus();
+      const kindError = $("#spgKindRequired");
+      kindError?.classList.toggle("d-none", Boolean(proposalKind()));
+      if (!proposalKind()) {
+        $('input[name="spgProposalKind"]')?.focus();
         return false;
       }
-
-      requiredMsg?.classList.add("d-none");
+      if (!showMissingDocuments()) {
+        $("#spgDocumentsRequired")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        $("#spgDocDraftName")?.focus({ preventScroll: true });
+        return false;
+      }
     }
 
     return true;
@@ -430,16 +423,6 @@
   }
 
   function toggleConditionalPanels() {
-    // Tender documents are a required step: the panel is always shown
-    // (the old yes/no question was removed from the page).
-    const docsQuestion =
-      document.querySelector('input[name="spgHasDocs"]');
-    const hasDocs =
-      !docsQuestion ||
-      document.querySelector(
-        'input[name="spgHasDocs"]:checked'
-      )?.value === "yes";
-
     const hasTeam =
       document.querySelector(
         'input[name="spgHasTeam"]:checked'
@@ -456,11 +439,7 @@
         document.querySelector('input[name="spgHasCerts"]:checked')?.value !== "yes"
       );
 
-    $("#spgDocumentsPanel")
-      ?.classList.toggle(
-        "d-none",
-        !hasDocs
-      );
+    applyProposalKind();
 
     $("#spgTeamPanel")
       ?.classList.toggle(
@@ -477,9 +456,134 @@
 
   /*
    * ==========================
+   * PROPOSAL KIND (step 2): technical | financial | merged | separate
+   * Elements with data-spg-kinds="…" show only for the kinds they name.
+   * ==========================
+   */
+
+  function proposalKind() {
+    return $('input[name="spgProposalKind"]:checked')?.value || "";
+  }
+
+  function applyProposalKind() {
+    const kind = proposalKind();
+    $("#spgDocumentsPanel")?.classList.toggle("d-none", !kind);
+    $$("[data-spg-kinds]").forEach((el) =>
+      el.classList.toggle("d-none", !el.dataset.spgKinds.split(" ").includes(kind || "separate"))
+    );
+    if (kind) $("#spgKindRequired")?.classList.add("d-none");
+    $("#spgDocumentsRequired")?.classList.add("d-none");
+    tagDocuments();
+  }
+
+  /*
+   * ==========================
    * DOCUMENTS
    * ==========================
    */
+
+  /*
+   * Backend: post the file with its name, description, spgProposalKind and spgDocFor, then print each saved row
+   * in #spgDocumentsTableBody with data-spg-entry-id, data-spg-name, data-spg-description, data-spg-file-name and data-spg-for.
+   * data-spg-file-url is the saved file for the view button, and data-spg-view-url an optional PDF copy of a Word or Excel file.
+   */
+  let documentFileName = ""; // file chosen while a saved document is edited
+  let documentFile = null;
+  const documentFiles = new Map(); // files chosen in this visit, by row id, for the view button
+
+  /** The table plugin keeps its own list of rows, so rows are added and removed through it. */
+  function documentsTable() {
+    const table = $("#spgDocumentsTableBody")?.closest("table");
+    const dt = window.jQuery?.fn?.dataTable;
+    return table && dt?.isDataTable(table) ? window.jQuery(table).DataTable() : null;
+  }
+
+  function documentRows() {
+    const table = documentsTable();
+    const rows = table ? table.rows().nodes().toArray() : $$("#spgDocumentsTableBody tr");
+    return rows.filter((tr) => tr.dataset.spgEntryId);
+  }
+
+  function removeDocumentRow(tr) {
+    const table = documentsTable();
+    if (table) table.row(tr).remove().draw(false);
+    else tr?.remove();
+  }
+
+  /** With two separate files, each document shows the proposal it belongs to. */
+  function tagDocuments() {
+    const names = spgIsEn()
+      ? { technical: "Technical proposal", financial: "Financial proposal", both: "Both proposals" }
+      : { technical: "العرض الفني", financial: "العرض المالي", both: "العرضين معًا" };
+    documentRows().forEach((tr) => {
+      tr.querySelector(".spg-doc-for")?.remove();
+      if (proposalKind() !== "separate") return;
+      const tag = document.createElement("span");
+      tag.className = "spg-doc-for";
+      tag.textContent = names[tr.dataset.spgFor] || names.both;
+      tr.cells[0].append(tag);
+    });
+  }
+
+  /** Shows which documents are still needed. True when nothing is missing. */
+  function showMissingDocuments() {
+    const en = spgIsEn();
+    const rows = documentRows();
+    const has = (kind) => rows.some((tr) => [kind, "both"].includes(tr.dataset.spgFor || "both"));
+    let message = "";
+    if (!rows.length) message = en ? "Add at least one tender document before you continue." : "أضف مستندًا واحدًا على الأقل من مستندات المناقصة قبل المتابعة.";
+    else if (proposalKind() === "separate" && !has("technical")) message = en ? "Add at least one document for the technical proposal before you continue." : "أضف مستندًا واحدًا على الأقل للعرض الفني قبل المتابعة.";
+    else if (proposalKind() === "separate" && !has("financial")) message = en ? "Add at least one document for the financial proposal before you continue." : "أضف مستندًا واحدًا على الأقل للعرض المالي قبل المتابعة.";
+    const note = $("#spgDocumentsRequired");
+    if (note && message) note.textContent = message;
+    note?.classList.toggle("d-none", !message);
+    return !message;
+  }
+
+  function documentsChanged() {
+    tagDocuments();
+    if (!$("#spgDocumentsRequired")?.classList.contains("d-none")) showMissingDocuments();
+  }
+
+  function documentRowHtml(doc) {
+    const [name, desc, file, actions, view, edit, remove] = spgIsEn()
+      ? ["File name", "Description", "File", "Actions", "View", "Edit", "Delete"]
+      : ["اسم الملف", "الوصف", "الملف", "الإجراءات", "عرض", "تعديل", "حذف"];
+    const description = doc.description.length < SPG_DESC_VIEW_MORE_MIN
+      ? `<span class="text-gray fz-12">${spgEscapeHtml(doc.description)}</span>`
+      : spgBuildDescriptionCellHtml(doc.description);
+    return `<td data-label="${name}"><span class="black-text fw-medium">${spgEscapeHtml(doc.name)}</span></td>
+      <td data-label="${desc}">${description}</td>
+      <td data-label="${file}"><div class="d-flex align-items-center"><span class="sm-logo"><img src="images/document-normal.svg" alt="${file}"></span><span class="fz-12 black-text" dir="ltr">${spgEscapeHtml(doc.fileName)}</span></div></td>
+      <td data-label="${actions}"><div class="d-flex align-items-center justify-content-center gap-12">
+        <button type="button" class="icon-container gray-outline-btn spg-doc-view" data-id="${doc.id}" aria-label="${view}" title="${view}"><img src="images/eye.svg" alt=""></button>
+        <button type="button" class="icon-container gray-outline-btn spg-doc-edit" data-id="${doc.id}" aria-label="${edit}"><img src="images/edit-pen.svg" alt=""></button>
+        <button type="button" class="icon-container gray-outline-btn spg-doc-delete" data-id="${doc.id}" aria-label="${remove}"><img src="images/trash.svg" alt=""></button></div></td>`;
+  }
+
+  function writeDocumentRow(tr, doc) {
+    Object.assign(tr.dataset, { spgEntryId: doc.id, spgFor: doc.for, spgName: doc.name, spgDescription: doc.description, spgFileName: doc.fileName });
+    tr.innerHTML = documentRowHtml(doc);
+  }
+
+  function addDocument(file) {
+    const draft = getDocumentDraftFields();
+    const tr = document.createElement("tr");
+    const id = `doc-${Date.now()}`;
+    documentFiles.set(id, file);
+    writeDocumentRow(tr, { ...draft, id, name: draft.name || file.name.replace(/\.[^.]+$/, ""), fileName: file.name });
+    const table = documentsTable();
+    if (table) {
+      table.row.add(tr).draw(false);
+      // sorted by name, so the new row may be on another page of the table: show that page
+      const at = table.rows({ order: "applied" }).nodes().toArray().indexOf(tr);
+      table.page(Math.floor(at / table.page.len())).draw(false);
+    }
+    else $("#spgDocumentsTableBody").append(tr);
+    resetDocumentForm(true);
+    documentsChanged();
+    spgAlertDocumentUploaded();
+  }
 
   function resolveDocument(id, tr) {
     if (!id || !tr) return null;
@@ -492,6 +596,7 @@
         tr.dataset.spgDescription || "",
       fileName:
         tr.dataset.spgFileName || "",
+      for: tr.dataset.spgFor || "both",
     };
   }
 
@@ -508,6 +613,8 @@
           $("#spgDocDraftDesc")
             ?.value || ""
         ).trim(),
+      // only two separate files need it
+      for: (proposalKind() === "separate" && $('input[name="spgDocFor"]:checked')?.value) || "both",
     };
   }
 
@@ -601,6 +708,9 @@
       documentFormEditingId =
         null;
     }
+
+    documentFile = null;
+    documentFileName = "";
 
     const nameEl =
       $("#spgDocDraftName");
@@ -785,6 +895,11 @@
       fileEl.value = "";
     }
 
+    documentFileName = doc.fileName || "";
+    documentFile = null;
+    const target = $(`input[name="spgDocFor"][value="${doc.for}"]`);
+    if (target) target.checked = true;
+
     showDocumentFormError("");
 
     nameEl?.classList.remove(
@@ -834,7 +949,21 @@
         "is-invalid"
       );
 
+    const row = documentRows().find((tr) => tr.dataset.spgEntryId === documentFormEditingId);
+    if (row) {
+      const draft = getDocumentDraftFields();
+      if (proposalKind() !== "separate") draft.for = row.dataset.spgFor || "both"; // the field is hidden, so keep what was set
+      if (documentFile) {
+        documentFiles.set(documentFormEditingId, documentFile);
+        delete row.dataset.spgFileUrl; // the saved addresses belong to the old file
+        delete row.dataset.spgViewUrl;
+      }
+      writeDocumentRow(row, { ...draft, id: documentFormEditingId, fileName: documentFileName });
+      documentsTable()?.row(row).invalidate().draw(false);
+    }
+
     resetDocumentForm(true);
+    documentsChanged();
 
     spgAlertSaved();
   }
@@ -886,6 +1015,13 @@
           return;
         }
 
+        if (!documentFormEditingId) {
+          addDocument(file);
+          return;
+        }
+
+        documentFileName = file.name;
+        documentFile = file;
         if (infoEl) {
           infoEl.textContent = spgIsEn()
             ? `Selected file: ${file.name}`
@@ -895,8 +1031,6 @@
             "d-none"
           );
         }
-
-        spgAlertDocumentUploaded();
       };
 
     uploadBox.addEventListener(
@@ -2175,6 +2309,12 @@
           const tr =
             e.target.closest("tr");
 
+          if (e.target.closest(".spg-doc-view")) {
+            const doc = resolveDocument(tr.dataset.spgEntryId, tr);
+            window.TrsyatSPG.viewFile({ ...doc, file: documentFiles.get(doc.id), url: tr.dataset.spgFileUrl, viewUrl: tr.dataset.spgViewUrl });
+            return;
+          }
+
           if (editBtn) {
             const doc =
               resolveDocument(
@@ -2210,7 +2350,9 @@
                   );
                 }
 
-                tr?.remove();
+                documentFiles.delete(id);
+                removeDocumentRow(tr);
+                documentsChanged();
 
                 spgAlertDeleted();
               }
@@ -2734,6 +2876,9 @@
     );
 
     bindDocumentUploadForm();
+    $$('input[name="spgProposalKind"]').forEach((el) =>
+      el.addEventListener("change", applyProposalKind)
+    );
     bindTeamCvUploadForm();
     bindContractUploadForm();
     bindCertificates();
@@ -2849,6 +2994,13 @@
     window.TrsyatSPG = Object.assign(window.TrsyatSPG || {}, {
       showGenerating: () => setView("generating"),
       showReady: () => setView("ready"),
+      /** What the customer asked for in the steps. kind: technical | financial | merged | separate */
+      request: () => ({
+        kind: proposalKind(),
+        name: $("#spgProjectName")?.value.trim() || "",
+        reference: $("#spgTenderNumber")?.value.trim() || "",
+        documents: documentRows().map((tr) => resolveDocument(tr.dataset.spgEntryId, tr)),
+      }),
     });
   }
 

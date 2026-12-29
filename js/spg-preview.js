@@ -24,7 +24,11 @@
       var visible = !gen.classList.contains("d-none");
       if (!visible) { if (shownAt > 0) shownAt = 0; return; }
       if (!shownAt || shownAt < 0) shownAt = Date.now();
-      else if (Date.now() - shownAt > 4000) { shownAt = 0; spg.showReady(); }
+      else if (Date.now() - shownAt > 4000) {
+        shownAt = 0;
+        document.dispatchEvent(new CustomEvent("spg-preview:done")); // opens the new project below
+        if (!gen.classList.contains("d-none")) spg.showReady();
+      }
     }, 250);
     window.addEventListener("hashchange", function () {
       if (location.hash === "#ready" && window.TrsyatSPG) window.TrsyatSPG.showReady();
@@ -166,13 +170,14 @@
       var tech = /فني|منهجي|خطة|فريق|أضف|عدّ?ل|عالج|قسم|technical|plan|team|add|fix|section|update/i.test(message);
       var cons = /استشار|ملاحظات|راجع|مراجعة|review|consult|findings/i.test(message);
       var id = cons ? "cons" : fin ? "fin" : tech ? "tech" : null;
+      var card = (id === "fin" || id === "tech") && chat().versionOf("full") ? "full" : id; // both proposals are in one file
       timers = [];
       after(900, function () { reply.status(S.read); });
       if (id) after(2200, function () { reply.status(S.write[id]); });
       after(id ? 3800 : 2200, function () {
         // words appear one after another, like a streamed answer
-        write(reply, S[id === "fin" && !chat().versionOf("fin") ? "finNew" : id || "talk"], function () {
-          if (id) reply.file(id, { version: chat().versionOf(id) + 1 });
+        write(reply, S[id === "fin" && !chat().versionOf(card) ? "finNew" : id || "talk"], function () {
+          if (card) reply.file(card, { version: chat().versionOf(card) + 1 });
         });
       });
     }
@@ -209,6 +214,62 @@
         { role: "user", text: "أعدّ العرض الفني لتنظيم الملتقى السنوي.", attachments: [{ name: "نطاق عمل الملتقى.pdf", size: "2.1 MB" }] },
         { role: "assistant", html: "<p>أعددتُ العرض الفني من نطاق العمل وبيانات فريقك. يغطي برنامج الفعالية وفريق العمل والعقود المشابهة.</p>", files: [{ id: "tech", version: 1 }] } ] }
     };
+    // The proposal asked for in the five steps opens as a new project, with the file or files that were chosen.
+    var N = en ? {
+      technical: ["Prepare the technical proposal from the attached documents.", "<p>I prepared the technical proposal from your documents, team and past contracts.</p><p>Open the file to review it, or tell me what to change.</p>", ["tech"]],
+      financial: ["Prepare the financial proposal from the attached documents.", "<p>I prepared the financial proposal from your documents, and checked the totals and VAT.</p><p>Open the file to review it, or tell me what to change.</p>", ["fin"]],
+      merged: ["Prepare the technical and financial proposals in one file.", "<p>I prepared the technical and financial proposals in one file: the technical part first, then the financial part.</p><p>Open the file to review it, or tell me what to change.</p>", ["full"]],
+      separate: ["Prepare the technical and financial proposals in two separate files.", "<p>I prepared each proposal in its own file, from the documents you set for it.</p><p>Open each file to review it, or tell me what to change.</p>", ["tech", "fin"]]
+    } : {
+      technical: ["أعدّ العرض الفني من المستندات المرفقة.", "<p>أعددتُ العرض الفني من مستنداتك وبيانات فريقك وعقودك السابقة.</p><p>افتح الملف لمراجعته، أو أخبرني بما تريد تغييره.</p>", ["tech"]],
+      financial: ["أعدّ العرض المالي من المستندات المرفقة.", "<p>أعددتُ العرض المالي من مستنداتك، وراجعتُ الإجمالي وضريبة القيمة المضافة.</p><p>افتح الملف لمراجعته، أو أخبرني بما تريد تغييره.</p>", ["fin"]],
+      merged: ["أعدّ العرض الفني والمالي في ملف واحد.", "<p>أعددتُ العرضين في ملف واحد: العرض الفني أولًا، ثم العرض المالي.</p><p>افتح الملف لمراجعته، أو أخبرني بما تريد تغييره.</p>", ["full"]],
+      separate: ["أعدّ العرض الفني والعرض المالي في ملفين منفصلين.", "<p>أعددتُ كل عرض في ملف مستقل، من المستندات التي حددتها له.</p><p>افتح كل ملف لمراجعته، أو أخبرني بما تريد تغييره.</p>", ["tech", "fin"]]
+    };
+    document.addEventListener("spg-preview:done", function () {
+      var asked = window.TrsyatSPG.request(), text = N[asked.kind];
+      if (!text) return;
+      var id = "new-" + Date.now();
+      P[id] = { title: asked.name, reference: asked.reference, messages: [
+        { role: "user", text: text[0], attachments: asked.documents.map(function (d) { return { name: d.fileName }; }) },
+        { role: "assistant", html: text[1], files: text[2].map(function (f) { return { id: f, version: 1 }; }) } ] };
+      ["#spgProjectList", "#spcConvs"].forEach(function (list) {
+        var box = document.querySelector(list), item = box.querySelector("[data-project]").cloneNode(true);
+        item.dataset.project = id;
+        item.classList.remove("active");
+        item.removeAttribute("aria-current");
+        item.querySelector(".ticket-id").textContent = asked.name;
+        box.prepend(item);
+      });
+      document.querySelector('#spcConvs [data-project="' + id + '"]').click();
+    });
+    // The saved documents in the page have no real file, so the view button shows a sample page with their name.
+    window.TrsyatSPG.sampleFile = function (doc) {
+      var make = function (tag, cls, text) { var el = document.createElement(tag); el.className = cls; if (text) el.textContent = text; return el; };
+      var sheet = make("div", "spg-page-sheet"), page = make("div", "spg-page"), all = document.createElement("div");
+      sheet.append(make("h3", "spg-p-h", doc.name));
+      if (doc.description) sheet.append(make("p", "mb-0", doc.description));
+      if (/\.xlsx?$/i.test(doc.fileName)) sheet.append(document.querySelector('[data-spc-doc="fin"] .spg-p-table').cloneNode(true));
+      else [96, 88, 92, 60, 0, 94, 86, 90, 72, 0, 95, 84, 91, 48, 0, 93, 89, 66].forEach(function (w) {
+        var line = make("span", "spg-ln"); line.style.width = w + "%"; if (!w) line.style.visibility = "hidden"; sheet.append(line);
+      });
+      page.append(sheet);
+      all.append(make("p", "spg-doc-sample", en ? "Sample content. The dashboard shows the real file here." : "محتوى توضيحي. تعرض اللوحة الملف الفعلي هنا."), page);
+      return all;
+    };
+    // One file with both proposals: the technical pages, then the financial ones
+    (function () {
+      var full = document.querySelector('[data-spc-doc="full"] .spg-doc-pages');
+      var all = document.querySelectorAll('[data-spc-doc="tech"] .spg-page, [data-spc-doc="fin"] .spg-page');
+      all.forEach(function (page, i) {
+        var copy = page.cloneNode(true);
+        copy.removeAttribute("id");
+        copy.dataset.spgPage = i + 1;
+        copy.setAttribute("aria-label", en ? "Page " + (i + 1) + " of " + all.length : "صفحة " + (i + 1) + " من " + all.length);
+        copy.querySelector(".spg-page-num").textContent = i + 1;
+        full.append(copy);
+      });
+    })();
     // The sample pages belong to the first project, so their words change with the project.
     var W = en ? {
       furniture: { "Fire pumps": "Office desks", "4": "160", "Pipe network": "Office chairs", "m": "No.", "1,200": "600", "Control panels": "Meeting tables", "6": "30", "Sprinklers": "Filing cabinets", "Install and commission": "Supply and installation" },
@@ -245,7 +306,7 @@
       }, 500);
     });
     document.addEventListener("click", function (e) {
-      if (e.target.closest("[data-spc-download]")) { e.preventDefault(); window.TrsyatFeedback && window.TrsyatFeedback.toast(S.dl); }
+      if (e.target.closest('[data-spc-download], #spgFileViewDownload[href$="#"]')) { e.preventDefault(); window.TrsyatFeedback && window.TrsyatFeedback.toast(S.dl); }
     });
     document.addEventListener("spg:tokens-activate", function () {
       setTimeout(function () { window.TrsyatSPG.tokens.setSource("extra"); window.TrsyatSPG.tokens.setExtraState("active"); }, 900);
