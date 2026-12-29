@@ -353,6 +353,11 @@ button.pw-row:hover {
 }
 
 /* ---------- 4. The page of a service outside the plan ---------- */
+/* by plan as well, so the page never shows for a moment before js/service-intro.js runs. Same list as OPENS in js/services.js */
+body[data-plan="none"] .sv-page,
+body[data-plan="alerts"] .sv-page:is([data-service="results"], [data-service="writer"], [data-service="team"]),
+body[data-plan="smart"] .sv-page[data-service="team"],
+body[data-plan="full"] .sv-page[data-service="writer"],
 .sv-page.is-locked {
   display: none;
 }

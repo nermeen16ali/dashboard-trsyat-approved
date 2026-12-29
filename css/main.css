@@ -16475,6 +16475,11 @@ button[aria-busy] .spinner-border {
   display: none !important;
 }
 
+/* Until the plan is known, the header button shows one text, never all of them */
+body:not([data-plan]) .top-navbar .t-btn--upgrade [data-plans]:not([data-plans~="none"]) {
+  display: none;
+}
+
 /* A service outside the plan: what it adds, and the upgrade button in the corner */
 a.summary-card.cd-stat-card.is-locked {
   grid-template-areas:
